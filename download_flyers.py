@@ -22,6 +22,30 @@ logger = logging.getLogger(__name__)
 FLYERS_DIR = Path("flyers")
 FLYERS_DIR.mkdir(exist_ok=True)
 
+
+def file_exists(retailer_name, date_str):
+    """Check if a flyer PDF already exists for this retailer and date"""
+    pdf_filename = f"{retailer_name}_{date_str}.pdf"
+    pdf_path = FLYERS_DIR / pdf_filename
+    return pdf_path.exists()
+
+
+def save_pdf(images, retailer_name, date_str):
+    """Save images as PDF, only if file doesn't exist"""
+    if not images:
+        return False
+    
+    if file_exists(retailer_name, date_str):
+        logger.info(f"  ℹ File already exists: {retailer_name}_{date_str}.pdf (skipped)\n")
+        return False
+    
+    pdf_filename = f"{retailer_name}_{date_str}.pdf"
+    pdf_path = FLYERS_DIR / pdf_filename
+    
+    images[0].save(pdf_path, 'PDF', save_all=True, append_images=images[1:])
+    logger.info(f"  ✓ Created PDF: {pdf_filename} ({len(images)} pages)\n")
+    return True
+
 ADONIS_URL = "https://circulaires.com/d/flyers.do?ref=circulaires.com&n=q&sname=marche-adonis&region=&str=4414869"
 MAXI_URL = "https://www.circulaires.com/maxi/circulaire/?ref=circulaires.com&n=&p=&sname=maxi&region=&sttr=1765947600&str=4414869"
 IGA_URL = "https://www.circulaires.com/supermarche-iga/circulaire/?ref=circulaires.com&n=&p=&sname=iga&region=&sttr=1765947600&str=4414869"
@@ -129,12 +153,7 @@ class MaxiDownloader:
         if images:
             # Extract date from page
             date_str = self._get_date()
-            pdf_filename = f"maxi_{date_str}.pdf"
-            pdf_path = FLYERS_DIR / pdf_filename
-            
-            images[0].save(pdf_path, 'PDF', save_all=True, append_images=images[1:])
-            
-            logger.info(f"  ✓ Created PDF: {pdf_filename} ({len(images)} pages)\n")
+            save_pdf(images, "maxi", date_str)
     
     def _get_date(self):
         """Extract date from Maxi page"""
@@ -277,12 +296,7 @@ class IgaDownloader:
         if images:
             # Extract date from page
             date_str = self._get_date()
-            pdf_filename = f"iga_{date_str}.pdf"
-            pdf_path = FLYERS_DIR / pdf_filename
-            
-            images[0].save(pdf_path, 'PDF', save_all=True, append_images=images[1:])
-            
-            logger.info(f"  ✓ Created PDF: {pdf_filename} ({len(images)} pages)\n")
+            save_pdf(images, "iga", date_str)
     
     def _get_date(self):
         """Extract date from IGA page"""
@@ -420,12 +434,7 @@ class MetroDownloader:
         if images:
             # Extract date from page
             date_str = self._get_date()
-            pdf_filename = f"metro_{date_str}.pdf"
-            pdf_path = FLYERS_DIR / pdf_filename
-            
-            images[0].save(pdf_path, 'PDF', save_all=True, append_images=images[1:])
-            
-            logger.info(f"  ✓ Created PDF: {pdf_filename} ({len(images)} pages)\n")
+            save_pdf(images, "metro", date_str)
     
     def _get_date(self):
         """Extract date from Metro page"""
@@ -563,12 +572,7 @@ class SupercDownloader:
         if images:
             # Extract date from page
             date_str = self._get_date()
-            pdf_filename = f"superc_{date_str}.pdf"
-            pdf_path = FLYERS_DIR / pdf_filename
-            
-            images[0].save(pdf_path, 'PDF', save_all=True, append_images=images[1:])
-            
-            logger.info(f"  ✓ Created PDF: {pdf_filename} ({len(images)} pages)\n")
+            save_pdf(images, "superc", date_str)
     
     def _get_date(self):
         """Extract date from Super C page"""
@@ -706,12 +710,7 @@ class ProvigoDownloader:
         if images:
             # Extract date from page
             date_str = self._get_date()
-            pdf_filename = f"provigo_{date_str}.pdf"
-            pdf_path = FLYERS_DIR / pdf_filename
-            
-            images[0].save(pdf_path, 'PDF', save_all=True, append_images=images[1:])
-            
-            logger.info(f"  ✓ Created PDF: {pdf_filename} ({len(images)} pages)\n")
+            save_pdf(images, "provigo", date_str)
     
     def _get_date(self):
         """Extract date from Provigo page"""
@@ -853,13 +852,7 @@ class AdonisDownloader:
         
         # Create single PDF with all pages
         if images:
-            pdf_filename = f"adonis_{date_str}.pdf"
-            pdf_path = FLYERS_DIR / pdf_filename
-            
-            # Save all images as single PDF
-            images[0].save(pdf_path, 'PDF', save_all=True, append_images=images[1:])
-            
-            logger.info(f"  ✓ Created PDF: {pdf_filename} ({len(images)} pages)\n")
+            save_pdf(images, "adonis", date_str)
         else:
             logger.error(f"  Failed to download any pages for week {week}\n")
     

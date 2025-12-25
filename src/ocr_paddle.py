@@ -7,6 +7,7 @@ PaddleOCR utilise le deep learning et lit beaucoup mieux les textes stylisés
 import os
 import re
 import json
+import gc
 import warnings
 import numpy as np
 from pdf2image import convert_from_path, pdfinfo_from_path
@@ -147,16 +148,30 @@ MOTS_ANGLAIS = {
 
 class PaddleOCRExtractor:
     def __init__(self, dpi=125, max_size=3200, use_double_variant=True):
-        print("Initialisation de PaddleOCR (mode rapide)...")
-        self.ocr = PaddleOCR(lang='french', use_angle_cls=False)
+        self.ocr = None
         self.dpi = dpi
         self.max_size = max_size
         self.use_double_variant = use_double_variant
         self.debug_prices = bool(os.getenv('DEBUG_PRICES'))
-        print("PaddleOCR prêt!")
+        
+    def _ensure_model_loaded(self):
+        if self.ocr is None:
+            print("Initialisation de PaddleOCR (mode rapide)...")
+            # Removed show_log and use_gpu as they caused errors
+            self.ocr = PaddleOCR(lang='french', use_angle_cls=False)
+            print("PaddleOCR prêt!")
+
+    def close(self):
+        """Libère la mémoire"""
+        if self.ocr:
+            del self.ocr
+            self.ocr = None
+            gc.collect()
 
     def get_raw_text(self, image):
         """Retourne tout le texte détecté sur l'image"""
+        self._ensure_model_loaded()
+        
         # Préparation simple de l'image
         base = image.convert('RGB')
         max_size = self.max_size

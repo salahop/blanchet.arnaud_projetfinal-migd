@@ -62,14 +62,16 @@ services:
   # OCR Service - Extract product data from flyers
   ocr-service:
     build:
-      context: .
-      dockerfile: Dockerfile.ocr
+      context: ..
+      dockerfile: config/Dockerfile.ocr
     container_name: flyer-ocr
     volumes:
       - flyers_data:/app/flyers
     environment:
       - PYTHONUNBUFFERED=1
       - MONGO_URL=mongodb://root:rootpassword@mongodb:27017/
+      - MISTRAL_API_KEY=${MISTRAL_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
     networks:
       - flyer-network
     depends_on:

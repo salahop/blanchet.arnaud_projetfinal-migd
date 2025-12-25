@@ -1,0 +1,144 @@
+version: '3.8'
+
+services:
+  # Python script container for downloading flyers
+  flyer-downloader:
+    build: .
+    container_name: flyer-downloader
+    volumes:
+      - flyers_data:/app/flyers
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MONGO_URL=mongodb://root:rootpassword@mongodb:27017/
+    networks:
+      - flyer-network
+    depends_on:
+      - mongodb
+    entrypoint: /bin/bash
+    command: -c "while true; do sleep 3600; done"
+
+  # MongoDB for storing extracted flyer data
+  mongodb:
+    image: mongo:7.0
+    container_name: flyer-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: rootpassword
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+    networks:
+      - flyer-network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Mongo Express - Web UI for MongoDB
+  mongo-express:
+    image: mongo-express:latest
+    container_name: flyer-mongo-express
+    ports:
+      - "8081:8081"
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: root
+      ME_CONFIG_MONGODB_ADMINPASSWORD: rootpassword
+      ME_CONFIG_MONGODB_URL: mongodb://root:rootpassword@mongodb:27017/
+      ME_CONFIG_BASICAUTH: "false"
+    networks:
+      - flyer-network
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    healthcheck:
+      test: curl -f http://localhost:8081 || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # OCR Service - Extract product data from flyers
+  ocr-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.ocr
+    container_name: flyer-ocr
+    volumes:
+      - flyers_data:/app/flyers
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MONGO_URL=mongodb://root:rootpassword@mongodb:27017/
+    networks:
+      - flyer-network
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    entrypoint: /bin/bash
+    command: -c "while true; do sleep 3600; done"
+
+  # Data Visualization Service - Web Dashboard
+  viz-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.viz
+    container_name: flyer-viz
+    ports:
+      - "5001:5000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MONGO_URL=mongodb://root:rootpassword@mongodb:27017/
+      - FLASK_ENV=production
+    networks:
+      - flyer-network
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    healthcheck:
+      test: curl -f http://localhost:5000/api/health || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Airflow orchestration (to be implemented)
+  # airflow:
+  #   image: apache/airflow:latest
+  #   container_name: flyer-airflow
+  #   ports:
+  #     - "8080:8080"
+  #   environment:
+  #     AIRFLOW_HOME: /airflow
+  #   volumes:
+  #     - airflow_data:/airflow
+  #     - ./dags:/airflow/dags
+  #   networks:
+  #     - flyer-network
+
+  # MinIO for S3-compatible object storage (to be implemented)
+  # minio:
+  #   image: minio/minio:latest
+  #   container_name: flyer-minio
+  #   ports:
+  #     - "9000:9000"
+  #     - "9001:9001"
+  #   environment:
+  #     MINIO_ROOT_USER: minioadmin
+  #     MINIO_ROOT_PASSWORD: minioadmin
+  #   volumes:
+  #     - minio_data:/minio_data
+  #   command: server /minio_data --console-address ":9001"
+  #   networks:
+  #     - flyer-network
+
+volumes:
+  flyers_data:
+  mongodb_data:
+  mongodb_config:
+  # airflow_data:
+  # minio_data:
+
+networks:
+  flyer-network:
+    driver: bridge
+

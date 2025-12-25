@@ -19,8 +19,8 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger(__name__)
 
 # Create flyers directory
-FLYERS_DIR = Path("flyers")
-FLYERS_DIR.mkdir(exist_ok=True)
+FLYERS_DIR = Path("data/flyers")
+FLYERS_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def file_exists(retailer_name, date_str):

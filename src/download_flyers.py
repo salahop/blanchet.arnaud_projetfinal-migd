@@ -46,12 +46,12 @@ def save_pdf(images, retailer_name, date_str):
     logger.info(f"  ✓ Created PDF: {pdf_filename} ({len(images)} pages)\n")
     return True
 
-ADONIS_URL = "https://circulaires.com/d/flyers.do?ref=circulaires.com&n=q&sname=marche-adonis&region=&str=4414869"
-MAXI_URL = "https://www.circulaires.com/maxi/circulaire/?ref=circulaires.com&n=&p=&sname=maxi&region=&sttr=1765947600&str=4414869"
-IGA_URL = "https://www.circulaires.com/supermarche-iga/circulaire/?ref=circulaires.com&n=&p=&sname=iga&region=&sttr=1765947600&str=4414869"
-METRO_URL = "https://www.circulaires.com/metro/circulaire/?ref=circulaires.com&n=&p=&pr=&sname=metro&region=&sttr=1765947600&str=4414869"
-SUPERC_URL = "https://www.circulaires.com/superc/circulaire/?ref=circulaires.com&n=&p=&sname=superc&region=&sttr=1765947600&str=4414869"
-PROVIGO_URL = "https://www.circulaires.com/provigo/circulaire/?ref=circulaires.com&n=&p=&sname=provigo&region=&sttr=1765947600&str=4414869"
+ADONIS_URL = "https://circulaires.com/d/flyers.do?ref=circulaires.com&n=q&sname=marche-adonis&region=Montreal&str=4414869"
+MAXI_URL = "https://www.circulaires.com/maxi/circulaire/?ref=circulaires.com&n=&p=&sname=maxi&region=&str=4414869"
+IGA_URL = "https://www.circulaires.com/supermarche-iga/circulaire/?ref=circulaires.com&n=&p=&sname=iga&region=&str=4414869"
+METRO_URL = "https://www.circulaires.com/metro/circulaire/?ref=circulaires.com&n=&p=&pr=&sname=metro&region=&str=4414869"
+SUPERC_URL = "https://www.circulaires.com/superc/circulaire/?ref=circulaires.com&n=&p=&sname=superc&region=&str=4414869"
+PROVIGO_URL = "https://www.circulaires.com/provigo/circulaire/?ref=circulaires.com&n=&p=&sname=provigo&region=&str=4414869"
 
 
 class MaxiDownloader:
@@ -74,13 +74,30 @@ class MaxiDownloader:
             
             soup = BeautifulSoup(resp.text, 'html.parser')
             
+            # Step 1: Find the current week's flyer link (contains sttr=)
+            flyer_url = None
+            for link in soup.find_all('a', href=True):
+                href = link.get('href', '')
+                if 'sttr=' in href and 'maxi' in href:
+                    flyer_url = href
+                    if not flyer_url.startswith('http'):
+                        flyer_url = "https://www.circulaires.com" + flyer_url
+                    break
+            
+            if flyer_url:
+                logger.info(f"Found current flyer URL: {flyer_url}")
+                resp = self.session.get(flyer_url, timeout=15)
+                soup = BeautifulSoup(resp.text, 'html.parser')
+            else:
+                logger.warning("Could not find specific flyer URL, trying to parse main page directly...")
+
             # Extract page links and flyer codes - use dict to avoid duplicates
             page_dict = {}
             for link in soup.find_all('a', href=True):
                 href = link.get('href', '')
                 text = link.get_text(strip=True)
                 
-                if '/maxi/circulaire/index.do' in href and 'str=4414869' in href:
+                if '/maxi/circulaire/index.do' in href:
                     match = re.search(r'flyer=([^&"\']+)', href)
                     if match:
                         flyer = match.group(1)
@@ -355,6 +372,23 @@ class MetroDownloader:
             
             soup = BeautifulSoup(resp.text, 'html.parser')
             
+            # Step 1: Find the current week's flyer link (contains sttr=)
+            flyer_url = None
+            for link in soup.find_all('a', href=True):
+                href = link.get('href', '')
+                if 'sttr=' in href and 'metro' in href:
+                    flyer_url = href
+                    if not flyer_url.startswith('http'):
+                        flyer_url = "https://www.circulaires.com" + flyer_url
+                    break
+            
+            if flyer_url:
+                logger.info(f"Found current flyer URL: {flyer_url}")
+                resp = self.session.get(flyer_url, timeout=15)
+                soup = BeautifulSoup(resp.text, 'html.parser')
+            else:
+                logger.warning("Could not find specific flyer URL, trying to parse main page directly...")
+
             # Extract page links and flyer codes - use dict to avoid duplicates
             page_dict = {}
             for link in soup.find_all('a', href=True):
@@ -493,6 +527,23 @@ class SupercDownloader:
             
             soup = BeautifulSoup(resp.text, 'html.parser')
             
+            # Step 1: Find the current week's flyer link (contains sttr=)
+            flyer_url = None
+            for link in soup.find_all('a', href=True):
+                href = link.get('href', '')
+                if 'sttr=' in href and 'superc' in href:
+                    flyer_url = href
+                    if not flyer_url.startswith('http'):
+                        flyer_url = "https://www.circulaires.com" + flyer_url
+                    break
+            
+            if flyer_url:
+                logger.info(f"Found current flyer URL: {flyer_url}")
+                resp = self.session.get(flyer_url, timeout=15)
+                soup = BeautifulSoup(resp.text, 'html.parser')
+            else:
+                logger.warning("Could not find specific flyer URL, trying to parse main page directly...")
+
             # Extract page links and flyer codes - use dict to avoid duplicates
             page_dict = {}
             for link in soup.find_all('a', href=True):
@@ -774,6 +825,34 @@ class AdonisDownloader:
             
             # Find all flyer containers with dates
             flyer_divs = soup.find_all('div', class_='flyers')
+            
+            # If no flyers found, try to follow the redirect link (similar to other retailers)
+            if not flyer_divs:
+                logger.info("No flyers found on landing page, looking for redirect link...")
+                flyer_url = None
+                for link in soup.find_all('a', href=True):
+                    href = link.get('href', '')
+                    if 'str=' in href and 'marche-adonis' in href:
+                        flyer_url = href
+                        if not flyer_url.startswith('http'):
+                            flyer_url = "https://circulaires.com/d/" + flyer_url if not flyer_url.startswith('/') else "https://circulaires.com" + flyer_url
+                        break
+                
+                if flyer_url:
+                    # Fix BeautifulSoup parsing issue where &region becomes ®ion
+                    if '®ion=' in flyer_url:
+                        flyer_url = flyer_url.replace('®ion=', '&region=')
+                        
+                    # Force region to Montreal to avoid selection page
+                    if 'region=' in flyer_url and 'region=Montreal' not in flyer_url:
+                        flyer_url = flyer_url.replace('region=', 'region=Montreal')
+                    elif 'region' not in flyer_url:
+                        flyer_url += "&region=Montreal"
+                        
+                    logger.info(f"Found redirect URL: {flyer_url}")
+                    resp = self.session.get(flyer_url, timeout=15)
+                    soup = BeautifulSoup(resp.text, 'html.parser')
+                    flyer_divs = soup.find_all('div', class_='flyers')
             
             logger.info(f"Found {len(flyer_divs)} flyer periods\n")
             

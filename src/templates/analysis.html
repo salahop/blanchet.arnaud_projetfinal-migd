@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MIGD - Analyse Économique</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+      :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --secondary: #64748b;
+        --success: #10b981;
+        --info: #3b82f6;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --light: #f8fafc;
+        --dark: #0f172a;
+        --surface: #ffffff;
+        --border: #e2e8f0;
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1),
+          0 2px 4px -2px rgb(0 0 0 / 0.1);
+        --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1),
+          0 4px 6px -4px rgb(0 0 0 / 0.1);
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: #f1f5f9;
+        color: var(--dark);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Navbar */
+      .navbar {
+        background-color: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .navbar-brand {
+        font-weight: 800;
+        font-size: 1.25rem;
+        color: var(--primary);
+        letter-spacing: -0.025em;
+      }
+
+      .nav-link {
+        font-weight: 600;
+        color: var(--secondary);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        transition: all 0.2s;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: var(--primary);
+        background-color: var(--light);
+      }
+
+      /* Cards */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.3s ease;
+        height: 100%;
+      }
+
+      .card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--primary);
+      }
+
+      .card-header {
+        background: transparent;
+        border-bottom: 1px solid var(--border);
+        padding: 1.5rem;
+      }
+
+      .card-title {
+        font-weight: 700;
+        color: var(--dark);
+        margin: 0;
+        font-size: 1.1rem;
+      }
+
+      .chart-container {
+        position: relative;
+        height: 350px;
+        width: 100%;
+        padding: 1rem;
+      }
+
+      .analysis-text {
+        font-size: 0.95rem;
+        color: var(--secondary);
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg mb-5">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+          <div
+            class="bg-primary text-white rounded-3 p-2 d-flex align-items-center justify-content-center"
+            style="width: 40px; height: 40px"
+          >
+            <i class="fas fa-chart-pie"></i>
+          </div>
+          <span>MIGD Analytics</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto gap-2">
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="fas fa-home me-2"></i>Tableau de Bord
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="/analysis">
+                <i class="fas fa-chart-line me-2"></i>Analyse Économique
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container pb-5">
+      <!-- Header Section -->
+      <div class="row mb-5 align-items-end">
+        <div class="col-md-8">
+          <h6 class="text-primary fw-bold text-uppercase letter-spacing-2 mb-2">
+            Intelligence Économique
+          </h6>
+          <h1 class="fw-bold mb-0 display-5">Analyse de l'Inflation</h1>
+          <p class="text-secondary mt-2 mb-0">
+            Comparaison des prix détaillants vs Indicateurs StatCan.
+          </p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <div
+            class="d-inline-flex align-items-center bg-white border rounded-pill px-4 py-2 shadow-sm"
+          >
+            <i class="far fa-calendar-alt text-primary me-2"></i>
+            <span class="fw-bold text-dark" id="currentDateDisplay"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Economic Indicators Trends Section -->
+      <div class="card border-0 shadow mb-5">
+        <div class="card-header bg-white py-4 border-bottom">
+          <div class="d-flex align-items-center">
+            <div
+              class="bg-primary bg-opacity-10 text-primary p-3 rounded-circle me-3"
+            >
+              <i class="fas fa-globe-americas fa-lg"></i>
+            </div>
+            <div>
+              <h4 class="fw-bold mb-1 text-dark">
+                Tendances Économiques Canadiennes
+              </h4>
+              <p class="text-secondary mb-0">
+                Analyse détaillée des 12 derniers mois pour les principaux
+                vecteurs économiques.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="card-body bg-light p-4">
+          <div id="indicators-grid" class="row g-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+          <div class="card">
+            <div
+              class="card-header d-flex justify-content-between align-items-center"
+            >
+              <h5 class="card-title">
+                Évolution des Prix Moyens par Détaillant
+              </h5>
+              <span class="badge bg-primary-soft text-primary">Temps Réel</span>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <canvas id="retailerTrendChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card">
+            <div class="card-header">
+              <h5 class="card-title">Analyse Comparative</h5>
+            </div>
+            <div class="card-body">
+              <p class="analysis-text">
+                Ce graphique illustre la volatilité des prix entre les
+                différents détaillants suivis. Une divergence significative peut
+                indiquer des stratégies de prix agressives ou des différences
+                dans la composition du panier moyen.
+              </p>
+              <hr class="border-light my-4" />
+              <div class="d-flex align-items-center mb-3">
+                <div class="rounded-circle bg-success p-2 me-3 text-white">
+                  <i class="fas fa-arrow-down"></i>
+                </div>
+                <div>
+                  <h6 class="fw-bold mb-0">Tendance Baissière</h6>
+                  <small class="text-secondary"
+                    >Certains détaillants affichent une baisse récente.</small
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2 -->
+      <div class="row g-4">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-header">
+              <h5 class="card-title">
+                Prix Moyen par Catégorie (Dernière Semaine)
+              </h5>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <canvas id="categoryChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const options = {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        };
+        document.getElementById("currentDateDisplay").textContent =
+          new Date().toLocaleDateString("fr-CA", options);
+
+        loadCharts();
+      });
+
+      async function loadCharts() {
+        try {
+          const response = await fetch("/api/analysis/data");
+          const data = await response.json();
+
+          initRetailerChart(data.retailer_trends);
+          initIndicatorsGrid(data.indicators_data);
+          initCategoryChart(data.category_data);
+        } catch (error) {
+          console.error("Error loading chart data:", error);
+        }
+      }
+
+      function initRetailerChart(data) {
+        const ctx = document
+          .getElementById("retailerTrendChart")
+          .getContext("2d");
+
+        // Group data by retailer
+        const retailers = {};
+        const dates = new Set();
+
+        data.forEach((item) => {
+          if (!retailers[item.retailer_name]) {
+            retailers[item.retailer_name] = [];
+          }
+          retailers[item.retailer_name].push({
+            x: item.date,
+            y: item.avg_price,
+          });
+          dates.add(item.date);
+        });
+
+        const datasets = Object.keys(retailers).map((retailer, index) => {
+          const colors = [
+            "#2563eb",
+            "#10b981",
+            "#f59e0b",
+            "#ef4444",
+            "#8b5cf6",
+          ];
+          return {
+            label: retailer,
+            data: retailers[retailer],
+            borderColor: colors[index % colors.length],
+            backgroundColor: colors[index % colors.length],
+            tension: 0.4,
+            borderWidth: 2,
+            pointRadius: 4,
+          };
+        });
+
+        new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: Array.from(dates).sort(),
+            datasets: datasets,
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: "top" },
+              tooltip: { mode: "index", intersect: false },
+            },
+            scales: {
+              y: {
+                beginAtZero: false,
+                title: { display: true, text: "Prix Moyen ($)" },
+              },
+            },
+          },
+        });
+      }
+
+      function initIndicatorsGrid(indicatorsData) {
+        const gridContainer = document.getElementById("indicators-grid");
+        gridContainer.innerHTML = ""; // Clear existing
+
+        Object.entries(indicatorsData).forEach(([key, info], index) => {
+          const col = document.createElement("div");
+          col.className = "col-md-6 col-lg-4";
+
+          // Calculate growth color and icon
+          const growth = info.growth_rate || 0;
+          const isPositive = growth > 0;
+          const growthColor = isPositive ? "text-success" : "text-danger";
+          const growthIcon = isPositive
+            ? "fas fa-arrow-up"
+            : "fas fa-arrow-down";
+          const growthBg = isPositive
+            ? "bg-success-subtle"
+            : "bg-danger-subtle";
+
+          // Format dates and values for chart
+          const labels = info.history.map((h) => h.date);
+          const values = info.history.map((h) => h.value);
+
+          col.innerHTML = `
+            <div class="card h-100 border-0 shadow-sm hover-shadow transition-all">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <h6 class="text-uppercase text-muted small fw-bold mb-1">${key}</h6>
+                            <h3 class="fw-bold mb-0">${info.current_value.toFixed(
+                              2
+                            )}</h3>
+                        </div>
+                        <div class="badge ${growthBg} ${growthColor} px-2 py-2 rounded-pill">
+                            <i class="${growthIcon} me-1"></i>${Math.abs(
+            growth
+          ).toFixed(2)}%
+                        </div>
+                    </div>
+                    <p class="text-muted small mb-4" style="min-height: 40px;">
+                        ${info.description}
+                    </p>
+                    <div class="chart-container mb-3" style="height: 150px;">
+                        <canvas id="chart-${index}"></canvas>
+                    </div>
+                    
+                    <!-- AI Interpretation -->
+                    <div class="border-top pt-3 mt-3 bg-light rounded p-2" id="interpretation-${index}">
+                        <div class="d-flex align-items-center justify-content-center py-3 text-secondary">
+                            <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+                            <small>Analyse IA en cours...</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+          gridContainer.appendChild(col);
+
+          // Trigger Async AI Analysis
+          fetchInterpretation(key, info, index);
+
+          // Initialize Mini Chart
+
+          // Initialize Mini Chart
+          const ctx = document
+            .getElementById(`chart-${index}`)
+            .getContext("2d");
+          new Chart(ctx, {
+            type: "line",
+            data: {
+              labels: labels,
+              datasets: [
+                {
+                  data: values,
+                  borderColor: isPositive ? "#10b981" : "#ef4444",
+                  borderWidth: 2,
+                  backgroundColor: isPositive
+                    ? "rgba(16, 185, 129, 0.1)"
+                    : "rgba(239, 68, 68, 0.1)",
+                  fill: true,
+                  tension: 0.4,
+                  pointRadius: 0,
+                  pointHoverRadius: 4,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  mode: "index",
+                  intersect: false,
+                  callbacks: {
+                    label: function (context) {
+                      return context.parsed.y.toFixed(2);
+                    },
+                  },
+                },
+              },
+              scales: {
+                x: { display: false },
+                y: { display: false },
+              },
+              interaction: {
+                mode: "nearest",
+                axis: "x",
+                intersect: false,
+              },
+            },
+          });
+        });
+      }
+
+      async function fetchInterpretation(name, info, index) {
+        try {
+          const response = await fetch("/api/analysis/interpret", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              name: name,
+              history: info.history,
+              growth_rate: info.growth_rate,
+              current_value: info.current_value,
+            }),
+          });
+
+          const data = await response.json();
+          const container = document.getElementById(`interpretation-${index}`);
+
+          if (data.error) {
+            container.innerHTML = `<p class="small text-danger mb-0">Erreur d'analyse.</p>`;
+            return;
+          }
+
+          container.innerHTML = `
+                <div class="mb-3">
+                    <h6 class="text-xs fw-bold text-uppercase text-primary mb-1" style="font-size: 0.75rem;">
+                        <i class="fas fa-chart-bar me-1"></i>Variation Mensuelle
+                    </h6>
+                    <p class="small text-secondary mb-0 fst-italic">
+                        ${data.month}
+                    </p>
+                </div>
+                <div>
+                    <h6 class="text-xs fw-bold text-uppercase text-primary mb-1" style="font-size: 0.75rem;">
+                        <i class="fas fa-history me-1"></i>Tendance Annuelle
+                    </h6>
+                    <p class="small text-secondary mb-0 fst-italic">
+                        ${data.year}
+                    </p>
+                </div>
+            `;
+        } catch (error) {
+          console.error("Error fetching interpretation:", error);
+          const container = document.getElementById(`interpretation-${index}`);
+          if (container) {
+            container.innerHTML = `<p class="small text-danger mb-0">Service indisponible.</p>`;
+          }
+        }
+      }
+
+      function initCategoryChart(data) {
+        const ctx = document.getElementById("categoryChart").getContext("2d");
+
+        new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: data.map((d) => d.category || "Autre"),
+            datasets: [
+              {
+                label: "Prix Moyen",
+                data: data.map((d) => d.avg_price),
+                backgroundColor: "#3b82f6",
+                borderRadius: 6,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: "y",
+            plugins: {
+              legend: { display: false },
+            },
+          },
+        });
+      }
+    </script>
+  </body>
+</html>

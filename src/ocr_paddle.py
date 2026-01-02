@@ -185,13 +185,16 @@ class PaddleOCRExtractor:
         temp_path = '/tmp/ocr_raw_text.png'
         base.save(temp_path)
         
-        # Extraction
-        result = self.ocr.predict(temp_path)
+        # Extraction - utilise l'API ocr() standard de PaddleOCR
+        result = self.ocr.ocr(temp_path, cls=False)
         if not result or not result[0]:
             return ""
-            
-        res = result[0].json['res']
-        texts = res['rec_texts']
+        
+        # Extraction du texte depuis le nouveau format de résultat
+        texts = []
+        for line in result[0]:
+            if line and len(line) >= 2:
+                texts.append(line[1][0])  # line[1] = (text, confidence)
         
         # Nettoyage et jointure
         return "\n".join([t for t in texts if t.strip()])
@@ -334,12 +337,19 @@ class PaddleOCRExtractor:
             temp_path = f'/tmp/ocr_page_{page_num}_{tag}.png'
             img.save(temp_path)
 
-            result = self.ocr.predict(temp_path)
-            res = result[0].json['res']
-
-            texts = res['rec_texts']
-            scores = res['rec_scores']
-            polys = res.get('dt_polys', [])
+            result = self.ocr.ocr(temp_path, cls=False)
+            if not result or not result[0]:
+                continue
+            
+            # Extraction depuis le nouveau format de résultat PaddleOCR
+            texts = []
+            scores = []
+            polys = []
+            for line in result[0]:
+                if line and len(line) >= 2:
+                    polys.append(line[0])  # Coordonnées du polygone
+                    texts.append(line[1][0])  # Texte
+                    scores.append(line[1][1])  # Score de confiance
 
             if self.debug_prices:
                 print(f"--- Variant {tag} raw texts ---")

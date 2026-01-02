@@ -132,6 +132,9 @@ services:
     volumes:
       - ../data:/app/data
       - ../src:/app/src
+      - ../.env:/app/.env
+    env_file:
+      - ../.env
     environment:
       - PYTHONUNBUFFERED=1
       - POSTGRES_HOST=postgres

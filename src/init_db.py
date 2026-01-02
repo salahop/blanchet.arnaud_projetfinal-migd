@@ -197,7 +197,9 @@ def get_or_create_product(conn, product_data):
 
 def load_flyer_data(conn):
     """Charge les données des fichiers JSON de circulaires."""
-    json_files = sorted(FLYERS_OUTPUT_DIR.glob("*_llm.json"))
+    json_files = sorted(FLYERS_OUTPUT_DIR.glob("*.json"))
+    # Exclude non-flyer JSON files (like economic indicators)
+    json_files = [f for f in json_files if not f.name.startswith('statcan')]
     if not json_files:
         logger.warning("Aucun fichier JSON de circulaire trouvé.")
         return

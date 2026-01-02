@@ -29,8 +29,10 @@ os.environ['OMP_NUM_THREADS'] = '1'
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
-# Configuration
-FLYERS_DIR = Path("data/flyers")
+# Configuration - Use absolute path relative to project root
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+FLYERS_DIR = PROJECT_ROOT / "data" / "flyers"
+OUTPUT_DIR = PROJECT_ROOT / "data" / "output"
 
 def process_flyer_with_llm(pdf_path: Path, retailer: str, date_str: str) -> List[Dict]:
     """
@@ -40,9 +42,9 @@ def process_flyer_with_llm(pdf_path: Path, retailer: str, date_str: str) -> List
     logger.info(f"Starting processing for {pdf_path.name}...")
     
     # Define output file for incremental saving
-    output_dir = Path("data/output")
+    output_dir = OUTPUT_DIR
     output_dir.mkdir(parents=True, exist_ok=True)
-    output_file = output_dir / f"{retailer}_{date_str}_llm.json"
+    output_file = output_dir / f"{retailer}_{date_str}.json"
     
     # Load existing progress if any
     all_products = []
@@ -154,9 +156,9 @@ def process_flyer_with_llm(pdf_path: Path, retailer: str, date_str: str) -> List
 def save_to_json(products: List[Dict], retailer_name: str, date_str: str) -> bool:
     """Save extracted products to JSON"""
     
-    output_dir = Path("data/output")
+    output_dir = OUTPUT_DIR
     output_dir.mkdir(parents=True, exist_ok=True)
-    output_file = output_dir / f"{retailer_name}_{date_str}_llm.json"
+    output_file = output_dir / f"{retailer_name}_{date_str}.json"
     
     # Convert datetime objects to string for JSON serialization
     json_products = []
@@ -188,7 +190,7 @@ def is_file_processed(filename: str) -> bool:
     """Check if file has already been processed by checking if JSON output exists"""
     retailer = extract_retailer_from_filename(filename)
     date_str = extract_date_from_filename(filename)
-    output_file = Path("data/output") / f"{retailer}_{date_str}_llm.json"
+    output_file = OUTPUT_DIR / f"{retailer}_{date_str}.json"
     return output_file.exists()
 
 def process_all_flyers():

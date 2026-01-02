@@ -19,7 +19,9 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger(__name__)
 
 # Create flyers directory
-FLYERS_DIR = Path("data/flyers")
+# Use absolute path relative to project root to ensure consistency
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+FLYERS_DIR = PROJECT_ROOT / "data" / "flyers"
 FLYERS_DIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -62,6 +64,7 @@ class MaxiDownloader:
         self.session.headers.update({
             'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36'
         })
+        self.flyer_url = None  # Store the flyer URL to extract date from sttr param
     
     def download(self):
         """Download Maxi flyers"""
@@ -86,6 +89,7 @@ class MaxiDownloader:
             
             if flyer_url:
                 logger.info(f"Found current flyer URL: {flyer_url}")
+                self.flyer_url = flyer_url  # Store for date extraction
                 resp = self.session.get(flyer_url, timeout=15)
                 soup = BeautifulSoup(resp.text, 'html.parser')
             else:
@@ -173,31 +177,40 @@ class MaxiDownloader:
             save_pdf(images, "maxi", date_str)
     
     def _get_date(self):
-        """Extract date from Maxi page"""
+        """Extract date from Maxi flyer URL (sttr timestamp) or page text"""
         try:
+            # Strategy 0: Extract date from sttr timestamp in flyer URL
+            if self.flyer_url:
+                match = re.search(r'sttr=(\d+)', self.flyer_url)
+                if match:
+                    from datetime import timedelta
+                    timestamp = int(match.group(1))
+                    date_from_ts = datetime.fromtimestamp(timestamp)
+                    # Flyers start on Thursday - find previous or same Thursday
+                    days_since_thursday = (date_from_ts.weekday() - 3) % 7
+                    start_date = date_from_ts - timedelta(days=days_since_thursday)
+                    logger.info(f"DEBUG [Maxi]: Date from sttr timestamp: {start_date.strftime('%Y%m%d')} (jeudi)")
+                    return start_date.strftime("%Y%m%d")
+            
+            # Fallback: try to get date from page text
             resp = self.session.get(MAXI_URL, timeout=15)
-            text = resp.text
-            # Look for date pattern "du ... au ..."
-            match = re.search(r'du\s+(\w+)\s+(\d+)\s+\w+\s+au\s+(\w+)\s+(\d+)\s+(\w+)\s+(\d{4})', text, re.IGNORECASE)
+            soup = BeautifulSoup(resp.text, 'html.parser')
+            text = soup.get_text(separator=' ', strip=True)
+            clean_text = text.lower().replace('1er', '1').replace('1 er', '1')
+            
+            # Strategy 1: Look for "valide du jeudi 1 janvier au ..."
+            match = re.search(r'(?:valide\s+)?du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zû]+).*?au\s+.*?(\d{4})', clean_text)
             if match:
-                # Extract year and month
-                year = match.group(6)
-                # Get last month from pattern
-                date_text = re.search(r'Valide du.*?(\d+)\s+(\w+)\s+au\s+(\w+)\s+(\d+)\s+(\w+)\s+(\d{4})', text)
-                if date_text:
-                    start_day = date_text.group(1)
-                    end_month_name = date_text.group(5)
-                    year = date_text.group(6)
-                    
-                    # Map month names to numbers
-                    months = {
-                        'janvier': '01', 'février': '02', 'mars': '03', 'avril': '04',
-                        'mai': '05', 'juin': '06', 'juillet': '07', 'août': '08',
-                        'septembre': '09', 'octobre': '10', 'novembre': '11', 'décembre': '12'
-                    }
-                    
-                    month = months.get(end_month_name.lower(), '12')
-                    return f"{year}{month}{start_day.zfill(2)}"
+                day = match.group(1)
+                month_name = match.group(2)
+                year = match.group(3)
+                months = {
+                    'janvier': '01', 'février': '02', 'mars': '03', 'avril': '04',
+                    'mai': '05', 'juin': '06', 'juillet': '07', 'août': '08',
+                    'septembre': '09', 'octobre': '10', 'novembre': '11', 'décembre': '12'
+                }
+                month = months.get(month_name, '01')
+                return f"{year}{month}{day.zfill(2)}"
         except:
             pass
         
@@ -319,13 +332,30 @@ class IgaDownloader:
         """Extract date from IGA page"""
         try:
             resp = self.session.get(IGA_URL, timeout=15)
-            text = resp.text
-            # Look for date pattern
-            date_text = re.search(r'Valide du.*?(\d+)\s+(\w+)\s+au\s+(\w+)\s+(\d+)\s+(\w+)\s+(\d{4})', text)
-            if date_text:
-                start_day = date_text.group(1)
-                end_month_name = date_text.group(5)
-                year = date_text.group(6)
+            soup = BeautifulSoup(resp.text, 'html.parser')
+            text = soup.get_text(separator=' ', strip=True)
+            
+            # Normalize text
+            clean_text = text.lower().replace('1er', '1').replace('1 er', '1')
+            
+            # Strategy 0: Look for numeric date "Du 1-01-2026"
+            match = re.search(r'du\s+(\d{1,2})-(\d{1,2})-(\d{4})', clean_text)
+            if match:
+                day, month, year = match.groups()
+                return f"{year}{month.zfill(2)}{day.zfill(2)}"
+
+            # Strategy 1: Look for explicit start date with year "Du 1 janvier 2026"
+            match = re.search(r'(?:valide\s+)?du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zû]+)\s+(\d{4})', clean_text)
+            
+            # Strategy 2: Look for start date without year, take year from end date
+            # "Du 1 janvier au 7 janvier 2026"
+            if not match:
+                match = re.search(r'(?:valide\s+)?du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zû]+).*?au\s+.*?\s+(\d{4})', clean_text)
+
+            if match:
+                day = match.group(1)
+                month_name = match.group(2)
+                year = match.group(3)
                 
                 # Map month names to numbers
                 months = {
@@ -334,8 +364,8 @@ class IgaDownloader:
                     'septembre': '09', 'octobre': '10', 'novembre': '11', 'décembre': '12'
                 }
                 
-                month = months.get(end_month_name.lower(), '12')
-                return f"{year}{month}{start_day.zfill(2)}"
+                month = months.get(month_name, '01')
+                return f"{year}{month}{day.zfill(2)}"
         except:
             pass
         
@@ -360,6 +390,7 @@ class MetroDownloader:
         self.session.headers.update({
             'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36'
         })
+        self.flyer_url = None  # Store the flyer URL to extract date from sttr param
     
     def download(self):
         """Download Metro flyers"""
@@ -384,6 +415,7 @@ class MetroDownloader:
             
             if flyer_url:
                 logger.info(f"Found current flyer URL: {flyer_url}")
+                self.flyer_url = flyer_url  # Store for date extraction
                 resp = self.session.get(flyer_url, timeout=15)
                 soup = BeautifulSoup(resp.text, 'html.parser')
             else:
@@ -471,26 +503,40 @@ class MetroDownloader:
             save_pdf(images, "metro", date_str)
     
     def _get_date(self):
-        """Extract date from Metro page"""
+        """Extract date from Metro flyer URL (sttr timestamp) or page text"""
         try:
+            # Strategy 0: Extract date from sttr timestamp in flyer URL
+            if self.flyer_url:
+                match = re.search(r'sttr=(\d+)', self.flyer_url)
+                if match:
+                    from datetime import timedelta
+                    timestamp = int(match.group(1))
+                    date_from_ts = datetime.fromtimestamp(timestamp)
+                    # Flyers start on Thursday - find previous or same Thursday
+                    days_since_thursday = (date_from_ts.weekday() - 3) % 7
+                    start_date = date_from_ts - timedelta(days=days_since_thursday)
+                    logger.info(f"DEBUG [Metro]: Date from sttr timestamp: {start_date.strftime('%Y%m%d')} (jeudi)")
+                    return start_date.strftime("%Y%m%d")
+            
+            # Fallback: try to get date from page text
             resp = self.session.get(METRO_URL, timeout=15)
-            text = resp.text
-            # Look for date pattern
-            date_text = re.search(r'Valide du.*?(\d+)\s+(\w+)\s+au\s+(\w+)\s+(\d+)\s+(\w+)\s+(\d{4})', text)
-            if date_text:
-                start_day = date_text.group(1)
-                end_month_name = date_text.group(5)
-                year = date_text.group(6)
-                
-                # Map month names to numbers
+            soup = BeautifulSoup(resp.text, 'html.parser')
+            text = soup.get_text(separator=' ', strip=True)
+            clean_text = text.lower().replace('1er', '1').replace('1 er', '1')
+            
+            # Strategy 1: Look for "valide du jeudi 1 janvier au ..."
+            match = re.search(r'(?:valide\s+)?du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zû]+).*?au\s+.*?(\d{4})', clean_text)
+            if match:
+                day = match.group(1)
+                month_name = match.group(2)
+                year = match.group(3)
                 months = {
                     'janvier': '01', 'février': '02', 'mars': '03', 'avril': '04',
                     'mai': '05', 'juin': '06', 'juillet': '07', 'août': '08',
                     'septembre': '09', 'octobre': '10', 'novembre': '11', 'décembre': '12'
                 }
-                
-                month = months.get(end_month_name.lower(), '12')
-                return f"{year}{month}{start_day.zfill(2)}"
+                month = months.get(month_name, '01')
+                return f"{year}{month}{day.zfill(2)}"
         except:
             pass
         
@@ -515,6 +561,7 @@ class SupercDownloader:
         self.session.headers.update({
             'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36'
         })
+        self.flyer_url = None  # Store the flyer URL to extract date from sttr param
     
     def download(self):
         """Download Super C flyers"""
@@ -539,6 +586,7 @@ class SupercDownloader:
             
             if flyer_url:
                 logger.info(f"Found current flyer URL: {flyer_url}")
+                self.flyer_url = flyer_url  # Store for date extraction
                 resp = self.session.get(flyer_url, timeout=15)
                 soup = BeautifulSoup(resp.text, 'html.parser')
             else:
@@ -624,28 +672,41 @@ class SupercDownloader:
             # Extract date from page
             date_str = self._get_date()
             save_pdf(images, "superc", date_str)
-    
     def _get_date(self):
-        """Extract date from Super C page"""
+        """Extract date from Super C flyer URL (sttr timestamp) or page text"""
         try:
+            # Strategy 0: Extract date from sttr timestamp in flyer URL
+            if self.flyer_url:
+                match = re.search(r'sttr=(\d+)', self.flyer_url)
+                if match:
+                    from datetime import timedelta
+                    timestamp = int(match.group(1))
+                    date_from_ts = datetime.fromtimestamp(timestamp)
+                    # Flyers start on Thursday - find previous or same Thursday
+                    days_since_thursday = (date_from_ts.weekday() - 3) % 7
+                    start_date = date_from_ts - timedelta(days=days_since_thursday)
+                    logger.info(f"DEBUG [Super C]: Date from sttr timestamp: {start_date.strftime('%Y%m%d')} (jeudi)")
+                    return start_date.strftime("%Y%m%d")
+            
+            # Fallback: try to get date from page text
             resp = self.session.get(SUPERC_URL, timeout=15)
-            text = resp.text
-            # Look for date pattern
-            date_text = re.search(r'Valide du.*?(\d+)\s+(\w+)\s+au\s+(\w+)\s+(\d+)\s+(\w+)\s+(\d{4})', text)
-            if date_text:
-                start_day = date_text.group(1)
-                end_month_name = date_text.group(5)
-                year = date_text.group(6)
-                
-                # Map month names to numbers
+            soup = BeautifulSoup(resp.text, 'html.parser')
+            text = soup.get_text(separator=' ', strip=True)
+            clean_text = text.lower().replace('1er', '1').replace('1 er', '1')
+            
+            # Strategy 1: Look for "valide du jeudi 1 janvier au ..."
+            match = re.search(r'(?:valide\s+)?du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zû]+).*?au\s+.*?(\d{4})', clean_text)
+            if match:
+                day = match.group(1)
+                month_name = match.group(2)
+                year = match.group(3)
                 months = {
                     'janvier': '01', 'février': '02', 'mars': '03', 'avril': '04',
                     'mai': '05', 'juin': '06', 'juillet': '07', 'août': '08',
                     'septembre': '09', 'octobre': '10', 'novembre': '11', 'décembre': '12'
                 }
-                
-                month = months.get(end_month_name.lower(), '12')
-                return f"{year}{month}{start_day.zfill(2)}"
+                month = months.get(month_name, '01')
+                return f"{year}{month}{day.zfill(2)}"
         except:
             pass
         
@@ -762,18 +823,36 @@ class ProvigoDownloader:
             # Extract date from page
             date_str = self._get_date()
             save_pdf(images, "provigo", date_str)
-    
     def _get_date(self):
         """Extract date from Provigo page"""
         try:
             resp = self.session.get(PROVIGO_URL, timeout=15)
-            text = resp.text
-            # Look for date pattern
-            date_text = re.search(r'Valide du.*?(\d+)\s+(\w+)\s+au\s+(\w+)\s+(\d+)\s+(\w+)\s+(\d{4})', text)
-            if date_text:
-                start_day = date_text.group(1)
-                end_month_name = date_text.group(5)
-                year = date_text.group(6)
+            soup = BeautifulSoup(resp.text, 'html.parser')
+            text = soup.get_text(separator=' ', strip=True)
+            
+            # Normalize text
+            clean_text = text.lower().replace('1er', '1').replace('1 er', '1')
+            logger.info(f"DEBUG [Provigo]: Text found: {clean_text[:200]}...")
+            
+            # Strategy 0: Look for numeric date "Du 1-01-2026"
+            # Strategy 0: Look for numeric date "Du 1-01-2026"
+            match = re.search(r'du\s+(\d{1,2})-(\d{1,2})-(\d{4})', clean_text)
+            if match:
+                day, month, year = match.groups()
+                return f"{year}{month.zfill(2)}{day.zfill(2)}"
+
+            # Strategy 1: Look for explicit start date with year "Du 1 janvier 2026"
+            match = re.search(r'(?:valide\s+)?du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zû]+)\s+(\d{4})', clean_text)
+            
+            # Strategy 2: Look for start date without year, take year from end date
+            # "Du 1 janvier au 7 janvier 2026"
+            if not match:
+                match = re.search(r'(?:valide\s+)?du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zû]+).*?au\s+.*?\s+(\d{4})', clean_text)
+
+            if match:
+                day = match.group(1)
+                month_name = match.group(2)
+                year = match.group(3)
                 
                 # Map month names to numbers
                 months = {
@@ -782,8 +861,8 @@ class ProvigoDownloader:
                     'septembre': '09', 'octobre': '10', 'novembre': '11', 'décembre': '12'
                 }
                 
-                month = months.get(end_month_name.lower(), '12')
-                return f"{year}{month}{start_day.zfill(2)}"
+                month = months.get(month_name, '01')
+                return f"{year}{month}{day.zfill(2)}"
         except:
             pass
         
@@ -881,13 +960,32 @@ class AdonisDownloader:
             fdate_div = flyer_div.find('div', class_='fdate')
             date_text = fdate_div.get_text(strip=True) if fdate_div else ""
             
-            # Parse date: "Du  11-12-2025  au  17-12-2025" -> use start date
-            date_match = re.search(r'Du\s+(\d{2})-(\d{2})-(\d{4})', date_text)
+            # Normalize text: lowercase and handle "1er"
+            clean_text = date_text.lower().replace('1er', '1').replace('1 er', '1')
+            
+            # Parse date: "Du  1-01-2026  au  17-12-2025" -> use start date
+            # Allow 1 or 2 digits for day/month
+            date_match = re.search(r'du\s+(\d{1,2})-(\d{1,2})-(\d{4})', clean_text)
             if date_match:
                 day, month, year = date_match.groups()
-                date_str = f"{year}{month}{day}"
+                date_str = f"{year}{month.zfill(2)}{day.zfill(2)}"
             else:
-                date_str = f"week{week}"
+                # Try French text format: Du [jeudi] 1 janvier 2026
+                # Handles optional day name (jeudi) and optional spaces
+                date_match_text = re.search(r'du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zû]+)\s+(\d{4})', clean_text)
+                if date_match_text:
+                    day, month_name, year = date_match_text.groups()
+                    months = {
+                        'janvier': '01', 'février': '02', 'mars': '03', 'avril': '04',
+                        'mai': '05', 'juin': '06', 'juillet': '07', 'août': '08',
+                        'septembre': '09', 'octobre': '10', 'novembre': '11', 'décembre': '12',
+                        'jan': '01', 'feb': '02', 'mar': '03', 'apr': '04', 'may': '05', 'jun': '06',
+                        'jul': '07', 'aug': '08', 'sep': '09', 'oct': '10', 'nov': '11', 'dec': '12'
+                    }
+                    month = months.get(month_name, '01')
+                    date_str = f"{year}{month}{day.zfill(2)}"
+                else:
+                    date_str = f"week{week}"
             
             logger.info(f"Downloading flyer week {week} (from: {date_text})")
             logger.info(f"  Date: {date_str}\n")

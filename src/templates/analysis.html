@@ -186,7 +186,9 @@
 
       <!-- Economic Indicators Trends Section -->
       <div class="card border-0 shadow mb-5">
-        <div class="card-header bg-white py-4 border-bottom">
+        <div
+          class="card-header bg-white py-4 border-bottom d-flex justify-content-between align-items-center"
+        >
           <div class="d-flex align-items-center">
             <div
               class="bg-primary bg-opacity-10 text-primary p-3 rounded-circle me-3"
@@ -203,9 +205,30 @@
               </p>
             </div>
           </div>
+          <!-- Navigation Buttons -->
+          <div class="d-flex gap-2">
+            <button
+              class="btn btn-outline-primary rounded-circle shadow-sm"
+              id="scrollLeftBtn"
+              style="width: 40px; height: 40px"
+            >
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button
+              class="btn btn-outline-primary rounded-circle shadow-sm"
+              id="scrollRightBtn"
+              style="width: 40px; height: 40px"
+            >
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
         </div>
         <div class="card-body bg-light p-4">
-          <div id="indicators-grid" class="row g-4">
+          <div
+            id="indicators-carousel"
+            class="d-flex gap-4 overflow-hidden"
+            style="scroll-behavior: smooth"
+          >
             <!-- Populated by JS -->
           </div>
         </div>
@@ -371,12 +394,65 @@
       }
 
       function initIndicatorsGrid(indicatorsData) {
-        const gridContainer = document.getElementById("indicators-grid");
+        const gridContainer = document.getElementById("indicators-carousel");
         gridContainer.innerHTML = ""; // Clear existing
+
+        // Scroll Logic
+        const scrollLeftBtn = document.getElementById("scrollLeftBtn");
+        const scrollRightBtn = document.getElementById("scrollRightBtn");
+
+        // Remove old listeners to avoid duplicates
+        const newLeftBtn = scrollLeftBtn.cloneNode(true);
+        const newRightBtn = scrollRightBtn.cloneNode(true);
+        scrollLeftBtn.parentNode.replaceChild(newLeftBtn, scrollLeftBtn);
+        scrollRightBtn.parentNode.replaceChild(newRightBtn, scrollRightBtn);
+
+        newLeftBtn.addEventListener("click", () => {
+          const cardWidth = gridContainer.firstElementChild
+            ? gridContainer.firstElementChild.offsetWidth
+            : 300;
+          const gap = 24;
+
+          // If at start, go to end
+          if (gridContainer.scrollLeft <= 10) {
+            gridContainer.scrollTo({
+              left: gridContainer.scrollWidth,
+              behavior: "smooth",
+            });
+          } else {
+            gridContainer.scrollBy({
+              left: -(cardWidth + gap),
+              behavior: "smooth",
+            });
+          }
+        });
+
+        newRightBtn.addEventListener("click", () => {
+          const cardWidth = gridContainer.firstElementChild
+            ? gridContainer.firstElementChild.offsetWidth
+            : 300;
+          const gap = 24;
+
+          // If at end, go to start
+          // scrollLeft + clientWidth is approximately scrollWidth when at the end
+          if (
+            gridContainer.scrollLeft + gridContainer.clientWidth >=
+            gridContainer.scrollWidth - 10
+          ) {
+            gridContainer.scrollTo({ left: 0, behavior: "smooth" });
+          } else {
+            gridContainer.scrollBy({
+              left: cardWidth + gap,
+              behavior: "smooth",
+            });
+          }
+        });
 
         Object.entries(indicatorsData).forEach(([key, info], index) => {
           const col = document.createElement("div");
-          col.className = "col-md-6 col-lg-4";
+          col.className = "flex-shrink-0";
+          col.style.width = "calc(33.333% - 16px)";
+          col.style.minWidth = "350px";
 
           // Calculate growth color and icon
           const growth = info.growth_rate || 0;

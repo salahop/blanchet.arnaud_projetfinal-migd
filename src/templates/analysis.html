@@ -234,66 +234,96 @@
         </div>
       </div>
 
-      <!-- Charts Row 1 -->
-      <div class="row g-4 mb-4">
-        <div class="col-lg-8">
-          <div class="card">
+      <!-- Retailer Price Analysis Section -->
+      <div class="card border-0 shadow mb-5">
+        <div class="card-header bg-white py-4 border-bottom">
+          <div class="d-flex align-items-center">
             <div
-              class="card-header d-flex justify-content-between align-items-center"
+              class="bg-primary bg-opacity-10 text-primary p-3 rounded-circle me-3"
             >
-              <h5 class="card-title">
-                Évolution des Prix Moyens par Détaillant
-              </h5>
-              <span class="badge bg-primary-soft text-primary">Temps Réel</span>
+              <i class="fas fa-tags fa-lg"></i>
             </div>
-            <div class="card-body">
-              <div class="chart-container">
-                <canvas id="retailerTrendChart"></canvas>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-4">
-          <div class="card">
-            <div class="card-header">
-              <h5 class="card-title">Analyse Comparative</h5>
-            </div>
-            <div class="card-body">
-              <p class="analysis-text">
-                Ce graphique illustre la volatilité des prix entre les
-                différents détaillants suivis. Une divergence significative peut
-                indiquer des stratégies de prix agressives ou des différences
-                dans la composition du panier moyen.
+            <div>
+              <h4 class="fw-bold mb-1 text-dark">
+                Analyse des prix des détaillants
+              </h4>
+              <p class="text-secondary mb-0">
+                Comparaison des prix moyens et analyse détaillée par catégorie.
               </p>
-              <hr class="border-light my-4" />
-              <div class="d-flex align-items-center mb-3">
-                <div class="rounded-circle bg-success p-2 me-3 text-white">
-                  <i class="fas fa-arrow-down"></i>
+            </div>
+          </div>
+        </div>
+        <div class="card-body bg-light p-4">
+          <!-- Charts Row 1 -->
+          <div class="row g-4 mb-4">
+            <div class="col-12">
+              <div class="card">
+                <div
+                  class="card-header d-flex justify-content-between align-items-center"
+                >
+                  <h5 class="card-title">
+                    Évolution des Prix Moyens par Détaillant
+                  </h5>
+                  <div class="d-flex gap-2 align-items-center">
+                    <span class="badge bg-primary-soft text-primary me-2"
+                      >Temps Réel</span
+                    >
+                    <select
+                      id="retailerTimeHorizonSelect"
+                      class="form-select form-select-sm"
+                      style="width: 150px"
+                    >
+                      <option value="all">Tout l'historique</option>
+                      <option value="1">1 dernier mois</option>
+                      <option value="3">3 derniers mois</option>
+                      <option value="6">6 derniers mois</option>
+                    </select>
+                  </div>
                 </div>
-                <div>
-                  <h6 class="fw-bold mb-0">Tendance Baissière</h6>
-                  <small class="text-secondary"
-                    >Certains détaillants affichent une baisse récente.</small
-                  >
+                <div class="card-body">
+                  <div class="chart-container" style="height: 400px">
+                    <canvas id="retailerTrendChart"></canvas>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      <!-- Charts Row 2 -->
-      <div class="row g-4">
-        <div class="col-12">
-          <div class="card">
-            <div class="card-header">
-              <h5 class="card-title">
-                Prix Moyen par Catégorie (Dernière Semaine)
-              </h5>
-            </div>
-            <div class="card-body">
-              <div class="chart-container">
-                <canvas id="categoryChart"></canvas>
+          <!-- Detailed Analysis Section -->
+          <div class="row g-4">
+            <div class="col-12">
+              <div class="card">
+                <div
+                  class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2"
+                >
+                  <h5 class="card-title mb-0">
+                    Comparaison Détaillée par Catégorie
+                  </h5>
+                  <div class="d-flex gap-2">
+                    <select
+                      id="categorySelect"
+                      class="form-select form-select-sm"
+                      style="width: 200px"
+                    >
+                      <option value="">Chargement...</option>
+                    </select>
+                    <select
+                      id="timeHorizonSelect"
+                      class="form-select form-select-sm"
+                      style="width: 150px"
+                    >
+                      <option value="all">Tout l'historique</option>
+                      <option value="1">1 dernier mois</option>
+                      <option value="3">3 derniers mois</option>
+                      <option value="6">6 derniers mois</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="chart-container" style="height: 400px">
+                    <canvas id="detailedChart"></canvas>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -301,8 +331,9 @@
       </div>
     </div>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js">
+    </script>
 
     <script>
       document.addEventListener("DOMContentLoaded", () => {
@@ -325,9 +356,133 @@
 
           initRetailerChart(data.retailer_trends);
           initIndicatorsGrid(data.indicators_data);
-          initCategoryChart(data.category_data);
+          initDetailedChart(data.detailed_analysis);
         } catch (error) {
           console.error("Error loading chart data:", error);
+        }
+      }
+
+      let detailedChartInstance = null;
+
+      function initDetailedChart(data) {
+        const categorySelect = document.getElementById("categorySelect");
+        const timeHorizonSelect = document.getElementById("timeHorizonSelect");
+        const ctx = document.getElementById("detailedChart").getContext("2d");
+
+        // Get unique categories
+        const categories = [
+          ...new Set(data.map((item) => item.category)),
+        ].sort();
+
+        // Populate category select
+        categorySelect.innerHTML = categories
+          .map((cat) => `<option value="${cat}">${cat}</option>`)
+          .join("");
+
+        // Initial render
+        updateChart();
+
+        // Event listeners
+        categorySelect.addEventListener("change", updateChart);
+        timeHorizonSelect.addEventListener("change", updateChart);
+
+        function updateChart() {
+          const selectedCategory = categorySelect.value;
+          const horizon = timeHorizonSelect.value;
+
+          // Filter data
+          let filteredData = data.filter(
+            (item) => item.category === selectedCategory
+          );
+
+          // Filter by date if needed
+          if (horizon !== "all") {
+            const cutoffDate = new Date();
+            cutoffDate.setMonth(cutoffDate.getMonth() - parseInt(horizon));
+            filteredData = filteredData.filter(
+              (item) => new Date(item.date) >= cutoffDate
+            );
+          }
+
+          // Group by retailer
+          const retailers = {};
+          const dates = new Set(filteredData.map((item) => item.date));
+          const sortedDates = Array.from(dates).sort();
+
+          filteredData.forEach((item) => {
+            if (!retailers[item.retailer_name]) {
+              retailers[item.retailer_name] = [];
+            }
+            // Find index of date to ensure alignment
+            retailers[item.retailer_name].push({
+              x: item.date,
+              y: item.avg_price,
+            });
+          });
+
+          const datasets = Object.keys(retailers).map((retailer, index) => {
+            const colors = [
+              "#2563eb",
+              "#10b981",
+              "#f59e0b",
+              "#ef4444",
+              "#8b5cf6",
+              "#ec4899",
+              "#6366f1",
+            ];
+            return {
+              label: retailer,
+              data: retailers[retailer],
+              borderColor: colors[index % colors.length],
+              backgroundColor: colors[index % colors.length],
+              tension: 0.3,
+              fill: false,
+            };
+          });
+
+          if (detailedChartInstance) {
+            detailedChartInstance.destroy();
+          }
+
+          detailedChartInstance = new Chart(ctx, {
+            type: "line",
+            data: {
+              labels: sortedDates,
+              datasets: datasets,
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: {
+                mode: "index",
+                intersect: false,
+              },
+              plugins: {
+                title: {
+                  display: true,
+                  text: `Évolution des prix - ${selectedCategory}`,
+                },
+                tooltip: {
+                  callbacks: {
+                    label: function (context) {
+                      return `${
+                        context.dataset.label
+                      }: $${context.parsed.y.toFixed(2)}`;
+                    },
+                  },
+                },
+              },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  title: {
+                    display: true,
+                    text: "Prix Moyen ($)",
+                  },
+                },
+              },
+            },
+          });
         }
       }
 
@@ -335,62 +490,91 @@
         const ctx = document
           .getElementById("retailerTrendChart")
           .getContext("2d");
+        const timeHorizonSelect = document.getElementById(
+          "retailerTimeHorizonSelect"
+        );
 
-        // Group data by retailer
-        const retailers = {};
-        const dates = new Set();
+        let chartInstance = null;
 
-        data.forEach((item) => {
-          if (!retailers[item.retailer_name]) {
-            retailers[item.retailer_name] = [];
+        function updateChart() {
+          const horizon = timeHorizonSelect.value;
+          let filteredData = [...data];
+
+          // Filter by date if needed
+          if (horizon !== "all") {
+            const cutoffDate = new Date();
+            cutoffDate.setMonth(cutoffDate.getMonth() - parseInt(horizon));
+            filteredData = filteredData.filter(
+              (item) => new Date(item.date) >= cutoffDate
+            );
           }
-          retailers[item.retailer_name].push({
-            x: item.date,
-            y: item.avg_price,
+
+          // Group data by retailer
+          const retailers = {};
+          const dates = new Set();
+
+          filteredData.forEach((item) => {
+            if (!retailers[item.retailer_name]) {
+              retailers[item.retailer_name] = [];
+            }
+            retailers[item.retailer_name].push({
+              x: item.date,
+              y: item.avg_price,
+            });
+            dates.add(item.date);
           });
-          dates.add(item.date);
-        });
 
-        const datasets = Object.keys(retailers).map((retailer, index) => {
-          const colors = [
-            "#2563eb",
-            "#10b981",
-            "#f59e0b",
-            "#ef4444",
-            "#8b5cf6",
-          ];
-          return {
-            label: retailer,
-            data: retailers[retailer],
-            borderColor: colors[index % colors.length],
-            backgroundColor: colors[index % colors.length],
-            tension: 0.4,
-            borderWidth: 2,
-            pointRadius: 4,
-          };
-        });
+          const datasets = Object.keys(retailers).map((retailer, index) => {
+            const colors = [
+              "#2563eb",
+              "#10b981",
+              "#f59e0b",
+              "#ef4444",
+              "#8b5cf6",
+            ];
+            return {
+              label: retailer,
+              data: retailers[retailer],
+              borderColor: colors[index % colors.length],
+              backgroundColor: colors[index % colors.length],
+              tension: 0.4,
+              borderWidth: 2,
+              pointRadius: 4,
+            };
+          });
 
-        new Chart(ctx, {
-          type: "line",
-          data: {
-            labels: Array.from(dates).sort(),
-            datasets: datasets,
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { position: "top" },
-              tooltip: { mode: "index", intersect: false },
+          if (chartInstance) {
+            chartInstance.destroy();
+          }
+
+          chartInstance = new Chart(ctx, {
+            type: "line",
+            data: {
+              labels: Array.from(dates).sort(),
+              datasets: datasets,
             },
-            scales: {
-              y: {
-                beginAtZero: false,
-                title: { display: true, text: "Prix Moyen ($)" },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { position: "top" },
+                tooltip: { mode: "index", intersect: false },
+              },
+              scales: {
+                y: {
+                  beginAtZero: false,
+                  title: { display: true, text: "Prix Moyen ($)" },
+                },
               },
             },
-          },
-        });
+          });
+        }
+
+        // Initial render
+        updateChart();
+
+        // Event listener
+        timeHorizonSelect.addEventListener("change", updateChart);
       }
 
       function initIndicatorsGrid(indicatorsData) {
@@ -610,33 +794,6 @@
             container.innerHTML = `<p class="small text-danger mb-0">Service indisponible.</p>`;
           }
         }
-      }
-
-      function initCategoryChart(data) {
-        const ctx = document.getElementById("categoryChart").getContext("2d");
-
-        new Chart(ctx, {
-          type: "bar",
-          data: {
-            labels: data.map((d) => d.category || "Autre"),
-            datasets: [
-              {
-                label: "Prix Moyen",
-                data: data.map((d) => d.avg_price),
-                backgroundColor: "#3b82f6",
-                borderRadius: 6,
-              },
-            ],
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            indexAxis: "y",
-            plugins: {
-              legend: { display: false },
-            },
-          },
-        });
       }
     </script>
   </body>

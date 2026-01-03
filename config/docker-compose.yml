@@ -165,13 +165,14 @@ services:
     volumes:
       - ../src:/app/src
       - ../data:/app/data
+    env_file:
+      - ../.env
     environment:
       - FLASK_ENV=development
       - POSTGRES_HOST=postgres
       - POSTGRES_DB=app_db
       - POSTGRES_USER=app_user
       - POSTGRES_PASSWORD=app_password
-      - MISTRAL_API_KEY=${MISTRAL_API_KEY}
     networks:
       - app-network
     depends_on:

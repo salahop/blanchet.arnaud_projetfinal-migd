@@ -259,10 +259,10 @@ def get_analysis_data():
             # Format dates
             for item in retailer_data:
                 item['date'] = str(item['date'])
-                item['avg_price'] = float(item['avg_price'])
+                item['avg_price'] = float(item['avg_price']) if item['avg_price'] is not None else 0.0
             
             for item in category_data:
-                item['avg_price'] = float(item['avg_price'])
+                item['avg_price'] = float(item['avg_price']) if item['avg_price'] is not None else 0.0
                 
         return jsonify({
             'retailer_trends': retailer_data,

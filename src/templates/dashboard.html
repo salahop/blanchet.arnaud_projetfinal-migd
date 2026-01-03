@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MIGD - Analyse des Circulaires</title>
+    <title>NutriPrice - Analyse des Circulaires</title>
     <!-- Bootstrap 5 CSS -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
@@ -63,10 +63,6 @@
         font-size: 1.25rem;
         color: var(--primary);
         letter-spacing: -0.025em;
-      }
-
-      .navbar-brand i {
-        color: var(--primary);
       }
 
       .nav-link {
@@ -352,9 +348,9 @@
             class="bg-primary text-white rounded-3 p-2 d-flex align-items-center justify-content-center"
             style="width: 40px; height: 40px"
           >
-            <i class="fas fa-chart-pie"></i>
+            <i class="fas fa-shopping-basket"></i>
           </div>
-          <span>MIGD Analytics</span>
+          <span>NutriPrice</span>
         </a>
         <button
           class="navbar-toggler"
@@ -431,7 +427,11 @@
                     ></i>
                   </div>
                 </div>
-                <div class="indicator-value mb-2">{{ indicator.value }}</div>
+                <div class="indicator-value mb-2">
+                  {% if 'change' in indicator.indicator_name|lower %} {{
+                  indicator.value }} {% else %} {{
+                  "%.2f"|format(indicator.value|float) }} {% endif %}
+                </div>
                 <div class="indicator-date">
                   <i class="far fa-clock"></i>
                   {{ indicator.date }}

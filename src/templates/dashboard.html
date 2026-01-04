@@ -273,18 +273,46 @@
       }
 
       /* Mobile Responsive */
+      .sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(15, 23, 42, 0.5);
+        z-index: 999;
+        display: none;
+        backdrop-filter: blur(4px);
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-overlay.show {
+        display: block;
+      }
+
+      .sidebar-sticky {
+        position: sticky;
+        top: 90px;
+        z-index: 800;
+      }
+
       @media (max-width: 992px) {
         .sidebar {
           transform: translateX(-100%);
+          box-shadow: none;
         }
         .sidebar.show {
           transform: translateX(0);
+          box-shadow: 4px 0 24px rgba(0, 0, 0, 0.1);
         }
         .main-content {
           margin-left: 0;
         }
         .mobile-toggle {
           display: block !important;
+        }
+        .sidebar-sticky {
+          position: static !important;
         }
       }
 
@@ -301,6 +329,13 @@
   </head>
   <body>
     <div class="app-container">
+      <!-- Mobile Overlay -->
+      <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+        onclick="toggleSidebar()"
+      ></div>
+
       <!-- Sidebar -->
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
@@ -366,7 +401,7 @@
             <button class="mobile-toggle me-3" onclick="toggleSidebar()">
               <i class="fas fa-bars"></i>
             </button>
-            <h1 class="page-title">Aperçu du Marché</h1>
+            <h1 class="page-title">Tableau de bord</h1>
           </div>
           <div class="d-flex align-items-center gap-3">
             <div
@@ -381,150 +416,193 @@
           </div>
         </header>
 
-        <div class="p-4">
-          <!-- Economic Indicators -->
-          <div class="row g-4 mb-4">
-            {% for indicator in indicators %}
-            <div class="col-xl-3 col-md-6">
-              <div class="card h-100 border-0 shadow-sm">
-                <div class="card-body">
-                  <div
-                    class="d-flex justify-content-between align-items-start mb-2"
-                  >
-                    <div class="indicator-label">
-                      {{ indicator.indicator_name }}
-                    </div>
-                    <span class="badge bg-light text-secondary rounded-pill"
-                      >Mois Courant</span
-                    >
-                  </div>
-                  <div class="d-flex align-items-baseline gap-2">
-                    <div class="indicator-value">
-                      {% if 'change' in indicator.indicator_name|lower %} {{
-                      indicator.value }} {% else %} {{
-                      "%.2f"|format(indicator.value|float) }} {% endif %}
-                    </div>
-                  </div>
-                  <div class="mt-2 text-muted" style="font-size: 0.75rem">
-                    <i class="far fa-clock me-1"></i>
-                    Mise à jour: {{ indicator.date }}
-                  </div>
-                </div>
-              </div>
-            </div>
-            {% else %}
-            <div class="col-12">
-              <div class="alert alert-info border-0 shadow-sm">
-                <i class="fas fa-info-circle me-2"></i>
-                Aucune donnée économique disponible.
-              </div>
-            </div>
-            {% endfor %}
-          </div>
-
-          <!-- Stats Row -->
-          <div class="row g-4 mb-4" id="stats-container">
-            <!-- Populated by JS -->
-          </div>
-
-          <!-- Main Content Grid -->
-          <div class="row g-4">
-            <!-- Filters -->
-            <div class="col-lg-3">
-              <div class="card border-0 shadow-sm sticky-top" style="top: 90px">
-                <div class="card-header bg-white border-bottom py-3">
-                  <h6 class="mb-0 fw-bold">Filtres de Recherche</h6>
-                </div>
-                <div class="card-body">
-                  <div class="mb-3">
-                    <label class="form-label">Recherche Produit</label>
-                    <div class="input-group">
-                      <span class="input-group-text bg-light border-end-0">
-                        <i class="fas fa-search text-secondary"></i>
-                      </span>
-                      <input
-                        type="text"
-                        class="form-control border-start-0 ps-0"
-                        id="searchInput"
-                        placeholder="Ex: Pommes..."
-                        list="searchSuggestions"
-                      />
-                      <datalist id="searchSuggestions"></datalist>
-                    </div>
-                  </div>
-
-                  <div class="mb-3">
-                    <label class="form-label">Détaillant</label>
-                    <select class="form-select" id="retailerFilter">
-                      <option value="">Tous les détaillants</option>
-                    </select>
-                  </div>
-
-                  <div class="mb-4">
-                    <label class="form-label">Date de Publication</label>
-                    <select class="form-select" id="dateFilter">
-                      <option value="">Toutes les dates</option>
-                    </select>
-                  </div>
-
-                  <button
-                    class="btn btn-outline-secondary w-100 btn-sm"
-                    onclick="resetFilters()"
-                  >
-                    <i class="fas fa-undo me-2"></i>Réinitialiser
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Data Table -->
-            <div class="col-lg-9">
-              <div class="card border-0 shadow-sm">
+        <div class="p-3 p-lg-4">
+          <!-- Section 1: Indicateurs économiques -->
+          <div class="card border-0 shadow-sm mb-5">
+            <div class="card-header bg-white py-3 border-bottom">
+              <div class="d-flex align-items-center">
                 <div
-                  class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center"
+                  class="bg-primary bg-opacity-10 text-primary p-2 rounded-2 me-3"
                 >
-                  <h6 class="mb-0 fw-bold">Produits Extraits</h6>
-                  <button
-                    class="btn btn-sm btn-light border"
-                    onclick="loadProducts(currentPage)"
-                  >
-                    <i class="fas fa-sync-alt text-secondary"></i>
-                  </button>
+                  <i class="fas fa-chart-line"></i>
                 </div>
-
-                <div id="loading" class="p-5 text-center">
-                  <div class="spinner-border text-primary mb-3" role="status">
-                    <span class="visually-hidden">Loading...</span>
+                <div>
+                  <h6 class="fw-bold mb-0 text-dark">
+                    Indicateurs économiques
+                  </h6>
+                  <p class="text-secondary mb-0 small">
+                    Aperçu des principaux indicateurs financiers
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="card-body bg-light p-4">
+              <div class="row g-4">
+                {% for indicator in indicators %}
+                <div class="col-xl-3 col-md-6">
+                  <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                      <div
+                        class="d-flex justify-content-between align-items-start mb-2"
+                      >
+                        <div class="indicator-label">
+                          {{ indicator.indicator_name }}
+                        </div>
+                      </div>
+                      <div class="d-flex align-items-baseline gap-2">
+                        <div class="indicator-value">
+                          {% if 'change' in indicator.indicator_name|lower %} {{
+                          indicator.value }} {% else %} {{
+                          "%.2f"|format(indicator.value|float) }} {% endif %}
+                        </div>
+                      </div>
+                      <div class="mt-2 text-muted" style="font-size: 0.75rem">
+                        <i class="far fa-clock me-1"></i>
+                        Mise à jour: {{ indicator.date }}
+                      </div>
+                    </div>
                   </div>
-                  <p class="text-muted mb-0">Chargement des données...</p>
+                </div>
+                {% else %}
+                <div class="col-12">
+                  <div class="alert alert-info border-0 shadow-sm">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Aucune donnée économique disponible.
+                  </div>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: Information sur les produits analysés -->
+          <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white py-3 border-bottom">
+              <div class="d-flex align-items-center">
+                <div
+                  class="bg-success bg-opacity-10 text-success p-2 rounded-2 me-3"
+                >
+                  <i class="fas fa-shopping-basket"></i>
+                </div>
+                <div>
+                  <h6 class="fw-bold mb-0 text-dark">
+                    Information sur les produits analysés
+                  </h6>
+                  <p class="text-secondary mb-0 small">
+                    Données détaillées des circulaires et statistiques
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="card-body bg-light p-4">
+              <!-- Stats Row -->
+              <div class="row g-4 mb-4" id="stats-container">
+                <!-- Populated by JS -->
+              </div>
+
+              <!-- Main Content Grid -->
+              <div class="row g-4">
+                <!-- Filters -->
+                <div class="col-lg-3">
+                  <div class="card border-0 shadow-sm sidebar-sticky">
+                    <div class="card-header bg-white border-bottom py-3">
+                      <h6 class="mb-0 fw-bold">Filtres de Recherche</h6>
+                    </div>
+                    <div class="card-body">
+                      <div class="mb-3">
+                        <label class="form-label">Recherche Produit</label>
+                        <div class="input-group">
+                          <span class="input-group-text bg-light border-end-0">
+                            <i class="fas fa-search text-secondary"></i>
+                          </span>
+                          <input
+                            type="text"
+                            class="form-control border-start-0 ps-0"
+                            id="searchInput"
+                            placeholder="Ex: Pommes..."
+                            list="searchSuggestions"
+                          />
+                          <datalist id="searchSuggestions"></datalist>
+                        </div>
+                      </div>
+
+                      <div class="mb-3">
+                        <label class="form-label">Détaillant</label>
+                        <select class="form-select" id="retailerFilter">
+                          <option value="">Tous les détaillants</option>
+                        </select>
+                      </div>
+
+                      <div class="mb-4">
+                        <label class="form-label">Date de Publication</label>
+                        <select class="form-select" id="dateFilter">
+                          <option value="">Toutes les dates</option>
+                        </select>
+                      </div>
+
+                      <button
+                        class="btn btn-outline-secondary w-100 btn-sm"
+                        onclick="resetFilters()"
+                      >
+                        <i class="fas fa-undo me-2"></i>Réinitialiser
+                      </button>
+                    </div>
+                  </div>
                 </div>
 
-                <div class="table-responsive" id="products-content">
-                  <table class="table table-hover align-middle mb-0">
-                    <thead>
-                      <tr>
-                        <th style="width: 20%">Détaillant</th>
-                        <th style="width: 15%">Date</th>
-                        <th style="width: 35%">Produit</th>
-                        <th style="width: 15%">Catégorie</th>
-                        <th style="width: 15%; text-align: right">Prix</th>
-                      </tr>
-                    </thead>
-                    <tbody id="productsBody">
-                      <!-- Populated by JS -->
-                    </tbody>
-                  </table>
-                </div>
-
-                <div class="card-footer bg-white border-top py-3">
-                  <nav>
-                    <ul
-                      class="pagination justify-content-center mb-0"
-                      id="pagination"
+                <!-- Data Table -->
+                <div class="col-lg-9">
+                  <div class="card border-0 shadow-sm">
+                    <div
+                      class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center"
                     >
-                      <!-- Populated by JS -->
-                    </ul>
-                  </nav>
+                      <h6 class="mb-0 fw-bold">Produits Extraits</h6>
+                      <button
+                        class="btn btn-sm btn-light border"
+                        onclick="loadProducts(currentPage)"
+                      >
+                        <i class="fas fa-sync-alt text-secondary"></i>
+                      </button>
+                    </div>
+
+                    <div id="loading" class="p-5 text-center">
+                      <div
+                        class="spinner-border text-primary mb-3"
+                        role="status"
+                      >
+                        <span class="visually-hidden">Loading...</span>
+                      </div>
+                      <p class="text-muted mb-0">Chargement des données...</p>
+                    </div>
+
+                    <div class="table-responsive" id="products-content">
+                      <table class="table table-hover align-middle mb-0">
+                        <thead>
+                          <tr>
+                            <th style="width: 20%">Détaillant</th>
+                            <th style="width: 15%">Date</th>
+                            <th style="width: 35%">Produit</th>
+                            <th style="width: 15%">Catégorie</th>
+                            <th style="width: 15%; text-align: right">Prix</th>
+                          </tr>
+                        </thead>
+                        <tbody id="productsBody">
+                          <!-- Populated by JS -->
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div class="card-footer bg-white border-top py-3">
+                      <nav>
+                        <ul
+                          class="pagination justify-content-center mb-0"
+                          id="pagination"
+                        >
+                          <!-- Populated by JS -->
+                        </ul>
+                      </nav>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -539,6 +617,7 @@
     <script>
       function toggleSidebar() {
         document.getElementById("sidebar").classList.toggle("show");
+        document.getElementById("sidebarOverlay").classList.toggle("show");
       }
 
       let currentPage = 1;

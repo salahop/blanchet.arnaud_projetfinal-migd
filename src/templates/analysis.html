@@ -188,12 +188,31 @@
       }
 
       /* Mobile Responsive */
+      .sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(15, 23, 42, 0.5);
+        z-index: 999;
+        display: none;
+        backdrop-filter: blur(4px);
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-overlay.show {
+        display: block;
+      }
+
       @media (max-width: 992px) {
         .sidebar {
           transform: translateX(-100%);
+          box-shadow: none;
         }
         .sidebar.show {
           transform: translateX(0);
+          box-shadow: 4px 0 24px rgba(0, 0, 0, 0.1);
         }
         .main-content {
           margin-left: 0;
@@ -216,6 +235,13 @@
   </head>
   <body>
     <div class="app-container">
+      <!-- Mobile Overlay -->
+      <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+        onclick="toggleSidebar()"
+      ></div>
+
       <!-- Sidebar -->
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
@@ -296,7 +322,7 @@
           </div>
         </header>
 
-        <div class="p-4">
+        <div class="p-3 p-lg-4">
           <!-- Economic Indicators Trends Section -->
           <div class="card border-0 shadow-sm mb-4">
             <div
@@ -338,8 +364,13 @@
             <div class="card-body bg-light p-4">
               <div
                 id="indicators-carousel"
-                class="d-flex gap-4 overflow-hidden"
-                style="scroll-behavior: smooth"
+                class="d-flex gap-4"
+                style="
+                  scroll-behavior: smooth;
+                  overflow-x: auto;
+                  scrollbar-width: none;
+                  -ms-overflow-style: none;
+                "
               >
                 <!-- Populated by JS -->
               </div>
@@ -365,7 +396,7 @@
                 </div>
               </div>
             </div>
-            <div class="card-body p-4">
+            <div class="card-body bg-light p-4">
               <!-- Charts Row 1 -->
               <div class="row g-4 mb-4">
                 <div class="col-12">
@@ -447,6 +478,7 @@
     <script>
       function toggleSidebar() {
         document.getElementById("sidebar").classList.toggle("show");
+        document.getElementById("sidebarOverlay").classList.toggle("show");
       }
 
       document.addEventListener("DOMContentLoaded", () => {

@@ -145,8 +145,16 @@ def dashboard():
                 indicators = cur.fetchall()
                 
                 # Format date for display
+                months_fr = {
+                    'January': 'Janvier', 'February': 'Février', 'March': 'Mars', 'April': 'Avril',
+                    'May': 'Mai', 'June': 'Juin', 'July': 'Juillet', 'August': 'Août',
+                    'September': 'Septembre', 'October': 'Octobre', 'November': 'Novembre', 'December': 'Décembre'
+                }
                 for ind in indicators:
-                    ind['date'] = ind['date'].strftime('%B %Y')
+                    date_str = ind['date'].strftime('%B %Y')
+                    for en, fr in months_fr.items():
+                        date_str = date_str.replace(en, fr)
+                    ind['date'] = date_str
                     
         except Exception as e:
             logger.error(f"Error fetching indicators: {e}")

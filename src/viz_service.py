@@ -280,6 +280,20 @@ def get_analysis_data():
             """)
             detailed_analysis = cur.fetchall()
 
+            # 5. Category Inflation Data (Category x Date, all retailers combined)
+            cur.execute("""
+                SELECT 
+                    p.category, 
+                    d.date, 
+                    AVG(fp.price) as avg_price
+                FROM fact_price fp
+                JOIN dim_product p ON fp.product_id = p.product_id
+                JOIN dim_date d ON fp.date_id = d.date_id
+                GROUP BY p.category, d.date
+                ORDER BY d.date
+            """)
+            category_inflation_data = cur.fetchall()
+
             # Format dates
             for item in retailer_data:
                 item['date'] = str(item['date'])
@@ -291,12 +305,17 @@ def get_analysis_data():
             for item in detailed_analysis:
                 item['date'] = str(item['date'])
                 item['avg_price'] = float(item['avg_price']) if item['avg_price'] is not None else 0.0
+
+            for item in category_inflation_data:
+                item['date'] = str(item['date'])
+                item['avg_price'] = float(item['avg_price']) if item['avg_price'] is not None else 0.0
                 
         return jsonify({
             'retailer_trends': retailer_data,
             'indicators_data': indicators_data,
             'category_data': category_data,
-            'detailed_analysis': detailed_analysis
+            'detailed_analysis': detailed_analysis,
+            'category_inflation_data': category_inflation_data
         })
     except Exception as e:
         return jsonify({'error': str(e)}), 500

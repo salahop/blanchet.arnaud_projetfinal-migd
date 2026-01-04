@@ -467,6 +467,59 @@
                   </div>
                 </div>
               </div>
+
+              <!-- Inflation Chart Section -->
+              <div class="row g-4 mb-4">
+                <div class="col-12">
+                  <div class="card h-100">
+                    <div
+                      class="card-header d-flex justify-content-between align-items-center"
+                    >
+                      <h5 class="card-title">
+                        Taux d'Inflation Cumulatif par Catégorie
+                      </h5>
+                      <div class="d-flex gap-2 align-items-center">
+                        <!-- Category Filter Dropdown -->
+                        <div class="dropdown">
+                          <button
+                            class="btn btn-sm btn-outline-secondary dropdown-toggle"
+                            type="button"
+                            id="categoryFilterDropdown"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false"
+                          >
+                            Catégories
+                          </button>
+                          <ul
+                            class="dropdown-menu p-2"
+                            aria-labelledby="categoryFilterDropdown"
+                            style="max-height: 300px; overflow-y: auto"
+                            id="inflationCategoryList"
+                          >
+                            <!-- Populated by JS -->
+                          </ul>
+                        </div>
+
+                        <select
+                          id="inflationTimeHorizonSelect"
+                          class="form-select form-select-sm"
+                          style="width: 150px"
+                        >
+                          <option value="all">Tout l'historique</option>
+                          <option value="1">1 dernier mois</option>
+                          <option value="3">3 derniers mois</option>
+                          <option value="6">6 derniers mois</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="card-body">
+                      <div class="chart-container" style="height: 400px">
+                        <canvas id="inflationChart"></canvas>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -502,9 +555,192 @@
           initRetailerChart(data.retailer_trends);
           initIndicatorsGrid(data.indicators_data);
           initDetailedChart(data.detailed_analysis);
+          initInflationChart(data.category_inflation_data);
         } catch (error) {
           console.error("Error loading chart data:", error);
         }
+      }
+
+      function initInflationChart(data) {
+        const ctx = document.getElementById("inflationChart").getContext("2d");
+        const timeHorizonSelect = document.getElementById(
+          "inflationTimeHorizonSelect"
+        );
+        const categoryListContainer = document.getElementById(
+          "inflationCategoryList"
+        );
+
+        let chartInstance = null;
+
+        // Get all unique categories
+        const allCategories = [
+          ...new Set(data.map((item) => item.category)),
+        ].sort();
+        let selectedCategories = new Set(allCategories);
+
+        // Initialize Category Filter UI
+        function initCategoryFilter() {
+          categoryListContainer.innerHTML =
+            `
+            <li>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="selectAllCategories" checked>
+                    <label class="form-check-label fw-bold" for="selectAllCategories">Tout sélectionner</label>
+                </div>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+        ` +
+            allCategories
+              .map(
+                (cat) => `
+            <li>
+                <div class="form-check">
+                    <input class="form-check-input category-checkbox" type="checkbox" value="${cat}" id="check-${cat}" checked>
+                    <label class="form-check-label" for="check-${cat}">${cat}</label>
+                </div>
+            </li>
+        `
+              )
+              .join("");
+
+          // Event Listeners for Checkboxes
+          document
+            .getElementById("selectAllCategories")
+            .addEventListener("change", (e) => {
+              const checked = e.target.checked;
+              document.querySelectorAll(".category-checkbox").forEach((cb) => {
+                cb.checked = checked;
+                if (checked) selectedCategories.add(cb.value);
+                else selectedCategories.delete(cb.value);
+              });
+              updateChart();
+            });
+
+          document.querySelectorAll(".category-checkbox").forEach((cb) => {
+            cb.addEventListener("change", (e) => {
+              if (e.target.checked) selectedCategories.add(e.target.value);
+              else selectedCategories.delete(e.target.value);
+
+              // Update "Select All" state
+              const allChecked =
+                document.querySelectorAll(".category-checkbox:checked")
+                  .length === allCategories.length;
+              document.getElementById("selectAllCategories").checked =
+                allChecked;
+
+              updateChart();
+            });
+          });
+        }
+
+        function updateChart() {
+          const horizon = timeHorizonSelect.value;
+          let filteredData = [...data];
+
+          // Filter by date if needed
+          if (horizon !== "all") {
+            const cutoffDate = new Date();
+            cutoffDate.setMonth(cutoffDate.getMonth() - parseInt(horizon));
+            filteredData = filteredData.filter(
+              (item) => new Date(item.date) >= cutoffDate
+            );
+          }
+
+          // Group data by category
+          const categoryGroups = {};
+          filteredData.forEach((item) => {
+            if (!categoryGroups[item.category])
+              categoryGroups[item.category] = [];
+            categoryGroups[item.category].push({
+              date: item.date,
+              price: item.avg_price,
+            });
+          });
+
+          const chartLabels = [];
+          const chartData = [];
+          const chartColors = [];
+          const colors = [
+            "#2563eb",
+            "#10b981",
+            "#f59e0b",
+            "#ef4444",
+            "#8b5cf6",
+            "#ec4899",
+            "#6366f1",
+          ];
+
+          allCategories.forEach((cat, index) => {
+            if (!selectedCategories.has(cat)) return;
+
+            const prices = categoryGroups[cat];
+            if (!prices || prices.length < 2) return;
+
+            // Sort by date
+            prices.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            const startPrice = prices[0].price;
+            const endPrice = prices[prices.length - 1].price;
+
+            let inflation = 0;
+            if (startPrice !== 0) {
+              inflation = ((endPrice - startPrice) / startPrice) * 100;
+            }
+
+            chartLabels.push(cat);
+            chartData.push(inflation);
+            chartColors.push(colors[index % colors.length]);
+          });
+
+          if (chartInstance) {
+            chartInstance.destroy();
+          }
+
+          chartInstance = new Chart(ctx, {
+            type: "bar",
+            data: {
+              labels: chartLabels,
+              datasets: [
+                {
+                  label: "Inflation (%)",
+                  data: chartData,
+                  backgroundColor: chartColors,
+                  borderColor: chartColors,
+                  borderWidth: 1,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  callbacks: {
+                    label: function (context) {
+                      return `Inflation: ${context.parsed.y.toFixed(2)}%`;
+                    },
+                  },
+                },
+              },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  title: { display: true, text: "Inflation (%)" },
+                },
+                x: {
+                  title: { display: true, text: "Catégories" },
+                },
+              },
+            },
+          });
+        }
+
+        initCategoryFilter();
+        updateChart();
+
+        // Event listener
+        timeHorizonSelect.addEventListener("change", updateChart);
       }
 
       let detailedChartInstance = null;

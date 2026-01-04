@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NutriPrice - Analyse des Circulaires</title>
+    <title>NutriPrix - Tableau de Bord</title>
     <!-- Bootstrap 5 CSS -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
@@ -14,137 +14,169 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
       rel="stylesheet"
     />
-    <!-- Google Fonts: Plus Jakarta Sans -->
+    <!-- Google Fonts: Inter -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
     <style>
       :root {
-        --primary: #2563eb;
-        --primary-dark: #1d4ed8;
+        --sidebar-width: 260px;
+        --primary: #3b82f6;
+        --primary-dark: #2563eb;
         --secondary: #64748b;
         --success: #10b981;
-        --info: #3b82f6;
+        --info: #0ea5e9;
         --warning: #f59e0b;
         --danger: #ef4444;
         --light: #f8fafc;
         --dark: #0f172a;
-        --surface: #ffffff;
+        --sidebar-bg: #0f172a;
+        --sidebar-text: #94a3b8;
+        --sidebar-active: #ffffff;
+        --sidebar-active-bg: rgba(255, 255, 255, 0.1);
         --border: #e2e8f0;
-        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-        --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1),
-          0 2px 4px -2px rgb(0 0 0 / 0.1);
-        --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1),
-          0 4px 6px -4px rgb(0 0 0 / 0.1);
+        --surface: #ffffff;
       }
 
       body {
-        font-family: "Plus Jakarta Sans", sans-serif;
+        font-family: "Inter", sans-serif;
         background-color: #f1f5f9;
         color: var(--dark);
-        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
       }
 
-      /* Navbar */
-      .navbar {
-        background-color: rgba(255, 255, 255, 0.8);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--border);
-        padding: 1rem 0;
-        position: sticky;
+      /* Layout */
+      .app-container {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: var(--sidebar-width);
+        background-color: var(--sidebar-bg);
+        color: var(--sidebar-text);
+        position: fixed;
         top: 0;
+        left: 0;
+        height: 100vh;
         z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s ease;
       }
 
-      .navbar-brand {
-        font-weight: 800;
+      .sidebar-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .brand-logo {
         font-size: 1.25rem;
-        color: var(--primary);
-        letter-spacing: -0.025em;
+        font-weight: 700;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+      }
+
+      .sidebar-nav {
+        padding: 1.5rem 1rem;
+        flex-grow: 1;
+      }
+
+      .nav-item {
+        margin-bottom: 0.5rem;
       }
 
       .nav-link {
-        font-weight: 600;
-        color: var(--secondary);
-        padding: 0.5rem 1rem;
-        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        color: var(--sidebar-text);
+        border-radius: 6px;
+        font-weight: 500;
+        font-size: 0.9rem;
         transition: all 0.2s;
       }
 
-      .nav-link:hover,
+      .nav-link:hover {
+        color: white;
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+
       .nav-link.active {
-        color: var(--primary);
-        background-color: var(--light);
+        color: white;
+        background-color: var(--primary);
+      }
+
+      .nav-link i {
+        width: 20px;
+        margin-right: 0.75rem;
+        text-align: center;
+      }
+
+      .sidebar-footer {
+        padding: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      /* Main Content */
+      .main-content {
+        flex-grow: 1;
+        margin-left: var(--sidebar-width);
+        background-color: #f8fafc;
+        min-height: 100vh;
+      }
+
+      /* Top Header */
+      .top-header {
+        background: white;
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 900;
+      }
+
+      .page-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--dark);
+        margin: 0;
       }
 
       /* Cards */
       .card {
-        background: var(--surface);
+        background: white;
         border: 1px solid var(--border);
-        border-radius: 16px;
-        box-shadow: var(--shadow-sm);
-        transition: all 0.3s ease;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1),
+          0 1px 2px -1px rgb(0 0 0 / 0.1);
+        transition: box-shadow 0.2s;
       }
 
       .card:hover {
-        transform: translateY(-2px);
-        box-shadow: var(--shadow-lg);
-        border-color: var(--primary);
-      }
-
-      /* Economic Indicators */
-      .indicator-card {
-        position: relative;
-        overflow: hidden;
-      }
-
-      .indicator-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 4px;
-        height: 100%;
-        background: var(--primary);
-        opacity: 0.5;
-      }
-
-      .indicator-label {
-        font-size: 0.75rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: var(--secondary);
-        margin-bottom: 0.5rem;
-      }
-
-      .indicator-value {
-        font-size: 1.75rem;
-        font-weight: 800;
-        color: var(--dark);
-        letter-spacing: -0.025em;
-      }
-
-      .indicator-date {
-        font-size: 0.75rem;
-        color: var(--secondary);
-        display: flex;
-        align-items: center;
-        gap: 0.25rem;
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1),
+          0 2px 4px -2px rgb(0 0 0 / 0.1);
       }
 
       /* Stats Cards */
       .stat-card-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 12px;
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.25rem;
-        margin-bottom: 1rem;
+        font-size: 1.1rem;
+        margin-bottom: 0.75rem;
       }
 
       .bg-primary-soft {
@@ -156,7 +188,7 @@
         color: var(--success);
       }
       .bg-info-soft {
-        background: #eff6ff;
+        background: #f0f9ff;
         color: var(--info);
       }
       .bg-warning-soft {
@@ -164,425 +196,351 @@
         color: var(--warning);
       }
 
-      /* Filters Section */
-      .filters-section {
-        background: var(--surface);
-        border-radius: 16px;
-        padding: 1.5rem;
-        border: 1px solid var(--border);
-        box-shadow: var(--shadow);
-        margin-bottom: 2rem;
+      /* Indicators */
+      .indicator-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--dark);
+        letter-spacing: -0.025em;
       }
 
-      .form-label {
-        font-size: 0.875rem;
+      .indicator-label {
+        font-size: 0.75rem;
         font-weight: 600;
+        text-transform: uppercase;
         color: var(--secondary);
-        margin-bottom: 0.5rem;
-      }
-
-      .form-select,
-      .form-control {
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 0.625rem 1rem;
-        font-size: 0.95rem;
-        transition: all 0.2s;
-      }
-
-      .form-select:focus,
-      .form-control:focus {
-        border-color: var(--primary);
-        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
-      }
-
-      .input-group-text {
-        background: var(--light);
-        border: 1px solid var(--border);
-        border-radius: 10px 0 0 10px;
-        color: var(--secondary);
+        letter-spacing: 0.025em;
       }
 
       /* Table */
-      .table-container {
-        background: var(--surface);
-        border-radius: 16px;
-        border: 1px solid var(--border);
-        box-shadow: var(--shadow);
-        overflow: hidden;
-      }
-
-      .table {
-        margin-bottom: 0;
-      }
-
       .table thead th {
-        background: var(--light);
+        background: #f8fafc;
         font-size: 0.75rem;
-        font-weight: 700;
+        font-weight: 600;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
         color: var(--secondary);
-        padding: 1rem 1.5rem;
+        padding: 0.75rem 1.5rem;
         border-bottom: 1px solid var(--border);
       }
 
       .table tbody td {
-        padding: 1rem 1.5rem;
-        vertical-align: middle;
+        padding: 0.875rem 1.5rem;
+        font-size: 0.875rem;
+        color: var(--dark);
         border-bottom: 1px solid var(--border);
-        font-size: 0.95rem;
-      }
-
-      .table tbody tr:last-child td {
-        border-bottom: none;
-      }
-
-      .table tbody tr:hover {
-        background-color: #f8fafc;
       }
 
       .retailer-badge {
-        display: inline-flex;
-        align-items: center;
-        padding: 0.25rem 0.75rem;
-        border-radius: 9999px;
-        font-size: 0.75rem;
-        font-weight: 700;
+        padding: 0.25rem 0.6rem;
+        border-radius: 4px;
+        font-size: 0.7rem;
+        font-weight: 600;
         background: #eff6ff;
         color: var(--primary);
-        border: 1px solid rgba(37, 99, 235, 0.1);
+        border: 1px solid #dbeafe;
       }
 
       .category-badge {
-        display: inline-flex;
-        align-items: center;
-        padding: 0.25rem 0.75rem;
-        border-radius: 6px;
-        font-size: 0.75rem;
-        font-weight: 600;
-        background: var(--light);
+        padding: 0.25rem 0.6rem;
+        border-radius: 4px;
+        font-size: 0.7rem;
+        font-weight: 500;
+        background: #f1f5f9;
         color: var(--secondary);
         border: 1px solid var(--border);
       }
 
-      .price-tag {
-        font-family: "Plus Jakarta Sans", sans-serif;
-        font-weight: 700;
-        color: var(--dark);
-        font-size: 1rem;
+      /* Forms */
+      .form-control,
+      .form-select {
+        border-radius: 6px;
+        border-color: var(--border);
+        font-size: 0.875rem;
+        padding: 0.5rem 0.75rem;
       }
 
-      /* Pagination */
-      .pagination {
-        margin-top: 2rem;
-        gap: 0.25rem;
+      .form-control:focus,
+      .form-select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
       }
 
-      .page-link {
-        border: none;
-        border-radius: 8px;
-        width: 36px;
-        height: 36px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+      .form-label {
+        font-size: 0.8rem;
+        font-weight: 500;
         color: var(--secondary);
-        font-weight: 600;
-        transition: all 0.2s;
+        margin-bottom: 0.35rem;
       }
 
-      .page-link:hover {
-        background: var(--light);
-        color: var(--primary);
+      /* Mobile Responsive */
+      @media (max-width: 992px) {
+        .sidebar {
+          transform: translateX(-100%);
+        }
+        .sidebar.show {
+          transform: translateX(0);
+        }
+        .main-content {
+          margin-left: 0;
+        }
+        .mobile-toggle {
+          display: block !important;
+        }
       }
 
-      .page-item.active .page-link {
-        background: var(--primary);
-        color: white;
-        box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3);
-      }
-
-      .page-item.disabled .page-link {
-        background: transparent;
-        color: #cbd5e1;
-      }
-
-      /* Loading */
-      #loading {
-        padding: 3rem;
-      }
-
-      .spinner-border {
-        width: 3rem;
-        height: 3rem;
-        border-width: 3px;
-      }
-
-      /* Custom Scrollbar */
-      ::-webkit-scrollbar {
-        width: 8px;
-        height: 8px;
-      }
-
-      ::-webkit-scrollbar-track {
-        background: transparent;
-      }
-
-      ::-webkit-scrollbar-thumb {
-        background: #cbd5e1;
-        border-radius: 4px;
-      }
-
-      ::-webkit-scrollbar-thumb:hover {
-        background: #94a3b8;
+      .mobile-toggle {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.25rem;
+        color: var(--secondary);
+        padding: 0;
+        margin-right: 1rem;
       }
     </style>
   </head>
   <body>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg mb-5">
-      <div class="container">
-        <a class="navbar-brand d-flex align-items-center gap-2" href="/">
-          <div
-            class="bg-primary text-white rounded-3 p-2 d-flex align-items-center justify-content-center"
-            style="width: 40px; height: 40px"
-          >
-            <i class="fas fa-shopping-basket"></i>
-          </div>
-          <span>NutriPrice</span>
-        </a>
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto gap-2">
+    <div class="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a href="/" class="brand-logo">
+            <div
+              class="bg-primary rounded-2 d-flex align-items-center justify-content-center"
+              style="width: 32px; height: 32px"
+            >
+              <i class="fas fa-shopping-basket" style="font-size: 0.9rem"></i>
+            </div>
+            <span>NutriPrix</span>
+          </a>
+        </div>
+
+        <nav class="sidebar-nav">
+          <ul class="list-unstyled">
             <li class="nav-item">
-              <a class="nav-link active" href="/">
-                <i class="fas fa-home me-2"></i>Tableau de Bord
+              <a href="/" class="nav-link active">
+                <i class="fas fa-home"></i>
+                <span>Tableau de Bord</span>
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="/analysis">
-                <i class="fas fa-chart-line me-2"></i>Analyse Économique
+              <a href="/analysis" class="nav-link">
+                <i class="fas fa-chart-pie"></i>
+                <span>Analyse Économique</span>
               </a>
             </li>
           </ul>
-        </div>
-      </div>
-    </nav>
+        </nav>
 
-    <div class="container pb-5">
-      <!-- Header Section -->
-      <div class="row mb-5 align-items-end">
-        <div class="col-md-8">
-          <h6 class="text-primary fw-bold text-uppercase letter-spacing-2 mb-2">
-            Tableau de Bord
-          </h6>
-          <h1 class="fw-bold mb-0 display-5">Aperçu du Marché</h1>
-          <p class="text-secondary mt-2 mb-0">
-            Analyse en temps réel des circulaires et indicateurs économiques.
-          </p>
-        </div>
-        <div class="col-md-4 text-md-end">
-          <div
-            class="d-inline-flex align-items-center bg-white border rounded-pill px-4 py-2 shadow-sm"
-          >
-            <i class="far fa-calendar-alt text-primary me-2"></i>
-            <span class="fw-bold text-dark" id="currentDateDisplay"></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Economic Indicators Section -->
-      <div class="mb-5">
-        <div class="d-flex align-items-center justify-content-between mb-4">
-          <h4 class="fw-bold mb-0">Indicateurs Économiques</h4>
-          <span class="badge bg-primary-soft">Mois Courant</span>
-        </div>
-
-        <div class="row g-4">
-          {% for indicator in indicators %}
-          <div class="col-xl-3 col-lg-4 col-md-6">
-            <div class="card indicator-card h-100">
-              <div class="card-body p-4">
-                <div
-                  class="d-flex justify-content-between align-items-start mb-3"
-                >
-                  <div class="indicator-label mb-0">
-                    {{ indicator.indicator_name }}
-                  </div>
-                  <div
-                    class="bg-light rounded-circle p-2 d-flex align-items-center justify-content-center"
-                    style="width: 32px; height: 32px"
-                  >
-                    <i
-                      class="fas fa-chart-line text-secondary"
-                      style="font-size: 0.8rem"
-                    ></i>
-                  </div>
-                </div>
-                <div class="indicator-value mb-2">
-                  {% if 'change' in indicator.indicator_name|lower %} {{
-                  indicator.value }} {% else %} {{
-                  "%.2f"|format(indicator.value|float) }} {% endif %}
-                </div>
-                <div class="indicator-date">
-                  <i class="far fa-clock"></i>
-                  {{ indicator.date }}
-                </div>
-              </div>
-            </div>
-          </div>
-          {% else %}
-          <div class="col-12">
+        <div class="sidebar-footer">
+          <div class="d-flex align-items-center gap-3">
             <div
-              class="alert alert-light border-0 shadow-sm d-flex align-items-center"
+              class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white"
+              style="width: 36px; height: 36px; font-size: 0.8rem"
             >
-              <i class="fas fa-info-circle text-primary me-3 fs-4"></i>
-              <div>
-                <h6 class="fw-bold mb-1">Aucune donnée disponible</h6>
-                <p class="mb-0 text-secondary small">
-                  Les indicateurs économiques n'ont pas encore été chargés.
-                </p>
-              </div>
+              AD
             </div>
-          </div>
-          {% endfor %}
-        </div>
-      </div>
-
-      <!-- Statistics Cards -->
-      <div class="row g-4 mb-5" id="stats-container">
-        <!-- Populated by JS -->
-      </div>
-
-      <!-- Main Content Area -->
-      <div class="row g-4">
-        <!-- Filters Sidebar (on mobile it stacks) -->
-        <div class="col-lg-3">
-          <div
-            class="filters-section sticky-top"
-            style="top: 100px; z-index: 900"
-          >
-            <h5 class="fw-bold mb-4">Filtres</h5>
-
-            <div class="mb-4">
-              <label class="form-label">Recherche</label>
-              <div class="input-group">
-                <span class="input-group-text bg-white border-end-0">
-                  <i class="fas fa-search text-secondary"></i>
-                </span>
-                <input
-                  type="text"
-                  class="form-control border-start-0 ps-0"
-                  id="searchInput"
-                  placeholder="Nom du produit..."
-                  list="searchSuggestions"
-                />
-                <datalist id="searchSuggestions"></datalist>
-              </div>
-            </div>
-
-            <div class="mb-4">
-              <label class="form-label">Détaillant</label>
-              <select class="form-select" id="retailerFilter">
-                <option value="">Tous les détaillants</option>
-              </select>
-            </div>
-
-            <div class="mb-4">
-              <label class="form-label">Date de publication</label>
-              <select class="form-select" id="dateFilter">
-                <option value="">Toutes les dates</option>
-              </select>
-            </div>
-
-            <hr class="my-4 border-light" />
-
-            <div class="d-grid">
-              <button
-                class="btn btn-light text-secondary btn-sm"
-                onclick="resetFilters()"
-              >
-                <i class="fas fa-undo me-2"></i>Réinitialiser
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Products Table -->
-        <div class="col-lg-9">
-          <div class="table-container">
-            <div
-              class="p-4 border-bottom bg-white d-flex justify-content-between align-items-center"
-            >
-              <h5 class="fw-bold mb-0">Produits Extraits</h5>
-              <div class="d-flex gap-2">
-                <button
-                  class="btn btn-sm btn-light border"
-                  onclick="loadProducts(currentPage)"
-                >
-                  <i class="fas fa-sync-alt text-secondary"></i>
-                </button>
-              </div>
-            </div>
-
-            <div id="loading">
+            <div>
               <div
-                class="d-flex flex-column align-items-center justify-content-center"
+                class="text-white fw-medium"
+                style="font-size: 0.85rem; line-height: 1.2"
               >
-                <div
-                  class="spinner-border text-primary mb-3"
-                  role="status"
-                ></div>
-                <span class="text-secondary fw-medium"
-                  >Chargement des données...</span
-                >
+                Admin User
               </div>
-            </div>
-
-            <div class="table-responsive" id="products-content">
-              <table class="table table-hover align-middle">
-                <thead>
-                  <tr>
-                    <th style="width: 20%">Détaillant</th>
-                    <th style="width: 15%">Date</th>
-                    <th style="width: 35%">Produit</th>
-                    <th style="width: 15%">Catégorie</th>
-                    <th style="width: 15%; text-align: right">Prix</th>
-                  </tr>
-                </thead>
-                <tbody id="productsBody">
-                  <!-- Populated by JS -->
-                </tbody>
-              </table>
-            </div>
-
-            <div class="p-4 border-top bg-white">
-              <nav>
-                <ul
-                  class="pagination justify-content-center mb-0"
-                  id="pagination"
-                >
-                  <!-- Populated by JS -->
-                </ul>
-              </nav>
+              <div
+                class="text-muted"
+                style="font-size: 0.75rem; line-height: 1.2"
+              >
+                admin@nutriprix.ca
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Top Header -->
+        <header class="top-header">
+          <div class="d-flex align-items-center">
+            <button class="mobile-toggle me-3" onclick="toggleSidebar()">
+              <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="page-title">Aperçu du Marché</h1>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <div
+              class="d-flex align-items-center text-secondary bg-light px-3 py-1 rounded-pill border"
+            >
+              <i class="far fa-calendar-alt me-2" style="font-size: 0.8rem"></i>
+              <span
+                id="currentDateDisplay"
+                style="font-size: 0.85rem; font-weight: 500"
+              ></span>
+            </div>
+          </div>
+        </header>
+
+        <div class="p-4">
+          <!-- Economic Indicators -->
+          <div class="row g-4 mb-4">
+            {% for indicator in indicators %}
+            <div class="col-xl-3 col-md-6">
+              <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                  <div
+                    class="d-flex justify-content-between align-items-start mb-2"
+                  >
+                    <div class="indicator-label">
+                      {{ indicator.indicator_name }}
+                    </div>
+                    <span class="badge bg-light text-secondary rounded-pill"
+                      >Mois Courant</span
+                    >
+                  </div>
+                  <div class="d-flex align-items-baseline gap-2">
+                    <div class="indicator-value">
+                      {% if 'change' in indicator.indicator_name|lower %} {{
+                      indicator.value }} {% else %} {{
+                      "%.2f"|format(indicator.value|float) }} {% endif %}
+                    </div>
+                  </div>
+                  <div class="mt-2 text-muted" style="font-size: 0.75rem">
+                    <i class="far fa-clock me-1"></i>
+                    Mise à jour: {{ indicator.date }}
+                  </div>
+                </div>
+              </div>
+            </div>
+            {% else %}
+            <div class="col-12">
+              <div class="alert alert-info border-0 shadow-sm">
+                <i class="fas fa-info-circle me-2"></i>
+                Aucune donnée économique disponible.
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+
+          <!-- Stats Row -->
+          <div class="row g-4 mb-4" id="stats-container">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Main Content Grid -->
+          <div class="row g-4">
+            <!-- Filters -->
+            <div class="col-lg-3">
+              <div class="card border-0 shadow-sm sticky-top" style="top: 90px">
+                <div class="card-header bg-white border-bottom py-3">
+                  <h6 class="mb-0 fw-bold">Filtres de Recherche</h6>
+                </div>
+                <div class="card-body">
+                  <div class="mb-3">
+                    <label class="form-label">Recherche Produit</label>
+                    <div class="input-group">
+                      <span class="input-group-text bg-light border-end-0">
+                        <i class="fas fa-search text-secondary"></i>
+                      </span>
+                      <input
+                        type="text"
+                        class="form-control border-start-0 ps-0"
+                        id="searchInput"
+                        placeholder="Ex: Pommes..."
+                        list="searchSuggestions"
+                      />
+                      <datalist id="searchSuggestions"></datalist>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">Détaillant</label>
+                    <select class="form-select" id="retailerFilter">
+                      <option value="">Tous les détaillants</option>
+                    </select>
+                  </div>
+
+                  <div class="mb-4">
+                    <label class="form-label">Date de Publication</label>
+                    <select class="form-select" id="dateFilter">
+                      <option value="">Toutes les dates</option>
+                    </select>
+                  </div>
+
+                  <button
+                    class="btn btn-outline-secondary w-100 btn-sm"
+                    onclick="resetFilters()"
+                  >
+                    <i class="fas fa-undo me-2"></i>Réinitialiser
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Data Table -->
+            <div class="col-lg-9">
+              <div class="card border-0 shadow-sm">
+                <div
+                  class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center"
+                >
+                  <h6 class="mb-0 fw-bold">Produits Extraits</h6>
+                  <button
+                    class="btn btn-sm btn-light border"
+                    onclick="loadProducts(currentPage)"
+                  >
+                    <i class="fas fa-sync-alt text-secondary"></i>
+                  </button>
+                </div>
+
+                <div id="loading" class="p-5 text-center">
+                  <div class="spinner-border text-primary mb-3" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                  </div>
+                  <p class="text-muted mb-0">Chargement des données...</p>
+                </div>
+
+                <div class="table-responsive" id="products-content">
+                  <table class="table table-hover align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th style="width: 20%">Détaillant</th>
+                        <th style="width: 15%">Date</th>
+                        <th style="width: 35%">Produit</th>
+                        <th style="width: 15%">Catégorie</th>
+                        <th style="width: 15%; text-align: right">Prix</th>
+                      </tr>
+                    </thead>
+                    <tbody id="productsBody">
+                      <!-- Populated by JS -->
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="card-footer bg-white border-top py-3">
+                  <nav>
+                    <ul
+                      class="pagination justify-content-center mb-0"
+                      id="pagination"
+                    >
+                      <!-- Populated by JS -->
+                    </ul>
+                  </nav>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
     </div>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
+      function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("show");
+      }
+
       let currentPage = 1;
       let totalPages = 1;
 
@@ -668,53 +626,69 @@
           const data = await response.json();
 
           const statsHtml = `
-                    <div class="col-md-3">
-                        <div class="card h-100">
-                            <div class="card-body p-4">
-                                <div class="stat-card-icon bg-primary-soft">
-                                    <i class="fas fa-box"></i>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="stat-card-icon bg-primary-soft me-3">
+                                        <i class="fas fa-box"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="text-secondary text-uppercase fw-bold mb-0" style="font-size: 0.7rem;">Total Produits</h6>
+                                        <h3 class="fw-bold text-dark mb-0">${data.total_products.toLocaleString()}</h3>
+                                    </div>
                                 </div>
-                                <h6 class="text-secondary text-uppercase fw-bold mb-1" style="font-size: 0.75rem;">Total Produits</h6>
-                                <h3 class="fw-bold text-dark mb-0">${data.total_products.toLocaleString()}</h3>
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-3">
-                        <div class="card h-100">
-                            <div class="card-body p-4">
-                                <div class="stat-card-icon bg-success-soft">
-                                    <i class="fas fa-store"></i>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="stat-card-icon bg-success-soft me-3">
+                                        <i class="fas fa-store"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="text-secondary text-uppercase fw-bold mb-0" style="font-size: 0.7rem;">Détaillants</h6>
+                                        <h3 class="fw-bold text-dark mb-0">${
+                                          data.retailers.length
+                                        }</h3>
+                                    </div>
                                 </div>
-                                <h6 class="text-secondary text-uppercase fw-bold mb-1" style="font-size: 0.75rem;">Détaillants</h6>
-                                <h3 class="fw-bold text-dark mb-0">${
-                                  data.retailers.length
-                                }</h3>
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-3">
-                        <div class="card h-100">
-                            <div class="card-body p-4">
-                                <div class="stat-card-icon bg-info-soft">
-                                    <i class="fas fa-calendar-check"></i>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="stat-card-icon bg-info-soft me-3">
+                                        <i class="fas fa-calendar-check"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="text-secondary text-uppercase fw-bold mb-0" style="font-size: 0.7rem;">Dates Analysées</h6>
+                                        <h3 class="fw-bold text-dark mb-0">${
+                                          data.dates.length
+                                        }</h3>
+                                    </div>
                                 </div>
-                                <h6 class="text-secondary text-uppercase fw-bold mb-1" style="font-size: 0.75rem;">Dates Analysées</h6>
-                                <h3 class="fw-bold text-dark mb-0">${
-                                  data.dates.length
-                                }</h3>
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-3">
-                        <div class="card h-100">
-                            <div class="card-body p-4">
-                                <div class="stat-card-icon bg-warning-soft">
-                                    <i class="fas fa-history"></i>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="stat-card-icon bg-warning-soft me-3">
+                                        <i class="fas fa-history"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="text-secondary text-uppercase fw-bold mb-0" style="font-size: 0.7rem;">Dernière Mise à Jour</h6>
+                                        <p class="fw-bold text-dark mb-0 h6">${new Date(
+                                          data.last_updated
+                                        ).toLocaleDateString()}</p>
+                                    </div>
                                 </div>
-                                <h6 class="text-secondary text-uppercase fw-bold mb-1" style="font-size: 0.75rem;">Dernière Mise à Jour</h6>
-                                <p class="fw-bold text-dark mb-0 h5">${new Date(
-                                  data.last_updated
-                                ).toLocaleDateString()}</p>
                             </div>
                         </div>
                     </div>
@@ -847,7 +821,7 @@
                         </span>
                     </td>
                     <td class="text-end">
-                        <span class="price-tag">
+                        <span class="fw-bold text-dark">
                             ${
                               product.price
                                 ? "$" + product.price.toFixed(2)

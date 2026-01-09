@@ -17,7 +17,8 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger(__name__)
 
 # Configuration
-OUTPUT_DIR = Path("data/economic_indicators")
+BASE_DIR = Path(__file__).resolve().parent.parent
+OUTPUT_DIR = BASE_DIR / "data" / "economic_indicators"
 OUTPUT_FILE = OUTPUT_DIR / "statcan_indicators.json"
 
 # Endpoint API StatCan
@@ -63,7 +64,8 @@ def fetch_statcan_data(months=120):
         # The API might expect vectorId as numeric without 'v'? 
         # Documentation says: vectorId (int) - The vector identifier.
         # So "v41690973" should be 41690973.
-        response = requests.post(API_URL, data=json.dumps(payload_obj), headers=headers, timeout=30)
+        # Increased timeout to 120s as StatCan API can be slow
+        response = requests.post(API_URL, data=json.dumps(payload_obj), headers=headers, timeout=120)
         response.raise_for_status()
         data = response.json()
         
@@ -97,24 +99,62 @@ def fetch_statcan_data(months=120):
         logger.error(f"Erreur lors du téléchargement: {e}")
         return []
 
-def save_data(data):
-    """Sauvegarde les données en JSON"""
-    if not data:
+def save_data(new_data):
+    """Sauvegarde les données en JSON en mode append (concaténation sans doublons)"""
+    if not new_data:
         logger.warning("Aucune donnée à sauvegarder.")
         return
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     
+    existing_data = []
+    if OUTPUT_FILE.exists():
+        try:
+            with open(OUTPUT_FILE, 'r', encoding='utf-8') as f:
+                content = f.read()
+                if content.strip():
+                    existing_data = json.loads(content)
+        except Exception as e:
+            logger.warning(f"Impossible de lire le fichier existant {OUTPUT_FILE}: {e}")
+            existing_data = []
+
+    # Création d'un dictionnaire pour dédoublonner (clé: indicateur + date)
+    data_map = {}
+    
+    # Charger les données existantes
+    for item in existing_data:
+        key = (item.get('indicator'), item.get('date'))
+        data_map[key] = item
+        
+    # Ajouter/Mettre à jour avec les nouvelles données
+    added_count = 0
+    updated_count = 0
+    
+    for item in new_data:
+        key = (item.get('indicator'), item.get('date'))
+        if key not in data_map:
+            data_map[key] = item
+            added_count += 1
+        elif data_map[key] != item:
+             # Mise à jour si les données sont différentes (ex: révision StatCan)
+             data_map[key] = item
+             updated_count += 1
+            
+    # Reconvertir en liste
+    final_data = list(data_map.values())
+    
     # Tri par date puis par indicateur
-    data.sort(key=lambda x: (x['date'], x['indicator']))
+    final_data.sort(key=lambda x: (x.get('date', ''), x.get('indicator', '')))
     
     with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
+        json.dump(final_data, f, indent=2, ensure_ascii=False)
         
-    logger.info(f"✓ Sauvegardé {len(data)} points de données dans {OUTPUT_FILE}")
+    logger.info(f"✓ Sauvegardé {len(final_data)} points au total (+{added_count} nouveaux, {updated_count} mis à jour) dans {OUTPUT_FILE}")
 
 def main():
-    # Récupérer 12 mois d'historique pour permettre des comparaisons court terme
+    # Par défaut, on demande 12 mois.
+    # Comme le script gère maintenant l'append, on peut demander juste les derniers mois
+    # pour mettre à jour, sans avoir besoin de tout re-télécharger à chaque fois.
     data = fetch_statcan_data(months=12)
     save_data(data)
 

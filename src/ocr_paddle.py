@@ -153,13 +153,35 @@ class PaddleOCRExtractor:
         self.max_size = max_size
         self.use_double_variant = use_double_variant
         self.debug_prices = bool(os.getenv('DEBUG_PRICES'))
+        self._use_predict_api = True  # Force new API for PaddleOCR v3
         
     def _ensure_model_loaded(self):
         if self.ocr is None:
             print("Initialisation de PaddleOCR (mode rapide)...")
             # Removed show_log and use_gpu as they caused errors
             self.ocr = PaddleOCR(lang='french', use_angle_cls=False)
+            # Force predict API for v3
+            self._use_predict_api = True
             print("PaddleOCR prêt!")
+    
+    def _run_ocr(self, image_path):
+        """Run OCR with compatible API (supports both old and new PaddleOCR versions)"""
+        try:
+            if self._use_predict_api:
+                # New API (PaddleOCR 3.x+)
+                result = self.ocr.predict(image_path)
+                return result
+            else:
+                # Old API (PaddleOCR 2.x)
+                result = self.ocr.ocr(image_path, cls=False)
+                return result
+        except TypeError as e:
+            if 'cls' in str(e):
+                # Fallback: try new API
+                self._use_predict_api = True
+                result = self.ocr.predict(image_path)
+                return result
+            raise
 
     def close(self):
         """Libère la mémoire"""
@@ -185,19 +207,240 @@ class PaddleOCRExtractor:
         temp_path = '/tmp/ocr_raw_text.png'
         base.save(temp_path)
         
-        # Extraction - utilise l'API ocr() standard de PaddleOCR
-        result = self.ocr.ocr(temp_path, cls=False)
-        if not result or not result[0]:
+        # Extraction - utilise l'API compatible
+        result = self._run_ocr(temp_path)
+        if not result:
             return ""
         
-        # Extraction du texte depuis le nouveau format de résultat
         texts = []
-        for line in result[0]:
-            if line and len(line) >= 2:
-                texts.append(line[1][0])  # line[1] = (text, confidence)
+        
+        # New PaddleOCR 3.x API: result is a list containing OCRResult objects
+        if isinstance(result, list) and len(result) > 0:
+            first_item = result[0]
+            # Check if it's the new API format (OCRResult with rec_texts)
+            if hasattr(first_item, 'rec_texts') or (isinstance(first_item, dict) and 'rec_texts' in first_item):
+                # New API format
+                rec_texts = first_item.get('rec_texts', []) if isinstance(first_item, dict) else first_item['rec_texts']
+                texts = [str(t) for t in rec_texts if t]
+            elif first_item is not None:
+                # Old API format: list of [bbox, (text, confidence)]
+                for line in first_item if isinstance(first_item, list) else []:
+                    if line and len(line) >= 2:
+                        texts.append(str(line[1][0]))
         
         # Nettoyage et jointure
-        return "\n".join([t for t in texts if t.strip()])
+        return "\n".join([t for t in texts if t and t.strip()])
+
+    def get_structured_ocr(self, image):
+        """
+        Retourne l'OCR structuré avec coordonnées et regroupement en blocs.
+        Chaque bloc représente potentiellement un produit.
+        """
+        self._ensure_model_loaded()
+        
+        # Préparation de l'image
+        base = image.convert('RGB')
+        img_width, img_height = base.size
+        max_size = self.max_size
+        max_dim = max(img_width, img_height)
+        scale = 1.0
+        if max_dim > max_size:
+            scale = max_size / max_dim
+            new_size = (int(img_width * scale), int(img_height * scale))
+            base = base.resize(new_size, Image.LANCZOS)
+        
+        temp_path = '/tmp/ocr_structured.png'
+        base.save(temp_path)
+        
+        result = self._run_ocr(temp_path)
+        if not result:
+            return [], ""
+        
+        # Extraire tous les éléments avec leurs coordonnées
+        elements = []
+        
+        # Handle new PaddleOCR 3.x API format
+        if isinstance(result, list) and len(result) > 0:
+            first_item = result[0]
+            
+            # Check if it's the new API format (OCRResult with rec_texts and rec_boxes)
+            if hasattr(first_item, 'rec_texts') or (isinstance(first_item, dict) and 'rec_texts' in first_item):
+                # New API format
+                rec_texts = first_item.get('rec_texts', []) if isinstance(first_item, dict) else first_item['rec_texts']
+                rec_scores = first_item.get('rec_scores', []) if isinstance(first_item, dict) else first_item.get('rec_scores', [])
+                rec_boxes = first_item.get('rec_boxes', []) if isinstance(first_item, dict) else first_item.get('rec_boxes', [])
+                
+                # Convert numpy array to list if needed
+                if hasattr(rec_boxes, 'tolist'):
+                    rec_boxes = rec_boxes.tolist()
+                
+                for i, text in enumerate(rec_texts):
+                    if not text or not str(text).strip():
+                        continue
+                    
+                    confidence = rec_scores[i] if i < len(rec_scores) else 0.9
+                    
+                    # Get bounding box (format: [x1, y1, x2, y2])
+                    if i < len(rec_boxes):
+                        bbox = rec_boxes[i]
+                        if len(bbox) >= 4:
+                            x1, y1, x2, y2 = bbox[0], bbox[1], bbox[2], bbox[3]
+                            center_x = (x1 + x2) / 2
+                            center_y = (y1 + y2) / 2
+                            width = x2 - x1
+                            height = y2 - y1
+                        else:
+                            center_x, center_y, width, height = 0, 0, 100, 20
+                    else:
+                        center_x, center_y, width, height = 0, 0, 100, 20
+                    
+                    # Remettre à l'échelle originale si nécessaire
+                    if scale != 1.0:
+                        center_x /= scale
+                        center_y /= scale
+                        width /= scale
+                        height /= scale
+                    
+                    elements.append({
+                        'text': str(text),
+                        'confidence': float(confidence) if confidence else 0.9,
+                        'center_x': center_x,
+                        'center_y': center_y,
+                        'width': width,
+                        'height': height,
+                        'is_price': bool(re.search(r'^\d+[.,]?\d*\$?$|^\$?\d+[.,]\d{2}$', str(text).strip()))
+                    })
+            
+            elif first_item is not None and isinstance(first_item, list):
+                # Old API format: list of [bbox, (text, confidence)]
+                for line in first_item:
+                    if line and len(line) >= 2:
+                        bbox = line[0]  # [[x1,y1], [x2,y2], [x3,y3], [x4,y4]]
+                        text = line[1][0]
+                        confidence = line[1][1]
+                        
+                        # Calculer le centre et les dimensions du bbox
+                        x_coords = [p[0] for p in bbox]
+                        y_coords = [p[1] for p in bbox]
+                        center_x = sum(x_coords) / 4
+                        center_y = sum(y_coords) / 4
+                        width = max(x_coords) - min(x_coords)
+                        height = max(y_coords) - min(y_coords)
+                        
+                        # Remettre à l'échelle originale si nécessaire
+                        if scale != 1.0:
+                            center_x /= scale
+                            center_y /= scale
+                            width /= scale
+                            height /= scale
+                        
+                        elements.append({
+                            'text': text,
+                            'confidence': confidence,
+                            'center_x': center_x,
+                            'center_y': center_y,
+                            'width': width,
+                            'height': height,
+                            'is_price': bool(re.search(r'^\d+[.,]?\d*\$?$|^\$?\d+[.,]\d{2}$', text.strip()))
+                        })
+        
+        if not elements:
+            return [], ""
+        
+        # Regrouper les éléments en blocs par proximité spatiale
+        blocks = self._cluster_into_blocks(elements, img_width, img_height)
+        
+        # Formater pour le VLM
+        formatted_text = self._format_blocks_for_vlm(blocks)
+        
+        return blocks, formatted_text
+
+    def _cluster_into_blocks(self, elements, img_width, img_height):
+        """
+        Regroupe les éléments OCR en blocs basés sur leur proximité spatiale.
+        Utilise une grille pour diviser l'image en sections.
+        """
+        if not elements:
+            return []
+        
+        # Diviser l'image en une grille (environ 3x4 pour une page de circulaire typique)
+        grid_cols = 3
+        grid_rows = 4
+        cell_width = img_width / grid_cols
+        cell_height = img_height / grid_rows
+        
+        # Assigner chaque élément à une cellule de la grille
+        grid = defaultdict(list)
+        for elem in elements:
+            col = min(int(elem['center_x'] / cell_width), grid_cols - 1)
+            row = min(int(elem['center_y'] / cell_height), grid_rows - 1)
+            grid[(row, col)].append(elem)
+        
+        # Créer des blocs à partir de la grille
+        blocks = []
+        for (row, col), cell_elements in sorted(grid.items()):
+            if not cell_elements:
+                continue
+            
+            # Trier les éléments du bloc par position Y puis X
+            cell_elements.sort(key=lambda e: (e['center_y'], e['center_x']))
+            
+            # Chercher les prix dans ce bloc
+            prices = [e for e in cell_elements if e['is_price']]
+            texts = [e for e in cell_elements if not e['is_price']]
+            
+            # Identifier le prix principal (souvent le plus gros ou avec .XX)
+            main_price = None
+            if prices:
+                # Priorité aux prix avec décimales
+                decimal_prices = [p for p in prices if '.' in p['text'] or ',' in p['text']]
+                if decimal_prices:
+                    # Prendre celui avec la plus grande hauteur (plus gros texte)
+                    main_price = max(decimal_prices, key=lambda p: p['height'])
+                else:
+                    main_price = max(prices, key=lambda p: p['height'])
+            
+            block = {
+                'row': row,
+                'col': col,
+                'texts': [e['text'] for e in texts],
+                'prices': [e['text'] for e in prices],
+                'main_price': main_price['text'] if main_price else None,
+                'all_text': ' '.join([e['text'] for e in cell_elements])
+            }
+            blocks.append(block)
+        
+        return blocks
+
+    def _format_blocks_for_vlm(self, blocks):
+        """
+        Formate les blocs OCR en texte structuré pour le VLM.
+        """
+        if not blocks:
+            return "Aucun texte détecté."
+        
+        lines = ["=== BLOCS DÉTECTÉS PAR OCR (organisés par position sur la page) ===\n"]
+        
+        for i, block in enumerate(blocks, 1):
+            position = f"[Ligne {block['row']+1}, Colonne {block['col']+1}]"
+            
+            # Filtrer les textes non pertinents
+            relevant_texts = [t for t in block['texts'] if len(t) > 1 and not t.isdigit()]
+            
+            if block['main_price'] or relevant_texts:
+                lines.append(f"BLOC {i} {position}:")
+                if relevant_texts:
+                    lines.append(f"  Textes: {', '.join(relevant_texts[:5])}")  # Max 5 textes
+                if block['main_price']:
+                    lines.append(f"  Prix principal: {block['main_price']}")
+                if block['prices'] and len(block['prices']) > 1:
+                    other_prices = [p for p in block['prices'] if p != block['main_price']]
+                    if other_prices:
+                        lines.append(f"  Autres prix: {', '.join(other_prices[:3])}")
+                lines.append("")
+        
+        lines.append("=== FIN DES BLOCS ===")
+        return "\n".join(lines)
 
     def _page_has_price_fast(self, image) -> bool:
         """Détection rapide de présence de prix pour skipper les pages vides."""
@@ -337,15 +580,20 @@ class PaddleOCRExtractor:
             temp_path = f'/tmp/ocr_page_{page_num}_{tag}.png'
             img.save(temp_path)
 
-            result = self.ocr.ocr(temp_path, cls=False)
-            if not result or not result[0]:
+            result = self._run_ocr(temp_path)
+            if not result:
+                continue
+            
+            # Handle result format
+            ocr_data = result[0] if isinstance(result, list) else []
+            if not ocr_data:
                 continue
             
             # Extraction depuis le nouveau format de résultat PaddleOCR
             texts = []
             scores = []
             polys = []
-            for line in result[0]:
+            for line in ocr_data:
                 if line and len(line) >= 2:
                     polys.append(line[0])  # Coordonnées du polygone
                     texts.append(line[1][0])  # Texte

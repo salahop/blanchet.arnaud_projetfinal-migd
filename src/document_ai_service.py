@@ -19,6 +19,8 @@ from pdf2image import convert_from_path, pdfinfo_from_path
 
 from src.ocr_llm import LLMOCRExtractor
 from src.ocr_paddle import PaddleOCRExtractor
+from src.ocr_hybrid_vlm_v2 import HybridOCRVLMExtractorV2
+from src.validation_service import ProductValidator
 
 # Load environment variables
 load_dotenv()
@@ -36,8 +38,7 @@ OUTPUT_DIR = PROJECT_ROOT / "data" / "output"
 
 def process_flyer_with_llm(pdf_path: Path, retailer: str, date_str: str) -> List[Dict]:
     """
-    Process a PDF flyer using the Hybrid PaddleOCR + LLM Vision approach
-    With incremental saving and resume capability.
+    Process a PDF flyer using the 2-Step Vision approach (Detection -> Extraction).
     """
     logger.info(f"Starting processing for {pdf_path.name}...")
     
@@ -61,18 +62,15 @@ def process_flyer_with_llm(pdf_path: Path, retailer: str, date_str: str) -> List
         except Exception as e:
             logger.warning(f"Could not load existing data from {output_file}: {e}")
 
-    # Initialize extractors
+    # Initialize Hybrid OCR+VLM extractor (V2 - Two-pass approach)
     try:
-        # Paddle for raw text (fast mode is fine for context)
-        # Reduced max_size to 1280 to prevent OOM on local machine
-        paddle_extractor = PaddleOCRExtractor(dpi=150, max_size=1280) 
-        # LLM for vision (uses env vars for keys)
-        llm_extractor = LLMOCRExtractor(provider="mistral") # Default to Mistral as requested
+        hybrid_extractor = HybridOCRVLMExtractorV2(vlm_provider="openai", vlm_model="gpt-4o")
+        logger.info("Using Hybrid OCR+VLM V2 (PaddleOCR + GPT-4o two-pass)")
     except Exception as e:
-        logger.error(f"Failed to initialize extractors: {e}")
+        logger.error(f"Failed to initialize extractor: {e}")
         return all_products
 
-    # Get page count first to process one by one (memory efficient)
+    # Get page count
     try:
         info = pdfinfo_from_path(pdf_path)
         num_pages = info["Pages"]
@@ -92,64 +90,63 @@ def process_flyer_with_llm(pdf_path: Path, retailer: str, date_str: str) -> List
             logger.info(f"Processing page {page_num}/{num_pages}...")
             
             try:
-                # Convert single page
-                # Using 300 DPI for high quality vision analysis as validated
+                # 1. Convert page to image (300 DPI)
                 images = convert_from_path(pdf_path, first_page=page_num, last_page=page_num, dpi=300)
                 if not images:
                     continue
-                image = images[0]
+                page_image = images[0]
 
-                # Step 1: Get raw text context with Paddle
-                raw_text = paddle_extractor.get_raw_text(image)
-                
-                # Step 2: Extract structured data with LLM
-                page_products = llm_extractor.extract_from_page(image, page_num, ocr_text=raw_text)
-                
-                # Add metadata to products
-                new_products = []
-                for p in page_products:
-                    # Normalize product structure
-                    product_doc = {
-                        'retailer': retailer,
-                        'date': date_str,
-                        'page': page_num,
-                        'name': p.get('name', 'Unknown'),
-                        'price': p.get('price', 0.0),
-                        'unit': p.get('unit'),
-                        'category': p.get('category', 'Uncategorized'),
-                        'confidence': p.get('confidence', 0.0),
-                        'raw_text': raw_text[:500], # Store some context
-                        'extracted_at': datetime.utcnow().isoformat()
-                    }
-                    new_products.append(product_doc)
-                    
+                # 2. Hybrid OCR+VLM V2 extraction (two-pass)
+                logger.info("  Hybrid extraction: Pass 1 (products) + Pass 2 (regular prices)...")
+                page_products = hybrid_extractor.extract_products(page_image, debug=False)
+
+                if not page_products:
+                    logger.warning(f"  No products extracted from page {page_num}")
+                    continue
+
+                # Add metadata to all products
+                for product in page_products:
+                    product['retailer'] = retailer
+                    product['date'] = date_str
+                    product['page'] = page_num
+
+                    # Ensure confidence field
+                    if 'confidence' not in product or product['confidence'] is None:
+                        product['confidence'] = 0.9
+
+                    # Calculate savings if missing but prices available
+                    if product.get('regular_price') and product.get('price'):
+                        if not product.get('savings'):
+                            product['savings'] = round(product['regular_price'] - product['price'], 2)
+
+                logger.info(f"  > Extracted {len(page_products)} products.")
+
+                # Validate and enhance products
+                validator = ProductValidator()
+                page_products = validator.validate_batch(page_products)
+
+                # Log validation stats
+                with_regular = sum(1 for p in page_products if p.get('regular_price'))
+                logger.info(f"  Step 3: Validated products - {with_regular}/{len(page_products)} with regular price")
+
                 # Append to main list
-                all_products.extend(new_products)
-                logger.info(f"  Found {len(new_products)} products on page {page_num}")
+                all_products.extend(page_products)
                 
                 # Incremental Save
                 with open(output_file, 'w', encoding='utf-8') as f:
                     json.dump(all_products, f, ensure_ascii=False, indent=2)
                 logger.info(f"  ✓ Saved progress to {output_file}")
                 
-                # Explicitly delete image to free memory
-                del image
-                del images
-                
-                # Free PaddleOCR memory after each page to prevent OOM
-                paddle_extractor.close()
-                
-                gc.collect()
-                
             except Exception as e:
                 logger.error(f"Error processing page {page_num}: {e}")
-                # Ensure cleanup even on error
-                paddle_extractor.close()
+                import traceback
+                traceback.print_exc()
                 continue
-    finally:
-        if 'paddle_extractor' in locals():
-            paddle_extractor.close()
-            logger.info("Cleaned up PaddleOCR resources")
+                
+    except KeyboardInterrupt:
+        logger.info("Processing stopped by user. Saving current progress...")
+    except Exception as e:
+        logger.error(f"Global error: {e}")
 
     return all_products
 

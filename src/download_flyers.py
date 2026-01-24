@@ -141,31 +141,40 @@ class MaxiDownloader:
                 resp = self.session.get(page_url, timeout=15)
                 soup = BeautifulSoup(resp.text, 'html.parser')
                 
-                # Find the main image (contains /maxi/circulaire/index.do in src)
-                img_tag = None
+                # Find ALL images on this page (there may be multiple images side-by-side)
+                img_tags = []
                 for img in soup.find_all('img'):
                     src = img.get('src', '')
-                    if '/maxi/circulaire/index.do' in src:
-                        img_tag = img
-                        break
-                
-                if img_tag:
+                    # Check if it's a flyer image (contains flyer= parameter)
+                    if '/maxi/circulaire/index.do' in src and 'flyer=' in src:
+                        # Exclude navigation/UI images (check for common UI image patterns)
+                        if not any(x in src for x in ['.gif', '.png', 'icon', 'logo', 'button']):
+                            img_tags.append(img)
+
+                # Download each image found on this page
+                for img_idx, img_tag in enumerate(img_tags, 1):
                     img_src = img_tag.get('src', '')
-                    img_url = f"https://www.circulaires.com{img_src}" if img_src.startswith('/') else img_src
-                    
+
+                    # Try to get higher resolution by replacing thumb with imageform
+                    # The flyer code is base64 encoded and may contain "thumb" or "imageform"
+                    img_src_highres = re.sub(r'dGh1bWI', 'aW1hZ2Vmb3Jt', img_src)  # base64: thumb -> imageform
+
+                    img_url = f"https://www.circulaires.com{img_src_highres}" if img_src_highres.startswith('/') else img_src_highres
+
                     # Download image
                     img_resp = self.session.get(img_url, timeout=15)
-                    
+
                     if img_resp.status_code == 200:
                         try:
                             image = Image.open(BytesIO(img_resp.content))
                             image = self._normalize_image(image)
                             images.append(image)
-                            
+
                             file_size_kb = len(img_resp.content) / 1024
-                            logger.info(f"  ✓ Page {page_num}: {file_size_kb:.1f} KB")
+                            page_label = f"{page_num}.{img_idx}" if len(img_tags) > 1 else str(page_num)
+                            logger.info(f"  ✓ Page {page_label}: {file_size_kb:.1f} KB")
                         except Exception as e:
-                            logger.warning(f"  ✗ Page {page_num}: Could not process image - {e}")
+                            logger.warning(f"  ✗ Page {page_num}.{img_idx}: Could not process image - {e}")
             
             except Exception as e:
                 logger.debug(f"  Error downloading page {page_num}: {e}")
@@ -293,31 +302,40 @@ class IgaDownloader:
                 resp = self.session.get(page_url, timeout=15)
                 soup = BeautifulSoup(resp.text, 'html.parser')
                 
-                # Find the main image (contains /supermarche-iga/circulaire/index.do in src)
-                img_tag = None
+                # Find ALL images on this page (there may be multiple images side-by-side)
+                img_tags = []
                 for img in soup.find_all('img'):
                     src = img.get('src', '')
-                    if '/supermarche-iga/circulaire/index.do' in src:
-                        img_tag = img
-                        break
-                
-                if img_tag:
+                    # Check if it's a flyer image (contains flyer= parameter)
+                    if '/supermarche-iga/circulaire/index.do' in src and 'flyer=' in src:
+                        # Exclude navigation/UI images (check for common UI image patterns)
+                        if not any(x in src for x in ['.gif', '.png', 'icon', 'logo', 'button']):
+                            img_tags.append(img)
+
+                # Download each image found on this page
+                for img_idx, img_tag in enumerate(img_tags, 1):
                     img_src = img_tag.get('src', '')
-                    img_url = f"https://www.circulaires.com{img_src}" if img_src.startswith('/') else img_src
-                    
+
+                    # Try to get higher resolution by replacing thumb with imageform
+                    # The flyer code is base64 encoded and may contain "thumb" or "imageform"
+                    img_src_highres = re.sub(r'dGh1bWI', 'aW1hZ2Vmb3Jt', img_src)  # base64: thumb -> imageform
+
+                    img_url = f"https://www.circulaires.com{img_src_highres}" if img_src_highres.startswith('/') else img_src_highres
+
                     # Download image
                     img_resp = self.session.get(img_url, timeout=15)
-                    
+
                     if img_resp.status_code == 200:
                         try:
                             image = Image.open(BytesIO(img_resp.content))
                             image = self._normalize_image(image)
                             images.append(image)
-                            
+
                             file_size_kb = len(img_resp.content) / 1024
-                            logger.info(f"  ✓ Page {page_num}: {file_size_kb:.1f} KB")
+                            page_label = f"{page_num}.{img_idx}" if len(img_tags) > 1 else str(page_num)
+                            logger.info(f"  ✓ Page {page_label}: {file_size_kb:.1f} KB")
                         except Exception as e:
-                            logger.warning(f"  ✗ Page {page_num}: Could not process image - {e}")
+                            logger.warning(f"  ✗ Page {page_num}.{img_idx}: Could not process image - {e}")
             
             except Exception as e:
                 logger.debug(f"  Error downloading page {page_num}: {e}")
@@ -467,31 +485,40 @@ class MetroDownloader:
                 resp = self.session.get(page_url, timeout=15)
                 soup = BeautifulSoup(resp.text, 'html.parser')
                 
-                # Find the main image (contains /metro/circulaire/index.do in src)
-                img_tag = None
+                # Find ALL images on this page (there may be multiple images side-by-side)
+                img_tags = []
                 for img in soup.find_all('img'):
                     src = img.get('src', '')
-                    if '/metro/circulaire/index.do' in src:
-                        img_tag = img
-                        break
-                
-                if img_tag:
+                    # Check if it's a flyer image (contains flyer= parameter)
+                    if '/metro/circulaire/index.do' in src and 'flyer=' in src:
+                        # Exclude navigation/UI images (check for common UI image patterns)
+                        if not any(x in src for x in ['.gif', '.png', 'icon', 'logo', 'button']):
+                            img_tags.append(img)
+
+                # Download each image found on this page
+                for img_idx, img_tag in enumerate(img_tags, 1):
                     img_src = img_tag.get('src', '')
-                    img_url = f"https://www.circulaires.com{img_src}" if img_src.startswith('/') else img_src
-                    
+
+                    # Try to get higher resolution by replacing thumb with imageform
+                    # The flyer code is base64 encoded and may contain "thumb" or "imageform"
+                    img_src_highres = re.sub(r'dGh1bWI', 'aW1hZ2Vmb3Jt', img_src)  # base64: thumb -> imageform
+
+                    img_url = f"https://www.circulaires.com{img_src_highres}" if img_src_highres.startswith('/') else img_src_highres
+
                     # Download image
                     img_resp = self.session.get(img_url, timeout=15)
-                    
+
                     if img_resp.status_code == 200:
                         try:
                             image = Image.open(BytesIO(img_resp.content))
                             image = self._normalize_image(image)
                             images.append(image)
-                            
+
                             file_size_kb = len(img_resp.content) / 1024
-                            logger.info(f"  ✓ Page {page_num}: {file_size_kb:.1f} KB")
+                            page_label = f"{page_num}.{img_idx}" if len(img_tags) > 1 else str(page_num)
+                            logger.info(f"  ✓ Page {page_label}: {file_size_kb:.1f} KB")
                         except Exception as e:
-                            logger.warning(f"  ✗ Page {page_num}: Could not process image - {e}")
+                            logger.warning(f"  ✗ Page {page_num}.{img_idx}: Could not process image - {e}")
             
             except Exception as e:
                 logger.debug(f"  Error downloading page {page_num}: {e}")
@@ -638,31 +665,40 @@ class SupercDownloader:
                 resp = self.session.get(page_url, timeout=15)
                 soup = BeautifulSoup(resp.text, 'html.parser')
                 
-                # Find the main image (contains /superc/circulaire/index.do in src)
-                img_tag = None
+                # Find ALL images on this page (there may be multiple images side-by-side)
+                img_tags = []
                 for img in soup.find_all('img'):
                     src = img.get('src', '')
-                    if '/superc/circulaire/index.do' in src:
-                        img_tag = img
-                        break
-                
-                if img_tag:
+                    # Check if it's a flyer image (contains flyer= parameter)
+                    if '/superc/circulaire/index.do' in src and 'flyer=' in src:
+                        # Exclude navigation/UI images (check for common UI image patterns)
+                        if not any(x in src for x in ['.gif', '.png', 'icon', 'logo', 'button']):
+                            img_tags.append(img)
+
+                # Download each image found on this page
+                for img_idx, img_tag in enumerate(img_tags, 1):
                     img_src = img_tag.get('src', '')
-                    img_url = f"https://www.circulaires.com{img_src}" if img_src.startswith('/') else img_src
-                    
+
+                    # Try to get higher resolution by replacing thumb with imageform
+                    # The flyer code is base64 encoded and may contain "thumb" or "imageform"
+                    img_src_highres = re.sub(r'dGh1bWI', 'aW1hZ2Vmb3Jt', img_src)  # base64: thumb -> imageform
+
+                    img_url = f"https://www.circulaires.com{img_src_highres}" if img_src_highres.startswith('/') else img_src_highres
+
                     # Download image
                     img_resp = self.session.get(img_url, timeout=15)
-                    
+
                     if img_resp.status_code == 200:
                         try:
                             image = Image.open(BytesIO(img_resp.content))
                             image = self._normalize_image(image)
                             images.append(image)
-                            
+
                             file_size_kb = len(img_resp.content) / 1024
-                            logger.info(f"  ✓ Page {page_num}: {file_size_kb:.1f} KB")
+                            page_label = f"{page_num}.{img_idx}" if len(img_tags) > 1 else str(page_num)
+                            logger.info(f"  ✓ Page {page_label}: {file_size_kb:.1f} KB")
                         except Exception as e:
-                            logger.warning(f"  ✗ Page {page_num}: Could not process image - {e}")
+                            logger.warning(f"  ✗ Page {page_num}.{img_idx}: Could not process image - {e}")
             
             except Exception as e:
                 logger.debug(f"  Error downloading page {page_num}: {e}")
@@ -789,18 +825,26 @@ class ProvigoDownloader:
                 resp = self.session.get(page_url, timeout=15)
                 soup = BeautifulSoup(resp.text, 'html.parser')
                 
-                # Find the main image (contains /provigo/circulaire/index.do in src)
-                img_tag = None
+                # Find ALL images on this page (there may be multiple images side-by-side)
+                img_tags = []
                 for img in soup.find_all('img'):
                     src = img.get('src', '')
-                    if '/provigo/circulaire/index.do' in src:
-                        img_tag = img
-                        break
-                
-                if img_tag:
+                    # Check if it's a flyer image (contains flyer= parameter)
+                    if '/provigo/circulaire/index.do' in src and 'flyer=' in src:
+                        # Exclude navigation/UI images (check for common UI image patterns)
+                        if not any(x in src for x in ['.gif', '.png', 'icon', 'logo', 'button']):
+                            img_tags.append(img)
+
+                # Download each image found on this page
+                for img_idx, img_tag in enumerate(img_tags, 1):
                     img_src = img_tag.get('src', '')
-                    img_url = f"https://www.circulaires.com{img_src}" if img_src.startswith('/') else img_src
-                    
+
+                    # Try to get higher resolution by replacing thumb with imageform
+                    # The flyer code is base64 encoded and may contain "thumb" or "imageform"
+                    img_src_highres = re.sub(r'dGh1bWI', 'aW1hZ2Vmb3Jt', img_src)  # base64: thumb -> imageform
+
+                    img_url = f"https://www.circulaires.com{img_src_highres}" if img_src_highres.startswith('/') else img_src_highres
+
                     # Download image
                     img_resp = self.session.get(img_url, timeout=15)
                     
@@ -809,11 +853,12 @@ class ProvigoDownloader:
                             image = Image.open(BytesIO(img_resp.content))
                             image = self._normalize_image(image)
                             images.append(image)
-                            
+
                             file_size_kb = len(img_resp.content) / 1024
-                            logger.info(f"  ✓ Page {page_num}: {file_size_kb:.1f} KB")
+                            page_label = f"{page_num}.{img_idx}" if len(img_tags) > 1 else str(page_num)
+                            logger.info(f"  ✓ Page {page_label}: {file_size_kb:.1f} KB")
                         except Exception as e:
-                            logger.warning(f"  ✗ Page {page_num}: Could not process image - {e}")
+                            logger.warning(f"  ✗ Page {page_num}.{img_idx}: Could not process image - {e}")
             
             except Exception as e:
                 logger.debug(f"  Error downloading page {page_num}: {e}")

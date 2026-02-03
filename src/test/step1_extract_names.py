@@ -48,19 +48,25 @@ def extract_names(image: Image.Image, data: Dict, debug: bool = False, provider:
     else:
         vlm = LLMOCRExtractor(provider="openai", model="gpt-4o")
 
-    # Check if page is tall (dense) - if so, split into sections
+    # Check if page is dense (tall or large) - if so, split into sections
     aspect_ratio = image.height / image.width
+    total_pixels = image.width * image.height
 
-    if aspect_ratio > 1.5:
-        # Tall page - split into sections for better extraction
+    # Split if tall (aspect > 1.5) OR large (> 15MP) for better extraction
+    if aspect_ratio > 1.5 or total_pixels > 15_000_000:
+        # Dense page - split into sections for better extraction
         if debug:
-            print(f"📐 Page dense détectée (ratio={aspect_ratio:.2f}) - Division en sections")
+            mp = total_pixels / 1_000_000
+            print(f"📐 Page dense détectée (ratio={aspect_ratio:.2f}, {mp:.1f}MP) - Division en sections")
         products = _extract_names_split(image, vlm, debug=debug)
     else:
         # Normal page - process as single image
         if debug:
             print(f"📐 Page normale (ratio={aspect_ratio:.2f}) - Traitement standard")
         products = _extract_names_single(image, vlm, debug=debug)
+
+    # Verification pass to find missed duplicate products
+    products = _verify_duplicate_products(image, products, vlm, debug=debug)
 
     # Add metadata to each product
     for product in products:
@@ -78,6 +84,122 @@ def extract_names(image: Image.Image, data: Dict, debug: bool = False, provider:
     # Update data with products
     data['products'] = products
     return data
+
+
+def _verify_duplicate_products(image: Image.Image, products: List[Dict], vlm: LLMOCRExtractor, debug: bool = False) -> List[Dict]:
+    """
+    Verification pass to find products that might appear multiple times with different prices.
+
+    Common cases: Citrons (unit vs bag), Pamplemousse (bulk vs bag), Oranges (lb vs bag)
+    """
+    # Find products that typically have duplicates (citrus, fruits sold by unit AND bag)
+    potential_duplicates = []
+    duplicate_patterns = ['citron', 'pamplemousse', 'orange', 'clémentine', 'clementine', 'lime', 'pomme']
+
+    for product in products:
+        name_lower = product['name'].lower()
+        for pattern in duplicate_patterns:
+            if pattern in name_lower:
+                potential_duplicates.append(product['name'])
+                break
+
+    if not potential_duplicates:
+        return products
+
+    if debug:
+        print(f"\n   🔍 Vérification des doublons potentiels: {len(potential_duplicates)} produits")
+
+    # Do a focused verification call
+    products_str = "\n".join([f"- {name}" for name in potential_duplicates])
+
+    img_base64 = _encode_image(image)
+
+    prompt = f"""VÉRIFICATION DES PRODUITS EN DOUBLE
+
+Tu vois une circulaire d'épicerie. J'ai déjà extrait ces produits:
+
+{products_str}
+
+🔍 MISSION: Vérifie si ces produits apparaissent PLUSIEURS FOIS sur la page avec des PRIX ou FORMATS DIFFÉRENTS.
+
+Par exemple:
+- "Citrons" peut apparaître à 0.50$/unité ET à 4.99$/2lb = 2 produits différents
+- "Pamplemousse rose" peut apparaître en vrac ET en sac de 3lb = 2 produits différents
+- "Oranges" peut apparaître à 1.99$/lb ET à 3.99$/sac = 2 produits différents
+
+⚠️ IMPORTANT:
+- Compte le NOMBRE D'ENCADRÉS/PRIX différents pour chaque produit
+- Si tu vois 2 encadrés avec des prix différents pour le même nom = 2 produits
+
+📝 FORMAT JSON:
+{{
+  "duplicates": [
+    {{"name": "Citrons", "count": 2}},
+    {{"name": "Pamplemousse rose", "count": 1}},
+    ...
+  ]
+}}
+
+Retourne le nombre EXACT d'occurrences pour chaque produit listé."""
+
+    try:
+        response = vlm._call_llm(img_base64, prompt, max_tokens=1000)
+
+
+        # Parse response - handle both 'duplicates' and 'products' formats
+        if isinstance(response, dict):
+            if 'duplicates' in response:
+                # Expected format: {"duplicates": [{"name": "...", "count": N}]}
+                for entry in response['duplicates']:
+                    name = entry.get('name', '')
+                    count = entry.get('count', 1)
+
+                    if count > 1:
+                        current_count = sum(1 for p in products if _names_similar(p['name'], name))
+                        missing = count - current_count
+                        if missing > 0:
+                            if debug:
+                                print(f"      ✏️  Ajout de {missing} doublon(s) pour: {name}")
+                            for _ in range(missing):
+                                products.append({"name": name})
+
+            elif 'products' in response:
+                # Fallback format: {"products": [{"name": "..."}]} - count occurrences
+                from collections import Counter
+                vlm_names = [p.get('name', '') for p in response['products']]
+                name_counts = Counter()
+
+                for vlm_name in vlm_names:
+                    # Find which of our potential duplicates this matches
+                    for pot_dup in potential_duplicates:
+                        if _names_similar(vlm_name, pot_dup):
+                            name_counts[pot_dup] += 1
+                            break
+
+
+                for name, count in name_counts.items():
+                    if count > 1:
+                        current_count = sum(1 for p in products if _names_similar(p['name'], name))
+                        missing = count - current_count
+                        if missing > 0:
+                            if debug:
+                                print(f"      ✏️  Ajout de {missing} doublon(s) pour: {name}")
+                            for _ in range(missing):
+                                products.append({"name": name})
+
+    except Exception as e:
+        if debug:
+            print(f"      ⚠️  Erreur vérification: {e}")
+
+    return products
+
+
+def _names_similar(name1: str, name2: str) -> bool:
+    """Check if two product names are similar."""
+    from difflib import SequenceMatcher
+    n1 = name1.lower().strip()
+    n2 = name2.lower().strip()
+    return SequenceMatcher(None, n1, n2).ratio() >= 0.8
 
 
 def _extract_names_split(image: Image.Image, vlm: LLMOCRExtractor, debug: bool = False) -> List[Dict]:
@@ -119,6 +241,15 @@ def _extract_names_split(image: Image.Image, vlm: LLMOCRExtractor, debug: bool =
         # Extract names from this section
         section_products = _extract_names_single(section, vlm, debug=debug, section_info=f"{i+1}/{num_sections}")
 
+        # Add section bounds to each product for later steps
+        for product in section_products:
+            product['_section_bounds'] = {
+                'top': top,
+                'bottom': bottom,
+                'section_index': i,
+                'total_sections': num_sections
+            }
+
         if debug:
             print(f"      → {len(section_products)} produits trouvés")
 
@@ -142,8 +273,14 @@ def _deduplicate_products(products: List[Dict], debug: bool = False) -> List[Dic
 
     from difflib import SequenceMatcher
 
-    def similar(a: str, b: str, threshold: float = 0.85) -> bool:
-        """Check if two names are similar enough to be considered duplicates."""
+    def similar(a: str, b: str, threshold: float = 0.95) -> bool:
+        """Check if two names are similar enough to be considered duplicates.
+
+        High threshold (0.95) to preserve legitimate duplicates like:
+        - "Citrons" (unit) vs "Citrons" (2lb bag)
+        - "Pamplemousse rose" vs "Pamplemousses rose"
+        Only merge truly identical or near-identical names from section overlap.
+        """
         a_norm = a.lower().strip()
         b_norm = b.lower().strip()
         return SequenceMatcher(None, a_norm, b_norm).ratio() >= threshold

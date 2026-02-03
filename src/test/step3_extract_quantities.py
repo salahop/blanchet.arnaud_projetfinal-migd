@@ -23,6 +23,8 @@ def extract_quantities(image: Image.Image, data: Dict, debug: bool = False, prov
     """
     Extrait les quantités pour chaque produit
 
+    Uses section bounds from step 1 to process products per zone for better accuracy.
+
     Args:
         image: Image PIL de la page
         data: Dictionnaire avec products (contenant déjà les noms et origines)
@@ -47,7 +49,14 @@ def extract_quantities(image: Image.Image, data: Dict, debug: bool = False, prov
     else:
         vlm = LLMOCRExtractor(provider="openai", model="gpt-4o")
 
-    # Encode image
+    # Check if products have section bounds from step 1
+    has_sections = any('_section_bounds' in p for p in products)
+
+    if has_sections:
+        # Process by sections for better accuracy
+        return _extract_quantities_by_section(image, data, vlm, debug=debug)
+
+    # Fallback: process whole image
     img_base64 = _encode_image(image)
 
     # Build product list for prompt
@@ -108,25 +117,39 @@ Tu vois une PAGE COMPLÈTE d'une circulaire d'épicerie québécoise.
    - Exemples: "sac 3lb $6.99", "sac de 2lb $4.99", "bag 2lb" → "3lb" ou "2lb"
    - ATTENTION: Même si le produit a un prix multiple (ex: 10/$4.99), si c'est un SAC avec poids, utilise le poids du sac!
 
-**5. Grammes:**
-   - Si quantité en grammes → "XXXg"
-   - Exemples: "200g", "500g", "1kg" → "200g", "500g", "1000g"
+**5. Grammes (TRÈS COURANT pour fromages, charcuteries, noix):**
+   - ⚠️ CHERCHE ATTENTIVEMENT "XXXg" ou "XXX g" près du produit
+   - Fromages: souvent 200g, 300g, 400g, 500g
+   - Charcuteries: souvent 100g, 200g
+   - Noix/mélanges: souvent 454g (1lb = 454g)
+   - Exemples: "200g", "300g", "400g", "454g" → "200g", "300g", "400g", "454g"
 
-**6. Millilitres:**
-   - Si quantité en ml → "XXXml"
-   - Exemples: "450ml", "1L", "2L" → "450ml", "1000ml", "2000ml"
+**6. Millilitres/Litres (boissons, huiles, sauces):**
+   - Cherche "XXXml", "XL", "X,XL"
+   - Huiles: souvent 750ml, 1L, 2L, 3L
+   - Boissons: souvent 500ml, 1L, 2L, "24x500ml"
+   - Exemples: "450ml" → "450ml", "1L" → "1L", "3L" → "3L"
+   - Pour packs multiples: "24x500ml" → "24x500ml"
 
-**7. Autres unités:**
-   - Kilogrammes → convertir en grammes (1kg = 1000g)
-   - Litres → convertir en ml (1L = 1000ml)
+**7. Kilogrammes:**
+   - Riz, café: souvent 1kg, 2kg, 4kg, "4.54kg"
+   - Exemples: "1kg" → "1kg", "4.54kg" → "4.54kg"
+
+**8. Quantité multiple (oeufs, bouteilles):**
+   - Oeufs: "12", "18", "30" oeufs → "12 unité", "18 unité", "30 unité"
+   - Packs: "6x...", "12x...", "24x..." → garder le format exact
 
 🔍 OÙ CHERCHER LA QUANTITÉ:
 
-- Près du prix (souvent après ou en dessous)
-- Format typique: "$2.99/lb" ou "$0.50 ch." ou "$6.99/3lb" ou "$4.99/2lb"
-- Peut être écrit en petit à côté du prix
-- CHERCHE SPÉCIFIQUEMENT: "/2lb", "/3lb", "2 lb", "3 lb" dans le texte
-- Pour les sacs: regarder "sac 3lb" ou "bag 3lb"
+- **DANS LE NOM DU PRODUIT**: souvent la quantité est écrite dans le nom "Fromage 300g", "Café 1kg"
+- **SUR L'EMBALLAGE VISIBLE**: l'image du produit montre souvent le poids
+- **Près du prix**: format typique "$2.99/lb" ou "$0.50 ch." ou "$6.99/3lb"
+- **En petit texte**: peut être écrit en petit à côté du prix ou sous le nom
+- CHERCHE SPÉCIFIQUEMENT:
+  * Pour lb: "/2lb", "/3lb", "2 lb", "3 lb", "sac 3lb"
+  * Pour grammes: "200g", "300g", "400g", "454g", "500g", "800g"
+  * Pour litres: "1L", "2L", "3L", "500ml", "24x500ml"
+  * Pour kg: "1kg", "2kg", "4.54kg"
 - ⚠️ NE CONFONDS PAS:
   * "10/$4.99" (prix pour 10 unités) → "unité"
   * "$4.99/2lb" (prix pour 2 livres) → "2lb"
@@ -256,6 +279,99 @@ EXEMPLE POUR UNE PAGE DE CITRUS (comme cette page):
         import traceback
         traceback.print_exc()
         return data
+
+
+def _extract_quantities_by_section(image: Image.Image, data: Dict, vlm, debug: bool = False) -> Dict:
+    """
+    Extract quantities by processing each section separately.
+
+    This improves accuracy by only asking about products visible in that section.
+    """
+    products = data.get('products', [])
+
+    # Group products by section
+    from collections import defaultdict
+    sections = defaultdict(list)
+
+    for idx, product in enumerate(products):
+        bounds = product.get('_section_bounds', {})
+        section_key = (bounds.get('top', 0), bounds.get('bottom', image.height))
+        sections[section_key].append((idx, product))
+
+    if debug:
+        print(f"📐 Traitement par sections: {len(sections)} sections")
+
+    # Process each section
+    for (top, bottom), section_products in sections.items():
+        if debug:
+            names = [p['name'][:20] for _, p in section_products]
+            print(f"\n   📷 Section (y={top}-{bottom})")
+            print(f"      Produits: {names}")
+
+        # Crop section
+        section_img = image.crop((0, top, image.width, bottom))
+        img_base64 = _encode_image(section_img)
+
+        # Build prompt for just this section's products
+        product_list = []
+        idx_map = {}  # Map local index to global index
+        for local_idx, (global_idx, product) in enumerate(section_products):
+            product_list.append(f"{local_idx + 1}. {product['name']}")
+            idx_map[local_idx + 1] = global_idx
+
+        product_list_str = "\n".join(product_list)
+
+        prompt = f"""EXTRACTION DES QUANTITÉS - SECTION D'UNE CIRCULAIRE
+
+Tu vois UNE SECTION d'une circulaire d'épicerie québécoise.
+
+🎯 MISSION: Pour CHAQUE produit listé, trouver sa QUANTITÉ.
+
+📋 PRODUITS DANS CETTE SECTION ({len(section_products)} produits):
+
+{product_list_str}
+
+📝 RÈGLES POUR LES QUANTITÉS:
+- Fruits/légumes en vrac: "/lb" ou "/kg" → "1lb" ou "1kg"
+- Sacs/emballages: "sac 3lb" → "3lb", "2lb" → "2lb"
+- Grammes: "300g", "454g" → garder le format
+- Unités: "ch.", "each", prix multiple (3/$X) → "unité"
+- Oeufs: nombre visible (30) → "30 unité"
+- Litres: "3L", "24x500ml" → garder le format
+
+📝 FORMAT JSON:
+{{
+  "quantities": [
+    {{"product_index": 1, "quantity": "1lb"}},
+    {{"product_index": 2, "quantity": "unité"}},
+    ...
+  ]
+}}
+
+Retourne {len(section_products)} entrées, une par produit."""
+
+        try:
+            response = vlm._call_llm(img_base64, prompt, max_tokens=1500)
+            quantities_data = _parse_quantities_response(response, debug=False)
+
+            # Map back to global indices
+            for entry in quantities_data:
+                local_idx = entry.get('product_index', 0)
+                global_idx = idx_map.get(local_idx)
+                if global_idx is not None:
+                    quantity = entry.get('quantity', '')
+                    if quantity and quantity.strip():
+                        products[global_idx]['quantity'] = quantity.strip()
+                        if debug:
+                            print(f"      ✅ {products[global_idx]['name'][:30]}: {quantity}")
+
+        except Exception as e:
+            if debug:
+                print(f"      ⚠️  Erreur: {e}")
+
+    print()
+    data['products'] = products
+    return data
 
 
 def _encode_image(image: Image.Image, max_size_mb: float = 4.5) -> str:

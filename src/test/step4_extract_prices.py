@@ -23,6 +23,8 @@ def extract_prices(image: Image.Image, data: Dict, debug: bool = False, provider
     """
     Extrait les prix en vente (promotionnels) pour chaque produit
 
+    Uses section bounds from step 1 to process products per zone for better accuracy.
+
     Args:
         image: Image PIL de la page
         data: Dictionnaire avec products (contenant déjà les noms, origines, quantités)
@@ -47,7 +49,14 @@ def extract_prices(image: Image.Image, data: Dict, debug: bool = False, provider
     else:
         vlm = LLMOCRExtractor(provider="openai", model="gpt-4o")
 
-    # Encode image
+    # Check if products have section bounds from step 1
+    has_sections = any('_section_bounds' in p for p in products)
+
+    if has_sections:
+        # Process by sections for better accuracy
+        return _extract_prices_by_section(image, data, vlm, debug=debug)
+
+    # Fallback: process whole image
     img_base64 = _encode_image(image)
 
     # Build product list for prompt
@@ -211,6 +220,104 @@ Image montre "Limettes 3/$1.99":
         import traceback
         traceback.print_exc()
         return data
+
+
+def _extract_prices_by_section(image: Image.Image, data: Dict, vlm, debug: bool = False) -> Dict:
+    """
+    Extract prices by processing each section separately.
+
+    This improves accuracy by only asking about products visible in that section,
+    reducing confusion between similar products in different parts of the page.
+    """
+    products = data.get('products', [])
+
+    # Group products by section
+    from collections import defaultdict
+    sections = defaultdict(list)
+
+    for idx, product in enumerate(products):
+        bounds = product.get('_section_bounds', {})
+        section_key = (bounds.get('top', 0), bounds.get('bottom', image.height))
+        sections[section_key].append((idx, product))
+
+    if debug:
+        print(f"📐 Traitement par sections: {len(sections)} sections")
+
+    # Process each section
+    for (top, bottom), section_products in sections.items():
+        if debug:
+            names = [p['name'][:20] for _, p in section_products]
+            print(f"\n   📷 Section (y={top}-{bottom})")
+            print(f"      Produits: {names}")
+
+        # Crop section
+        section_img = image.crop((0, top, image.width, bottom))
+        img_base64 = _encode_image(section_img)
+
+        # Build prompt for just this section's products
+        product_list = []
+        idx_map = {}  # Map local index to global index
+        for local_idx, (global_idx, product) in enumerate(section_products):
+            product_list.append(f"{local_idx + 1}. {product['name']}")
+            idx_map[local_idx + 1] = global_idx
+
+        product_list_str = "\n".join(product_list)
+
+        prompt = f"""EXTRACTION DES PRIX EN VENTE - SECTION D'UNE CIRCULAIRE
+
+Tu vois UNE SECTION d'une circulaire d'épicerie québécoise.
+
+🎯 MISSION: Pour CHAQUE produit listé, trouver son PRIX EN VENTE (prix promotionnel).
+
+📋 PRODUITS DANS CETTE SECTION ({len(section_products)} produits):
+
+{product_list_str}
+
+📝 RÈGLES POUR LES PRIX EN VENTE:
+- Prends le prix le PLUS GROS/VISIBLE (c'est le prix en vente)
+- Ignore le prix régulier (barré, grisé, marqué "rég.")
+- Format: nombre décimal avec 2 décimales (ex: 2.99, 0.50)
+- Conversion centimes: 50¢ → 0.50, 66¢ → 0.66
+- Prix multiples: "3/$4.99" → calculer: 4.99/3 = 1.66
+
+⚠️ IMPORTANT:
+- Si tu vois un prix comme "$2.99/lb" → prix = 2.99
+- Si tu vois "10/$4.99" → prix unitaire = 4.99/10 = 0.50
+- Ne retourne PAS de symbole $, juste le nombre
+
+📝 FORMAT JSON:
+{{
+  "prices": [
+    {{"product_index": 1, "price": 2.99}},
+    {{"product_index": 2, "price": 0.50}},
+    ...
+  ]
+}}
+
+Retourne {len(section_products)} entrées, une par produit."""
+
+        try:
+            response = vlm._call_llm(img_base64, prompt, max_tokens=1500)
+            prices_data = _parse_prices_response(response, debug=False)
+
+            # Map back to global indices
+            for entry in prices_data:
+                local_idx = entry.get('product_index', 0)
+                global_idx = idx_map.get(local_idx)
+                if global_idx is not None:
+                    price = entry.get('price', 0)
+                    if price > 0:
+                        products[global_idx]['price'] = float(price)
+                        if debug:
+                            print(f"      ✅ {products[global_idx]['name'][:30]}: ${price:.2f}")
+
+        except Exception as e:
+            if debug:
+                print(f"      ⚠️  Erreur: {e}")
+
+    print()
+    data['products'] = products
+    return data
 
 
 def _encode_image(image: Image.Image, max_size_mb: float = 4.5) -> str:

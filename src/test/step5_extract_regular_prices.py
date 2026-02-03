@@ -47,6 +47,16 @@ def extract_regular_prices(image: Image.Image, data: Dict, debug: bool = False, 
     else:
         vlm = LLMOCRExtractor(provider="openai", model="gpt-4o")
 
+    # Check if products have section bounds from step 1
+    has_sections = any('_section_bounds' in p for p in products)
+
+    if has_sections:
+        # Process by sections for better accuracy
+        if debug:
+            print(f"📐 Utilisation des sections de l'étape 1")
+        return _extract_regular_prices_by_section(image, data, vlm, debug=debug)
+
+    # Fallback: process whole image
     # Encode image
     img_base64 = _encode_image(image)
 
@@ -368,6 +378,131 @@ REMEMBER: This is your chance to CORRECT your own mistakes. Look at the image wi
                     print(f"   {idx+1}. {product_name}: ${regular_price:.2f} (vente: ${sale_price:.2f})")
                 else:
                     print(f"   {idx+1}. {product_name}: (pas de prix régulier)")
+
+    print()
+    data['products'] = products
+    return data
+
+
+def _extract_regular_prices_by_section(image: Image.Image, data: Dict, vlm, debug: bool = False) -> Dict:
+    """
+    Extract regular prices by processing each section separately.
+
+    This improves accuracy by only asking about products visible in that section,
+    reducing confusion between similar products in different parts of the page.
+    """
+    products = data.get('products', [])
+
+    # Group products by section
+    from collections import defaultdict
+    sections = defaultdict(list)
+
+    for idx, product in enumerate(products):
+        bounds = product.get('_section_bounds', {})
+        section_key = (bounds.get('top', 0), bounds.get('bottom', image.height))
+        sections[section_key].append((idx, product))
+
+    if debug:
+        print(f"📐 Traitement par sections: {len(sections)} sections")
+
+    # Process each section
+    for (top, bottom), section_products in sections.items():
+        if debug:
+            names = [p['name'][:20] for _, p in section_products]
+            print(f"\n   📷 Section (y={top}-{bottom})")
+            print(f"      Produits: {names}")
+
+        # Crop section
+        section_img = image.crop((0, top, image.width, bottom))
+        img_base64 = _encode_image(section_img)
+
+        # Build prompt for just this section's products
+        product_list = []
+        idx_map = {}  # Map local index to global index
+        for local_idx, (global_idx, product) in enumerate(section_products):
+            name = product['name']
+            sale_price = product.get('price', 0)
+            quantity = product.get('quantity', '')
+            product_list.append(f"{local_idx + 1}. {name} | Vente: ${sale_price:.2f} | Type: {quantity}")
+            idx_map[local_idx + 1] = global_idx
+
+        product_list_str = "\n".join(product_list)
+
+        prompt = f"""EXTRACTION DES PRIX RÉGULIERS - SECTION D'UNE CIRCULAIRE
+
+Tu vois UNE SECTION d'une circulaire d'épicerie québécoise.
+
+🎯 MISSION: Pour CHAQUE produit listé, trouver son PRIX RÉGULIER (prix normal avant rabais).
+
+📋 PRODUITS DANS CETTE SECTION ({len(section_products)} produits):
+
+{product_list_str}
+
+📝 COMMENT IDENTIFIER LE PRIX RÉGULIER:
+
+**Apparence typique:**
+- Prix BARRÉ (ligne à travers)
+- Prix en PETIT texte (plus petit que le prix en vente)
+- Prix GRISÉ ou moins visible
+- Marqué "rég.", "reg.", "was", "était", "regular"
+- Souvent au-dessus ou à côté du prix en vente
+
+**Où chercher:**
+- PRÈS du prix en vente (au-dessus ou à côté)
+- Format: "rég. $4.99" ou "$4.99" barré
+- Peut être en TRÈS PETIT texte - lis attentivement!
+
+⚠️ RÈGLES CRITIQUES:
+
+1. **Le prix régulier est TOUJOURS PLUS ÉLEVÉ que le prix en vente**
+   - Si tu trouves un prix plus bas, c'est PAS le prix régulier!
+
+2. **PRÉCISION DES CHIFFRES - Lis LENTEMENT:**
+   - 79¢ vs 99¢ → regarde la forme du premier chiffre (7 vs 9)
+   - $2.49 vs $2.99 → regarde les deux derniers chiffres (4-9 vs 9-9)
+   - $5.99 vs $6.99 → regarde le premier chiffre (5 vs 6)
+
+3. **Format du prix:**
+   - Nombre décimal avec 2 décimales (ex: 4.99, 0.79)
+   - PAS de symbole $, juste le nombre
+   - Convertis les centimes: 79¢ → 0.79
+
+4. **Si PAS de prix régulier visible:** → null
+
+📝 FORMAT JSON:
+{{
+  "regular_prices": [
+    {{"product_index": 1, "regular_price": 4.99}},
+    {{"product_index": 2, "regular_price": null}},
+    ...
+  ]
+}}
+
+Retourne {len(section_products)} entrées, une par produit."""
+
+        try:
+            response = vlm._call_llm(img_base64, prompt, max_tokens=1500)
+            regular_prices_data = _parse_regular_prices_response(response, debug=False)
+
+            # Map back to global indices
+            for entry in regular_prices_data:
+                local_idx = entry.get('product_index', 0)
+                global_idx = idx_map.get(local_idx)
+                if global_idx is not None:
+                    regular_price = entry.get('regular_price')
+                    if regular_price is not None and regular_price > 0:
+                        # Validate: regular price should be higher than sale price
+                        sale_price = products[global_idx].get('price', 0)
+                        if regular_price > sale_price:
+                            products[global_idx]['regular_price'] = float(regular_price)
+                            if debug:
+                                print(f"      ✅ {products[global_idx]['name'][:30]}: rég. ${regular_price:.2f} (vente: ${sale_price:.2f})")
+                        elif debug:
+                            print(f"      ⚠️  {products[global_idx]['name'][:30]}: rég. ${regular_price:.2f} <= vente ${sale_price:.2f}, ignoré")
+
+        except Exception as e:
+            if debug:
+                print(f"      ⚠️  Erreur: {e}")
 
     print()
     data['products'] = products

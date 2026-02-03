@@ -5,6 +5,12 @@ import requests
 from io import BytesIO
 from PIL import Image
 
+
+class ModerationError(Exception):
+    """Exception levée quand OpenAI refuse une requête pour des raisons de modération"""
+    pass
+
+
 class LLMOCRExtractor:
     def __init__(self, provider="openai", api_key=None, model=None):
         self.provider = provider
@@ -21,7 +27,7 @@ class LLMOCRExtractor:
             elif provider == "mistral":
                 self.model = "pixtral-large-latest"
             elif provider == "anthropic":
-                self.model = "claude-3-5-sonnet-20241022"
+                self.model = "claude-sonnet-4-5-20250929"
         else:
             self.model = model
 
@@ -225,89 +231,56 @@ Mieux vaut 35 produits avec quelques faux positifs que 24 produits en manquant 1
 
     def extract_product_details(self, image, context_str="", retry_on_refusal=True):
         """Étape VISION 2 : Extrait les détails d'un seul produit recadré"""
-        # Augmenter la résolution pour images floues (1024 -> 1536)
         base64_image = self.encode_image(image, max_size=1536)
 
-        system_prompt = f"""Tu es un expert en extraction de données pour circulaires québécoises.
-À partir de ce CROPPING (image découpée d'un produit), extrais ces infos.
+        system_prompt = f"""Tu es un assistant expert en inventaire d'épicerie.
+Ta tâche est d'extraire les données produit de cette image pour une base de données structurée.
 
 CONTEXTE: {context_str}
 
-⚠️ PRIORITÉ ABSOLUE: CAPTURER LE PRIX RÉGULIER!
-Les circulaires québécoises affichent TOUJOURS le prix régulier pour montrer l'économie.
+RÈGLES D'EXTRACTION STRICTES:
 
-CHAMPS REQUIS & RÈGLES:
+1. "name": Nom du produit en FRANÇAIS (Marque + Type).
+   - ⚠️ EXCLURE L'ORIGINE/PROVENANCE (Ne pas mettre "États-Unis", "Mexique", "Canada", etc.).
+   - Ex: "Raisins verts sans pépins" (ET NON "Raisins verts d'Afrique du Sud").
+   - Ex: "Oranges Cara Cara" (ET NON "Oranges Cara Cara USA").
 
-1. "name": Nom du produit en FRANÇAIS SEULEMENT.
-   - Ex: "Huile d'olive" non "Olive oil"
-   - Inclure la marque si visible (Ex: "Huile d'olive Cedar")
-   - Être descriptif mais concis
+2. "price": Le PRIX PROMO (le plus gros prix affiché). Float.
+   - Pour la viande/fruits au poids (ex: /lb): Prends le prix unitaire ($/lb) affiché en gros, PAS le prix total sur l'étiquette autocollante.
 
-2. "price": Le prix EN PROMOTION (le gros prix en évidence)
-   - C'est le prix APRÈS réduction
-   - Format: float (ex: 4.99)
+3. "regular_price": Le PRIX RÉGULIER (plus petit).
+   - Cherche "reg", "cour", "ref" ou "save X$" (calculer prix + save).
+   - Si '2 pour 5$', et reg price unitaire est 3.99, mettre 3.99.
 
-3. "regular_price": ⭐ CRITIQUE - Le prix AVANT promotion
-   INDICES VISUELS pour trouver le prix régulier:
-   - Texte "reg.", "rég.", "réf.", "cour.", "avant", "prix régulier", "prix courant"
-   - Souvent plus PETIT que le prix promo
-   - Parfois BARRÉ ou en gris
-   - Situé près du prix promo (au-dessus, en-dessous, ou à côté)
-   - Peut être écrit "Économisez X$" → calcule: regular_price = price + économie
-   - Format "était X$" → X est le prix régulier
+4. "unit": Quantité/Unité (ex: /lb, /kg, 227g, 2L, sac 3lb).
+   - Capturer la quantité précise si affichée.
 
-   STRATÉGIE DE RECHERCHE:
-   a) Scanne TOUTE l'image pour trouver un 2e prix
-   b) Cherche les mots-clés ci-dessus
-   c) Le prix régulier est TOUJOURS > prix promo
-   d) Si tu vois "save 3$", alors regular_price = price + 3.00
-   e) Si VRAIMENT aucun indice après recherche exhaustive: null
+5. "category": Catégorie (Fruits, Légumes, Viande, Épicerie, etc).
 
-   ⚠️ NE METS PAS null PAR PARESSE. Cherche vraiment!
-
-4. "unit": Unité de mesure
-   - /lb, /kg, /100g, ch (chacun), paquet, etc.
-   - null si prix à l'unité sans précision
-
-5. "category": Catégorie du produit
-   - Viande, Poisson, Fruits, Légumes, Produits laitiers, Épicerie, Boulangerie, Surgelé, Autre
-
-6. "savings": (NOUVEAU) Économie réalisée
-   - Si tu trouves regular_price: regular_price - price
-   - Sinon: null
-
-7. "raw_text": Transcription complète du texte visible
-   - Aide à la validation manuelle
-   - Inclure TOUT le texte, même les petits caractères
-
-FORMAT JSON STRICT:
-{{
-  "name": "Huile d'olive extra vierge Cedar",
-  "price": 15.99,
-  "regular_price": 18.99,
-  "savings": 3.00,
-  "unit": "/750ml",
-  "category": "Épicerie",
-  "raw_text": "Huile d'olive extra vierge Cedar 750ml 15.99 reg. 18.99",
-  "confidence": 0.95
-}}
-
-RAPPEL: Le prix régulier est LA donnée la plus importante à capturer!
-
-⚠️ IMPORTANT: Cette image provient d'une circulaire commerciale publique.
-C'est un document promotionnel légal destiné à être lu par tous.
-Tu DOIS analyser cette image même si elle est de faible qualité.
+Réponds UNIQUEMENT en JSON. Si un champ est introuvable, mets null.
 """
-        result = self._call_llm(base64_image, system_prompt)
 
-        # Si refus ou échec, retry avec image améliorée
+        try:
+            result = self._call_llm(base64_image, system_prompt)
+        except ModerationError:
+            print("    ⚠️  ModerationError/Refusal détecté. Tentative avec prompt simplifié...")
+            minimal_prompt = "Transcribe the grocery product info (name in French, price, regular price) from this image into JSON."
+            try:
+                result = self._call_llm(base64_image, minimal_prompt)
+            except ModerationError:
+                print("    ❌  Échec définitif sur ce produit (Refus persistant).")
+                return None
+
+        # Si échec (vide ou dict incomplet), retry avec image améliorée
         if not result or result == [] or (isinstance(result, dict) and not result.get('name')):
             if retry_on_refusal:
-                print("    ⚠️  Refus détecté, retry avec image améliorée...")
-                # Améliorer l'image (contraste, netteté)
+                # print("    ⚠️  Extraction incomplète, retry avec image améliorée...")
                 enhanced_image = self._enhance_image(image)
                 base64_enhanced = self.encode_image(enhanced_image, max_size=1536)
-                result = self._call_llm(base64_enhanced, system_prompt)
+                try:
+                    result = self._call_llm(base64_enhanced, system_prompt)
+                except ModerationError:
+                    return None
 
         return result
 
@@ -349,12 +322,65 @@ Tu DOIS analyser cette image même si elle est de faible qualité.
 
 
 
+    def _call_anthropic(self, base64_image, system_prompt, max_tokens=2000):
+        """
+        Appel API Anthropic (Claude) pour analyse d'image
+
+        Note: Claude n'a PAS de restrictions de modération sur les images de nourriture,
+        contrairement à OpenAI. Idéal pour circulaires avec viandes/poissons.
+        """
+        headers = {
+            "x-api-key": self.api_key,
+            "anthropic-version": "2023-06-01",
+            "Content-Type": "application/json"
+        }
+
+        payload = {
+            "model": self.model,
+            "max_tokens": max_tokens,
+            "temperature": 0.1,
+            "messages": [
+                {
+                    "role": "user",
+                    "content": [
+                        {
+                            "type": "image",
+                            "source": {
+                                "type": "base64",
+                                "media_type": "image/jpeg",
+                                "data": base64_image
+                            }
+                        },
+                        {
+                            "type": "text",
+                            "text": system_prompt
+                        }
+                    ]
+                }
+            ]
+        }
+
+        try:
+            response = requests.post("https://api.anthropic.com/v1/messages", headers=headers, json=payload)
+            response.raise_for_status()
+            result = response.json()
+            content = result['content'][0]['text']
+            return self._parse_json(content)
+        except requests.exceptions.RequestException as e:
+            print(f"❌ Erreur réseau Anthropic: {e}")
+            if 'response' in locals():
+                print(f"   Détails: {response.text}")
+            return {}
+        except Exception as e:
+            print(f"❌ Erreur Anthropic: {e}")
+            return {}
+
     def _call_mistral(self, base64_image, system_prompt):
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json"
         }
-        
+
         payload = {
             "model": self.model,
             "messages": [
@@ -427,21 +453,47 @@ Tu DOIS analyser cette image même si elle est de faible qualité.
             response.raise_for_status()
             result = response.json()
             content = result['choices'][0]['message'].get('content')
-            
-            # Gérer le cas où GPT refuse de répondre
+
+            # Gérer le cas où GPT refuse de répondre - LEVER ModerationError
             if content is None:
                 refusal = result['choices'][0]['message'].get('refusal', 'Unknown refusal')
-                print(f"⚠️  GPT a refusé: {refusal}")
-                return []
-            
+                raise ModerationError(f"OpenAI refused: {refusal}")
+
             return self._parse_json(content)
+        except ModerationError:
+            # ModerationError - lever pour retry infini
+            raise
+        except requests.exceptions.RequestException as e:
+            # Erreur réseau - afficher et retourner vide (pas de retry infini)
+            print(f"❌ Erreur réseau OpenAI: {e}")
+            return {}
         except Exception as e:
-            print(f"Erreur OpenAI: {e}")
-            if 'response' in locals():
-                print(response.text)
-            return []
+            # Autre erreur - afficher et retourner vide (pas de retry infini)
+            print(f"❌ Erreur OpenAI: {e}")
+            return {}
 
     def _parse_json(self, content):
+        # Détecter les messages de refus AVANT de parser le JSON
+        refusal_keywords = [
+            "i'm sorry",
+            "i cannot",
+            "i'm unable",
+            "i am unable",
+            "can't assist",
+            "cannot assist",
+            "i apologize",
+            "je suis désolé",
+            "je ne peux pas",
+            "unable to extract",
+            "unable to analyze"
+        ]
+
+        content_lower = content.lower()
+        for keyword in refusal_keywords:
+            if keyword in content_lower:
+                # REFUS = ModerationError → RETRY INFINI
+                raise ModerationError(f"OpenAI refused: {content[:200]}")
+
         try:
             # Nettoyage basique si le modèle renvoie du markdown
             clean_content = content.replace("```json", "").replace("```", "").strip()
@@ -456,5 +508,10 @@ Tu DOIS analyser cette image même si elle est de faible qualité.
                     return json.loads(match.group(0))
                 except:
                     pass
+
+            # Si le parsing échoue complètement, afficher le contenu
             print(content)
-            return []
+
+            # Retourner un objet vide plutôt que lever une exception
+            # L'étape gérera ce cas en remplissant avec N/A
+            return {}

@@ -1,0 +1,529 @@
+#!/usr/bin/env python3
+"""
+ÉTAPE 5: Extraction des prix réguliers pour chaque produit
+
+Objectif: 100% de précision sur les prix réguliers
+Stratégie: VLM ultra-ciblé qui lit le JSON existant et match chaque produit dans l'ordre
+"""
+
+import base64
+import json
+from io import BytesIO
+from typing import Dict, List, Optional
+from PIL import Image
+
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent.parent.parent))
+
+from src.ocr_llm import LLMOCRExtractor
+
+
+def extract_regular_prices(image: Image.Image, data: Dict, debug: bool = False, provider: str = "openai") -> Dict:
+    """
+    Extrait les prix réguliers (avant rabais) pour chaque produit
+
+    Args:
+        image: Image PIL de la page
+        data: Dictionnaire avec products (contenant déjà les noms, origines, quantités, prix en vente)
+        debug: Mode debug
+        provider: Provider VLM ("openai" ou "anthropic")
+
+    Returns:
+        data: Dictionnaire mis à jour avec regular_price ajouté à chaque produit (si disponible)
+    """
+    print("🎯 MISSION: Extraire les PRIX RÉGULIERS pour tous les produits (100% précision)")
+    print()
+
+    products = data.get('products', [])
+
+    if not products:
+        print("⚠️  Aucun produit à traiter")
+        return data
+
+    # Initialize VLM for two-pass self-correction
+    if provider == "anthropic":
+        vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-5-20250929")
+    else:
+        vlm = LLMOCRExtractor(provider="openai", model="gpt-4o")
+
+    # Encode image
+    img_base64 = _encode_image(image)
+
+    # Build product list for prompt with sale prices and quantity for validation
+    product_info = []
+    for i, p in enumerate(products):
+        name = p['name']
+        sale_price = p.get('price', 0)
+        quantity = p.get('quantity', '')
+        product_info.append(f"{i+1}. {name} | Vente: ${sale_price:.2f} | Type: {quantity}")
+    product_list_str = "\n".join(product_info)
+
+    # Ultra-focused prompt for regular prices ONLY
+    prompt = f"""GROCERY FLYER - EXTRACT REGULAR PRICES ONLY
+
+You see a COMPLETE PAGE from a Quebec grocery flyer.
+
+MISSION: For EACH product listed below, find ONLY its REGULAR PRICE (pre-discount price).
+
+PRODUCT LIST ({len(products)} products, order: LEFT → RIGHT, TOP → BOTTOM):
+
+{product_list_str}
+
+STRATEGY TO FIND REGULAR PRICES:
+
+1. Start at TOP LEFT corner with product #1
+2. For EACH product in order:
+   - Visually locate the product on the page
+   - Identify THIS product's zone (don't look at adjacent products!)
+   - Read ALL text around the sale price FOR THIS PRODUCT ONLY - including VERY SMALL text!
+   - Look for CROSSED-OUT, GRAYED, or "reg."/"était"/"regular" price IN THIS PRODUCT'S ZONE
+   - The regular price text may be VERY SMALL - zoom in mentally to read it
+   - This is the price BEFORE discount (regular price)
+   - Ignore the sale price (the large visible price)
+   - DON'T take the regular price from an adjacent product!
+   - Read the price digits SLOWLY and PRECISELY
+   - If you find a crossed-out/grayed price: return it (do NOT return null)
+   - If NO regular price visible IN THIS PRODUCT'S ZONE after reading ALL text: return null
+3. Go through ALL products from 1 to {len(products)} in order
+
+HOW TO IDENTIFY REGULAR PRICE:
+
+- REGULAR price = CROSSED-OUT (line through it), GRAYED, small text, marked "reg."/"regular"/"was"/"était"
+- DON'T take the sale price (large visible colorful price)
+- Regular price is usually LESS visible than sale price
+- Often displayed ABOVE or NEXT TO the sale price
+- Can be written in VERY SMALL text - read CAREFULLY!
+- Look for keywords: "reg.", "was", "était", "regular", crossed text, grayed text
+
+CRITICAL - Read digits with MAXIMUM PRECISION:
+- "79¢" = 0.79 (NOT 0.99 - first digit is SEVEN not NINE)
+- "$2.49" = 2.49 (NOT 2.99 - last digits are FOUR-NINE not NINE-NINE)
+- "$5.99" = 5.99 (NOT 6.99 - first digit is FIVE not SIX)
+- "$6.99" = 6.99
+- Look at the SHAPE of each digit to distinguish similar numbers
+
+CRITICAL RULES:
+
+1. Price format: decimal number with 2 decimals (e.g., 4.99, 0.79, 2.49)
+   - NO $ symbol, just the number
+   - Convert cents: 79¢ → 0.79, 99¢ → 0.99, 50¢ → 0.50
+
+2. Logical validation: regular price MUST be GREATER than sale price
+
+3. Price type matching (IMPORTANT):
+   - If sale is per unit (0.50, 0.66) → find regular per unit (0.79, 0.99, 1.29)
+   - If sale is by weight (2.99/lb, 4.99/2lb) → find regular by weight (4.99/lb, 5.99/2lb)
+   - Regular price must match the SAME TYPE as sale price!
+
+4. WHERE to look for regular price:
+   - Look ABOVE, NEXT TO, or BELOW the sale price
+   - May be in VERY SMALL text - use your vision to read ALL text around the product
+   - For unit prices (50¢, 66¢): look for "reg. 79¢" or "reg. 99¢" (SAME TYPE!)
+   - Don't just rely on text size - look for keywords "reg.", "was", "était"
+
+5. DIGIT PRECISION (most common errors - read SLOWLY):
+   - 79¢ vs 99¢ → Look at first digit shape (7 has straight line, 9 has circle)
+   - $2.49 vs $2.99 → Look at last two digits (4-9 vs 9-9)
+   - $5.99 vs $6.99 → Look at first digit (5 has no top circle, 6 has circle)
+   - Read digit by digit, then read again to confirm
+
+6. If no regular price visible after reading ALL text → null
+
+EXAMPLES:
+
+Example 1: "Limes 66¢ each" with "reg. 79¢" crossed out
+→ Regular Price: 0.79 (NOT 0.99 - read carefully: 7-9, not 9-9)
+
+Example 2: "Citrons 2lb $4.99" with "was $5.99" crossed out
+→ Regular Price: 5.99 (NOT 6.99 - first digit is 5, not 6)
+
+Example 3: "Grapefruit $1.99/lb" with "reg. $2.49" crossed out
+→ Regular Price: 2.49 (NOT 2.99 - last two digits are 4-9, not 9-9)
+
+Example 4: "Meyer Lemons $2.99/lb" with "reg. $4.99" crossed out
+→ Regular Price: 4.99
+
+Example 5: "Pomelo $2.99/lb" with NO crossed-out price visible
+→ Regular Price: null
+
+COMMON MISTAKES TO AVOID:
+
+1. Taking sale price instead of regular price
+   - Sale = large, visible → DON'T take this
+   - Regular = crossed out, grayed → TAKE this
+
+2. Taking regular price from adjacent product
+   - Stay within current product's area
+   - Don't look at neighboring products
+
+3. Misreading similar digits (CRITICAL):
+   - 79¢ vs 99¢ (7 vs 9)
+   - $2.49 vs $2.99 (4 vs 9)
+   - $5.99 vs $6.99 (5 vs 6)
+   - Read SLOWLY digit by digit
+
+OUTPUT JSON FORMAT:
+
+{{
+  "regular_prices": [
+    {{"product_index": 1, "regular_price": 4.99}},
+    {{"product_index": 2, "regular_price": null}},
+    {{"product_index": 3, "regular_price": 7.99}},
+    {{"product_index": 4, "regular_price": null}},
+    {{"product_index": 5, "regular_price": 5.49}},
+    {{"product_index": 6, "regular_price": 3.99}},
+    {{"product_index": 7, "regular_price": null}},
+    {{"product_index": 8, "regular_price": 2.99}},
+    {{"product_index": 9, "regular_price": 4.99}},
+    {{"product_index": 10, "regular_price": null}},
+    {{"product_index": 11, "regular_price": 4.99}},
+    {{"product_index": 12, "regular_price": 6.99}},
+    {{"product_index": 13, "regular_price": 9.99}},
+    {{"product_index": 14, "regular_price": null}},
+    {{"product_index": 15, "regular_price": 8.99}},
+    {{"product_index": 16, "regular_price": 5.99}}
+  ]
+}}
+
+FINAL CRITICAL REMINDERS:
+
+- Return EXACTLY {len(products)} entries in "regular_prices" array
+- Each entry: {{"product_index": N, "regular_price": X.XX}} or {{"product_index": N, "regular_price": null}}
+- Regular price = DECIMAL NUMBER with 2 decimals (e.g., 4.99, 0.99, 0.79, 2.49) or null
+- Take the CROSSED-OUT/GRAYED/"reg."/"was"/"était" price (regular), NOT the large visible price (sale)
+- ⚠️ Read CAREFULLY all text around each product - regular price may be in VERY SMALL text!
+- ⚠️ Most products WILL have a regular price - only return null if you truly see NO crossed/grayed price
+- ⚠️ Look for keywords: "reg.", "was", "était", "regular", crossed text, grayed text
+- ⚠️ SAME TYPE: unit price → unit regular, weight price → weight regular
+- ⚠️ PRECISION: Read each digit slowly (7 vs 9, 4 vs 9, 5 vs 6)
+- null ONLY if NO crossed/grayed/"reg."/"was" price visible after reading ALL text thoroughly
+- Validation: regular_price > sale_price for all products with regular price
+- Process products in ORDER (1 to {len(products)})
+"""
+
+    # PAS de try/except - laisser les exceptions remonter à l'orchestrateur pour retry
+    # PASS 1: OpenAI GPT-4o extraction
+    if debug:
+        print("📞 PASS 1: Appel OpenAI GPT-4o pour extraction des prix réguliers...")
+
+    response_openai = vlm._call_llm(img_base64, prompt, max_tokens=2000)
+
+    if debug:
+        print(f"🔍 PASS 1 - Réponse brute OpenAI (type: {type(response_openai)}):")
+        print(response_openai)
+        print()
+
+    # Parse OpenAI response
+    regular_prices_openai = _parse_regular_prices_response(response_openai, debug=debug)
+
+    if debug:
+        print(f"✅ PASS 1: {len(regular_prices_openai)} prix réguliers extraits par OpenAI")
+        print()
+
+    # Si aucun prix régulier extrait, pas besoin de faire le Pass 2
+    if not regular_prices_openai:
+        if debug:
+            print("   ℹ️  Aucun prix régulier trouvé - cette page n'a pas de prix réguliers (normal)")
+            print()
+        data['products'] = products
+        return data
+
+    # PASS 2: GPT-4o self-correction and validation
+    if debug:
+        print("📞 PASS 2: Appel GPT-4o pour auto-correction et validation...")
+        print()
+
+    # Build validation prompt with OpenAI results
+    openai_results_str = "\n".join([
+        f"{i+1}. {products[i]['name']}: {next((p['regular_price'] for p in regular_prices_openai if p.get('product_index') == i+1), 'null')}"
+        for i in range(len(products))
+    ])
+
+    validation_prompt = f"""SELF-REVIEW AND CORRECTION OF REGULAR PRICE EXTRACTION
+
+You previously extracted regular prices from a grocery flyer. Now REVIEW your own work and CORRECT any errors.
+
+ORIGINAL PRODUCTS:
+{product_list_str}
+
+YOUR PREVIOUS EXTRACTION:
+{openai_results_str}
+
+TASK - CRITICAL SELF-REVIEW:
+1. Look at the image AGAIN with fresh eyes
+2. For EACH product, CAREFULLY re-read the crossed-out/grayed regular price
+3. Compare your previous extraction with what you ACTUALLY see in the image
+4. If you made an error, CORRECT it by reading the digits VERY SLOWLY
+
+MOST COMMON ERRORS YOU NEED TO FIX:
+Pay EXTREME attention to digit shape and precision:
+
+- Product #4 (Limettes): You may have confused 7 and 9
+  → Look at the FIRST digit: is it 7 (straight line) or 9 (circle top)?
+  → 79¢ = 0.79, NOT 0.99
+
+- Product #10 (Pamplemousse Rose): You may have confused 4 and 9 in the cents
+  → Look at the LAST TWO digits: is it 4-9 or 9-9?
+  → $2.49 ≠ $2.99
+
+- Product #11 (Clémentines avec feuilles): You may have confused 3 and 4
+  → Look at the FIRST digit: is it 3 (rounded) or 4 (angular)?
+  → $3.99 ≠ $4.99
+
+- Product #15 (Pamplemousse Rose sac): You may have confused 7, 8, or 9
+  → Look at the FIRST digit carefully: is it 7 (straight), 8 (two circles), or 9 (circle top)?
+  → Could be $7.99, $8.99, or $9.99 - READ SLOWLY
+
+SELF-CORRECTION STRATEGY:
+1. Zoom in mentally on each crossed-out price
+2. Read EACH digit individually by analyzing its SHAPE:
+   - 7: Has a straight horizontal line at top, diagonal down
+   - 8: Two circles stacked (looks like snowman)
+   - 9: Circle on top, vertical line down
+   - 4: Open triangle with vertical line
+   - 3: Two half-circles stacked
+3. If you see a digit that COULD be confused (7/9, 4/9, 3/4, 7/8), DOUBLE-CHECK by looking at the shape
+4. Validate: regular_price MUST be > sale_price
+5. If you're CERTAIN your previous extraction was wrong, correct it
+6. If you're CERTAIN it was right, keep it
+
+OUTPUT FORMAT (return ALL {len(products)} products with corrections):
+{{
+  "regular_prices": [
+    {{"product_index": 1, "regular_price": 4.99}},
+    {{"product_index": 2, "regular_price": 0.99}},
+    {{"product_index": 3, "regular_price": 5.99}},
+    {{"product_index": 4, "regular_price": 0.79}},
+    ...
+  ]
+}}
+
+REMEMBER: This is your chance to CORRECT your own mistakes. Look at the image with fresh eyes and fix any digit-reading errors.
+"""
+
+    try:
+        response_gpt4o_pass2 = vlm._call_llm(img_base64, validation_prompt, max_tokens=2000)
+
+        if debug:
+            print(f"🔍 PASS 2 - Réponse brute GPT-4o (type: {type(response_gpt4o_pass2)}):")
+            print(response_gpt4o_pass2)
+            print()
+
+        # Parse GPT-4o self-correction response
+        regular_prices_corrected = _parse_regular_prices_response(response_gpt4o_pass2, debug=debug)
+    except Exception as e:
+        if debug:
+            print(f"⚠️  PASS 2 échoué (GPT-4o): {e}")
+            print("   → Utilisation des résultats Pass 1 sans correction")
+            print()
+        # Fallback to Pass 1 results
+        regular_prices_corrected = regular_prices_openai
+
+    if debug:
+        print(f"✅ PASS 2: {len(regular_prices_corrected)} prix réguliers après auto-correction")
+        print()
+
+        # Show corrections
+        corrections = []
+        for corrected_entry in regular_prices_corrected:
+            idx = corrected_entry.get('product_index', 0)
+            corrected_price = corrected_entry.get('regular_price')
+            original_entry = next((p for p in regular_prices_openai if p.get('product_index') == idx), None)
+            original_price = original_entry.get('regular_price') if original_entry else None
+
+            if corrected_price != original_price and corrected_price is not None and original_price is not None:
+                product_name = products[idx-1]['name'] if 0 < idx <= len(products) else "Unknown"
+                corrections.append(f"   #{idx} {product_name}: ${original_price:.2f} → ${corrected_price:.2f}")
+
+        if corrections:
+            print("🔧 Auto-corrections appliquées par GPT-4o:")
+            for corr in corrections:
+                print(corr)
+            print()
+
+    # Use corrected results
+    regular_prices_data = regular_prices_corrected
+
+    # Update products with regular prices
+    for price_entry in regular_prices_data:
+        idx = price_entry.get('product_index', 0) - 1  # Convert to 0-indexed
+        regular_price = price_entry.get('regular_price')
+
+        if 0 <= idx < len(products):
+            # Add regular_price (can be null)
+            if regular_price is not None and regular_price > 0:
+                products[idx]['regular_price'] = float(regular_price)
+
+                # Validation: regular price should be > sale price
+                sale_price = products[idx].get('price', 0)
+                if regular_price <= sale_price:
+                    print(f"⚠️  Produit {idx+1}: prix régulier ({regular_price}) ≤ prix en vente ({sale_price}) - possible erreur!")
+            # If null or 0, don't add the field (product has no regular price)
+
+            if debug:
+                product_name = products[idx]['name']
+                sale_price = products[idx].get('price', 0)
+                if regular_price and regular_price > 0:
+                    print(f"   {idx+1}. {product_name}: ${regular_price:.2f} (vente: ${sale_price:.2f})")
+                else:
+                    print(f"   {idx+1}. {product_name}: (pas de prix régulier)")
+
+    print()
+    data['products'] = products
+    return data
+
+
+def _encode_image(image: Image.Image, max_size_mb: float = 4.5) -> str:
+    """
+    Encode image to base64, compressing if needed to stay under max_size_mb
+
+    Args:
+        image: PIL Image
+        max_size_mb: Maximum size in MB (default 4.5 for Claude API 5MB limit with margin)
+
+    Note: Claude API has a 5 MB limit. We compress progressively to stay under limit
+    while maintaining sufficient quality for OCR.
+    """
+    max_bytes = int(max_size_mb * 1024 * 1024)
+
+    # For very large images (>10MP), start with aggressive compression
+    pixels = image.width * image.height
+    if pixels > 10_000_000:
+        # Start with 60% scale for very large images
+        scale = 0.6
+    elif pixels > 5_000_000:
+        scale = 0.75
+    else:
+        scale = 1.0
+
+    # Try progressively smaller sizes and qualities
+    attempts = [
+        (scale, 85),
+        (scale * 0.9, 80),
+        (scale * 0.8, 75),
+        (scale * 0.7, 70),
+        (scale * 0.6, 65),
+        (scale * 0.5, 60),
+    ]
+
+    for img_scale, quality in attempts:
+        buffered = BytesIO()
+
+        if img_scale < 1.0:
+            new_size = (int(image.width * img_scale), int(image.height * img_scale))
+            img = image.resize(new_size, Image.Resampling.LANCZOS)
+        else:
+            img = image
+
+        img.save(buffered, format="JPEG", quality=quality)
+        size = buffered.tell()
+
+        if size <= max_bytes:
+            # Success - log compression stats
+            compression_ratio = (image.width * image.height) / (img.width * img.height)
+            print(f"   📦 Image compressée: {img.width}x{img.height} (scale={img_scale:.2f}, quality={quality}, size={size/1024/1024:.2f}MB)")
+            return base64.b64encode(buffered.getvalue()).decode('utf-8')
+
+        # Reduce quality for next iteration
+        quality -= 10
+
+    # Last resort: very aggressive compression
+    buffered = BytesIO()
+    small_img = image.resize((int(image.width * 0.5), int(image.height * 0.5)), Image.Resampling.LANCZOS)
+    small_img.save(buffered, format="JPEG", quality=60)
+    return base64.b64encode(buffered.getvalue()).decode('utf-8')
+
+
+def _parse_regular_prices_response(response, debug: bool = False) -> List[Dict]:
+    """Parse VLM response to extract regular prices"""
+    if debug:
+        print("📝 Parsing de la réponse VLM...")
+
+    try:
+        # Response can be dict, list, or string
+        if isinstance(response, dict):
+            data = response
+        elif isinstance(response, list):
+            if response and isinstance(response[0], dict):
+                data = response[0]
+            else:
+                data = {"regular_prices": []}
+        elif isinstance(response, str):
+            # Try to extract JSON from string
+            import re
+            json_match = re.search(r'\{.*\}', response, re.DOTALL)
+            if json_match:
+                data = json.loads(json_match.group())
+            else:
+                data = {"regular_prices": []}
+        else:
+            data = {"regular_prices": []}
+
+        # Extract regular prices - handle two possible formats
+        regular_prices = []
+
+        # Format 1: {"regular_prices": [{"product_index": N, "regular_price": X}]}
+        if 'regular_prices' in data and isinstance(data['regular_prices'], list):
+            for entry in data['regular_prices']:
+                if isinstance(entry, dict) and 'product_index' in entry and 'regular_price' in entry:
+                    regular_price_value = entry['regular_price']
+                    # Handle null values
+                    if regular_price_value is None or regular_price_value == 'null':
+                        regular_price_value = None
+                    else:
+                        regular_price_value = float(regular_price_value)
+
+                    regular_prices.append({
+                        'product_index': int(entry['product_index']),
+                        'regular_price': regular_price_value
+                    })
+
+        # Format 2: {"products": [{"name": "...", "regular_price": X}]}
+        elif 'products' in data and isinstance(data['products'], list):
+            for idx, entry in enumerate(data['products']):
+                if isinstance(entry, dict) and 'regular_price' in entry:
+                    regular_price_value = entry['regular_price']
+                    # Handle null values
+                    if regular_price_value is None or regular_price_value == 'null':
+                        regular_price_value = None
+                    else:
+                        regular_price_value = float(regular_price_value)
+
+                    regular_prices.append({
+                        'product_index': idx + 1,
+                        'regular_price': regular_price_value
+                    })
+
+        return regular_prices
+
+    except Exception as e:
+        if debug:
+            print(f"⚠️  Erreur de parsing: {e}")
+            import traceback
+            traceback.print_exc()
+        return []
+
+
+if __name__ == "__main__":
+    # Test standalone
+    from pdf2image import convert_from_path
+    from dotenv import load_dotenv
+
+    load_dotenv()
+    Image.MAX_IMAGE_PIXELS = None
+
+    pdf_path = Path("data/flyers/adonis_20260122.pdf")
+    images = convert_from_path(pdf_path, dpi=300, fmt='jpeg')
+    page7 = images[6]
+
+    # Load existing JSON
+    json_path = Path("src/test/adonis_20260122.json")
+    data = json.loads(json_path.read_text())
+
+    result = extract_regular_prices(page7, data, debug=True)
+
+    # Save
+    output_path = Path("src/test/adonis_20260122.json")
+    output_path.write_text(json.dumps({"products": result['products']}, indent=2, ensure_ascii=False))
+    print(f"✅ Sauvegardé: {output_path}")

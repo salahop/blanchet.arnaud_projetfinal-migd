@@ -390,6 +390,11 @@ def _extract_regular_prices_by_section(image: Image.Image, data: Dict, vlm, debu
 
     This improves accuracy by only asking about products visible in that section,
     reducing confusion between similar products in different parts of the page.
+
+    Implements:
+    1. Discount ratio validation - flags suspicious values (>50% discount)
+    2. Ensemble verification - uses DIFFERENT provider (Anthropic) to verify suspicious values
+    3. Context in prompts - includes sale price and quantity
     """
     products = data.get('products', [])
 
@@ -405,7 +410,13 @@ def _extract_regular_prices_by_section(image: Image.Image, data: Dict, vlm, debu
     if debug:
         print(f"📐 Traitement par sections: {len(sections)} sections")
 
-    # Process each section
+    # Suspicious discount threshold - 50% catches more edge cases
+    SUSPICIOUS_DISCOUNT_THRESHOLD = 50
+
+    # Track suspicious extractions for second pass verification
+    suspicious_products = []  # List of (global_idx, extracted_reg_price, sale_price, section_bounds)
+
+    # PASS 1: Initial extraction for each section
     for (top, bottom), section_products in sections.items():
         if debug:
             names = [p['name'][:20] for _, p in section_products]
@@ -457,17 +468,23 @@ Tu vois UNE SECTION d'une circulaire d'épicerie québécoise.
 1. **Le prix régulier est TOUJOURS PLUS ÉLEVÉ que le prix en vente**
    - Si tu trouves un prix plus bas, c'est PAS le prix régulier!
 
-2. **PRÉCISION DES CHIFFRES - Lis LENTEMENT:**
+2. **RABAIS TYPIQUES dans les circulaires:**
+   - Rabais normal: 10% à 50% (ex: vente $3.99, rég. $4.99 = 20% rabais)
+   - Rabais élevé: 50% à 60% (ex: vente $1.99, rég. $3.99 = 50% rabais)
+   - Rabais >60% = RARE, vérifie bien le prix!
+
+3. **PRÉCISION DES CHIFFRES - Lis LENTEMENT:**
    - 79¢ vs 99¢ → regarde la forme du premier chiffre (7 vs 9)
    - $2.49 vs $2.99 → regarde les deux derniers chiffres (4-9 vs 9-9)
    - $5.99 vs $6.99 → regarde le premier chiffre (5 vs 6)
+   - $5.99 vs $9.99 → ATTENTION! 5 et 9 se ressemblent - vérifie bien!
 
-3. **Format du prix:**
+4. **Format du prix:**
    - Nombre décimal avec 2 décimales (ex: 4.99, 0.79)
    - PAS de symbole $, juste le nombre
    - Convertis les centimes: 79¢ → 0.79
 
-4. **Si PAS de prix régulier visible:** → null
+5. **Si PAS de prix régulier visible:** → null
 
 📝 FORMAT JSON:
 {{
@@ -484,19 +501,38 @@ Retourne {len(section_products)} entrées, une par produit."""
             response = vlm._call_llm(img_base64, prompt, max_tokens=1500)
             regular_prices_data = _parse_regular_prices_response(response, debug=False)
 
-            # Map back to global indices
+            # Map back to global indices and validate
             for entry in regular_prices_data:
                 local_idx = entry.get('product_index', 0)
                 global_idx = idx_map.get(local_idx)
                 if global_idx is not None:
                     regular_price = entry.get('regular_price')
                     if regular_price is not None and regular_price > 0:
-                        # Validate: regular price should be higher than sale price
                         sale_price = products[global_idx].get('price', 0)
+
+                        # Validate: regular price should be higher than sale price
                         if regular_price > sale_price:
-                            products[global_idx]['regular_price'] = float(regular_price)
-                            if debug:
-                                print(f"      ✅ {products[global_idx]['name'][:30]}: rég. ${regular_price:.2f} (vente: ${sale_price:.2f})")
+                            # Calculate discount percentage
+                            discount_pct = (1 - sale_price / regular_price) * 100 if regular_price > 0 else 0
+
+                            # Flag suspicious values (discount > threshold)
+                            if discount_pct > SUSPICIOUS_DISCOUNT_THRESHOLD:
+                                suspicious_products.append({
+                                    'global_idx': global_idx,
+                                    'name': products[global_idx]['name'],
+                                    'extracted_reg_price': regular_price,
+                                    'sale_price': sale_price,
+                                    'discount_pct': discount_pct,
+                                    'section_bounds': (top, bottom),
+                                    'quantity': products[global_idx].get('quantity', '')
+                                })
+                                if debug:
+                                    print(f"      ⚠️  {products[global_idx]['name'][:30]}: rég. ${regular_price:.2f} → {discount_pct:.0f}% rabais (SUSPICIEUX)")
+                            else:
+                                # Normal discount - accept the value
+                                products[global_idx]['regular_price'] = float(regular_price)
+                                if debug:
+                                    print(f"      ✅ {products[global_idx]['name'][:30]}: rég. ${regular_price:.2f} (vente: ${sale_price:.2f}, -{discount_pct:.0f}%)")
                         elif debug:
                             print(f"      ⚠️  {products[global_idx]['name'][:30]}: rég. ${regular_price:.2f} <= vente ${sale_price:.2f}, ignoré")
 
@@ -504,9 +540,169 @@ Retourne {len(section_products)} entrées, une par produit."""
             if debug:
                 print(f"      ⚠️  Erreur: {e}")
 
+    # PASS 2: Re-verify suspicious values using DIFFERENT provider (ensemble approach)
+    if suspicious_products:
+        if debug:
+            print(f"\n   🔍 PASS 2: Vérification ENSEMBLE de {len(suspicious_products)} valeurs suspectes (rabais >{SUSPICIOUS_DISCOUNT_THRESHOLD}%)")
+            print(f"      → Utilisation d'Anthropic Claude pour vérification croisée")
+
+        # Initialize Anthropic VLM for ensemble verification (different from OpenAI used in pass 1)
+        verification_vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-5-20250929")
+
+        # Group suspicious products by section for efficiency
+        suspicious_by_section = defaultdict(list)
+        for item in suspicious_products:
+            suspicious_by_section[item['section_bounds']].append(item)
+
+        for (top, bottom), items in suspicious_by_section.items():
+            # Crop section
+            section_img = image.crop((0, top, image.width, bottom))
+            img_base64 = _encode_image(section_img)
+
+            # Build verification prompt
+            verification_list = []
+            for i, item in enumerate(items):
+                verification_list.append(
+                    f"{i+1}. {item['name']}\n"
+                    f"   - Prix vente: ${item['sale_price']:.2f}\n"
+                    f"   - Prix rég. extrait: ${item['extracted_reg_price']:.2f} ({item['discount_pct']:.0f}% rabais)\n"
+                    f"   - Type: {item['quantity']}"
+                )
+
+            verification_str = "\n".join(verification_list)
+
+            verification_prompt = f"""VÉRIFICATION INDÉPENDANTE DES PRIX RÉGULIERS
+
+Un autre système a extrait des prix réguliers avec des rabais élevés (>{SUSPICIOUS_DISCOUNT_THRESHOLD}%).
+Tu dois VÉRIFIER ces valeurs de manière INDÉPENDANTE en regardant l'image.
+
+📋 PRODUITS À VÉRIFIER ({len(items)} produits):
+
+{verification_str}
+
+🔍 TÂCHE: Pour CHAQUE produit, regarde TRÈS ATTENTIVEMENT le petit texte barré/grisé
+près du prix en vente et confirme ou corrige le prix régulier.
+
+⚠️ ERREURS FRÉQUENTES À ÉVITER:
+- Confondre $5.99 et $9.99 (le 5 et le 9 se ressemblent!)
+- Confondre $6.99 et $9.99
+- Confondre $7.99 et $9.99 (le 7 et le 9 se ressemblent!)
+- Lire le prix d'un produit adjacent par erreur
+
+💡 CONSEIL: Regarde la FORME du premier chiffre:
+- 5 = moitié supérieure plate, moitié inférieure arrondie
+- 6 = cercle en bas avec queue en haut
+- 7 = ligne horizontale en haut, diagonale vers le bas
+- 9 = cercle en haut, ligne verticale en bas
+
+📝 FORMAT JSON:
+{{
+  "verifications": [
+    {{"product_index": 1, "corrected_regular_price": 5.99, "confidence": "high"}},
+    {{"product_index": 2, "corrected_regular_price": 7.99, "confidence": "medium"}},
+    ...
+  ]
+}}
+
+Si tu es CERTAIN que le prix extrait était correct, retourne-le tel quel.
+Si tu vois une erreur, corrige-la."""
+
+            try:
+                # Use DIFFERENT provider (Anthropic) for ensemble verification
+                response = verification_vlm._call_llm(img_base64, verification_prompt, max_tokens=1000)
+
+                # Parse verification response
+                verifications = _parse_verification_response(response, debug=False)
+
+                for i, item in enumerate(items):
+                    global_idx = item['global_idx']
+                    verification = next((v for v in verifications if v.get('product_index') == i + 1), None)
+
+                    if verification:
+                        corrected_price = verification.get('corrected_regular_price')
+                        confidence = verification.get('confidence', 'medium')
+
+                        if corrected_price and corrected_price > item['sale_price']:
+                            # Calculate discounts for both values
+                            original_discount = item['discount_pct']
+                            corrected_discount = (1 - item['sale_price'] / corrected_price) * 100
+
+                            # ENSEMBLE LOGIC: Compare OpenAI vs Anthropic results
+                            if abs(corrected_price - item['extracted_reg_price']) < 0.10:
+                                # Both providers agree (within 10 cents) - high confidence
+                                final_price = corrected_price
+                                products[global_idx]['regular_price'] = float(final_price)
+                                if debug:
+                                    print(f"      ✅ {item['name'][:30]}: ${final_price:.2f} (OpenAI + Anthropic AGREE)")
+                            else:
+                                # Providers disagree - use the one with LOWER discount (more realistic)
+                                if corrected_discount < original_discount:
+                                    # Anthropic says lower discount - more likely correct
+                                    final_price = corrected_price
+                                    products[global_idx]['regular_price'] = float(final_price)
+                                    if debug:
+                                        print(f"      🔧 {item['name'][:30]}: ${item['extracted_reg_price']:.2f} → ${final_price:.2f} (Anthropic: -{corrected_discount:.0f}% vs OpenAI: -{original_discount:.0f}%)")
+                                else:
+                                    # OpenAI's discount was already lower - keep it
+                                    final_price = item['extracted_reg_price']
+                                    products[global_idx]['regular_price'] = float(final_price)
+                                    if debug:
+                                        print(f"      ⚠️  {item['name'][:30]}: gardé ${final_price:.2f} (OpenAI: -{original_discount:.0f}% vs Anthropic: -{corrected_discount:.0f}%)")
+                        else:
+                            # Anthropic correction invalid - use original
+                            products[global_idx]['regular_price'] = float(item['extracted_reg_price'])
+                            if debug:
+                                print(f"      ⚠️  {item['name'][:30]}: correction Anthropic invalide, gardé ${item['extracted_reg_price']:.2f}")
+                    else:
+                        # No verification found, use original
+                        products[global_idx]['regular_price'] = float(item['extracted_reg_price'])
+                        if debug:
+                            print(f"      ❓ {item['name'][:30]}: pas de vérification Anthropic, gardé ${item['extracted_reg_price']:.2f}")
+
+            except Exception as e:
+                # On error, accept original suspicious values
+                for item in items:
+                    products[item['global_idx']]['regular_price'] = float(item['extracted_reg_price'])
+                if debug:
+                    print(f"      ⚠️  Erreur vérification: {e}, valeurs originales conservées")
+
     print()
     data['products'] = products
     return data
+
+
+def _parse_verification_response(response, debug: bool = False) -> List[Dict]:
+    """Parse verification response for corrected regular prices"""
+    try:
+        if isinstance(response, dict):
+            data = response
+        elif isinstance(response, str):
+            import re
+            json_match = re.search(r'\{.*\}', response, re.DOTALL)
+            if json_match:
+                data = json.loads(json_match.group())
+            else:
+                return []
+        else:
+            return []
+
+        verifications = []
+        if 'verifications' in data and isinstance(data['verifications'], list):
+            for entry in data['verifications']:
+                if isinstance(entry, dict) and 'product_index' in entry:
+                    corrected_price = entry.get('corrected_regular_price')
+                    if corrected_price is not None and corrected_price != 'null':
+                        verifications.append({
+                            'product_index': int(entry['product_index']),
+                            'corrected_regular_price': float(corrected_price),
+                            'confidence': entry.get('confidence', 'medium')
+                        })
+
+        return verifications
+    except Exception as e:
+        if debug:
+            print(f"⚠️  Erreur parsing vérification: {e}")
+        return []
 
 
 def _encode_image(image: Image.Image, max_size_mb: float = 4.5) -> str:

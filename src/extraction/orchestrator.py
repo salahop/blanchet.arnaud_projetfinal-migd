@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Orchestrateur d'extraction complet - 5 étapes modulaires
+Orchestrateur d'extraction complet - 6 étapes modulaires
 
 Features:
-- Exécute les 5 étapes d'extraction séquentiellement
+- Exécute les 6 étapes d'extraction séquentiellement
 - Retry logic avec gestion des erreurs de modération OpenAI
 - Traitement configurable: toutes les pages ou pages spécifiques
 - Évite le retraitement des fichiers déjà complétés
@@ -26,14 +26,15 @@ load_dotenv()
 # Disable PIL image size limit
 Image.MAX_IMAGE_PIXELS = None
 
-# Add parent directory to path
-sys.path.insert(0, str(Path(__file__).parent.parent))
+# Add project root to path
+sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
-from src.test.step1_extract_names import extract_names
-from src.test.step2_extract_origins import extract_origins
-from src.test.step3_extract_quantities import extract_quantities
-from src.test.step4_extract_prices import extract_prices
-from src.test.step5_extract_regular_prices import extract_regular_prices
+from src.extraction.step1_extract_names import extract_names
+from src.extraction.step2_extract_origins import extract_origins
+from src.extraction.step3_extract_quantities import extract_quantities
+from src.extraction.step4_extract_prices import extract_prices
+from src.extraction.step5_extract_regular_prices import extract_regular_prices
+from src.extraction.step6_validate import validate_extraction
 from src.ocr_llm import ModerationError
 
 
@@ -63,7 +64,7 @@ class OrchestratorConfig:
 
 
 class ExtractionOrchestrator:
-    """Orchestrates the complete 5-step extraction workflow"""
+    """Orchestrates the complete 6-step extraction workflow"""
 
     def __init__(self, config: OrchestratorConfig):
         self.config = config
@@ -73,7 +74,8 @@ class ExtractionOrchestrator:
             ("ÉTAPE 2: ORIGINES", extract_origins, "openai"),
             ("ÉTAPE 3: QUANTITÉS", extract_quantities, "openai"),
             ("ÉTAPE 4: PRIX EN VENTE", extract_prices, "openai"),
-            ("ÉTAPE 5: PRIX RÉGULIERS", extract_regular_prices, "openai")
+            ("ÉTAPE 5: PRIX RÉGULIERS", extract_regular_prices, "openai"),
+            ("ÉTAPE 6: VALIDATION", validate_extraction, "openai")
         ]
 
     def get_output_path(self, page_number: int) -> Path:
@@ -82,7 +84,7 @@ class ExtractionOrchestrator:
         return self.config.output_dir / filename
 
     def is_page_completed(self, page_number: int) -> bool:
-        """Check if a page has already been fully processed"""
+        """Check if a page has already been fully processed (all 6 steps)"""
         output_path = self.get_output_path(page_number)
 
         if not output_path.exists():
@@ -95,15 +97,18 @@ class ExtractionOrchestrator:
             if not products:
                 return False
 
-            # Check if all 5 attributes are present in all products
-            required_fields = ['name', 'origin', 'quantity', 'price', 'regular_price']
-
+            # Check if all 6 steps have been completed
+            # Steps 1-5: Check essential fields are present
             for product in products:
                 # regular_price can be missing (some products don't have it)
                 # But name, origin, quantity, price must be present
                 essential_fields = ['name', 'origin', 'quantity', 'price']
                 if not all(field in product for field in essential_fields):
                     return False
+
+            # Step 6: Check if validation has been completed
+            if not data.get('_validation_completed'):
+                return False
 
             return True
 
@@ -134,8 +139,10 @@ class ExtractionOrchestrator:
         # Ensure output directory exists
         output_path.parent.mkdir(parents=True, exist_ok=True)
 
-        # Save only products array
+        # Save products array and validation marker if present
         output_data = {"products": data['products']}
+        if data.get('_validation_completed'):
+            output_data['_validation_completed'] = True
         output_path.write_text(json.dumps(output_data, indent=2, ensure_ascii=False))
 
         if self.config.debug:
@@ -328,6 +335,7 @@ class ExtractionOrchestrator:
                 has_quantities = all('quantity' in p for p in data['products'])
                 has_prices = all('price' in p for p in data['products'])
                 has_regular_prices = all('regular_price' in p for p in data['products'])
+                has_validation = partial_data.get('_validation_completed', False)
 
                 # Determine starting step
                 if not has_names:
@@ -340,9 +348,11 @@ class ExtractionOrchestrator:
                     start_step = 4
                 elif not has_regular_prices:
                     start_step = 5
+                elif not has_validation:
+                    start_step = 6
                 else:
-                    # All fields complete, but re-run step 5 to allow self-correction
-                    start_step = 5
+                    # All steps complete
+                    start_step = 7  # Will skip all steps
             else:
                 start_step = 1
 
@@ -398,7 +408,7 @@ class ExtractionOrchestrator:
             Dictionary mapping page numbers to extracted data
         """
         print("=" * 80)
-        print("ORCHESTRATEUR D'EXTRACTION - WORKFLOW COMPLET (5 ÉTAPES)")
+        print("ORCHESTRATEUR D'EXTRACTION - WORKFLOW COMPLET (6 ÉTAPES)")
         print("=" * 80)
         print()
         print(f"📄 PDF: {self.config.pdf_path.name}")

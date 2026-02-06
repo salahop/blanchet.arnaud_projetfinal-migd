@@ -23,7 +23,7 @@ from pathlib import Path
 # Add parent directory to path
 sys.path.insert(0, str(Path(__file__).parent))
 
-from src.orchestrator import OrchestratorConfig, ExtractionOrchestrator
+from src.extraction.orchestrator import OrchestratorConfig, ExtractionOrchestrator
 
 
 def main():

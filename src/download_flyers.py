@@ -14,6 +14,7 @@ import re
 from bs4 import BeautifulSoup
 from PIL import Image
 from io import BytesIO
+import img2pdf
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
@@ -32,21 +33,95 @@ def file_exists(retailer_name, date_str):
     return pdf_path.exists()
 
 
-def save_pdf(images, retailer_name, date_str):
-    """Save images as PDF, only if file doesn't exist"""
-    if not images:
+def save_pdf(image_bytes_list, retailer_name, date_str):
+    """Save images as PDF using img2pdf (lossless JPEG embedding), only if file doesn't exist"""
+    if not image_bytes_list:
         return False
-    
+
     if file_exists(retailer_name, date_str):
         logger.info(f"  ℹ File already exists: {retailer_name}_{date_str}.pdf (skipped)\n")
         return False
-    
+
     pdf_filename = f"{retailer_name}_{date_str}.pdf"
     pdf_path = FLYERS_DIR / pdf_filename
-    
-    images[0].save(pdf_path, 'PDF', save_all=True, append_images=images[1:])
-    logger.info(f"  ✓ Created PDF: {pdf_filename} ({len(images)} pages)\n")
+
+    pdf_bytes = img2pdf.convert(image_bytes_list)
+    with open(pdf_path, 'wb') as f:
+        f.write(pdf_bytes)
+    logger.info(f"  ✓ Created PDF: {pdf_filename} ({len(image_bytes_list)} pages)\n")
     return True
+
+
+def _to_jpeg_bytes(raw_bytes):
+    """Convert image bytes to JPEG format for lossless PDF embedding.
+    If already JPEG, returns original bytes (no re-encoding).
+    Otherwise converts to JPEG at quality 95."""
+    if raw_bytes[:2] == b'\xff\xd8':
+        return raw_bytes
+
+    try:
+        img = Image.open(BytesIO(raw_bytes))
+        if img.mode == 'RGBA':
+            rgb_image = Image.new('RGB', img.size, (255, 255, 255))
+            rgb_image.paste(img, mask=img.split()[3])
+            img = rgb_image
+        elif img.mode != 'RGB':
+            img = img.convert('RGB')
+        buf = BytesIO()
+        img.save(buf, format='JPEG', quality=95)
+        return buf.getvalue()
+    except Exception as e:
+        logger.warning(f"Could not convert image: {e}")
+        return None
+
+def _get_fullsize_image_urls(session, soup, path_match):
+    """Extract full-size image URLs by following onclick zoom popup handlers.
+
+    On circulaires.com, each flyer image has an onclick that opens a popup page
+    (imageform mode). That popup contains an <img id="fullimage"> with the actual
+    full-resolution image URL (image mode). This function follows that chain.
+
+    Returns list of (full_url, label_hint) tuples. Falls back to thumb img tags
+    if no onclick handlers are found.
+    """
+    # Step 1: Find imageform URLs from onclick handlers
+    imageform_paths = []
+    for elem in soup.find_all(attrs={'onclick': True}):
+        onclick = elem.get('onclick', '')
+        match = re.search(r"window\.open\('([^']+)'", onclick)
+        if match:
+            path = match.group(1)
+            if path_match in path and 'flyer=' in path:
+                imageform_paths.append(path)
+
+    if imageform_paths:
+        # Step 2: Fetch each popup page and extract the fullimage src
+        urls = []
+        for imageform_path in imageform_paths:
+            try:
+                resp = session.get(f"https://www.circulaires.com{imageform_path}", timeout=15)
+                popup_soup = BeautifulSoup(resp.text, 'html.parser')
+                fullimg = popup_soup.find('img', id='fullimage')
+                if fullimg:
+                    src = fullimg.get('src', '')
+                    if src:
+                        url = f"https://www.circulaires.com{src}" if src.startswith('/') else src
+                        urls.append(url)
+            except Exception:
+                pass
+        if urls:
+            return urls
+
+    # Fallback: use thumb img tags directly
+    urls = []
+    for img in soup.find_all('img'):
+        src = img.get('src', '')
+        if path_match in src and 'flyer=' in src:
+            if not any(x in src for x in ['.gif', '.png', 'icon', 'logo', 'button']):
+                url = f"https://www.circulaires.com{src}" if src.startswith('/') else src
+                urls.append(url)
+    return urls
+
 
 ADONIS_URL = "https://circulaires.com/d/flyers.do?ref=circulaires.com&n=q&sname=marche-adonis&region=Montreal&str=4414869"
 MAXI_URL = "https://www.circulaires.com/maxi/circulaire/?ref=circulaires.com&n=&p=&sname=maxi&region=&str=4414869"
@@ -130,52 +205,37 @@ class MaxiDownloader:
             logger.error(f"Error: {e}")
     
     def _download_pages(self, page_data):
-        """Download all pages"""
+        """Download all pages using full-size images from zoom popups"""
         images = []
-        
+
         for page_num, flyer, href in page_data:
-            # Get the page with the full-size image
             page_url = f"https://www.circulaires.com{href}"
-            
+
             try:
                 resp = self.session.get(page_url, timeout=15)
                 soup = BeautifulSoup(resp.text, 'html.parser')
-                
-                # Find the main image (contains /maxi/circulaire/index.do in src)
-                img_tag = None
-                for img in soup.find_all('img'):
-                    src = img.get('src', '')
-                    if '/maxi/circulaire/index.do' in src:
-                        img_tag = img
-                        break
-                
-                if img_tag:
-                    img_src = img_tag.get('src', '')
-                    img_url = f"https://www.circulaires.com{img_src}" if img_src.startswith('/') else img_src
-                    
-                    # Download image
+
+                img_urls = _get_fullsize_image_urls(self.session, soup, '/maxi/circulaire/index.do')
+
+                for img_idx, img_url in enumerate(img_urls, 1):
                     img_resp = self.session.get(img_url, timeout=15)
-                    
                     if img_resp.status_code == 200:
-                        try:
-                            image = Image.open(BytesIO(img_resp.content))
-                            image = self._normalize_image(image)
-                            images.append(image)
-                            
+                        jpeg_bytes = _to_jpeg_bytes(img_resp.content)
+                        if jpeg_bytes:
+                            images.append(jpeg_bytes)
                             file_size_kb = len(img_resp.content) / 1024
-                            logger.info(f"  ✓ Page {page_num}: {file_size_kb:.1f} KB")
-                        except Exception as e:
-                            logger.warning(f"  ✗ Page {page_num}: Could not process image - {e}")
-            
+                            page_label = f"{page_num}.{img_idx}" if len(img_urls) > 1 else str(page_num)
+                            logger.info(f"  ✓ Page {page_label}: {file_size_kb:.1f} KB")
+                        else:
+                            logger.warning(f"  ✗ Page {page_num}.{img_idx}: Could not process image")
+
             except Exception as e:
                 logger.debug(f"  Error downloading page {page_num}: {e}")
-        
-        # Create PDF with all pages
+
         if images:
-            # Extract date from page
             date_str = self._get_date()
             save_pdf(images, "maxi", date_str)
-    
+
     def _get_date(self):
         """Extract date from Maxi flyer URL (sttr timestamp) or page text"""
         try:
@@ -199,7 +259,7 @@ class MaxiDownloader:
             clean_text = text.lower().replace('1er', '1').replace('1 er', '1')
             
             # Strategy 1: Look for "valide du jeudi 1 janvier au ..."
-            match = re.search(r'(?:valide\s+)?du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zû]+).*?au\s+.*?(\d{4})', clean_text)
+            match = re.search(r'(?:valide\s+)?du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zéû]+).*?au\s+.*?(\d{4})', clean_text)
             if match:
                 day = match.group(1)
                 month_name = match.group(2)
@@ -216,37 +276,45 @@ class MaxiDownloader:
         
         return datetime.now().strftime("%Y%m%d")
     
-    def _normalize_image(self, image):
-        """Convert image to RGB format"""
-        if image.mode == 'RGBA':
-            rgb_image = Image.new('RGB', image.size, (255, 255, 255))
-            rgb_image.paste(image, mask=image.split()[3])
-            return rgb_image
-        elif image.mode != 'RGB':
-            return image.convert('RGB')
-        return image
-
-
 class IgaDownloader:
     """Download all pages of IGA flyers from circulaires.com"""
-    
+
     def __init__(self):
         self.session = requests.Session()
         self.session.headers.update({
             'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36'
         })
-    
+        self.flyer_url = None  # Store the flyer URL to extract date from sttr param
+
     def download(self):
         """Download IGA flyers"""
         logger.info("Processing IGA...")
-        
+
         try:
             logger.info(f"Fetching circulaire: {IGA_URL}\n")
             resp = self.session.get(IGA_URL, timeout=15)
             resp.raise_for_status()
-            
+
             soup = BeautifulSoup(resp.text, 'html.parser')
-            
+
+            # Step 1: Find the current week's flyer link (contains sttr=)
+            flyer_url = None
+            for link in soup.find_all('a', href=True):
+                href = link.get('href', '')
+                if 'sttr=' in href and 'iga' in href:
+                    flyer_url = href
+                    if not flyer_url.startswith('http'):
+                        flyer_url = "https://www.circulaires.com" + flyer_url
+                    break
+
+            if flyer_url:
+                logger.info(f"Found current flyer URL: {flyer_url}")
+                self.flyer_url = flyer_url  # Store for date extraction
+                resp = self.session.get(flyer_url, timeout=15)
+                soup = BeautifulSoup(resp.text, 'html.parser')
+            else:
+                logger.warning("Could not find specific flyer URL, trying to parse main page directly...")
+
             # Extract page links and flyer codes - use dict to avoid duplicates
             page_dict = {}
             for link in soup.find_all('a', href=True):
@@ -282,105 +350,91 @@ class IgaDownloader:
             logger.error(f"Error: {e}")
     
     def _download_pages(self, page_data):
-        """Download all pages"""
+        """Download all pages using full-size images from zoom popups"""
         images = []
-        
+
         for page_num, flyer, href in page_data:
-            # Get the page with the full-size image
             page_url = f"https://www.circulaires.com{href}"
-            
+
             try:
                 resp = self.session.get(page_url, timeout=15)
                 soup = BeautifulSoup(resp.text, 'html.parser')
-                
-                # Find the main image (contains /supermarche-iga/circulaire/index.do in src)
-                img_tag = None
-                for img in soup.find_all('img'):
-                    src = img.get('src', '')
-                    if '/supermarche-iga/circulaire/index.do' in src:
-                        img_tag = img
-                        break
-                
-                if img_tag:
-                    img_src = img_tag.get('src', '')
-                    img_url = f"https://www.circulaires.com{img_src}" if img_src.startswith('/') else img_src
-                    
-                    # Download image
+
+                img_urls = _get_fullsize_image_urls(self.session, soup, '/supermarche-iga/circulaire/index.do')
+
+                for img_idx, img_url in enumerate(img_urls, 1):
                     img_resp = self.session.get(img_url, timeout=15)
-                    
                     if img_resp.status_code == 200:
-                        try:
-                            image = Image.open(BytesIO(img_resp.content))
-                            image = self._normalize_image(image)
-                            images.append(image)
-                            
+                        jpeg_bytes = _to_jpeg_bytes(img_resp.content)
+                        if jpeg_bytes:
+                            images.append(jpeg_bytes)
                             file_size_kb = len(img_resp.content) / 1024
-                            logger.info(f"  ✓ Page {page_num}: {file_size_kb:.1f} KB")
-                        except Exception as e:
-                            logger.warning(f"  ✗ Page {page_num}: Could not process image - {e}")
-            
+                            page_label = f"{page_num}.{img_idx}" if len(img_urls) > 1 else str(page_num)
+                            logger.info(f"  ✓ Page {page_label}: {file_size_kb:.1f} KB")
+                        else:
+                            logger.warning(f"  ✗ Page {page_num}.{img_idx}: Could not process image")
+
             except Exception as e:
                 logger.debug(f"  Error downloading page {page_num}: {e}")
-        
-        # Create PDF with all pages
+
         if images:
-            # Extract date from page
             date_str = self._get_date()
             save_pdf(images, "iga", date_str)
-    
+
     def _get_date(self):
-        """Extract date from IGA page"""
+        """Extract date from IGA flyer URL (sttr timestamp) or page text"""
         try:
+            # Strategy 0: Extract date from sttr timestamp in flyer URL
+            if self.flyer_url:
+                match = re.search(r'sttr=(\d+)', self.flyer_url)
+                if match:
+                    from datetime import timedelta
+                    timestamp = int(match.group(1))
+                    date_from_ts = datetime.fromtimestamp(timestamp)
+                    # Flyers start on Thursday - find previous or same Thursday
+                    days_since_thursday = (date_from_ts.weekday() - 3) % 7
+                    start_date = date_from_ts - timedelta(days=days_since_thursday)
+                    logger.info(f"DEBUG [IGA]: Date from sttr timestamp: {start_date.strftime('%Y%m%d')} (jeudi)")
+                    return start_date.strftime("%Y%m%d")
+
+            # Fallback: try to get date from page text
             resp = self.session.get(IGA_URL, timeout=15)
             soup = BeautifulSoup(resp.text, 'html.parser')
             text = soup.get_text(separator=' ', strip=True)
-            
+
             # Normalize text
             clean_text = text.lower().replace('1er', '1').replace('1 er', '1')
-            
-            # Strategy 0: Look for numeric date "Du 1-01-2026"
+
+            # Strategy 1: Look for numeric date "Du 1-01-2026"
             match = re.search(r'du\s+(\d{1,2})-(\d{1,2})-(\d{4})', clean_text)
             if match:
                 day, month, year = match.groups()
                 return f"{year}{month.zfill(2)}{day.zfill(2)}"
 
-            # Strategy 1: Look for explicit start date with year "Du 1 janvier 2026"
-            match = re.search(r'(?:valide\s+)?du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zû]+)\s+(\d{4})', clean_text)
-            
-            # Strategy 2: Look for start date without year, take year from end date
-            # "Du 1 janvier au 7 janvier 2026"
+            # Strategy 2: Look for explicit start date with year "Du 1 janvier 2026"
+            match = re.search(r'(?:valide\s+)?du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zéû]+)\s+(\d{4})', clean_text)
+
+            # Strategy 3: Look for start date without year, take year from end date
             if not match:
-                match = re.search(r'(?:valide\s+)?du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zû]+).*?au\s+.*?\s+(\d{4})', clean_text)
+                match = re.search(r'(?:valide\s+)?du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zéû]+).*?au\s+.*?\s+(\d{4})', clean_text)
 
             if match:
                 day = match.group(1)
                 month_name = match.group(2)
                 year = match.group(3)
-                
-                # Map month names to numbers
+
                 months = {
                     'janvier': '01', 'février': '02', 'mars': '03', 'avril': '04',
                     'mai': '05', 'juin': '06', 'juillet': '07', 'août': '08',
                     'septembre': '09', 'octobre': '10', 'novembre': '11', 'décembre': '12'
                 }
-                
+
                 month = months.get(month_name, '01')
                 return f"{year}{month}{day.zfill(2)}"
         except:
             pass
-        
-        return datetime.now().strftime("%Y%m%d")
-    
-    def _normalize_image(self, image):
-        """Convert image to RGB format"""
-        if image.mode == 'RGBA':
-            rgb_image = Image.new('RGB', image.size, (255, 255, 255))
-            rgb_image.paste(image, mask=image.split()[3])
-            return rgb_image
-        elif image.mode != 'RGB':
-            return image.convert('RGB')
-        return image
 
+        return datetime.now().strftime("%Y%m%d")
 
 class MetroDownloader:
     """Download all pages of Metro flyers from circulaires.com"""
@@ -456,52 +510,37 @@ class MetroDownloader:
             logger.error(f"Error: {e}")
     
     def _download_pages(self, page_data):
-        """Download all pages"""
+        """Download all pages using full-size images from zoom popups"""
         images = []
-        
+
         for page_num, flyer, href in page_data:
-            # Get the page with the full-size image
             page_url = f"https://www.circulaires.com{href}"
-            
+
             try:
                 resp = self.session.get(page_url, timeout=15)
                 soup = BeautifulSoup(resp.text, 'html.parser')
-                
-                # Find the main image (contains /metro/circulaire/index.do in src)
-                img_tag = None
-                for img in soup.find_all('img'):
-                    src = img.get('src', '')
-                    if '/metro/circulaire/index.do' in src:
-                        img_tag = img
-                        break
-                
-                if img_tag:
-                    img_src = img_tag.get('src', '')
-                    img_url = f"https://www.circulaires.com{img_src}" if img_src.startswith('/') else img_src
-                    
-                    # Download image
+
+                img_urls = _get_fullsize_image_urls(self.session, soup, '/metro/circulaire/index.do')
+
+                for img_idx, img_url in enumerate(img_urls, 1):
                     img_resp = self.session.get(img_url, timeout=15)
-                    
                     if img_resp.status_code == 200:
-                        try:
-                            image = Image.open(BytesIO(img_resp.content))
-                            image = self._normalize_image(image)
-                            images.append(image)
-                            
+                        jpeg_bytes = _to_jpeg_bytes(img_resp.content)
+                        if jpeg_bytes:
+                            images.append(jpeg_bytes)
                             file_size_kb = len(img_resp.content) / 1024
-                            logger.info(f"  ✓ Page {page_num}: {file_size_kb:.1f} KB")
-                        except Exception as e:
-                            logger.warning(f"  ✗ Page {page_num}: Could not process image - {e}")
-            
+                            page_label = f"{page_num}.{img_idx}" if len(img_urls) > 1 else str(page_num)
+                            logger.info(f"  ✓ Page {page_label}: {file_size_kb:.1f} KB")
+                        else:
+                            logger.warning(f"  ✗ Page {page_num}.{img_idx}: Could not process image")
+
             except Exception as e:
                 logger.debug(f"  Error downloading page {page_num}: {e}")
-        
-        # Create PDF with all pages
+
         if images:
-            # Extract date from page
             date_str = self._get_date()
             save_pdf(images, "metro", date_str)
-    
+
     def _get_date(self):
         """Extract date from Metro flyer URL (sttr timestamp) or page text"""
         try:
@@ -525,7 +564,7 @@ class MetroDownloader:
             clean_text = text.lower().replace('1er', '1').replace('1 er', '1')
             
             # Strategy 1: Look for "valide du jeudi 1 janvier au ..."
-            match = re.search(r'(?:valide\s+)?du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zû]+).*?au\s+.*?(\d{4})', clean_text)
+            match = re.search(r'(?:valide\s+)?du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zéû]+).*?au\s+.*?(\d{4})', clean_text)
             if match:
                 day = match.group(1)
                 month_name = match.group(2)
@@ -542,17 +581,6 @@ class MetroDownloader:
         
         return datetime.now().strftime("%Y%m%d")
     
-    def _normalize_image(self, image):
-        """Convert image to RGB format"""
-        if image.mode == 'RGBA':
-            rgb_image = Image.new('RGB', image.size, (255, 255, 255))
-            rgb_image.paste(image, mask=image.split()[3])
-            return rgb_image
-        elif image.mode != 'RGB':
-            return image.convert('RGB')
-        return image
-
-
 class SupercDownloader:
     """Download all pages of Super C flyers from circulaires.com"""
     
@@ -627,51 +655,37 @@ class SupercDownloader:
             logger.error(f"Error: {e}")
     
     def _download_pages(self, page_data):
-        """Download all pages"""
+        """Download all pages using full-size images from zoom popups"""
         images = []
-        
+
         for page_num, flyer, href in page_data:
-            # Get the page with the full-size image
             page_url = f"https://www.circulaires.com{href}"
-            
+
             try:
                 resp = self.session.get(page_url, timeout=15)
                 soup = BeautifulSoup(resp.text, 'html.parser')
-                
-                # Find the main image (contains /superc/circulaire/index.do in src)
-                img_tag = None
-                for img in soup.find_all('img'):
-                    src = img.get('src', '')
-                    if '/superc/circulaire/index.do' in src:
-                        img_tag = img
-                        break
-                
-                if img_tag:
-                    img_src = img_tag.get('src', '')
-                    img_url = f"https://www.circulaires.com{img_src}" if img_src.startswith('/') else img_src
-                    
-                    # Download image
+
+                img_urls = _get_fullsize_image_urls(self.session, soup, '/superc/circulaire/index.do')
+
+                for img_idx, img_url in enumerate(img_urls, 1):
                     img_resp = self.session.get(img_url, timeout=15)
-                    
                     if img_resp.status_code == 200:
-                        try:
-                            image = Image.open(BytesIO(img_resp.content))
-                            image = self._normalize_image(image)
-                            images.append(image)
-                            
+                        jpeg_bytes = _to_jpeg_bytes(img_resp.content)
+                        if jpeg_bytes:
+                            images.append(jpeg_bytes)
                             file_size_kb = len(img_resp.content) / 1024
-                            logger.info(f"  ✓ Page {page_num}: {file_size_kb:.1f} KB")
-                        except Exception as e:
-                            logger.warning(f"  ✗ Page {page_num}: Could not process image - {e}")
-            
+                            page_label = f"{page_num}.{img_idx}" if len(img_urls) > 1 else str(page_num)
+                            logger.info(f"  ✓ Page {page_label}: {file_size_kb:.1f} KB")
+                        else:
+                            logger.warning(f"  ✗ Page {page_num}.{img_idx}: Could not process image")
+
             except Exception as e:
                 logger.debug(f"  Error downloading page {page_num}: {e}")
-        
-        # Create PDF with all pages
+
         if images:
-            # Extract date from page
             date_str = self._get_date()
             save_pdf(images, "superc", date_str)
+
     def _get_date(self):
         """Extract date from Super C flyer URL (sttr timestamp) or page text"""
         try:
@@ -695,7 +709,7 @@ class SupercDownloader:
             clean_text = text.lower().replace('1er', '1').replace('1 er', '1')
             
             # Strategy 1: Look for "valide du jeudi 1 janvier au ..."
-            match = re.search(r'(?:valide\s+)?du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zû]+).*?au\s+.*?(\d{4})', clean_text)
+            match = re.search(r'(?:valide\s+)?du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zéû]+).*?au\s+.*?(\d{4})', clean_text)
             if match:
                 day = match.group(1)
                 month_name = match.group(2)
@@ -712,37 +726,45 @@ class SupercDownloader:
         
         return datetime.now().strftime("%Y%m%d")
     
-    def _normalize_image(self, image):
-        """Convert image to RGB format"""
-        if image.mode == 'RGBA':
-            rgb_image = Image.new('RGB', image.size, (255, 255, 255))
-            rgb_image.paste(image, mask=image.split()[3])
-            return rgb_image
-        elif image.mode != 'RGB':
-            return image.convert('RGB')
-        return image
-
-
 class ProvigoDownloader:
     """Download all pages of Provigo flyers from circulaires.com"""
-    
+
     def __init__(self):
         self.session = requests.Session()
         self.session.headers.update({
             'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36'
         })
-    
+        self.flyer_url = None  # Store the flyer URL to extract date from sttr param
+
     def download(self):
         """Download Provigo flyers"""
         logger.info("Processing PROVIGO...")
-        
+
         try:
             logger.info(f"Fetching circulaire: {PROVIGO_URL}\n")
             resp = self.session.get(PROVIGO_URL, timeout=15)
             resp.raise_for_status()
-            
+
             soup = BeautifulSoup(resp.text, 'html.parser')
-            
+
+            # Step 1: Find the current week's flyer link (contains sttr=)
+            flyer_url = None
+            for link in soup.find_all('a', href=True):
+                href = link.get('href', '')
+                if 'sttr=' in href and 'provigo' in href:
+                    flyer_url = href
+                    if not flyer_url.startswith('http'):
+                        flyer_url = "https://www.circulaires.com" + flyer_url
+                    break
+
+            if flyer_url:
+                logger.info(f"Found current flyer URL: {flyer_url}")
+                self.flyer_url = flyer_url  # Store for date extraction
+                resp = self.session.get(flyer_url, timeout=15)
+                soup = BeautifulSoup(resp.text, 'html.parser')
+            else:
+                logger.warning("Could not find specific flyer URL, trying to parse main page directly...")
+
             # Extract page links and flyer codes - use dict to avoid duplicates
             page_dict = {}
             for link in soup.find_all('a', href=True):
@@ -778,107 +800,92 @@ class ProvigoDownloader:
             logger.error(f"Error: {e}")
     
     def _download_pages(self, page_data):
-        """Download all pages"""
+        """Download all pages using full-size images from zoom popups"""
         images = []
-        
+
         for page_num, flyer, href in page_data:
-            # Get the page with the full-size image
             page_url = f"https://www.circulaires.com{href}"
-            
+
             try:
                 resp = self.session.get(page_url, timeout=15)
                 soup = BeautifulSoup(resp.text, 'html.parser')
-                
-                # Find the main image (contains /provigo/circulaire/index.do in src)
-                img_tag = None
-                for img in soup.find_all('img'):
-                    src = img.get('src', '')
-                    if '/provigo/circulaire/index.do' in src:
-                        img_tag = img
-                        break
-                
-                if img_tag:
-                    img_src = img_tag.get('src', '')
-                    img_url = f"https://www.circulaires.com{img_src}" if img_src.startswith('/') else img_src
-                    
-                    # Download image
+
+                img_urls = _get_fullsize_image_urls(self.session, soup, '/provigo/circulaire/index.do')
+
+                for img_idx, img_url in enumerate(img_urls, 1):
                     img_resp = self.session.get(img_url, timeout=15)
-                    
                     if img_resp.status_code == 200:
-                        try:
-                            image = Image.open(BytesIO(img_resp.content))
-                            image = self._normalize_image(image)
-                            images.append(image)
-                            
+                        jpeg_bytes = _to_jpeg_bytes(img_resp.content)
+                        if jpeg_bytes:
+                            images.append(jpeg_bytes)
                             file_size_kb = len(img_resp.content) / 1024
-                            logger.info(f"  ✓ Page {page_num}: {file_size_kb:.1f} KB")
-                        except Exception as e:
-                            logger.warning(f"  ✗ Page {page_num}: Could not process image - {e}")
-            
+                            page_label = f"{page_num}.{img_idx}" if len(img_urls) > 1 else str(page_num)
+                            logger.info(f"  ✓ Page {page_label}: {file_size_kb:.1f} KB")
+                        else:
+                            logger.warning(f"  ✗ Page {page_num}.{img_idx}: Could not process image")
+
             except Exception as e:
                 logger.debug(f"  Error downloading page {page_num}: {e}")
-        
-        # Create PDF with all pages
+
         if images:
-            # Extract date from page
             date_str = self._get_date()
             save_pdf(images, "provigo", date_str)
+
     def _get_date(self):
-        """Extract date from Provigo page"""
+        """Extract date from Provigo flyer URL (sttr timestamp) or page text"""
         try:
+            # Strategy 0: Extract date from sttr timestamp in flyer URL
+            if self.flyer_url:
+                match = re.search(r'sttr=(\d+)', self.flyer_url)
+                if match:
+                    from datetime import timedelta
+                    timestamp = int(match.group(1))
+                    date_from_ts = datetime.fromtimestamp(timestamp)
+                    # Flyers start on Thursday - find previous or same Thursday
+                    days_since_thursday = (date_from_ts.weekday() - 3) % 7
+                    start_date = date_from_ts - timedelta(days=days_since_thursday)
+                    logger.info(f"DEBUG [Provigo]: Date from sttr timestamp: {start_date.strftime('%Y%m%d')} (jeudi)")
+                    return start_date.strftime("%Y%m%d")
+
+            # Fallback: try to get date from page text
             resp = self.session.get(PROVIGO_URL, timeout=15)
             soup = BeautifulSoup(resp.text, 'html.parser')
             text = soup.get_text(separator=' ', strip=True)
-            
+
             # Normalize text
             clean_text = text.lower().replace('1er', '1').replace('1 er', '1')
-            logger.info(f"DEBUG [Provigo]: Text found: {clean_text[:200]}...")
-            
-            # Strategy 0: Look for numeric date "Du 1-01-2026"
-            # Strategy 0: Look for numeric date "Du 1-01-2026"
+
+            # Strategy 1: Look for numeric date "Du 1-01-2026"
             match = re.search(r'du\s+(\d{1,2})-(\d{1,2})-(\d{4})', clean_text)
             if match:
                 day, month, year = match.groups()
                 return f"{year}{month.zfill(2)}{day.zfill(2)}"
 
-            # Strategy 1: Look for explicit start date with year "Du 1 janvier 2026"
-            match = re.search(r'(?:valide\s+)?du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zû]+)\s+(\d{4})', clean_text)
-            
-            # Strategy 2: Look for start date without year, take year from end date
-            # "Du 1 janvier au 7 janvier 2026"
+            # Strategy 2: Look for explicit start date with year "Du 1 janvier 2026"
+            match = re.search(r'(?:valide\s+)?du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zéû]+)\s+(\d{4})', clean_text)
+
+            # Strategy 3: Look for start date without year, take year from end date
             if not match:
-                match = re.search(r'(?:valide\s+)?du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zû]+).*?au\s+.*?\s+(\d{4})', clean_text)
+                match = re.search(r'(?:valide\s+)?du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zéû]+).*?au\s+.*?\s+(\d{4})', clean_text)
 
             if match:
                 day = match.group(1)
                 month_name = match.group(2)
                 year = match.group(3)
-                
-                # Map month names to numbers
+
                 months = {
                     'janvier': '01', 'février': '02', 'mars': '03', 'avril': '04',
                     'mai': '05', 'juin': '06', 'juillet': '07', 'août': '08',
                     'septembre': '09', 'octobre': '10', 'novembre': '11', 'décembre': '12'
                 }
-                
+
                 month = months.get(month_name, '01')
                 return f"{year}{month}{day.zfill(2)}"
         except:
             pass
-        
+
         return datetime.now().strftime("%Y%m%d")
     
-    def _normalize_image(self, image):
-        """Convert image to RGB format"""
-        if image.mode == 'RGBA':
-            rgb_image = Image.new('RGB', image.size, (255, 255, 255))
-            rgb_image.paste(image, mask=image.split()[3])
-            return rgb_image
-        elif image.mode != 'RGB':
-            return image.convert('RGB')
-        return image
-
-
 class AdonisDownloader:
     """Download all pages of Adonis flyers from circulaires.com"""
     
@@ -972,7 +979,7 @@ class AdonisDownloader:
             else:
                 # Try French text format: Du [jeudi] 1 janvier 2026
                 # Handles optional day name (jeudi) and optional spaces
-                date_match_text = re.search(r'du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zû]+)\s+(\d{4})', clean_text)
+                date_match_text = re.search(r'du\s+(?:[a-z\.]+\s+)?(\d+)\s+([a-zéû]+)\s+(\d{4})', clean_text)
                 if date_match_text:
                     day, month_name, year = date_match_text.groups()
                     months = {
@@ -1013,14 +1020,13 @@ class AdonisDownloader:
                 if response.status_code != 200:
                     break
                 
-                # Open image and convert to RGB
-                image = Image.open(BytesIO(response.content))
-                image = self._normalize_image(image)
-                images.append(image)
-                
+                jpeg_bytes = _to_jpeg_bytes(response.content)
+                if not jpeg_bytes:
+                    break
+                images.append(jpeg_bytes)
                 file_size_kb = len(response.content) / 1024
                 logger.info(f"  ✓ Page {page_num}: {file_size_kb:.1f} KB")
-                
+
                 page_num += 1
             
             except Exception as e:
@@ -1033,17 +1039,6 @@ class AdonisDownloader:
         else:
             logger.error(f"  Failed to download any pages for week {week}\n")
     
-    def _normalize_image(self, image):
-        """Convert image to RGB format"""
-        if image.mode == 'RGBA':
-            rgb_image = Image.new('RGB', image.size, (255, 255, 255))
-            rgb_image.paste(image, mask=image.split()[3])
-            return rgb_image
-        elif image.mode != 'RGB':
-            return image.convert('RGB')
-        return image
-
-
 def main():
     """Main entry point"""
     logger.info("=" * 60)

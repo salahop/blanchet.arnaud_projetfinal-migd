@@ -445,7 +445,7 @@ Réponds UNIQUEMENT en JSON. Si un champ est introuvable, mets null.
                 }
             ],
             "temperature": temperature,
-            "max_tokens": max_tokens
+            "max_completion_tokens": max_tokens
         }
 
         try:

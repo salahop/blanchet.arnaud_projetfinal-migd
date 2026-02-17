@@ -374,16 +374,13 @@ Retourne {len(section_products)} entrées, une par produit."""
     return data
 
 
-def _encode_image(image: Image.Image, max_size_mb: float = 4.5) -> str:
+def _encode_image(image: Image.Image, max_size_mb: float = 19.0) -> str:
     """
     Encode image to base64, compressing if needed to stay under max_size_mb
 
     Args:
         image: PIL Image
-        max_size_mb: Maximum size in MB (default 4.5 for Claude API 5MB limit with margin)
-
-    Note: Claude API has a 5 MB limit. We compress progressively to stay under limit
-    while maintaining sufficient quality for OCR.
+        max_size_mb: Maximum size in MB (default 19 for OpenAI API 20MB limit with margin)
     """
     max_bytes = int(max_size_mb * 1024 * 1024)
 

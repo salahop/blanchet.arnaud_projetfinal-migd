@@ -305,13 +305,13 @@ Réponds UNIQUEMENT en JSON. Si un champ est introuvable, mets null.
 
         return img
 
-    def _call_llm(self, base64_image, system_prompt, max_tokens=1000):
+    def _call_llm(self, base64_image, system_prompt, max_tokens=1000, temperature=0.1):
         if self.provider == "openai":
-            return self._call_openai(base64_image, system_prompt, max_tokens=max_tokens)
+            return self._call_openai(base64_image, system_prompt, max_tokens=max_tokens, temperature=temperature)
         elif self.provider == "mistral":
             return self._call_mistral(base64_image, system_prompt)
         elif self.provider == "anthropic":
-            return self._call_anthropic(base64_image, system_prompt)
+            return self._call_anthropic(base64_image, system_prompt, temperature=temperature)
         else:
             raise ValueError(f"Provider {self.provider} non supporté")
             
@@ -322,7 +322,7 @@ Réponds UNIQUEMENT en JSON. Si un champ est introuvable, mets null.
 
 
 
-    def _call_anthropic(self, base64_image, system_prompt, max_tokens=2000):
+    def _call_anthropic(self, base64_image, system_prompt, max_tokens=2000, temperature=0.1):
         """
         Appel API Anthropic (Claude) pour analyse d'image
 
@@ -338,7 +338,7 @@ Réponds UNIQUEMENT en JSON. Si un champ est introuvable, mets null.
         payload = {
             "model": self.model,
             "max_tokens": max_tokens,
-            "temperature": 0.1,
+            "temperature": temperature,
             "messages": [
                 {
                     "role": "user",
@@ -414,7 +414,7 @@ Réponds UNIQUEMENT en JSON. Si un champ est introuvable, mets null.
                 print(response.text)
             return []
 
-    def _call_openai(self, base64_image, system_prompt, max_tokens=1000):
+    def _call_openai(self, base64_image, system_prompt, max_tokens=1000, temperature=0.1):
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json"
@@ -444,7 +444,7 @@ Réponds UNIQUEMENT en JSON. Si un champ est introuvable, mets null.
                     ]
                 }
             ],
-            "temperature": 0.1,
+            "temperature": temperature,
             "max_tokens": max_tokens
         }
 

@@ -13,7 +13,7 @@ import base64
 import json
 from io import BytesIO
 from typing import Dict, List, Tuple, Optional
-from PIL import Image
+from PIL import Image, ImageEnhance
 from collections import defaultdict
 from difflib import SequenceMatcher
 
@@ -22,6 +22,17 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 from src.ocr_llm import LLMOCRExtractor
+
+
+def _enhance_for_small_text(image: Image.Image) -> Image.Image:
+    """Enhance image to make small text more readable for VLM re-extraction."""
+    if image.mode != 'RGB':
+        image = image.convert('RGB')
+    enhancer = ImageEnhance.Contrast(image)
+    img = enhancer.enhance(1.5)
+    enhancer = ImageEnhance.Sharpness(img)
+    img = enhancer.enhance(2.0)
+    return img
 
 
 # Keywords that indicate fresh produce (fruits, vegetables, meat, fish)
@@ -44,10 +55,13 @@ FRESH_PRODUCE_KEYWORDS = [
     'poulet', 'boeuf', 'porc', 'agneau', 'veau', 'dinde', 'canard', 'lapin',
     'côtelette', 'steak', 'rôti', 'filet', 'cuisse', 'aile', 'poitrine',
     'haché', 'saucisse', 'merguez', 'chorizo',
+    'pilon', 'darne', 'gigot', 'longe', 'palette', 'escalope',
+    'prosciutto', 'jambon',
     # Poissons et fruits de mer
     'saumon', 'truite', 'tilapia', 'morue', 'sole', 'thon', 'sardine', 'maquereau',
     'crevette', 'homard', 'crabe', 'moule', 'huître', 'pétoncle', 'calmar',
-    'pieuvre', 'poulpe'
+    'pieuvre', 'poulpe',
+    'doré', 'flétan', 'bar', 'vivaneau',
 ]
 
 
@@ -123,6 +137,17 @@ def validate_extraction(image: Image.Image, data: Dict, debug: bool = False, pro
     print()
 
     products = _extract_missing_regular_prices(image, products, vlm, debug=debug)
+    print()
+
+    # =========================================================================
+    # TÂCHE 4: Vérification croisée des prix réguliers avec Anthropic
+    # =========================================================================
+    print("=" * 60)
+    print("TÂCHE 4: Vérification croisée des prix réguliers")
+    print("=" * 60)
+    print()
+
+    products = _verify_regular_prices_ensemble(image, products, debug=debug)
     print()
 
     # Update data
@@ -370,8 +395,9 @@ def _extract_missing_origins(image: Image.Image, products: List[Dict], vlm, debu
             names = [p['name'][:25] for _, p in section_products]
             print(f"   📷 Section (y={top}-{bottom}): {names}")
 
-        # Crop section
+        # Crop section and enhance for small text readability
         section_img = image.crop((0, top, image.width, bottom))
+        section_img = _enhance_for_small_text(section_img)
         img_base64 = _encode_image(section_img)
 
         # Build prompt
@@ -441,6 +467,77 @@ Retourne {len(section_products)} entrées."""
             if debug:
                 print(f"      ⚠️  Erreur: {e}")
 
+    # Second pass: try Anthropic for products still missing origins
+    still_missing = [(idx, p) for idx, p in enumerate(products)
+                     if _is_fresh_produce(p['name']) and not p.get('origin')]
+
+    if still_missing:
+        print(f"   🔄 2ème tentative avec Anthropic pour {len(still_missing)} produit(s)")
+        try:
+            alt_vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-5-20250929")
+            alt_sections = defaultdict(list)
+            for idx, product in still_missing:
+                bounds = product.get('_section_bounds', {})
+                section_key = (bounds.get('top', 0), bounds.get('bottom', image.height))
+                alt_sections[section_key].append((idx, product))
+
+            for (top, bottom), section_products in alt_sections.items():
+                section_img = image.crop((0, top, image.width, bottom))
+                section_img = _enhance_for_small_text(section_img)
+                img_base64 = _encode_image(section_img)
+
+                product_list = []
+                idx_map = {}
+                for local_idx, (global_idx, product) in enumerate(section_products):
+                    product_list.append(f"{local_idx + 1}. {product['name']}")
+                    idx_map[local_idx + 1] = global_idx
+
+                product_list_str = "\n".join(product_list)
+
+                prompt = f"""RE-EXTRACTION DES ORIGINES - DEUXIÈME OPINION
+
+Tu vois une section d'une circulaire d'épicerie québécoise. Ces produits FRAIS n'ont pas d'origine.
+Regarde TRÈS ATTENTIVEMENT tout le petit texte autour de chaque produit.
+
+📋 PRODUITS ({len(section_products)}):
+
+{product_list_str}
+
+🔍 CHERCHE:
+- Petit texte sous le nom ou le prix: "Prod. of USA", "Product of Mexico", etc.
+- Drapeaux ou indicateurs visuels de pays
+- Abréviations: "USA" → "États-Unis", "MEX" → "Mexique", "CAN" → "Canada"
+
+📝 FORMAT JSON:
+{{
+  "origins": [
+    {{"product_index": 1, "origin": "Mexique"}},
+    {{"product_index": 2, "origin": "N/A"}}
+  ]
+}}
+
+Si aucune origine visible → "N/A"."""
+
+                try:
+                    response = alt_vlm._call_llm(img_base64, prompt, max_tokens=1000)
+                    origins_data = _parse_origins_response(response)
+
+                    for entry in origins_data:
+                        local_idx = entry.get('product_index', 0)
+                        global_idx = idx_map.get(local_idx)
+                        if global_idx is not None:
+                            origin = entry.get('origin', 'N/A')
+                            if origin and origin.strip() and origin.upper() != 'N/A':
+                                products[global_idx]['origin'] = origin.strip()
+                                if debug:
+                                    print(f"      ✅ [Anthropic] {products[global_idx]['name'][:30]}: {origin}")
+                except Exception as e:
+                    if debug:
+                        print(f"      ⚠️  Erreur Anthropic: {e}")
+
+        except Exception as e:
+            print(f"   ⚠️  Anthropic non disponible: {e}")
+
     return products
 
 
@@ -482,8 +579,9 @@ def _extract_missing_regular_prices(image: Image.Image, products: List[Dict], vl
             names = [p['name'][:25] for _, p in section_products]
             print(f"   📷 Section (y={top}-{bottom}): {names}")
 
-        # Crop section
+        # Crop section and enhance for small text readability
         section_img = image.crop((0, top, image.width, bottom))
+        section_img = _enhance_for_small_text(section_img)
         img_base64 = _encode_image(section_img)
 
         # Build prompt
@@ -564,7 +662,190 @@ Retourne {len(section_products)} entrées."""
     return products
 
 
-def _encode_image(image: Image.Image, max_size_mb: float = 4.5) -> str:
+def _verify_regular_prices_ensemble(image: Image.Image, products: List[Dict], debug: bool = False) -> List[Dict]:
+    """
+    TÂCHE 4: Cross-verify all extracted regular prices using blind Anthropic extraction.
+    Sends section images with ONLY product names and sale prices (no extracted regular prices)
+    to avoid anchoring bias. Uses page-median-discount proximity for disagreement resolution.
+    """
+    import statistics
+
+    # Only verify if products have regular prices
+    products_with_reg = [(idx, p) for idx, p in enumerate(products) if p.get('regular_price')]
+    if not products_with_reg:
+        print("   Aucun prix régulier à vérifier")
+        return products
+
+    print(f"   Vérification de {len(products_with_reg)} prix régulier(s) avec Anthropic (extraction indépendante)")
+
+    try:
+        verification_vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-5-20250929")
+    except Exception as e:
+        print(f"   ⚠️  Anthropic non disponible: {e}")
+        return products
+
+    # Group by section
+    sections = defaultdict(list)
+    for idx, product in products_with_reg:
+        bounds = product.get('_section_bounds', {})
+        section_key = (bounds.get('top', 0), bounds.get('bottom', image.height))
+        sections[section_key].append((idx, product))
+
+    # Phase 1: Collect all Anthropic extractions (blind - no anchoring)
+    all_comparisons = []  # list of (global_idx, openai_price, anthropic_price, sale_price)
+
+    for (top, bottom), section_products in sections.items():
+        section_img = image.crop((0, top, image.width, bottom))
+        section_img = _enhance_for_small_text(section_img)
+        # Use 4.5MB limit for Anthropic (5MB API limit with margin)
+        img_base64 = _encode_image(section_img, max_size_mb=4.5)
+
+        # Build BLIND prompt - only product names and sale prices, NO extracted regular prices
+        product_list = []
+        idx_map = {}
+        for local_idx, (global_idx, product) in enumerate(section_products):
+            sale_price = product.get('price', 0)
+            product_list.append(
+                f"{local_idx + 1}. {product['name']} — prix en vente: ${sale_price:.2f}"
+            )
+            idx_map[local_idx + 1] = global_idx
+
+        product_list_str = "\n".join(product_list)
+
+        prompt = f"""EXTRACTION INDÉPENDANTE DES PRIX RÉGULIERS
+
+Tu vois une section d'une circulaire d'épicerie québécoise.
+Pour CHAQUE produit ci-dessous, trouve le PRIX RÉGULIER (avant rabais).
+
+Le prix régulier est souvent:
+- Barré (avec une ligne à travers)
+- En petit texte grisé
+- Marqué "reg." ou "était"
+- Situé PRÈS du prix en vente, souvent AU-DESSUS
+
+📋 PRODUITS ({len(section_products)}):
+
+{product_list_str}
+
+⚠️ PRÉCISION DES CHIFFRES - Lis LENTEMENT chaque digit:
+- 3 = deux demi-cercles empilés
+- 4 = triangle ouvert avec ligne verticale
+- 5 = plat en haut, arrondi en bas
+- 7 = ligne horizontale en haut, diagonale
+- 8 = deux cercles empilés (bonhomme de neige)
+- 9 = cercle en haut, ligne verticale en bas
+
+📝 FORMAT JSON:
+{{
+  "verifications": [
+    {{"product_index": 1, "regular_price": 5.99}},
+    {{"product_index": 2, "regular_price": 7.99}},
+    ...
+  ]
+}}
+
+Retourne {len(section_products)} entrées. Si aucun prix régulier visible → null."""
+
+        try:
+            response = verification_vlm._call_llm(img_base64, prompt, max_tokens=1500)
+            verifications = _parse_verification_response(response)
+
+            for entry in verifications:
+                local_idx = entry.get('product_index', 0)
+                global_idx = idx_map.get(local_idx)
+                if global_idx is None:
+                    continue
+
+                anthropic_price = entry.get('regular_price') or entry.get('corrected_regular_price')
+                if anthropic_price is None or anthropic_price <= 0:
+                    continue
+
+                openai_price = products[global_idx].get('regular_price', 0)
+                sale_price = products[global_idx].get('price', 0)
+
+                # Skip if Anthropic price is not valid (below sale price)
+                if anthropic_price <= sale_price:
+                    continue
+
+                all_comparisons.append((global_idx, openai_price, anthropic_price, sale_price))
+
+        except Exception as e:
+            if debug:
+                print(f"      ⚠️  Erreur extraction Anthropic: {e}")
+
+    # Phase 2: Classify agreements vs disagreements
+    # Use $2.00 threshold to avoid correcting small digit confusions (8.99 vs 9.99)
+    AGREEMENT_THRESHOLD = 2.00
+    agreed_discounts = []
+    disagreements = []
+
+    for global_idx, openai_price, anthropic_price, sale_price in all_comparisons:
+        if abs(openai_price - anthropic_price) < AGREEMENT_THRESHOLD:
+            # Close enough - keep OpenAI value, record discount for median
+            if openai_price > 0:
+                discount = (1 - sale_price / openai_price) * 100
+                agreed_discounts.append(discount)
+        else:
+            disagreements.append((global_idx, openai_price, anthropic_price, sale_price))
+            print(f"      ⚡ Désaccord: {products[global_idx]['name'][:35]}: OpenAI=${openai_price:.2f} vs Anthropic=${anthropic_price:.2f}")
+
+    median_discount = statistics.median(agreed_discounts) if agreed_discounts else 30.0
+    print(f"      📊 Accords: {len(agreed_discounts)}, Désaccords: {len(disagreements)}, Rabais médian: {median_discount:.0f}%")
+
+    # Phase 3: Resolve large disagreements only
+    corrections = 0
+    for global_idx, openai_price, anthropic_price, sale_price in disagreements:
+        openai_discount = (1 - sale_price / openai_price) * 100 if openai_price > 0 else 0
+        anthropic_discount = (1 - sale_price / anthropic_price) * 100 if anthropic_price > 0 else 0
+
+        # Validity: discount must be between 5% and 70%
+        openai_valid = 5 < openai_discount < 70
+        anthropic_valid = 5 < anthropic_discount < 70
+
+        if anthropic_valid and not openai_valid:
+            # Only Anthropic is valid - apply correction
+            products[global_idx]['regular_price'] = float(anthropic_price)
+            corrections += 1
+            print(f"      🔧 {products[global_idx]['name'][:35]}: ${openai_price:.2f} → ${anthropic_price:.2f} (OpenAI invalide: {openai_discount:.0f}%)")
+        elif not anthropic_valid and openai_valid:
+            pass  # Keep OpenAI
+        elif anthropic_valid and openai_valid:
+            # Both valid - use median proximity but only if Anthropic is clearly closer
+            openai_dist = abs(openai_discount - median_discount)
+            anthropic_dist = abs(anthropic_discount - median_discount)
+
+            # Only correct if Anthropic is significantly closer to median (>10pp difference)
+            if anthropic_dist < openai_dist and (openai_dist - anthropic_dist) > 10:
+                products[global_idx]['regular_price'] = float(anthropic_price)
+                corrections += 1
+                print(f"      🔧 {products[global_idx]['name'][:35]}: ${openai_price:.2f} → ${anthropic_price:.2f} (médian: {median_discount:.0f}%, O:{openai_discount:.0f}% A:{anthropic_discount:.0f}%)")
+
+    print(f"   {corrections} correction(s) appliquée(s) (médian rabais: {median_discount:.0f}%)")
+
+    return products
+
+
+def _parse_verification_response(response) -> List[Dict]:
+    """Parse VLM response for verification data."""
+    import re as _re
+    try:
+        if isinstance(response, dict):
+            data = response
+        elif isinstance(response, str):
+            json_match = _re.search(r'\{.*\}', response, _re.DOTALL)
+            if json_match:
+                data = json.loads(json_match.group())
+            else:
+                return []
+        else:
+            return []
+
+        return data.get('verifications', [])
+    except Exception:
+        return []
+
+
+def _encode_image(image: Image.Image, max_size_mb: float = 19.0) -> str:
     """
     Encode image to base64, compressing if needed.
     """

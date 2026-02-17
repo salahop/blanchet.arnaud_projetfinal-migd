@@ -498,43 +498,62 @@ Tu vois UNE SECTION d'une circulaire d'épicerie québécoise.
 Retourne {len(section_products)} entrées, une par produit."""
 
         try:
-            response = vlm._call_llm(img_base64, prompt, max_tokens=1500)
-            regular_prices_data = _parse_regular_prices_response(response, debug=False)
+            # Multi-temperature extraction: run 3 times at different temperatures
+            # to reduce digit confusion errors via majority vote
+            TEMPERATURES = [0.1, 0.3, 0.5]
+            all_extractions = {}  # global_idx -> list of extracted prices
 
-            # Map back to global indices and validate
-            for entry in regular_prices_data:
-                local_idx = entry.get('product_index', 0)
-                global_idx = idx_map.get(local_idx)
-                if global_idx is not None:
-                    regular_price = entry.get('regular_price')
-                    if regular_price is not None and regular_price > 0:
-                        sale_price = products[global_idx].get('price', 0)
+            for temp_idx, temp in enumerate(TEMPERATURES):
+                try:
+                    response = vlm._call_llm(img_base64, prompt, max_tokens=1500, temperature=temp)
+                    temp_data = _parse_regular_prices_response(response, debug=False)
 
-                        # Validate: regular price should be higher than sale price
-                        if regular_price > sale_price:
-                            # Calculate discount percentage
-                            discount_pct = (1 - sale_price / regular_price) * 100 if regular_price > 0 else 0
+                    for entry in temp_data:
+                        local_idx = entry.get('product_index', 0)
+                        global_idx = idx_map.get(local_idx)
+                        if global_idx is not None:
+                            reg_price = entry.get('regular_price')
+                            if reg_price is not None and reg_price > 0:
+                                sale_price = products[global_idx].get('price', 0)
+                                if reg_price > sale_price:
+                                    if global_idx not in all_extractions:
+                                        all_extractions[global_idx] = []
+                                    all_extractions[global_idx].append(reg_price)
+                except Exception as e:
+                    if debug:
+                        print(f"      ⚠️  Erreur temp={temp}: {e}")
 
-                            # Flag suspicious values (discount > threshold)
-                            if discount_pct > SUSPICIOUS_DISCOUNT_THRESHOLD:
-                                suspicious_products.append({
-                                    'global_idx': global_idx,
-                                    'name': products[global_idx]['name'],
-                                    'extracted_reg_price': regular_price,
-                                    'sale_price': sale_price,
-                                    'discount_pct': discount_pct,
-                                    'section_bounds': (top, bottom),
-                                    'quantity': products[global_idx].get('quantity', '')
-                                })
-                                if debug:
-                                    print(f"      ⚠️  {products[global_idx]['name'][:30]}: rég. ${regular_price:.2f} → {discount_pct:.0f}% rabais (SUSPICIEUX)")
-                            else:
-                                # Normal discount - accept the value
-                                products[global_idx]['regular_price'] = float(regular_price)
-                                if debug:
-                                    print(f"      ✅ {products[global_idx]['name'][:30]}: rég. ${regular_price:.2f} (vente: ${sale_price:.2f}, -{discount_pct:.0f}%)")
-                        elif debug:
-                            print(f"      ⚠️  {products[global_idx]['name'][:30]}: rég. ${regular_price:.2f} <= vente ${sale_price:.2f}, ignoré")
+            # Majority vote: for each product, pick the most common value
+            for global_idx, prices in all_extractions.items():
+                if not prices:
+                    continue
+
+                # Group prices within $0.10 tolerance
+                regular_price = _majority_vote_price(prices)
+                sale_price = products[global_idx].get('price', 0)
+                discount_pct = (1 - sale_price / regular_price) * 100 if regular_price > 0 else 0
+
+                if debug and len(set(f"{p:.2f}" for p in prices)) > 1:
+                    print(f"      🗳️  {products[global_idx]['name'][:30]}: votes={[f'${p:.2f}' for p in prices]} → ${regular_price:.2f}")
+
+                # Flag suspicious values (discount > threshold)
+                if discount_pct > SUSPICIOUS_DISCOUNT_THRESHOLD:
+                    suspicious_products.append({
+                        'global_idx': global_idx,
+                        'name': products[global_idx]['name'],
+                        'extracted_reg_price': regular_price,
+                        'sale_price': sale_price,
+                        'discount_pct': discount_pct,
+                        'section_bounds': (top, bottom),
+                        'quantity': products[global_idx].get('quantity', '')
+                    })
+                    if debug:
+                        print(f"      ⚠️  {products[global_idx]['name'][:30]}: rég. ${regular_price:.2f} → {discount_pct:.0f}% rabais (SUSPICIEUX)")
+                else:
+                    # Normal discount - accept the value
+                    products[global_idx]['regular_price'] = float(regular_price)
+                    if debug:
+                        print(f"      ✅ {products[global_idx]['name'][:30]}: rég. ${regular_price:.2f} (vente: ${sale_price:.2f}, -{discount_pct:.0f}%)")
 
         except Exception as e:
             if debug:
@@ -671,6 +690,36 @@ Si tu vois une erreur, corrige-la."""
     return data
 
 
+def _majority_vote_price(prices: list) -> float:
+    """Pick the most common price from a list of extractions.
+    Groups prices within $0.10 tolerance, returns the representative of the largest group.
+    If all differ, returns the median."""
+    if len(prices) == 1:
+        return prices[0]
+
+    # Group by proximity ($0.10 tolerance)
+    groups = []
+    for p in sorted(prices):
+        placed = False
+        for group in groups:
+            if abs(p - group[0]) < 0.10:
+                group.append(p)
+                placed = True
+                break
+        if not placed:
+            groups.append([p])
+
+    # Find the largest group
+    groups.sort(key=len, reverse=True)
+    if len(groups[0]) > len(groups[1]) if len(groups) > 1 else True:
+        # Clear majority — return the median of the largest group
+        largest = groups[0]
+        return sorted(largest)[len(largest) // 2]
+
+    # No majority — return median of all values
+    return sorted(prices)[len(prices) // 2]
+
+
 def _parse_verification_response(response, debug: bool = False) -> List[Dict]:
     """Parse verification response for corrected regular prices"""
     try:
@@ -705,16 +754,13 @@ def _parse_verification_response(response, debug: bool = False) -> List[Dict]:
         return []
 
 
-def _encode_image(image: Image.Image, max_size_mb: float = 4.5) -> str:
+def _encode_image(image: Image.Image, max_size_mb: float = 19.0) -> str:
     """
     Encode image to base64, compressing if needed to stay under max_size_mb
 
     Args:
         image: PIL Image
-        max_size_mb: Maximum size in MB (default 4.5 for Claude API 5MB limit with margin)
-
-    Note: Claude API has a 5 MB limit. We compress progressively to stay under limit
-    while maintaining sufficient quality for OCR.
+        max_size_mb: Maximum size in MB (default 19 for OpenAI API 20MB limit with margin)
     """
     max_bytes = int(max_size_mb * 1024 * 1024)
 

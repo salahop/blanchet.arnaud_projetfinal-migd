@@ -96,7 +96,7 @@ def validate_extraction(image: Image.Image, data: Dict, debug: bool = False, pro
     if provider == "anthropic":
         vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-5-20250929")
     else:
-        vlm = LLMOCRExtractor(provider="openai", model="gpt-4o")
+        vlm = LLMOCRExtractor(provider="openai", model="gpt-5.2")
 
     initial_count = len(products)
 

@@ -45,7 +45,7 @@ def extract_regular_prices(image: Image.Image, data: Dict, debug: bool = False, 
     if provider == "anthropic":
         vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-5-20250929")
     else:
-        vlm = LLMOCRExtractor(provider="openai", model="gpt-4o")
+        vlm = LLMOCRExtractor(provider="openai", model="gpt-5.2")
 
     # Check if products have section bounds from step 1
     has_sections = any('_section_bounds' in p for p in products)
@@ -213,9 +213,9 @@ FINAL CRITICAL REMINDERS:
 """
 
     # PAS de try/except - laisser les exceptions remonter à l'orchestrateur pour retry
-    # PASS 1: OpenAI GPT-4o extraction
+    # PASS 1: OpenAI GPT-5.2 extraction
     if debug:
-        print("📞 PASS 1: Appel OpenAI GPT-4o pour extraction des prix réguliers...")
+        print("📞 PASS 1: Appel OpenAI GPT-5.2 pour extraction des prix réguliers...")
 
     response_openai = vlm._call_llm(img_base64, prompt, max_tokens=2000)
 
@@ -239,9 +239,9 @@ FINAL CRITICAL REMINDERS:
         data['products'] = products
         return data
 
-    # PASS 2: GPT-4o self-correction and validation
+    # PASS 2: GPT-5.2 self-correction and validation
     if debug:
-        print("📞 PASS 2: Appel GPT-4o pour auto-correction et validation...")
+        print("📞 PASS 2: Appel GPT-5.2 pour auto-correction et validation...")
         print()
 
     # Build validation prompt with OpenAI results
@@ -313,18 +313,18 @@ REMEMBER: This is your chance to CORRECT your own mistakes. Look at the image wi
 """
 
     try:
-        response_gpt4o_pass2 = vlm._call_llm(img_base64, validation_prompt, max_tokens=2000)
+        response_pass2 = vlm._call_llm(img_base64, validation_prompt, max_tokens=2000)
 
         if debug:
-            print(f"🔍 PASS 2 - Réponse brute GPT-4o (type: {type(response_gpt4o_pass2)}):")
-            print(response_gpt4o_pass2)
+            print(f"🔍 PASS 2 - Réponse brute GPT-5.2 (type: {type(response_pass2)}):")
+            print(response_pass2)
             print()
 
-        # Parse GPT-4o self-correction response
-        regular_prices_corrected = _parse_regular_prices_response(response_gpt4o_pass2, debug=debug)
+        # Parse GPT-5.2 self-correction response
+        regular_prices_corrected = _parse_regular_prices_response(response_pass2, debug=debug)
     except Exception as e:
         if debug:
-            print(f"⚠️  PASS 2 échoué (GPT-4o): {e}")
+            print(f"⚠️  PASS 2 échoué (GPT-5.2): {e}")
             print("   → Utilisation des résultats Pass 1 sans correction")
             print()
         # Fallback to Pass 1 results
@@ -347,7 +347,7 @@ REMEMBER: This is your chance to CORRECT your own mistakes. Look at the image wi
                 corrections.append(f"   #{idx} {product_name}: ${original_price:.2f} → ${corrected_price:.2f}")
 
         if corrections:
-            print("🔧 Auto-corrections appliquées par GPT-4o:")
+            print("🔧 Auto-corrections appliquées par GPT-5.2:")
             for corr in corrections:
                 print(corr)
             print()

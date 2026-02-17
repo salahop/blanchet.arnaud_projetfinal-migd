@@ -68,7 +68,7 @@ class ExtractionOrchestrator:
 
     def __init__(self, config: OrchestratorConfig):
         self.config = config
-        # Configuration 100% OpenAI GPT-4o
+        # Configuration 100% OpenAI GPT-5.2
         self.steps = [
             ("ÉTAPE 1: NOMS", extract_names, "openai"),
             ("ÉTAPE 2: ORIGINES", extract_origins, "openai"),

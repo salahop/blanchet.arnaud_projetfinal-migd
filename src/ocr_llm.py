@@ -23,7 +23,7 @@ class LLMOCRExtractor:
         # Définition des modèles par défaut
         if not model:
             if provider == "openai":
-                self.model = "gpt-4o"  # User mentioned gpt-4.1, mapping to gpt-4o which is current best.
+                self.model = "gpt-5.2"
             elif provider == "mistral":
                 self.model = "pixtral-large-latest"
             elif provider == "anthropic":

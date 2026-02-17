@@ -26,7 +26,7 @@ This file documents the project context, architecture decisions, and development
 
 ### VLM Extraction Pipeline (6 Steps)
 
-The main extraction pipeline uses OpenAI GPT-4o for high-accuracy product data extraction:
+The main extraction pipeline uses OpenAI GPT-5.2 for high-accuracy product data extraction:
 
 | Step | File | Purpose |
 |------|------|---------|
@@ -179,7 +179,7 @@ Extracted data is saved to `data/output/{retailer}_{date}_page{N}.json`:
 ## Environment
 
 - Python 3.12
-- OpenAI GPT-4o for VLM extraction
+- OpenAI GPT-5.2 for VLM extraction
 - Anthropic Claude Sonnet for ensemble verification
 - PIL/Pillow for image processing
 - pdf2image for PDF conversion

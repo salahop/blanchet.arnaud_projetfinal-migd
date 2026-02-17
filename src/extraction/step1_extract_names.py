@@ -46,7 +46,7 @@ def extract_names(image: Image.Image, data: Dict, debug: bool = False, provider:
     if provider == "anthropic":
         vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-5-20250929")
     else:
-        vlm = LLMOCRExtractor(provider="openai", model="gpt-4o")
+        vlm = LLMOCRExtractor(provider="openai", model="gpt-5.2")
 
     # Check if page is dense (tall or large) - if so, split into sections
     aspect_ratio = image.height / image.width

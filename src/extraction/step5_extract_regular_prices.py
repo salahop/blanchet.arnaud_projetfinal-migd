@@ -486,6 +486,13 @@ Tu vois UNE SECTION d'une circulaire d'épicerie québécoise.
 
 5. **Si PAS de prix régulier visible:** → null
 
+6. **PRODUITS MULTI-FORMATS (Dawn, Bounty, Tide, etc.):**
+   - Certains produits montrent PLUSIEURS formats/tailles (ex: "Dawn 535ml ou 982ml")
+   - Chaque format peut avoir un prix régulier DIFFÉRENT
+   - Cherche le prix régulier le PLUS ÉLEVÉ visible pour ce produit
+   - C'est le prix du format PRINCIPAL annoncé en évidence
+   - Si tu vois plusieurs prix barrés pour un même produit → prends le PLUS ÉLEVÉ
+
 📝 FORMAT JSON:
 {{
   "regular_prices": [
@@ -536,8 +543,18 @@ Retourne {len(section_products)} entrées, une par produit."""
                 if debug and len(set(f"{p:.2f}" for p in prices)) > 1:
                     print(f"      🗳️  {products[global_idx]['name'][:30]}: votes={[f'${p:.2f}' for p in prices]} → ${regular_price:.2f}")
 
-                # Flag suspicious values (discount > threshold)
-                if discount_pct > SUSPICIOUS_DISCOUNT_THRESHOLD:
+                # Detect multi-variant products by range quantity pattern
+                # (e.g., "535-982 ml", "51-90 un", "3.46-3.9 L")
+                import re
+                quantity = products[global_idx].get('quantity', '')
+                is_multi_variant = bool(re.search(
+                    r'\d[\d.,]*\s*[-/]\s*\d[\d.,]*\s*(ml|l|g|kg|un)',
+                    quantity, re.IGNORECASE
+                ))
+
+                # Flag suspicious values (discount > threshold) OR multi-variant products
+                if discount_pct > SUSPICIOUS_DISCOUNT_THRESHOLD or is_multi_variant:
+                    reason = f"{discount_pct:.0f}% rabais" if discount_pct > SUSPICIOUS_DISCOUNT_THRESHOLD else "multi-format"
                     suspicious_products.append({
                         'global_idx': global_idx,
                         'name': products[global_idx]['name'],
@@ -545,10 +562,10 @@ Retourne {len(section_products)} entrées, une par produit."""
                         'sale_price': sale_price,
                         'discount_pct': discount_pct,
                         'section_bounds': (top, bottom),
-                        'quantity': products[global_idx].get('quantity', '')
+                        'quantity': quantity
                     })
                     if debug:
-                        print(f"      ⚠️  {products[global_idx]['name'][:30]}: rég. ${regular_price:.2f} → {discount_pct:.0f}% rabais (SUSPICIEUX)")
+                        print(f"      ⚠️  {products[global_idx]['name'][:30]}: rég. ${regular_price:.2f} → {reason} (VÉRIFICATION)")
                 else:
                     # Normal discount - accept the value
                     products[global_idx]['regular_price'] = float(regular_price)
@@ -592,7 +609,7 @@ Retourne {len(section_products)} entrées, une par produit."""
 
             verification_prompt = f"""VÉRIFICATION INDÉPENDANTE DES PRIX RÉGULIERS
 
-Un autre système a extrait des prix réguliers avec des rabais élevés (>{SUSPICIOUS_DISCOUNT_THRESHOLD}%).
+Un autre système a extrait des prix réguliers qui doivent être vérifiés.
 Tu dois VÉRIFIER ces valeurs de manière INDÉPENDANTE en regardant l'image.
 
 📋 PRODUITS À VÉRIFIER ({len(items)} produits):
@@ -607,6 +624,11 @@ près du prix en vente et confirme ou corrige le prix régulier.
 - Confondre $6.99 et $9.99
 - Confondre $7.99 et $9.99 (le 7 et le 9 se ressemblent!)
 - Lire le prix d'un produit adjacent par erreur
+
+⚠️ PRODUITS MULTI-FORMATS:
+- Si un produit montre PLUSIEURS tailles (ex: "Dawn 535ml ou 982ml"), il peut y avoir
+  PLUSIEURS prix réguliers (un par taille)
+- Cherche le prix régulier le PLUS ÉLEVÉ (format principal annoncé en évidence)
 
 💡 CONSEIL: Regarde la FORME du premier chiffre:
 - 5 = moitié supérieure plate, moitié inférieure arrondie
@@ -654,9 +676,24 @@ Si tu vois une erreur, corrige-la."""
                                 if debug:
                                     print(f"      ✅ {item['name'][:30]}: ${final_price:.2f} (OpenAI + Anthropic AGREE)")
                             else:
-                                # Providers disagree - use the one with LOWER discount (more realistic)
-                                if corrected_discount < original_discount:
-                                    # Anthropic says lower discount - more likely correct
+                                # Providers disagree
+                                # For multi-variant products (range quantities), prefer the HIGHER
+                                # regular price since providers may read different size variants
+                                quantity = item.get('quantity', '')
+                                is_multi_variant = bool(re.search(
+                                    r'\d[\d.,]*\s*[-/]\s*\d[\d.,]*\s*(ml|l|g|kg|un)',
+                                    quantity, re.IGNORECASE
+                                ))
+
+                                if is_multi_variant:
+                                    # Multi-variant: use the HIGHER regular price (main variant)
+                                    final_price = max(corrected_price, item['extracted_reg_price'])
+                                    products[global_idx]['regular_price'] = float(final_price)
+                                    if debug:
+                                        source = "OpenAI" if final_price == item['extracted_reg_price'] else "Anthropic"
+                                        print(f"      🔧 {item['name'][:30]}: ${final_price:.2f} (multi-format → prix le plus élevé, {source})")
+                                elif corrected_discount < original_discount:
+                                    # Standard products: use the one with LOWER discount (more realistic)
                                     final_price = corrected_price
                                     products[global_idx]['regular_price'] = float(final_price)
                                     if debug:

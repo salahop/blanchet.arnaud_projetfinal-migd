@@ -1,15 +1,8 @@
 FROM python:3.10-slim
 
-# Install system dependencies (including OpenCV deps for PaddleOCR)
+# poppler-utils needed by pdf2image for PDF→image conversion
 RUN apt-get update && apt-get install -y \
-    curl \
-    git \
     poppler-utils \
-    libgl1 \
-    libglib2.0-0 \
-    libsm6 \
-    libxext6 \
-    libxrender1 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -17,11 +10,12 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy source code
+# Copy source code and pipeline scripts
 COPY src/ ./src/
+COPY run_batch_extraction.py normalize_outputs.py ./
 
-# Create directories
-RUN mkdir -p data/flyers
+# Create data directories
+RUN mkdir -p data/flyers data/output data/normalized_output
 
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONPATH=/app

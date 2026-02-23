@@ -1,8 +1,27 @@
+# Environment
 .env.example
-docker_files/
+.venv/
 *.pyc
 __pycache__/
-.venv/
+
+# IDE
 .vscode/
 .idea/
+
+# Claude Code
+.claude/
+
+# Logs
 *.log
+airflow/logs/
+
+# Documentation (not needed in images)
+*.md
+!README.md
+
+# Benchmark data (not needed in images)
+data/benchmark/
+
+# Git
+.git/
+.gitignore

@@ -1,29 +1,34 @@
-version: '3.8'
-
 x-airflow-common:
   &airflow-common
-  image: ${AIRFLOW_IMAGE_NAME:-apache/airflow:2.8.0}
+  build:
+    context: ..
+    dockerfile: config/Dockerfile.airflow
   environment:
     &airflow-common-env
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
-    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres-airflow/airflow
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/airflow.db
     AIRFLOW__CORE__FERNET_KEY: ''
-    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'false'
     AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
-    AIRFLOW__API__AUTH_BACKENDS: 'airflow.api.auth.backend.basic_auth'
+    PYTHONPATH: /opt/airflow/project
+    # App database (used by load_db.py)
+    POSTGRES_HOST: postgres
+    POSTGRES_DB: app_db
+    POSTGRES_USER: app_user
+    POSTGRES_PASSWORD: app_password
   volumes:
     - ${AIRFLOW_PROJ_DIR:-../airflow}/dags:/opt/airflow/dags
     - ${AIRFLOW_PROJ_DIR:-../airflow}/logs:/opt/airflow/logs
-    - ${AIRFLOW_PROJ_DIR:-../airflow}/config:/opt/airflow/config
-    - ${AIRFLOW_PROJ_DIR:-../airflow}/plugins:/opt/airflow/plugins
-  user: "${AIRFLOW_UID:-50000}:0"
-  depends_on:
-    &airflow-common-depends-on
-    postgres-airflow:
-      condition: service_healthy
+    - airflow_db:/opt/airflow  # SQLite metadata persists here
+    - ../src:/opt/airflow/project/src
+    - ../run_batch_extraction.py:/opt/airflow/project/run_batch_extraction.py
+    - ../normalize_outputs.py:/opt/airflow/project/normalize_outputs.py
+    - ../data:/opt/airflow/project/data
+  env_file:
+    - ../.env
 
 services:
-  # Main Application Database (PostgreSQL)
+  # ── Application Database ──────────────────────────────────
   postgres:
     image: postgres:13
     container_name: app-postgres
@@ -42,32 +47,21 @@ services:
       start_period: 5s
     networks:
       - app-network
-    deploy:
-      resources:
-        limits:
-          memory: 1G
-        reservations:
-          memory: 512M
 
-  # Airflow Database (PostgreSQL)
-  postgres-airflow:
-    image: postgres:13
-    container_name: airflow-postgres
+  # ── Airflow Init (one-shot: DB schema + admin user) ───────
+  airflow-init:
+    <<: *airflow-common
+    command: version
     environment:
-      POSTGRES_USER: airflow
-      POSTGRES_PASSWORD: airflow
-      POSTGRES_DB: airflow
-    volumes:
-      - postgres_airflow_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD", "pg_isready", "-U", "airflow"]
-      interval: 10s
-      retries: 5
-      start_period: 5s
+      <<: *airflow-common-env
+      _AIRFLOW_DB_MIGRATE: 'true'
+      _AIRFLOW_WWW_USER_CREATE: 'true'
+      _AIRFLOW_WWW_USER_USERNAME: ${_AIRFLOW_WWW_USER_USERNAME:-airflow}
+      _AIRFLOW_WWW_USER_PASSWORD: ${_AIRFLOW_WWW_USER_PASSWORD:-airflow}
     networks:
       - app-network
 
-  # Airflow Webserver
+  # ── Airflow Webserver (UI on port 8080) ───────────────────
   airflow-webserver:
     <<: *airflow-common
     command: webserver
@@ -82,11 +76,10 @@ services:
     networks:
       - app-network
     depends_on:
-      <<: *airflow-common-depends-on
       airflow-init:
         condition: service_completed_successfully
 
-  # Airflow Scheduler
+  # ── Airflow Scheduler (runs DAGs) ─────────────────────────
   airflow-scheduler:
     <<: *airflow-common
     command: scheduler
@@ -94,67 +87,12 @@ services:
     networks:
       - app-network
     depends_on:
-      <<: *airflow-common-depends-on
       airflow-init:
         condition: service_completed_successfully
-
-  # Airflow Triggerer
-  airflow-triggerer:
-    <<: *airflow-common
-    command: triggerer
-    restart: always
-    networks:
-      - app-network
-    depends_on:
-      <<: *airflow-common-depends-on
-      airflow-init:
-        condition: service_completed_successfully
-
-  # Airflow Initialization
-  airflow-init:
-    <<: *airflow-common
-    command: version
-    environment:
-      <<: *airflow-common-env
-      _AIRFLOW_DB_MIGRATE: 'true'
-      _AIRFLOW_WWW_USER_CREATE: 'true'
-      _AIRFLOW_WWW_USER_USERNAME: ${_AIRFLOW_WWW_USER_USERNAME:-airflow}
-      _AIRFLOW_WWW_USER_PASSWORD: ${_AIRFLOW_WWW_USER_PASSWORD:-airflow}
-    networks:
-      - app-network
-
-  # Flyer Downloader & OCR Service
-  flyer-downloader:
-    build: 
-      context: ..
-      dockerfile: config/Dockerfile
-    container_name: flyer-downloader
-    volumes:
-      - ../data:/app/data
-      - ../src:/app/src
-      - ../.env:/app/.env
-    env_file:
-      - ../.env
-    environment:
-      - PYTHONUNBUFFERED=1
-      - POSTGRES_HOST=postgres
-      - POSTGRES_DB=app_db
-      - POSTGRES_USER=app_user
-      - POSTGRES_PASSWORD=app_password
-    networks:
-      - app-network
-    depends_on:
       postgres:
         condition: service_healthy
-    deploy:
-      resources:
-        limits:
-          memory: 8G
-        reservations:
-          memory: 2G
-    command: tail -f /dev/null
 
-  # Visualization Service (Flask)
+  # ── Visualization Service (Flask on port 5001) ────────────
   viz-service:
     build:
       context: ..
@@ -179,30 +117,9 @@ services:
       postgres:
         condition: service_healthy
 
-  # Database Initialization Service
-  db-init:
-    image: python:3.10-slim
-    container_name: db-init
-    working_dir: /app
-    volumes:
-      - ../src:/app/src
-      - ../data:/app/data
-    environment:
-      - POSTGRES_HOST=postgres
-      - POSTGRES_DB=app_db
-      - POSTGRES_USER=app_user
-      - POSTGRES_PASSWORD=app_password
-    networks:
-      - app-network
-    depends_on:
-      postgres:
-        condition: service_healthy
-    command: >
-      sh -c "pip install psycopg2-binary && python src/init_db.py"
-
 volumes:
   postgres_data:
-  postgres_airflow_data:
+  airflow_db:
 
 networks:
   app-network:

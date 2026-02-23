@@ -270,6 +270,12 @@
                 <span>Analyse Économique</span>
               </a>
             </li>
+            <li class="nav-item">
+              <a href="/admin" class="nav-link">
+                <i class="fas fa-database"></i>
+                <span>Admin BD</span>
+              </a>
+            </li>
           </ul>
         </nav>
 
@@ -1078,22 +1084,11 @@
                     <div class="chart-container mb-3" style="height: 150px;">
                         <canvas id="chart-${index}"></canvas>
                     </div>
-                    
-                    <!-- AI Interpretation -->
-                    <div class="border-top pt-3 mt-3 bg-light rounded p-2" id="interpretation-${index}">
-                        <div class="d-flex align-items-center justify-content-center py-3 text-secondary">
-                            <div class="spinner-border spinner-border-sm me-2" role="status"></div>
-                            <small>Analyse IA en cours...</small>
-                        </div>
-                    </div>
                 </div>
             </div>
         `;
 
           gridContainer.appendChild(col);
-
-          // Trigger Async AI Analysis
-          fetchInterpretation(key, info, index);
 
           // Initialize Mini Chart
           const ctx = document
@@ -1147,55 +1142,6 @@
         });
       }
 
-      async function fetchInterpretation(name, info, index) {
-        try {
-          const response = await fetch("/api/analysis/interpret", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              name: name,
-              history: info.history,
-              growth_rate: info.growth_rate,
-              current_value: info.current_value,
-            }),
-          });
-
-          const data = await response.json();
-          const container = document.getElementById(`interpretation-${index}`);
-
-          if (data.error) {
-            container.innerHTML = `<p class="small text-danger mb-0">Erreur d'analyse.</p>`;
-            return;
-          }
-
-          container.innerHTML = `
-                <div class="mb-3">
-                    <h6 class="text-xs fw-bold text-uppercase text-primary mb-1" style="font-size: 0.75rem;">
-                        <i class="fas fa-chart-bar me-1"></i>Variation Mensuelle
-                    </h6>
-                    <p class="small text-secondary mb-0 fst-italic">
-                        ${data.month}
-                    </p>
-                </div>
-                <div>
-                    <h6 class="text-xs fw-bold text-uppercase text-primary mb-1" style="font-size: 0.75rem;">
-                        <i class="fas fa-history me-1"></i>Tendance Annuelle
-                    </h6>
-                    <p class="small text-secondary mb-0 fst-italic">
-                        ${data.year}
-                    </p>
-                </div>
-            `;
-        } catch (error) {
-          console.error("Error fetching interpretation:", error);
-          const container = document.getElementById(`interpretation-${index}`);
-          if (container) {
-            container.innerHTML = `<p class="small text-danger mb-0">Service indisponible.</p>`;
-          }
-        }
-      }
     </script>
   </body>
 </html>

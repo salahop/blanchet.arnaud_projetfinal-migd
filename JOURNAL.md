@@ -164,6 +164,163 @@ La version finale du script utilise une parallélisation au niveau des pages plu
 | Super C | 9 | 1 847 |
 | **Total** | **54** | **11 644** |
 
+## Phase 9 : Normalisation et comparaison inter-détaillants (22 février 2026)
+
+Avec les 11 644 produits extraits de 54 circulaires, l'étape suivante était de permettre la comparaison de prix entre les détaillants. Le défi : le même produit peut s'appeler « Avocats Hass biologiques du Mexique » chez Adonis, « Avocat Hass bio » chez Metro, et « Avocats » chez Maxi. Pour comparer, il faut ramener ces noms à une forme commune.
+
+### Construction du pipeline de normalisation
+
+J'ai créé `normalize_outputs.py`, un script qui lit les fichiers JSON extraits et ajoute à chaque produit trois nouveaux champs :
+
+1. **`category`** : Catégorie du produit (Fruits et légumes, Viande, Boulangerie, etc.) — assignée par un LLM (GPT-5.2 en mode texte seul, sans image)
+2. **`normalized_name`** : Nom générique nettoyé par le LLM, sans marque fabricant, sans provenance, au singulier
+3. **`comparable_name`** : Transformation locale supplémentaire du nom normalisé pour le matching cross-détaillant
+
+Le script utilise GPT-5.2 en mode texte uniquement (pas de vision) avec un prompt qui instruit le modèle à retirer les marques fabricant, les tailles, les contenants, les origines, et à mettre au singulier. Le traitement est fait en lots de 50 produits pour limiter les appels API.
+
+Une fonctionnalité de **séparation des produits « ou »** a aussi été ajoutée : quand un nom contient deux produits différents reliés par « ou » (ex: « Avocats ou oranges »), le LLM les sépare en deux entrées distinctes. Mais les variantes d'un même produit (ex: « Filet de saumon régulier ou mariné ») restent groupées.
+
+### Le champ `comparable_name` — post-traitement local
+
+Le `comparable_name` est dérivé du `normalized_name` par une série de transformations locales rapides (sans appel API) :
+
+1. **Suppression des accents** : « Légume mélangé » → « legume melange »
+2. **Suppression de descripteurs** par regex : préparation (désossé, mariné, fumé, surgelé), taille (gros, petit, moyen), origines résiduelles (du Québec, du Mexique), marques résiduelles (Délices du Marché, Sans Nom)
+3. **Regroupement flou** : Les noms dans la même catégorie avec >85% de similarité (SequenceMatcher) sont fusionnés vers la forme la plus courte
+
+### Premiers résultats
+
+Le premier passage a donné **4 289 noms comparables uniques** pour 17 184 produits (les 11 644 originaux plus les entrées dédoublées par le splitting « ou »). Cependant, seulement **415 produits apparaissaient chez 4+ détaillants** sur 6, et **68% des noms n'apparaissaient que chez un seul détaillant**.
+
+Ce résultat semblait trop bas — ces six épiceries vendent largement les mêmes produits de base. J'ai donc entamé une investigation approfondie pour comprendre pourquoi et tenter d'améliorer le matching.
+
+### Investigation des noms à un seul détaillant
+
+Une analyse détaillée a révélé plusieurs causes :
+
+- **~40% sont des produits véritablement uniques** : produits ethniques chez Adonis (halloumi, labneh, feuille de vigne), exclusivités de marque (K-Cup, Nespresso), produits de niche. C'est normal et attendu.
+- **Divergence de prépositions** : « tartinade de noisettes » vs « tartinade aux noisettes » — le même produit avec une préposition différente
+- **Descripteurs résiduels non nettoyés** : « pané », « moulu », « rôti », « grillé » — des mots de préparation qui n'étaient pas dans les patterns de suppression
+- **Contenu entre parenthèses** : artéfacts OCR comme « (pâtisserie) », « (format économique) »
+- **Modificateurs de qualité** : « original », « classique », « premium »
+
+### Tentatives d'amélioration locale — résultats mitigés
+
+J'ai testé systématiquement 7 approches différentes, en mesurant l'impact de chacune sur le nombre de produits à 4+ détaillants :
+
+**1. Suppression des mots vides français** (testée puis revertée) : Retirer « de », « du », « des », « aux », « au », « le », « la », etc. Isolément, ça donnait +2 produits à 4+. Mais combiné avec les nouveaux patterns (ci-dessous), le résultat était *pire* que les patterns seuls — les mots vides modifient les séquences de caractères de façon qui perturbait le SequenceMatcher, cassant des groupements flous qui fonctionnaient auparavant.
+
+**2. Nouveaux patterns de descripteurs** (gardée, +2) : Ajout de 14 patterns de suppression : cuisson (pané, moulu, rôti, grillé, cuit, cru, frit, farci, mélangé), qualité (original, classique, traditionnel, premium, deluxe, enrichi, fortifié), contenants (en sachet, en pot, en boîte), contenu entre parenthèses, et nombres en fin de nom. Impact modeste mais positif : 4 126 noms uniques (+163 regroupements).
+
+**3. Tri alphabétique des tokens dans le matching flou** (testée puis revertée) : Trier les mots avant de comparer (pour que « sauce tomate » matche « tomate sauce »). A causé une *dégradation* de 427 à 410 produits à 4+ — le tri altérait les ratios de similarité de façon inattendue.
+
+**4. Abaissement du seuil de similarité** de 0,85 à 0,80 (rejetée) : A donné +9 produits à 4+ mais introduisait des faux positifs inacceptables : « bavette » fusionnée avec « boulette », « veau » avec « agneau ».
+
+**5. Similarité Token Jaccard** (testée, impact marginal) : Mesurer le recouvrement des mots plutôt que la séquence de caractères. Donnait +4 à 4+ mais au prix de fusions erronées.
+
+**6. Regroupement cross-catégorie** (rejetée) : Permettre le matching entre catégories différentes. Impact nul — les produits similaires sont déjà dans la même catégorie.
+
+**7. Synonymes** comme dinde/dindon (testée, impact nul) : Trop peu de cas pour faire une différence mesurable.
+
+### Constat : les limites du post-traitement local
+
+Après tous ces tests, le résultat final du post-traitement local était de **416 produits à 4+ détaillants** (+1 par rapport au baseline de 415). Les nouveaux patterns de descripteurs avaient un effet modeste, et toutes les autres approches étaient neutres ou négatives.
+
+L'analyse par catégorie a révélé pourquoi : **Fruits et légumes** avait déjà un taux de matching cross-détaillant de 88% — les noms sont naturellement similaires (« Avocat », « Banane »). Les catégories comme **Viande et volaille** (65%) et **Produits laitiers** (60%) avaient plus de variation, mais cette variation venait souvent de la normalisation LLM elle-même (« Yogourt grec » vs « Yogourt à la grecque », « Café en capsule K-Cup » vs « Capsule de café K-Cup »).
+
+En d'autres mots, le vrai problème n'était pas le post-traitement — c'était **l'incohérence du LLM** dans la normalisation initiale.
+
+### Analyse de la contamination par les marques
+
+J'ai ensuite examiné si les marques résiduelles dans les noms normalisés causaient des problèmes de matching. L'analyse a trouvé 338 produits dont le `comparable_name` contenait encore un nom de marque — par exemple, « Yoplait » apparaissant dans 6 noms à un seul détaillant, « Hershey » dans 13, « Cadbury » dans 6.
+
+Mais tenter de supprimer ces marques *empirait* les résultats (-5 produits à 4+ détaillants). La raison : une fois la marque retirée, ces produits devenaient des noms génériques comme « chocolat » ou « yogourt » qui matchaient déjà à 6 détaillants, créant du bruit dans les groupements flous.
+
+### Amélioration du prompt LLM
+
+Puisque le post-traitement local avait atteint ses limites, j'ai concentré les efforts sur l'amélioration du prompt de normalisation envoyé au LLM. L'analyse des échecs de matching a guidé la réécriture :
+
+**Première version du prompt amélioré :** Des règles claires pour le retrait des marques, avec un test explicite : « Si tu retires la marque, est-ce que le produit reste identifiable ? ». Des exemples concrets et des instructions de cohérence structurelle. Cependant, cette version était trop agressive — elle retirait des marques qui distinguent des types de produits (K-Cup ≠ Nespresso) et des attributs importants comme le pourcentage de gras du lait.
+
+**Version finale du prompt :** Après rétroaction, le prompt a été affiné avec des règles plus nuancées :
+
+- **Retirer** la marque fabricant : « Yogourt Oikos » → « Yogourt grec », « Chocolat Lindt » → « Chocolat »
+- **Garder** la marque si elle EST le produit : « Pepsi » → « Pepsi », « Nutella » → « Nutella »
+- **Garder** la marque si elle distingue un système/format : « Capsule K-Cup » (≠ Nespresso), « Café Nespresso » (≠ K-Cup)
+- **Garder** les attributs distinctifs : pourcentage de gras du lait (2% ≠ 3,25%), variétés de fruits (Gala ≠ Honeycrisp), sous-types (yogourt grec ≠ yogourt à boire), coupes de viande (poitrine ≠ cuisse)
+- **Cohérence structurelle** : toujours utiliser la même structure pour le même produit, avec 9 exemples concrets
+
+### Exécution du prompt amélioré
+
+Le nouveau prompt a été exécuté sur les 60 circulaires (281 appels API, ~11 minutes à concurrence 8). Les résultats montrent une amélioration significative par rapport à l'ancien prompt :
+
+| Métrique | Ancien prompt | Nouveau prompt | Variation |
+|----------|---------------|----------------|-----------|
+| Noms comparables uniques | 4 289 | 4 172 | -117 (-2,7%) |
+| Produits à 4+ détaillants | 415 | **453** | **+38 (+9,2%)** |
+| Produits à 6 détaillants | 124 | **135** | **+11 (+8,9%)** |
+
+Le prompt amélioré génère des noms plus cohérents entre détaillants, ce qui permet au matching flou de regrouper davantage de produits.
+
+### Analyse du chevauchement et revue de la littérature
+
+J'ai créé `NORMALIZATION_ANALYSIS.md`, un document d'analyse complet comprenant :
+
+- **Distribution du chevauchement** : 66,6% des produits n'apparaissent que chez un seul détaillant, 33,4% à 2+, 10,9% à 4+, 3,2% chez les 6. 135 produits universels (céréales, yogourt, pâtes, Pepsi, café, biscuits, papier hygiénique, etc.)
+- **Analyse par détaillant** : Adonis a le plus haut taux de singletons (~47%, produits méditerranéens), Super C le plus bas (~26%, chaîne d'escompte avec produits grand public)
+- **Revue de la littérature académique** : Trois études principales — Hwang, Bronnenberg & Thomadsen (2010) sur la similarité d'assortiment entre supermarchés américains, Fox & Sethuraman (1999) sur le patronage partagé, et Berlingieri, Calligaris & Criscuolo (2021) sur l'effet des fusions
+- **Facteur critique** : Nos données sont des circulaires promotionnelles (~250 produits/semaine) et non l'assortiment complet (~20 000+ SKU). Un produit « singleton » n'est pas nécessairement absent des autres magasins — il n'a simplement pas été promu dans notre fenêtre de 10 semaines
+
+### Comparaison de modèles moins chers
+
+Le coût de normalisation (~10$ par exécution complète avec GPT-5.2) a motivé une exploration de modèles moins chers :
+
+| Modèle | Coût input/output par M tokens | Économie vs GPT-5.2 |
+|--------|-------------------------------|---------------------|
+| GPT-5.2 | $1,75 / $14,00 | (référence) |
+| GPT-4.1-mini | $0,40 / $1,60 | ~10x moins cher |
+| GPT-4o-mini | $0,15 / $0,60 | ~23x moins cher |
+
+**GPT-4.1-mini** : Testé sur les 10 circulaires Adonis. Résultat : **40,9% de divergence** dans les noms normalisés par rapport à GPT-5.2. Problèmes principaux : garde des marques qu'il devrait retirer, conserve des descripteurs inutiles, sur-découpe les variantes.
+
+**GPT-4o-mini** : Testé sur une circulaire. Résultat : **45,7% de divergence**. Encore pire : incapable de mettre au singulier correctement en français, suppression trop agressive de certains attributs, ajout de préfixes redondants.
+
+**Conclusion** : GPT-5.2 est indispensable pour cette tâche de normalisation en français. Les modèles moins chers ne suivent pas les instructions nuancées du prompt. Le flag `--model` a été ajouté au script pour faciliter les tests futurs, mais GPT-5.2 reste le défaut recommandé. L'approche `--reprocess` (gratuite, ~5 secondes) reste le meilleur levier pour itérer sur le post-traitement local.
+
+### Corrections du post-traitement local
+
+Trois corrections ont été apportées au post-traitement local (`comparable_name`) :
+
+1. **Liste noire de paires confusables** : Le regroupement flou fusionnait « cuisse de poulet » avec « saucisse de poulet » (ratio 0,882, au-dessus du seuil de 0,85). J'ai ajouté un `CONFUSABLE_BLACKLIST` — un ensemble de frozensets de paires à ne jamais fusionner, même si leur similarité dépasse le seuil. Six paires identifiées au total.
+
+2. **Stripping context-aware de « rôti »** : Le pattern `\brôti\b` supprimait « rôti » même quand c'est le nom principal du produit (« Rôti de bœuf » → « de bœuf »). Remplacé par `(?<=\w\s)rôti` avec lookbehind — ne supprime « rôti » que quand il est précédé d'un mot (« poulet rôti » → « poulet »), mais le garde quand il est en tête.
+
+3. **Fallback pour noms vides** : 44 produits (« Frite », « Mélange », « Délices du Marché ») voyaient leur nom entièrement supprimé par les regex (le pattern `\bfrit(?:e|s|es)?\b` matchait « Frite » intégralement). Ajout d'un fallback : si le stripping produit une chaîne vide, le nom original est conservé.
+
+### Résultats finaux de la normalisation
+
+Après toutes les améliorations (prompt + post-traitement local) :
+
+| Métrique | Valeur |
+|----------|--------|
+| Produits en entrée | 13 336 |
+| Produits normalisés | 17 349 (après splits « ou ») |
+| Noms comparables uniques | 4 177 |
+| Produits à 4+ détaillants | 444 |
+| Produits à 6 détaillants | 127 |
+| Produits sans comparable_name | 0 |
+
+### Leçons de la normalisation
+
+1. **Le post-traitement local a des limites fondamentales** : les regex et le matching flou peuvent corriger des variations mineures, mais pas les incohérences sémantiques du LLM
+2. **Les optimisations locales peuvent interférer** : combiner deux améliorations individuellement positives peut donner un résultat négatif (stop words + patterns)
+3. **Le seuil de 0,85 en similarité est bien calibré** : 0,80 crée des faux positifs dangereux, 0,90 perd des matches légitimes
+4. **~40% des produits à un seul détaillant sont véritablement uniques** — pas un échec du système
+5. **La cohérence du prompt est plus importante que la complexité du post-traitement** : le meilleur levier est d'obtenir des noms cohérents dès la normalisation LLM
+6. **GPT-5.2 est irremplaçable pour la normalisation** : les modèles moins chers (4.1-mini, 4o-mini) ne suivent pas les instructions nuancées en français — 40-46% de divergence
+7. **Le `--reprocess` est le meilleur levier d'itération** : gratuit et instantané (~5s), permet de tester les regex et le matching flou sans coût API
+8. **Toujours vérifier les cas limites des regex** : un pattern comme `\bfrite?\b` peut matcher un nom entier et le supprimer complètement
+
 ---
 
 ## Rétrospective et leçons apprises
@@ -176,6 +333,12 @@ La version finale du script utilise une parallélisation au niveau des pages plu
 - L'ensemble cross-provider (OpenAI + Anthropic) pour attraper les erreurs
 - La parallélisation par page plutôt que par circulaire — 8 pages simultanées sans 429
 - Le retry infini avec backoff exponentiel pour les erreurs transitoires
+- La hiérarchie à trois niveaux de noms (brut → normalisé → comparable) pour la comparaison inter-détaillants
+- Le regroupement flou par catégorie avec seuil de 0,85 — bien calibré entre précision et rappel
+- La méthodologie rigoureuse de test : mesurer chaque changement isolément avant de combiner
+- L'amélioration du prompt LLM plutôt que du post-traitement local — +9,2% de produits à 4+ détaillants
+- La liste noire de paires confusables pour empêcher les faux positifs du matching flou
+- Le fallback pour noms vides après stripping regex — protection contre les cas limites
 
 **Ce qui n'a pas fonctionné :**
 - PaddleOCR seul — trop d'erreurs sur les documents visuellement complexes
@@ -184,10 +347,16 @@ La version finale du script utilise une parallélisation au niveau des pages plu
 - L'augmentation du DPI sans compression adaptée par provider
 - La parallélisation de plusieurs détaillants simultanément — déclenche des 429 massifs même à faible concurrence
 - Le retry limité (5 tentatives) — insuffisant pour les rafales de 429, cause des données vides silencieuses
+- La suppression des mots vides français — interférait avec le matching flou quand combinée avec d'autres améliorations
+- Le tri alphabétique des tokens pour le matching — altérait les ratios de similarité de façon imprévisible
+- L'abaissement du seuil de similarité à 0,80 — créait des faux positifs inacceptables (bavette ≠ boulette)
+- La suppression automatique des marques dans les noms comparables — les noms génériques résultants dégradaient le matching
+- Les modèles moins chers (GPT-4.1-mini, GPT-4o-mini) pour la normalisation — 40-46% de divergence, incapables de suivre les instructions nuancées en français
 
 **Pistes d'amélioration future :**
-- Améliorer le rappel des noms en ajustant les seuils de déduplication
+- ~~Exécuter le nouveau prompt de normalisation amélioré~~ → Fait : +38 à 4+ détaillants (+9,2%)
 - Ré-essayer le DPI 400 maintenant que la compression par provider est en place
 - Ajouter plus de pages de benchmark pour une évaluation plus robuste
 - Explorer le fine-tuning d'un modèle de vision sur les circulaires d'épicerie
 - Distinguer les erreurs de quota (429 permanent) des rate limits (429 temporaire) dans `ocr_llm.py`
+- Explorer des approches d'embeddings sémantiques pour le matching cross-détaillant (au lieu du SequenceMatcher textuel)

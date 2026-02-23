@@ -55,6 +55,7 @@ The validation step performs 3 tasks:
 ```
 projetfinal-migd/
 ├── run_batch_extraction.py        # Batch extraction for all flyers (page-level concurrency)
+├── normalize_outputs.py           # Product normalization (category + normalized_name + splitting)
 ├── benchmark_accuracy_gpt52.py    # Accuracy benchmark script (fuzzy matching)
 ├── ACCURACY_REPORT_GPT52.md       # Latest benchmark results
 ├── JOURNAL.md                     # Full development journal
@@ -74,6 +75,7 @@ projetfinal-migd/
 ├── data/
 │   ├── flyers/                    # PDF flyers (e.g., adonis_20260205.pdf)
 │   ├── output/                    # Extracted JSON files (one merged file per flyer)
+│   ├── normalized_output/         # Normalized products (category, normalized_name, splits)
 │   └── benchmark/
 │       ├── ground_truth/          # Manually verified GT files (*_gt.json)
 │       └── Results/               # Extraction results for benchmark pages
@@ -100,6 +102,65 @@ python3 run_batch_extraction.py --retailer metro
 # Clean all outputs and re-extract everything
 python3 run_batch_extraction.py --clean
 ```
+
+## Running the Normalization
+
+After extraction, normalize products for cross-retailer comparison. Two phases: LLM-based (category + normalized_name + splitting) then local post-processing (comparable_name).
+
+```bash
+# Dry run - show what would be normalized
+python3 normalize_outputs.py --dry-run
+
+# Normalize all missing files (default: 4 concurrent files)
+python3 normalize_outputs.py
+
+# Higher concurrency (8 files in parallel)
+python3 normalize_outputs.py --concurrency 8
+
+# Force re-normalize a specific retailer
+python3 normalize_outputs.py --retailer metro --force
+
+# Re-run ONLY local post-processing (no API calls, free, ~5 seconds)
+python3 normalize_outputs.py --reprocess
+
+# Use a different OpenAI model (default: gpt-5.2)
+python3 normalize_outputs.py --model gpt-4.1-mini --force
+```
+
+### Normalization Pipeline Details
+
+**Phase 1 — LLM normalization** (GPT-5.2 text-only, batches of 50):
+- **15 French supermarket categories** assigned to each product
+- **Normalized names**: Generic product names stripped of brands, sizes, origins
+- **Product splitting**: Multi-product "ou" entries split when truly different products; variants kept together
+
+**Phase 2 — Local post-processing** (free, deterministic, ~5 seconds):
+- **comparable_name**: Coarser name for cross-retailer matching
+  1. Lowercase + accent stripping
+  2. Strip non-essential descriptors (désossé, surgelé, bio, marinée, etc.)
+  3. Fuzzy grouping within category (SequenceMatcher ≥ 0.85 → same canonical name)
+- Use `--reprocess` to re-run this phase without LLM calls
+
+### Product Name Hierarchy
+
+| Field | Purpose | Example |
+|-------|---------|---------|
+| `name` | Original extracted name | "Filet de saumon de l'Atlantique régulier ou mariné" |
+| `normalized_name` | LLM-cleaned generic name | "Filet de saumon de l'Atlantique" |
+| `comparable_name` | Local-processed for matching | "filet de saumon" |
+
+### Normalization Results (2026-02-22)
+
+| Metric | Value |
+|--------|-------|
+| Input products | 13,336 |
+| Normalized products | 17,349 (from splits) |
+| Unique comparable_names | 4,177 |
+| Cross-retailer matches (4+ retailers) | 444 products |
+| Cross-retailer matches (6 retailers) | 127 products |
+| API calls | 281 |
+| Time (LLM phase) | ~11 minutes (concurrency 8) |
+| Time (local reprocess) | ~5 seconds |
 
 ## Running the Benchmark
 
@@ -139,6 +200,37 @@ Per-page files (`{retailer}_{date}_page{N}.json`) are created during extraction,
   "_validation_completed": true
 }
 ```
+
+### Normalized Output Format
+
+`data/normalized_output/{retailer}_{date}_normalized.json`:
+
+```json
+{
+  "retailer": "adonis",
+  "date": "20260212",
+  "total_pages": 10,
+  "products": [
+    {
+      "name": "Avocat",
+      "normalized_name": "Avocat",
+      "comparable_name": "avocat",
+      "category": "Fruits et légumes",
+      "origin": "Mexique",
+      "quantity": "unité",
+      "price": 2.99,
+      "regular_price": 5.99,
+      "retailer": "adonis",
+      "date": "20260212",
+      "page": 1,
+      "_split_from": "Avocats ou oranges"
+    }
+  ],
+  "_normalization_completed": true
+}
+```
+
+Note: `_section_bounds` is stripped. `_split_from` only present on split products. Use `comparable_name` for cross-retailer matching, `normalized_name` for display.
 
 ## Accuracy Metrics
 
@@ -203,6 +295,22 @@ All 60 flyers (6 retailers x 10 weeks) extracted successfully:
 Extraction time: ~2.4 hours total (692 pages, 8 concurrent pages, ~3.5 pages/min)
 
 ## Development History
+
+### 2026-02-22 - Product Normalization Pipeline
+
+- Created `normalize_outputs.py` for cross-retailer product comparison
+- **Phase 1 (LLM)**: GPT-5.2 text-only calls — category assignment, name normalization, product splitting
+- **Phase 2 (Local)**: `comparable_name` via lowercase + accent stripping + descriptor removal + fuzzy grouping
+- 15 French supermarket categories, multi-product "ou" splitting
+- `--reprocess` flag for local-only re-processing (no API calls, ~5 seconds)
+- `--model` flag to choose OpenAI model (default gpt-5.2, tested gpt-4.1-mini and gpt-4o-mini)
+- File-level concurrency with ThreadPoolExecutor (default 4, tested at 8)
+- Improved LLM prompt: better brand handling, attribute preservation (milk %, K-Cup/Nespresso, fruit varieties), consistency examples → +38 at 4+ retailers (+9.2%), +11 at 6 retailers (+8.9%)
+- Local post-processing fixes: confusable pair blacklist (cuisse/saucisse de poulet), context-aware rôti stripping, empty-string fallback in `make_comparable`
+- Created `NORMALIZATION_ANALYSIS.md` with cross-retailer overlap distribution and academic literature review
+- **Cheaper model comparison**: GPT-4.1-mini (40.9% name divergence) and GPT-4o-mini (45.7%) both failed — poor French singularization, brand handling, and instruction following. GPT-5.2 justified for this task
+- Final results: 13,336 → 17,349 products, 4,177 unique comparable names, 444 at 4+ retailers, 127 at all 6
+- 281 API calls, ~11 minutes (LLM) + 5 seconds (local)
 
 ### 2026-02-22 - Batch Extraction + Page-Level Concurrency
 
@@ -279,3 +387,6 @@ Extraction time: ~2.4 hours total (692 pages, 8 concurrent pages, ~3.5 pages/min
 - **429 rate limits**: `ocr_llm.py` retries 429s infinitely with exponential backoff (5s, 10s, 20s... capped at 120s). Running 2+ retailers concurrently can trigger heavy rate limiting; page-level concurrency within one batch run at concurrency 8 is safe
 - **Batch extraction**: `run_batch_extraction.py` uses page-level parallelism (not flyer-level). Each page is an independent thread pool task. Flyers merge automatically when all their pages complete
 - **Quota vs rate limit**: A 429 "quota exceeded" error won't resolve with retries — requires adding OpenAI credits. The infinite retry loop will detect this but won't distinguish it from temporary rate limits
+- **Normalization model**: GPT-5.2 is required for normalization — cheaper models (GPT-4.1-mini, GPT-4o-mini) produce 40-46% name divergence due to poor French instruction following. Use `--model` flag to change, but expect significant quality loss
+- **Confusable blacklist**: `normalize_outputs.py` has a blacklist of product pairs that are close in fuzzy ratio (>0.85) but semantically different (e.g., cuisse de poulet vs saucisse de poulet). Add new pairs to `CONFUSABLE_BLACKLIST`
+- **Empty-string safety**: `make_comparable()` has a fallback — if regex stripping removes the entire name (e.g., "Frite" matched by `\bfrit...\b`), the original is kept

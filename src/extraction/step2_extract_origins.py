@@ -274,17 +274,26 @@ Tu vois UNE SECTION d'une circulaire d'épicerie québécoise.
 - Exemples: "USA", "Mexique", "South Africa", "Chine", "Espagne"
 
 **PRODUITS EMBALLÉS/TRANSFORMÉS (boissons, conserves, fromages, café, huile, etc.):**
-- Ces produits n'ont généralement PAS d'origine imprimée sur la circulaire
 - NE DEVINE PAS l'origine basée sur la marque!
 - Café Lavazza → N/A (même si c'est une marque italienne)
 - Eau Eska → N/A (même si c'est canadien)
 - Huile Cleopatra → N/A (même si c'est de Grèce)
 - Riz basmati → N/A (sauf si "Inde" est explicitement imprimé)
+- MAIS si tu vois un DRAPEAU ou texte d'origine IMPRIMÉ sur la circulaire → extrais-le!
+  Ex: Un drapeau québécois (bleu + fleur de lys) → "Québec"
+  Ex: "Produit du Canada" imprimé → "Canada"
+- Seulement N/A si AUCUN indicateur d'origine visible sur la circulaire
 
 🔍 COMMENT TROUVER L'ORIGINE:
 - Cherche un NOM DE PAYS écrit EN PETIT TEXTE sous le nom du produit ou près du prix
+- Cherche aussi des DRAPEAUX ou icônes de pays près du produit
 - L'origine doit être IMPRIMÉE sur la circulaire, pas sur l'emballage du produit
 - Si tu ne vois pas de pays écrit CLAIREMENT → N/A
+
+📝 DRAPEAUX QUÉBEC vs CANADA:
+- Drapeau QUÉBEC = fond BLEU avec fleur de lys blanche → "Québec"
+- Drapeau CANADA = fond rouge-blanc avec feuille d'érable → "Canada"
+- Si tu vois un fond BLEU avec fleur de lys → c'est "Québec" (pas "Canada"!)
 
 📝 CONVERTIS en français:
 - "USA" ou "US" → "États-Unis"
@@ -413,18 +422,27 @@ def _extract_origins_single(image: Image.Image, products: List[Dict], vlm, debug
 - Exemples: "USA", "Mexique", "South Africa", "Chine", "Espagne"
 
 **PRODUITS EMBALLÉS/TRANSFORMÉS (boissons, conserves, fromages, café, huile, pâtes, riz, etc.):**
-- Ces produits n'ont généralement PAS d'origine imprimée sur la circulaire
 - NE DEVINE PAS l'origine basée sur la marque!
 - Café Lavazza → N/A (même si c'est une marque italienne)
 - Eau Eska → N/A (même si c'est canadien)
 - Huile Cleopatra → N/A (même si c'est de Grèce)
 - Pâtes DeCecco → N/A (même si c'est italien)
 - Riz basmati → N/A (sauf si "Inde" est explicitement imprimé EN PETIT TEXTE)
+- MAIS si tu vois un DRAPEAU ou texte d'origine IMPRIMÉ sur la circulaire → extrais-le!
+  Ex: Un drapeau québécois (bleu + fleur de lys) → "Québec"
+  Ex: "Produit du Canada" imprimé → "Canada"
+- Seulement N/A si AUCUN indicateur d'origine visible sur la circulaire
 
 🔍 COMMENT TROUVER L'ORIGINE:
 - Cherche un NOM DE PAYS écrit EN PETIT TEXTE sous le nom du produit ou près du prix
+- Cherche aussi des DRAPEAUX ou icônes de pays près du produit
 - L'origine doit être IMPRIMÉE sur la circulaire elle-même, pas sur l'emballage du produit
 - Si tu ne vois pas de pays écrit CLAIREMENT en petit texte → N/A
+
+📝 DRAPEAUX QUÉBEC vs CANADA:
+- Drapeau QUÉBEC = fond BLEU avec fleur de lys blanche → "Québec"
+- Drapeau CANADA = fond rouge-blanc avec feuille d'érable → "Canada"
+- Si tu vois un fond BLEU avec fleur de lys → c'est "Québec" (pas "Canada"!)
 
 📝 CONVERTIS en français:
 - "USA" ou "US" → "États-Unis"

@@ -161,6 +161,16 @@ def compare_quantity(gt_val, ext_val):
     # If EXT has "ou" variants and GT doesn't, accept (extraction is more detailed)
     if " ou " in ext_val.lower() and " ou " not in gt_val.lower():
         return True
+    # If EXT is a range (e.g., "12-330-355ml") and GT is specific (e.g., "12-355ml"),
+    # accept if GT value falls within the extraction's range (same pack count + unit)
+    range_match = re.match(r'(\d+)-(\d+\.?\d*)-(\d+\.?\d*)(\w+)', e)
+    gt_simple = re.match(r'(\d+)-(\d+\.?\d*)(\w+)', g)
+    if range_match and gt_simple:
+        if (range_match.group(1) == gt_simple.group(1) and      # same pack count
+            range_match.group(4) == gt_simple.group(3) and       # same unit
+            float(gt_simple.group(2)) >= float(range_match.group(2)) and  # GT >= range low
+            float(gt_simple.group(2)) <= float(range_match.group(3))):    # GT <= range high
+            return True
     return False
 
 

@@ -363,24 +363,39 @@ PRODUIT B: {p2['name']}
 
 def _extract_missing_origins(image: Image.Image, products: List[Dict], vlm, debug: bool = False) -> List[Dict]:
     """
-    TÂCHE 2: Re-extract origins for fresh produce that don't have one.
+    TÂCHE 2: Re-extract origins for products that don't have one.
 
-    Only attempts extraction for products that:
-    1. Are fresh produce (fruits, vegetables, meat, fish)
-    2. Don't currently have an origin
+    Attempts extraction for:
+    1. Fresh produce (fruits, vegetables, meat, fish) without an origin
+    2. Non-fresh products without an origin, IF the page has a high density of origins
+       (indicating this flyer page prints origin indicators like flags)
     """
     # Find fresh produce without origin
     missing_origins = []
+    non_fresh_missing = []
     for idx, product in enumerate(products):
-        if _is_fresh_produce(product['name']) and not product.get('origin'):
-            missing_origins.append((idx, product))
+        if not product.get('origin'):
+            if _is_fresh_produce(product['name']):
+                missing_origins.append((idx, product))
+            else:
+                non_fresh_missing.append((idx, product))
+
+    # If many products on this page already have origins, also re-check non-fresh products
+    # (indicates this page's flyer prints origin flags/text for all product types)
+    products_with_origin = [p for p in products if p.get('origin')]
+    origin_ratio = len(products_with_origin) / max(len(products), 1)
+    if origin_ratio >= 0.25 and non_fresh_missing:
+        if debug:
+            print(f"   📊 {len(products_with_origin)}/{len(products)} produits ont une origine ({origin_ratio:.0%})")
+            print(f"      → Inclusion de {len(non_fresh_missing)} produit(s) non-frais pour re-extraction")
+        missing_origins.extend(non_fresh_missing)
 
     if not missing_origins:
         if debug:
-            print("   Aucun produit frais sans origine")
+            print("   Aucun produit sans origine à re-extraire")
         return products
 
-    print(f"   {len(missing_origins)} produit(s) frais sans origine détecté(s)")
+    print(f"   {len(missing_origins)} produit(s) sans origine détecté(s)")
 
     # Group by section for efficiency
     sections = defaultdict(list)
@@ -735,6 +750,10 @@ Le prix régulier est souvent:
 - 8 = deux cercles empilés (bonhomme de neige)
 - 9 = cercle en haut, ligne verticale en bas
 
+⚠️ PRODUITS MULTI-FORMATS (Dawn, Bounty, Tide, etc.):
+- Si un produit montre PLUSIEURS tailles, il peut y avoir PLUSIEURS prix réguliers
+- Cherche le prix régulier le PLUS ÉLEVÉ visible pour ce produit
+
 📝 FORMAT JSON:
 {{
   "verifications": [
@@ -814,8 +833,18 @@ Retourne {len(section_products)} entrées. Si aucun prix régulier visible → n
             openai_dist = abs(openai_discount - median_discount)
             anthropic_dist = abs(anthropic_discount - median_discount)
 
-            # Only correct if Anthropic is significantly closer to median (>10pp difference)
-            if anthropic_dist < openai_dist and (openai_dist - anthropic_dist) > 10:
+            # For multi-variant products (range quantities), require stronger evidence
+            # since the VLM may read different variant prices
+            import re
+            quantity = products[global_idx].get('quantity', '')
+            is_multi_variant = bool(re.search(
+                r'\d[\d.,]*\s*[-/]\s*\d[\d.,]*\s*(ml|l|g|kg|un)',
+                quantity, re.IGNORECASE
+            ))
+            margin = 20 if is_multi_variant else 10
+
+            # Only correct if Anthropic is significantly closer to median
+            if anthropic_dist < openai_dist and (openai_dist - anthropic_dist) > margin:
                 products[global_idx]['regular_price'] = float(anthropic_price)
                 corrections += 1
                 print(f"      🔧 {products[global_idx]['name'][:35]}: ${openai_price:.2f} → ${anthropic_price:.2f} (médian: {median_discount:.0f}%, O:{openai_discount:.0f}% A:{anthropic_discount:.0f}%)")

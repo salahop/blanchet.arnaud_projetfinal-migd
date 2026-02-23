@@ -360,20 +360,32 @@ Réponds UNIQUEMENT en JSON. Si un champ est introuvable, mets null.
             ]
         }
 
-        try:
-            response = requests.post("https://api.anthropic.com/v1/messages", headers=headers, json=payload)
-            response.raise_for_status()
-            result = response.json()
-            content = result['content'][0]['text']
-            return self._parse_json(content)
-        except requests.exceptions.RequestException as e:
-            print(f"❌ Erreur réseau Anthropic: {e}")
-            if 'response' in locals():
-                print(f"   Détails: {response.text}")
-            return {}
-        except Exception as e:
-            print(f"❌ Erreur Anthropic: {e}")
-            return {}
+        import time as _time
+        attempt = 0
+        while True:
+            attempt += 1
+            try:
+                response = requests.post("https://api.anthropic.com/v1/messages", headers=headers, json=payload)
+                if response.status_code in (429, 529):
+                    wait = min(2 ** (attempt - 1) * 5, 120)
+                    label = "429 rate limit" if response.status_code == 429 else "529 overloaded"
+                    print(f"⏳ Anthropic {label} — attente {wait}s (tentative {attempt})")
+                    _time.sleep(wait)
+                    continue
+                response.raise_for_status()
+                result = response.json()
+                content = result['content'][0]['text']
+                return self._parse_json(content)
+            except requests.exceptions.RequestException as e:
+                if 'response' in locals() and hasattr(response, 'status_code') and response.status_code in (429, 529):
+                    continue
+                print(f"❌ Erreur réseau Anthropic: {e}")
+                if 'response' in locals():
+                    print(f"   Détails: {response.text}")
+                return {}
+            except Exception as e:
+                print(f"❌ Erreur Anthropic: {e}")
+                return {}
 
     def _call_mistral(self, base64_image, system_prompt):
         headers = {
@@ -448,29 +460,40 @@ Réponds UNIQUEMENT en JSON. Si un champ est introuvable, mets null.
             "max_completion_tokens": max_tokens
         }
 
-        try:
-            response = requests.post("https://api.openai.com/v1/chat/completions", headers=headers, json=payload)
-            response.raise_for_status()
-            result = response.json()
-            content = result['choices'][0]['message'].get('content')
+        import time as _time
+        attempt = 0
+        while True:
+            attempt += 1
+            try:
+                response = requests.post("https://api.openai.com/v1/chat/completions", headers=headers, json=payload)
+                if response.status_code == 429:
+                    wait = min(2 ** (attempt - 1) * 5, 120)
+                    print(f"⏳ OpenAI 429 rate limit — attente {wait}s (tentative {attempt})")
+                    _time.sleep(wait)
+                    continue
+                response.raise_for_status()
+                result = response.json()
+                content = result['choices'][0]['message'].get('content')
 
-            # Gérer le cas où GPT refuse de répondre - LEVER ModerationError
-            if content is None:
-                refusal = result['choices'][0]['message'].get('refusal', 'Unknown refusal')
-                raise ModerationError(f"OpenAI refused: {refusal}")
+                # Gérer le cas où GPT refuse de répondre - LEVER ModerationError
+                if content is None:
+                    refusal = result['choices'][0]['message'].get('refusal', 'Unknown refusal')
+                    raise ModerationError(f"OpenAI refused: {refusal}")
 
-            return self._parse_json(content)
-        except ModerationError:
-            # ModerationError - lever pour retry infini
-            raise
-        except requests.exceptions.RequestException as e:
-            # Erreur réseau - afficher et retourner vide (pas de retry infini)
-            print(f"❌ Erreur réseau OpenAI: {e}")
-            return {}
-        except Exception as e:
-            # Autre erreur - afficher et retourner vide (pas de retry infini)
-            print(f"❌ Erreur OpenAI: {e}")
-            return {}
+                return self._parse_json(content)
+            except ModerationError:
+                # ModerationError - lever pour retry infini
+                raise
+            except requests.exceptions.RequestException as e:
+                if 'response' in locals() and hasattr(response, 'status_code') and response.status_code == 429:
+                    continue
+                # Erreur réseau - afficher et retourner vide (pas de retry infini)
+                print(f"❌ Erreur réseau OpenAI: {e}")
+                return {}
+            except Exception as e:
+                # Autre erreur - afficher et retourner vide (pas de retry infini)
+                print(f"❌ Erreur OpenAI: {e}")
+                return {}
 
     def _parse_json(self, content):
         # Détecter les messages de refus AVANT de parser le JSON

@@ -54,7 +54,6 @@ The validation step performs 3 tasks:
 
 ```
 projetfinal-migd/
-├── run_extraction.py              # CLI to run extraction for a single flyer
 ├── run_batch_extraction.py        # Batch extraction for all flyers (page-level concurrency)
 ├── benchmark_accuracy_gpt52.py    # Accuracy benchmark script (fuzzy matching)
 ├── ACCURACY_REPORT_GPT52.md       # Latest benchmark results
@@ -82,24 +81,6 @@ projetfinal-migd/
 ```
 
 ## Running the Extraction
-
-### Single flyer (run_extraction.py)
-
-```bash
-# Single page
-python3 run_extraction.py --pdf data/flyers/adonis_20260205.pdf --retailer adonis --date 20260205 --page 1
-
-# Multiple pages
-python3 run_extraction.py --pdf data/flyers/adonis_20260205.pdf --retailer adonis --date 20260205 --pages 1 2 3
-
-# All pages
-python3 run_extraction.py --pdf data/flyers/adonis_20260205.pdf --retailer adonis --date 20260205 --all
-
-# Debug mode
-python3 run_extraction.py --pdf data/flyers/adonis_20260205.pdf --retailer adonis --date 20260205 --page 1 --debug
-```
-
-### Batch extraction (run_batch_extraction.py)
 
 Scans all PDFs, skips already-extracted flyers, processes missing pages with page-level concurrency, and merges per-page files into one JSON per flyer.
 

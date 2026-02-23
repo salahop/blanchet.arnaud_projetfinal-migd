@@ -112,6 +112,58 @@ J'ai ensuite migré le pipeline de GPT-4o vers GPT-5.2 d'OpenAI. La migration é
 
 Par rapport au benchmark précédent avec GPT-4o, les prix réguliers se sont nettement améliorés (+14 pp) et les quantités ont progressé (+5,9 pp). Les prix de vente restent excellents à 96,2%. Le rappel des noms et les origines ont légèrement diminué, probablement dû aux pages de benchmark plus variées (viandes, produits laitiers, boissons — pas seulement fruits et légumes).
 
+## Phase 8 : Corrections de précision et extraction en lot (19–22 février 2026)
+
+### Améliorations de précision (19 février)
+
+Suite au benchmark GPT-5.2, j'ai identifié que certaines combinaisons détaillant/attribut étaient en dessous de 75% de précision, notamment les prix réguliers de Metro (64,7%) et les origines de Maxi (66,7%). J'ai analysé les causes profondes et apporté des corrections ciblées :
+
+**Étape 2 — Origines des produits emballés** : Le prompt demandait au VLM de ne pas extraire les origines pour les produits emballés/transformés. Mais certains de ces produits affichent un drapeau québécois ou un texte d'origine sur la circulaire. J'ai modifié le prompt pour distinguer : « ne devine pas l'origine basée sur la marque, MAIS si tu vois un drapeau ou texte d'origine imprimé, extrais-le ». J'ai aussi ajouté un guide visuel pour distinguer le drapeau du Québec (fond bleu, fleur de lys → « Québec ») du drapeau du Canada (rouge-blanc, feuille d'érable → « Canada »).
+
+**Étape 5 — Produits multi-formats** : Les produits ménagers (Dawn, Bounty, Tide, etc.) montrent plusieurs tailles/formats avec des prix différents. Le VLM lisait parfois le prix régulier du petit format au lieu du format principal. J'ai ajouté une instruction de prendre le prix régulier le plus élevé visible, et un mécanisme de détection des quantités en range (ex: « 535-982 ml ») pour déclencher une vérification supplémentaire.
+
+**Étape 6 — Ré-extraction des origines élargie** : La ré-extraction ne ciblait que les produits frais. J'ai élargi le périmètre : si plus de 30% des produits d'une page ont déjà une origine, les produits non-frais sans origine sont aussi renvoyés au VLM.
+
+### Extraction en lot — Première tentative (19–20 février)
+
+J'ai créé `run_batch_extraction.py` pour automatiser l'extraction des 54 circulaires (6 détaillants × 9 semaines, 606 pages au total). La première version utilisait une parallélisation au niveau des circulaires : le ThreadPoolExecutor lançait N circulaires simultanément, et chaque circulaire traitait ses pages séquentiellement.
+
+**Adonis** (9 circulaires, 84 pages) : Extraction réussie en ~75 minutes avec concurrence 4, zéro erreur 429. Les fichiers par page ont ensuite été fusionnés en un fichier par circulaire à la demande de l'utilisateur.
+
+**IGA** (9 circulaires, 162 pages) : 8/9 circulaires complétées avec succès. Pendant l'extraction de la dernière (iga_20260212), j'ai lancé Maxi en parallèle, ce qui a déclenché des erreurs 429 massives — 74 429 pour IGA et 246 pour Maxi. Les pages 10-14 de iga_20260212 se sont retrouvées vides (0 produit), et toutes les pages de Maxi également.
+
+**Cause racine des 429** : L'API OpenAI a une limite de taux stricte. Avec 2 détaillants en concurrence (même à faible parallélisme), le nombre total de requêtes API simultanées (6 étapes × N sections × multi-température) dépassait largement la limite. Le mécanisme de retry initial (5 tentatives max) était insuffisant — les requêtes échouaient définitivement après 5 essais.
+
+**Corrections apportées** :
+1. Passage au retry infini avec backoff exponentiel (5s, 10s, 20s... plafonné à 120s) dans `ocr_llm.py` pour OpenAI et Anthropic
+2. Fusion automatique des fichiers par page en un seul fichier par circulaire (`{retailer}_{date}.json`)
+3. Détection des circulaires déjà fusionnées pour ne pas les retraiter
+
+### Quota épuisé (20 février)
+
+Le lendemain, toutes les requêtes retournaient un 429 « quota exceeded » — le crédit OpenAI était épuisé. Contrairement aux rate limits temporaires, ce type d'erreur ne se résout pas en attendant. Il a fallu ajouter des crédits au compte OpenAI.
+
+### Extraction en lot — Version finale avec concurrence par page (22 février)
+
+La version finale du script utilise une parallélisation au niveau des pages plutôt que des circulaires. Chaque page est un work item indépendant dans le ThreadPoolExecutor, ce qui permet d'avoir 8 pages de circulaires différentes en traitement simultané. Un mécanisme thread-safe (`flyer_page_tracker`) suit la complétion de chaque circulaire et déclenche la fusion quand toutes les pages sont terminées.
+
+**Résultats finaux** :
+- 54 circulaires extraites (37 nouvelles + 17 déjà complètes)
+- 430 pages traitées en 1,9 heures (3,8 pages/minute)
+- 11 644 produits extraits au total
+- 0 échec, 1 seul 429 transitoire (auto-réessayé)
+- Concurrence 8 sans problème de rate limit
+
+| Détaillant | Circulaires | Produits |
+|------------|-------------|----------|
+| Adonis | 9 | 1 944 |
+| IGA | 9 | 2 190 |
+| Maxi | 9 | 1 714 |
+| Metro | 9 | 2 489 |
+| Provigo | 9 | 1 461 |
+| Super C | 9 | 1 847 |
+| **Total** | **54** | **11 644** |
+
 ---
 
 ## Rétrospective et leçons apprises
@@ -122,15 +174,20 @@ Par rapport au benchmark précédent avec GPT-4o, les prix réguliers se sont ne
 - La validation en deux passes avec self-correction
 - Le vote majoritaire multi-température pour filtrer le bruit aléatoire
 - L'ensemble cross-provider (OpenAI + Anthropic) pour attraper les erreurs
+- La parallélisation par page plutôt que par circulaire — 8 pages simultanées sans 429
+- Le retry infini avec backoff exponentiel pour les erreurs transitoires
 
 **Ce qui n'a pas fonctionné :**
 - PaddleOCR seul — trop d'erreurs sur les documents visuellement complexes
 - Les approches hybrides OCR + VLM — la complexité supplémentaire n'apportait pas assez de valeur par rapport au VLM pur
 - La vérification par ensemble avec ancrage — le biais d'ancrage est réel et pernicieux
 - L'augmentation du DPI sans compression adaptée par provider
+- La parallélisation de plusieurs détaillants simultanément — déclenche des 429 massifs même à faible concurrence
+- Le retry limité (5 tentatives) — insuffisant pour les rafales de 429, cause des données vides silencieuses
 
 **Pistes d'amélioration future :**
 - Améliorer le rappel des noms en ajustant les seuils de déduplication
 - Ré-essayer le DPI 400 maintenant que la compression par provider est en place
 - Ajouter plus de pages de benchmark pour une évaluation plus robuste
 - Explorer le fine-tuning d'un modèle de vision sur les circulaires d'épicerie
+- Distinguer les erreurs de quota (429 permanent) des rate limits (429 temporaire) dans `ocr_llm.py`

@@ -54,7 +54,8 @@ The validation step performs 3 tasks:
 
 ```
 projetfinal-migd/
-├── run_extraction.py              # CLI to run extraction pipeline
+├── run_extraction.py              # CLI to run extraction for a single flyer
+├── run_batch_extraction.py        # Batch extraction for all flyers (page-level concurrency)
 ├── benchmark_accuracy_gpt52.py    # Accuracy benchmark script (fuzzy matching)
 ├── ACCURACY_REPORT_GPT52.md       # Latest benchmark results
 ├── JOURNAL.md                     # Full development journal
@@ -67,13 +68,13 @@ projetfinal-migd/
 │   │   ├── step4_extract_prices.py
 │   │   ├── step5_extract_regular_prices.py
 │   │   └── step6_validate.py
-│   ├── ocr_llm.py                 # VLM interface (OpenAI, Anthropic)
+│   ├── ocr_llm.py                 # VLM interface (OpenAI, Anthropic) with 429 retry
 │   ├── download_flyers.py         # Flyer downloader
 │   ├── viz_service.py             # Flask web dashboard
 │   └── download_economic_indicators.py  # Economic data
 ├── data/
 │   ├── flyers/                    # PDF flyers (e.g., adonis_20260205.pdf)
-│   ├── output/                    # Extracted JSON files
+│   ├── output/                    # Extracted JSON files (one merged file per flyer)
 │   └── benchmark/
 │       ├── ground_truth/          # Manually verified GT files (*_gt.json)
 │       └── Results/               # Extraction results for benchmark pages
@@ -81,6 +82,8 @@ projetfinal-migd/
 ```
 
 ## Running the Extraction
+
+### Single flyer (run_extraction.py)
 
 ```bash
 # Single page
@@ -94,6 +97,27 @@ python3 run_extraction.py --pdf data/flyers/adonis_20260205.pdf --retailer adoni
 
 # Debug mode
 python3 run_extraction.py --pdf data/flyers/adonis_20260205.pdf --retailer adonis --date 20260205 --page 1 --debug
+```
+
+### Batch extraction (run_batch_extraction.py)
+
+Scans all PDFs, skips already-extracted flyers, processes missing pages with page-level concurrency, and merges per-page files into one JSON per flyer.
+
+```bash
+# Dry run - show what would be extracted
+python3 run_batch_extraction.py --dry-run
+
+# Extract all missing flyers (default: 4 concurrent pages)
+python3 run_batch_extraction.py
+
+# Higher concurrency (8 pages in parallel)
+python3 run_batch_extraction.py --concurrency 8
+
+# Extract a specific retailer only
+python3 run_batch_extraction.py --retailer metro
+
+# Clean all outputs and re-extract everything
+python3 run_batch_extraction.py --clean
 ```
 
 ## Running the Benchmark
@@ -111,10 +135,13 @@ The benchmark compares 20260212 extraction results against manually verified gro
 
 ## Output Format
 
-Extracted data is saved to `data/output/{retailer}_{date}_page{N}.json`:
+Per-page files (`{retailer}_{date}_page{N}.json`) are created during extraction, then merged into a single file per flyer (`{retailer}_{date}.json`) when all pages complete:
 
 ```json
 {
+  "retailer": "adonis",
+  "date": "20260205",
+  "total_pages": 10,
   "products": [
     {
       "name": "Avocats",
@@ -178,7 +205,34 @@ Note: The GPT-4o benchmark was on fruit/vegetable pages only (simpler). The GPT-
 5. **Image enhancement** - Contrast (1.5x) and sharpness (2x) for re-extraction in step 6
 6. **Provider-specific compression** - 4.5MB limit for Anthropic calls, 19MB for OpenAI
 
+## Full Extraction Results (2026-02-22)
+
+All 60 flyers (6 retailers x 10 weeks) extracted successfully:
+
+| Retailer | Flyers | Products |
+|----------|--------|----------|
+| Adonis | 10 | 2,208 |
+| IGA | 10 | 2,529 |
+| Maxi | 10 | 1,944 |
+| Metro | 10 | 2,869 |
+| Provigo | 10 | 1,650 |
+| Super C | 10 | 2,136 |
+| **Total** | **60** | **13,336** |
+
+Extraction time: ~2.4 hours total (692 pages, 8 concurrent pages, ~3.5 pages/min)
+
 ## Development History
+
+### 2026-02-22 - Batch Extraction + Page-Level Concurrency
+
+- Created `run_batch_extraction.py` for automated extraction of all flyers
+- Added infinite 429 retry with exponential backoff (capped at 120s) to `ocr_llm.py` for both OpenAI and Anthropic
+- Implemented page-level concurrency: individual pages from different flyers process simultaneously via ThreadPoolExecutor
+- Added automatic per-flyer merging: per-page JSON files merge into a single `{retailer}_{date}.json` when all pages complete
+- Thread-safe progress tracking with flyer completion detection
+- Resumption support: script detects completed pages/flyers and only extracts what's missing
+- Extracted all 54 flyers (606 pages, 11,644 products) in 1.9 hours at concurrency 8 with only 1 transient 429
+- Accuracy fixes: improved Step 2 origin prompts for Quebec/Canada flag distinction and packaged products with visible flags, Step 5 multi-variant product handling, Step 6 expanded origin re-extraction to non-fresh products
 
 ### 2026-02-16 - GPT-5.2 Migration + Benchmarking
 
@@ -241,3 +295,6 @@ Note: The GPT-4o benchmark was on fruit/vegetable pages only (simpler). The GPT-
 - Multi-temp sampling filters random digit confusion but not systematic VLM limitations
 - See `JOURNAL.md` for the full chronological development narrative
 - Benchmark ground truth files are in `data/benchmark/ground_truth/` — named `{retailer}_{date}_page{N}_gt.json`
+- **429 rate limits**: `ocr_llm.py` retries 429s infinitely with exponential backoff (5s, 10s, 20s... capped at 120s). Running 2+ retailers concurrently can trigger heavy rate limiting; page-level concurrency within one batch run at concurrency 8 is safe
+- **Batch extraction**: `run_batch_extraction.py` uses page-level parallelism (not flyer-level). Each page is an independent thread pool task. Flyers merge automatically when all their pages complete
+- **Quota vs rate limit**: A 429 "quota exceeded" error won't resolve with retries — requires adding OpenAI credits. The infinite retry loop will detect this but won't distinguish it from temporary rate limits

@@ -1,0 +1,631 @@
+{% extends "base.html" %}
+
+{% block title %}Tendances{% endblock %}
+{% block page_title %}Tendances des prix{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block extra_styles %}
+  /* ===== INSIGHT CARDS ===== */
+  .insight-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    margin-bottom: 0.5rem;
+    transition: all 250ms var(--ease-out);
+  }
+  .insight-card:hover {
+    box-shadow: var(--shadow-sm);
+    border-color: var(--border);
+    transform: translateX(2px);
+  }
+  .insight-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    flex-shrink: 0;
+  }
+  .insight-text {
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--dark);
+  }
+
+  /* ===== HEATMAP ===== */
+  .heatmap-grid {
+    display: grid;
+    gap: 3px;
+    font-size: 0.72rem;
+  }
+  .heatmap-header {
+    font-weight: 700;
+    color: var(--secondary);
+    text-transform: uppercase;
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+    padding: 0.4rem 0.3rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .heatmap-row-label {
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 0.68rem;
+    padding: 0.4rem 0.5rem;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hm-cell {
+    padding: 0.4rem 0.3rem;
+    border-radius: var(--radius-xs);
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.72rem;
+    cursor: default;
+    transition: all 200ms var(--ease-out);
+  }
+  .hm-cell:hover { transform: scale(1.08); box-shadow: var(--shadow-sm); }
+
+  /* ===== RANKING BARS ===== */
+  .ranking-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+  }
+  .ranking-bar-label {
+    width: 85px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--dark);
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .ranking-bar-track {
+    flex: 1;
+    height: 30px;
+    background: var(--surface-dim);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    position: relative;
+  }
+  .ranking-bar-fill {
+    height: 100%;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    padding-left: 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: white;
+    transition: width 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ranking-bar-value {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--dark);
+    width: 60px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* ===== SECTION TITLES ===== */
+  .section-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-xs);
+    font-size: 0.7rem;
+    margin-right: 0.5rem;
+  }
+
+  /* ===== FORM SELECT (compact) ===== */
+  .trends-select {
+    width: auto;
+    font-size: 0.75rem;
+    padding: 0.28rem 1.8rem 0.28rem 0.55rem;
+    border-radius: var(--radius-full);
+    border-color: var(--border);
+  }
+  .trends-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.08);
+  }
+
+  /* ===== LOADING PULSE ===== */
+  .chart-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    color: var(--tertiary);
+    font-size: 0.82rem;
+  }
+{% endblock %}
+
+{% block content %}
+  <!-- Insights + Ranking Row -->
+  <div class="row g-3 mb-4">
+    <div class="col-lg-5">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header">
+          <h6 class="card-title mb-0">
+            <span class="section-icon bg-warning-soft"><i class="fas fa-lightbulb"></i></span>
+            Points cles
+          </h6>
+        </div>
+        <div class="card-body p-3" id="insightsContainer">
+          <div class="skeleton" style="height: 55px; margin-bottom: 0.5rem;"></div>
+          <div class="skeleton" style="height: 55px; margin-bottom: 0.5rem;"></div>
+          <div class="skeleton" style="height: 55px;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h6 class="card-title mb-0">
+            <span class="section-icon bg-primary-soft"><i class="fas fa-ranking-star"></i></span>
+            Qui est le moins cher?
+          </h6>
+          <select class="form-select trends-select" id="rankingCategory">
+            <option value="">Toutes categories</option>
+          </select>
+        </div>
+        <div class="card-body" id="rankingContainer">
+          <div class="skeleton" style="height: 200px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Heatmap -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-header">
+      <h6 class="card-title mb-0">
+        <span class="section-icon bg-success-soft"><i class="fas fa-th"></i></span>
+        Carte des prix par categorie et detaillant
+      </h6>
+      <p class="text-muted mb-0 mt-1" style="font-size: 0.7rem;">Prix moyen de la circulaire la plus recente. Vert = moins cher, Rouge = plus cher.</p>
+    </div>
+    <div class="card-body" id="heatmapContainer">
+      <div class="skeleton" style="height: 350px;"></div>
+    </div>
+  </div>
+
+  <!-- Charts Row -->
+  <div class="row g-3 mb-4">
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h6 class="card-title mb-0">
+            <span class="section-icon bg-primary-soft"><i class="fas fa-chart-line"></i></span>
+            Prix moyens par detaillant
+          </h6>
+          <select id="retailerTimeHorizon" class="form-select trends-select">
+            <option value="all">Tout</option>
+            <option value="1">1 mois</option>
+            <option value="3">3 mois</option>
+          </select>
+        </div>
+        <div class="card-body">
+          <div class="chart-container" style="height: 320px;"><canvas id="retailerTrendChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h6 class="card-title mb-0">
+            <span class="section-icon bg-danger-soft"><i class="fas fa-chart-bar"></i></span>
+            Inflation par categorie
+          </h6>
+          <select id="inflationTimeHorizon" class="form-select trends-select">
+            <option value="all">Tout</option>
+            <option value="1">1 mois</option>
+            <option value="3">3 mois</option>
+          </select>
+        </div>
+        <div class="card-body">
+          <div class="chart-container" style="height: 320px;"><canvas id="inflationChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category Deep Dive -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <h6 class="card-title mb-0">
+        <span class="section-icon bg-info-soft"><i class="fas fa-magnifying-glass-chart"></i></span>
+        Analyse par categorie
+      </h6>
+      <select id="categorySelect" class="form-select trends-select">
+        <option value="">Chargement...</option>
+      </select>
+    </div>
+    <div class="card-body">
+      <div class="chart-container" style="height: 350px;"><canvas id="categoryChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Economic Indicators -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-header">
+      <h6 class="card-title mb-0">
+        <span class="section-icon" style="background: var(--surface-dim); color: var(--secondary);"><i class="fas fa-globe-americas"></i></span>
+        Indicateurs economiques
+      </h6>
+    </div>
+    <div class="card-body">
+      <div class="row g-3" id="indicatorsGrid">
+        <div class="skeleton col-4" style="height: 120px;"></div>
+        <div class="skeleton col-4" style="height: 120px;"></div>
+        <div class="skeleton col-4" style="height: 120px;"></div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const chartColors = ['#0D9488','#6366F1','#F59E0B','#DC2626','#8B5CF6','#EC4899','#0EA5E9'];
+  let retailerChart, inflationChart, categoryChart;
+  let analysisData = null;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadInsights();
+    loadHeatmap();
+    loadRanking();
+    loadAnalysisData();
+    loadCategories();
+
+    document.getElementById('rankingCategory').addEventListener('change', () => loadRanking());
+    document.getElementById('retailerTimeHorizon').addEventListener('change', () => updateRetailerChart());
+    document.getElementById('inflationTimeHorizon').addEventListener('change', () => updateInflationChart());
+    document.getElementById('categorySelect').addEventListener('change', () => updateCategoryChart());
+  });
+
+  async function loadCategories() {
+    const res = await fetch('/api/admin/categories');
+    const data = await res.json();
+    const sel = document.getElementById('rankingCategory');
+    const catSel = document.getElementById('categorySelect');
+    data.categories.forEach(c => {
+      sel.innerHTML += `<option value="${c}">${c}</option>`;
+      catSel.innerHTML += `<option value="${c}">${c}</option>`;
+    });
+    if (data.categories.length > 0) {
+      catSel.value = data.categories[0];
+    }
+  }
+
+  async function loadInsights() {
+    try {
+      const res = await fetch('/api/trends/insights');
+      const data = await res.json();
+      const el = document.getElementById('insightsContainer');
+      el.innerHTML = '';
+      data.insights.forEach(ins => {
+        const colorMap = { success: 'var(--success)', danger: 'var(--danger)', primary: 'var(--primary)', warning: 'var(--accent)' };
+        const bgMap = { success: 'var(--success-soft)', danger: 'var(--danger-soft)', primary: 'var(--primary-soft)', warning: 'var(--accent-soft)' };
+        el.innerHTML += `
+          <div class="insight-card">
+            <div class="insight-icon" style="background: ${bgMap[ins.color] || bgMap.primary}; color: ${colorMap[ins.color] || colorMap.primary};">
+              <i class="fas fa-${ins.icon}"></i>
+            </div>
+            <div class="insight-text">${ins.text}</div>
+          </div>
+        `;
+      });
+    } catch (e) { console.error(e); }
+  }
+
+  async function loadHeatmap() {
+    try {
+      const res = await fetch('/api/trends/heatmap');
+      const data = await res.json();
+      const rows = data.heatmap;
+
+      const retailers = [...new Set(rows.map(r => r.retailer))].sort();
+      const categories = [...new Set(rows.map(r => r.category))].sort();
+
+      const catMinMax = {};
+      rows.forEach(r => {
+        if (!catMinMax[r.category]) catMinMax[r.category] = { min: Infinity, max: -Infinity };
+        catMinMax[r.category].min = Math.min(catMinMax[r.category].min, r.avg_price);
+        catMinMax[r.category].max = Math.max(catMinMax[r.category].max, r.avg_price);
+      });
+
+      const priceMap = {};
+      rows.forEach(r => { priceMap[`${r.category}|${r.retailer}`] = r.avg_price; });
+
+      const el = document.getElementById('heatmapContainer');
+
+      let html = `<div class="heatmap-grid" style="grid-template-columns: 180px repeat(${retailers.length}, 1fr);">`;
+      html += '<div class="heatmap-header"></div>';
+      retailers.forEach(r => { html += `<div class="heatmap-header">${r}</div>`; });
+
+      categories.forEach(cat => {
+        html += `<div class="heatmap-row-label">${cat}</div>`;
+        retailers.forEach(ret => {
+          const price = priceMap[`${cat}|${ret}`];
+          if (price != null) {
+            const { min, max } = catMinMax[cat];
+            const range = max - min || 1;
+            const ratio = (price - min) / range;
+            const bg = ratio < 0.33 ? `rgba(5, 150, 105, ${0.12 + ratio * 0.6})` :
+                       ratio < 0.66 ? `rgba(245, 158, 11, ${0.1 + (ratio - 0.33) * 0.45})` :
+                                      `rgba(220, 38, 38, ${0.1 + (ratio - 0.66) * 0.7})`;
+            html += `<div class="hm-cell" style="background: ${bg};" title="${cat} @ ${ret}">${formatPrice(price)}</div>`;
+          } else {
+            html += `<div class="hm-cell" style="background: var(--surface-dim); color: var(--muted);">-</div>`;
+          }
+        });
+      });
+      html += '</div>';
+      el.innerHTML = html;
+    } catch (e) { console.error(e); }
+  }
+
+  async function loadRanking() {
+    try {
+      const cat = document.getElementById('rankingCategory').value;
+      const url = cat ? `/api/trends/ranking?category=${encodeURIComponent(cat)}` : '/api/trends/ranking';
+      const res = await fetch(url);
+      const data = await res.json();
+
+      const el = document.getElementById('rankingContainer');
+      const maxPrice = Math.max(...data.ranking.map(r => r.avg_price));
+
+      el.innerHTML = '';
+      data.ranking.forEach((r, idx) => {
+        const pct = (r.avg_price / maxPrice) * 100;
+        const color = idx === 0 ? 'linear-gradient(90deg, #059669, #10B981)' :
+                      idx === data.ranking.length - 1 ? 'linear-gradient(90deg, #DC2626, #EF4444)' :
+                      'linear-gradient(90deg, var(--primary), var(--primary-light))';
+        el.innerHTML += `
+          <div class="ranking-bar-container">
+            <div class="ranking-bar-label">${r.retailer}</div>
+            <div class="ranking-bar-track">
+              <div class="ranking-bar-fill" style="width: ${pct}%; background: ${color};">
+                ${idx === 0 ? '<i class="fas fa-crown me-1"></i>' : ''}
+              </div>
+            </div>
+            <div class="ranking-bar-value">${formatPrice(r.avg_price)}</div>
+          </div>
+        `;
+      });
+    } catch (e) { console.error(e); }
+  }
+
+  async function loadAnalysisData() {
+    try {
+      const res = await fetch('/api/analysis/data');
+      analysisData = await res.json();
+      updateRetailerChart();
+      updateInflationChart();
+      updateCategoryChart();
+      renderIndicators(analysisData.indicators_data);
+    } catch (e) { console.error(e); }
+  }
+
+  function updateRetailerChart() {
+    if (!analysisData) return;
+    const horizon = document.getElementById('retailerTimeHorizon').value;
+    let data = [...analysisData.retailer_trends];
+    if (horizon !== 'all') {
+      const cutoff = new Date();
+      cutoff.setMonth(cutoff.getMonth() - parseInt(horizon));
+      data = data.filter(d => new Date(d.date) >= cutoff);
+    }
+
+    const retailers = {};
+    const dates = new Set();
+    data.forEach(d => {
+      if (!retailers[d.retailer_name]) retailers[d.retailer_name] = {};
+      retailers[d.retailer_name][d.date] = d.avg_price;
+      dates.add(d.date);
+    });
+    const sortedDates = [...dates].sort();
+
+    const datasets = Object.keys(retailers).map((ret, idx) => ({
+      label: ret,
+      data: sortedDates.map(d => retailers[ret][d] || null),
+      borderColor: chartColors[idx % chartColors.length],
+      backgroundColor: chartColors[idx % chartColors.length] + '10',
+      borderWidth: 2.5,
+      tension: 0.35,
+      fill: true,
+      pointRadius: 3,
+      pointHoverRadius: 5,
+      pointBackgroundColor: '#fff',
+      pointBorderWidth: 2,
+      pointBorderColor: chartColors[idx % chartColors.length],
+      spanGaps: true
+    }));
+
+    const ctx = document.getElementById('retailerTrendChart').getContext('2d');
+    if (retailerChart) retailerChart.destroy();
+    retailerChart = new Chart(ctx, {
+      type: 'line',
+      data: { labels: sortedDates, datasets },
+      options: chartOptions('Prix moyen ($)')
+    });
+  }
+
+  function updateInflationChart() {
+    if (!analysisData) return;
+    const horizon = document.getElementById('inflationTimeHorizon').value;
+    let data = [...analysisData.category_inflation_data];
+    if (horizon !== 'all') {
+      const cutoff = new Date();
+      cutoff.setMonth(cutoff.getMonth() - parseInt(horizon));
+      data = data.filter(d => new Date(d.date) >= cutoff);
+    }
+
+    const cats = {};
+    data.forEach(d => {
+      if (!cats[d.category]) cats[d.category] = [];
+      cats[d.category].push({ date: d.date, price: d.avg_price });
+    });
+
+    const labels = [];
+    const values = [];
+    const colors = [];
+    Object.keys(cats).sort().forEach((cat, idx) => {
+      const prices = cats[cat].sort((a, b) => a.date.localeCompare(b.date));
+      if (prices.length < 2) return;
+      const inflation = ((prices[prices.length-1].price - prices[0].price) / prices[0].price) * 100;
+      labels.push(cat);
+      values.push(inflation);
+      colors.push(inflation > 0 ? 'rgba(220, 38, 38, 0.7)' : 'rgba(5, 150, 105, 0.7)');
+    });
+
+    const ctx = document.getElementById('inflationChart').getContext('2d');
+    if (inflationChart) inflationChart.destroy();
+    inflationChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{ data: values, backgroundColor: colors, borderRadius: 6, barThickness: 18 }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: 'rgba(15, 23, 42, 0.92)',
+            padding: 10, cornerRadius: 10,
+            titleFont: { family: 'Inter' }, bodyFont: { family: 'Inter' },
+            callbacks: { label: ctx => `${ctx.parsed.x > 0 ? '+' : ''}${ctx.parsed.x.toFixed(1)}%` }
+          }
+        },
+        scales: {
+          x: { title: { display: true, text: 'Variation (%)', font: { size: 10, family: 'Inter' } }, grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { font: { size: 9, family: 'Inter' } } },
+          y: { grid: { display: false }, ticks: { font: { size: 9, family: 'Inter' } } }
+        }
+      }
+    });
+  }
+
+  function updateCategoryChart() {
+    if (!analysisData) return;
+    const cat = document.getElementById('categorySelect').value;
+    if (!cat) return;
+
+    const data = analysisData.detailed_analysis.filter(d => d.category === cat);
+    const retailers = {};
+    const dates = new Set();
+    data.forEach(d => {
+      if (!retailers[d.retailer_name]) retailers[d.retailer_name] = {};
+      retailers[d.retailer_name][d.date] = d.avg_price;
+      dates.add(d.date);
+    });
+    const sortedDates = [...dates].sort();
+
+    const datasets = Object.keys(retailers).map((ret, idx) => ({
+      label: ret,
+      data: sortedDates.map(d => retailers[ret][d] || null),
+      borderColor: chartColors[idx % chartColors.length],
+      borderWidth: 2.5,
+      tension: 0.35,
+      pointRadius: 3,
+      spanGaps: true
+    }));
+
+    const ctx = document.getElementById('categoryChart').getContext('2d');
+    if (categoryChart) categoryChart.destroy();
+    categoryChart = new Chart(ctx, {
+      type: 'line',
+      data: { labels: sortedDates, datasets },
+      options: chartOptions('Prix moyen ($)')
+    });
+  }
+
+  function chartOptions(yTitle) {
+    return {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'top', labels: { usePointStyle: true, pointStyle: 'circle', padding: 14, font: { size: 10, weight: 500, family: 'Inter' } } },
+        tooltip: {
+          backgroundColor: 'rgba(15, 23, 42, 0.92)', titleFont: { size: 11, family: 'Inter' }, bodyFont: { size: 10, family: 'Inter' },
+          padding: 10, cornerRadius: 10,
+          callbacks: { label: ctx => `${ctx.dataset.label}: ${formatPrice(ctx.parsed.y)}` }
+        }
+      },
+      scales: {
+        y: { beginAtZero: false, title: { display: true, text: yTitle, font: { size: 10, family: 'Inter' } }, grid: { color: 'rgba(0,0,0,0.04)' }, ticks: { font: { size: 9, family: 'Inter' } } },
+        x: { grid: { display: false }, ticks: { font: { size: 9, family: 'Inter' } } }
+      }
+    };
+  }
+
+  function renderIndicators(indicatorsData) {
+    const el = document.getElementById('indicatorsGrid');
+    el.innerHTML = '';
+    Object.entries(indicatorsData).forEach(([key, info], idx) => {
+      const growth = info.growth_rate || 0;
+      const isPos = growth > 0;
+      const gColor = isPos ? 'var(--success)' : 'var(--danger)';
+      const gBg = isPos ? 'var(--success-soft)' : 'var(--danger-soft)';
+      const gIcon = isPos ? 'arrow-up' : 'arrow-down';
+
+      el.innerHTML += `
+        <div class="col-xl-3 col-md-4 col-6">
+          <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start mb-1">
+              <div class="stat-label">${key.replace(/_/g, ' ')}</div>
+              <span style="font-size: 0.6rem; font-weight: 700; padding: 0.1rem 0.4rem; border-radius: var(--radius-full); background: ${gBg}; color: ${gColor};">
+                <i class="fas fa-${gIcon}"></i> ${Math.abs(growth).toFixed(2)}%
+              </span>
+            </div>
+            <div class="stat-value" style="font-size: 1.2rem;">${info.current_value.toFixed(2)}</div>
+            <div style="height: 50px; margin-top: 0.5rem;">
+              <canvas id="ind-${idx}"></canvas>
+            </div>
+          </div>
+        </div>
+      `;
+
+      setTimeout(() => {
+        const canvas = document.getElementById(`ind-${idx}`);
+        if (!canvas) return;
+        new Chart(canvas.getContext('2d'), {
+          type: 'line',
+          data: {
+            labels: info.history.map(h => h.date),
+            datasets: [{
+              data: info.history.map(h => h.value),
+              borderColor: isPos ? '#059669' : '#DC2626',
+              borderWidth: 1.5,
+              backgroundColor: isPos ? 'rgba(5,150,105,0.06)' : 'rgba(220,38,38,0.06)',
+              fill: true, tension: 0.4, pointRadius: 0
+            }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { enabled: false } }, scales: { x: { display: false }, y: { display: false } } }
+        });
+      }, 100);
+    });
+  }
+</script>
+{% endblock %}

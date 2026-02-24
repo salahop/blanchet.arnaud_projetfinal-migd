@@ -1,0 +1,499 @@
+{% extends "base.html" %}
+
+{% block title %}Aubaines{% endblock %}
+{% block page_title %}Aubaines de la semaine{% endblock %}
+
+{% block extra_styles %}
+  /* ===== HERO SECTION ===== */
+  .deals-hero {
+    position: relative;
+    z-index: 1;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.75rem;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius-full);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.75rem;
+  }
+  .hero-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0 0 1rem;
+    line-height: 1.15;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(255,255,255,0.12);
+    min-width: 110px;
+  }
+  .hero-stat-value {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .hero-stat-label {
+    font-size: 0.7rem;
+    opacity: 0.75;
+    margin-top: 0.2rem;
+    font-weight: 500;
+  }
+
+  /* ===== FILTERS ===== */
+  .filters-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 1.25rem;
+  }
+  .filters-label {
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 0.82rem;
+    margin-right: 0.25rem;
+  }
+  .filters-bar .form-select {
+    font-size: 0.78rem;
+    padding: 0.35rem 2rem 0.35rem 0.65rem;
+    border-radius: var(--radius-full);
+  }
+
+  /* ===== DEALS GRID ===== */
+  .deals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+
+  /* ===== DEAL CARD ===== */
+  .deal-card {
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 1.1rem;
+    transition: all 250ms var(--ease-out);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .deal-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+    border-color: var(--primary-light);
+  }
+  /* ===== CARD HEADER VISUAL ===== */
+  .deal-card .card-header-visual {
+    height: 72px;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    margin: -1.1rem -1.1rem 0.85rem -1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .deal-card .card-header-visual .product-emoji {
+    font-size: 2.5rem;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+    z-index: 1;
+    transition: transform 400ms var(--ease-out);
+    line-height: 1;
+  }
+  .deal-card:hover .card-header-visual .product-emoji {
+    transform: scale(1.2);
+  }
+  .deal-card .card-header-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.08) 1px, transparent 0);
+    background-size: 16px 16px;
+    pointer-events: none;
+  }
+
+  .deal-card .discount-circle {
+    position: absolute;
+    top: 48px;
+    right: 0.75rem;
+    z-index: 2;
+  }
+  .deal-card .product-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--dark);
+    line-height: 1.3;
+    margin-bottom: 0.2rem;
+    padding-right: 3.5rem;
+    letter-spacing: -0.01em;
+  }
+  .deal-card .product-meta {
+    font-size: 0.72rem;
+    color: var(--tertiary);
+    margin-bottom: 0.6rem;
+  }
+  .deal-card .price-row {
+    margin-top: auto;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+  }
+  .deal-card .sale-price {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    letter-spacing: -0.03em;
+  }
+  .deal-card .reg-price {
+    font-size: 0.82rem;
+    color: var(--tertiary);
+    text-decoration: line-through;
+  }
+  .deal-card .retailer-tag {
+    margin-top: 0.6rem;
+  }
+
+  /* ===== EMPTY STATE ===== */
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 1rem;
+    color: var(--tertiary);
+  }
+  .empty-state i { font-size: 2.5rem; opacity: 0.2; margin-bottom: 1rem; display: block; }
+
+  /* ===== LOADING ===== */
+  .loading-state {
+    text-align: center;
+    padding: 4rem 0;
+  }
+  .loading-spinner {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 3px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 576px) {
+    .deals-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .deal-card { padding: 0.75rem; }
+    .deal-card .card-header-visual { height: 56px; margin: -0.75rem -0.75rem 0.6rem -0.75rem; }
+    .deal-card .card-header-visual .product-emoji { font-size: 2rem; }
+    .deal-card .discount-circle { top: 36px; }
+    .deal-card .product-name { font-size: 0.82rem; padding-right: 2.75rem; }
+    .deal-card .sale-price { font-size: 1.1rem; }
+    .hero-stats { gap: 0.75rem; flex-wrap: wrap; }
+    .hero-stat { min-width: 90px; padding: 0.5rem 0.75rem; }
+    .hero-stat-value { font-size: 1.4rem; }
+    .hero-title { font-size: 1.3rem; }
+  }
+{% endblock %}
+
+{% block content %}
+  <!-- Hero Section -->
+  <div class="hero-gradient p-4 p-lg-5 mb-4">
+    <div class="deals-hero">
+      <div class="hero-eyebrow">
+        <i class="fas fa-fire"></i>
+        <span>Circulaires de la semaine</span>
+      </div>
+      <h2 class="hero-title">
+        <span id="heroTitle">Chargement des aubaines...</span>
+      </h2>
+      <div class="hero-stats" id="heroStats">
+        <div class="hero-stat">
+          <div class="hero-stat-value" id="statDeals">--</div>
+          <div class="hero-stat-label">produits en solde</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value" id="statDiscount">--</div>
+          <div class="hero-stat-label">rabais moyen</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value" id="statSavings">--</div>
+          <div class="hero-stat-label">d'economies possibles</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-bar">
+    <span class="filters-label"><i class="fas fa-filter me-1" style="font-size: 0.7rem; opacity: 0.5;"></i>Filtrer:</span>
+    <div class="filter-pill active" data-category="" onclick="filterCategory(this)">Tout</div>
+    <div id="categoryPills" style="display: contents;"></div>
+    <div class="ms-auto">
+      <select class="form-select form-select-sm" id="retailerFilter" style="width: auto;" onchange="loadDeals()">
+        <option value="">Tous les detaillants</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Deals Grid -->
+  <div id="dealsLoading" class="loading-state">
+    <div class="loading-spinner mx-auto mb-3"></div>
+    <p class="text-muted" style="font-size: 0.85rem;">Chargement des aubaines...</p>
+  </div>
+  <div class="deals-grid" id="dealsGrid" style="display: none;"></div>
+
+  <!-- Pagination -->
+  <div class="d-flex justify-content-center mt-4" id="dealsPagination"></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  let currentPage = 1;
+  let currentCategory = '';
+
+  const productEmoji = {
+    // Fruits
+    'avocat': '🥑', 'pomme': '🍎', 'banane': '🍌', 'orange': '🍊',
+    'citron': '🍋', 'fraise': '🍓', 'framboise': '🍓', 'bleuet': '🫐',
+    'raisin rouge': '🍇', 'raisin vert': '🍇', 'mure': '🫐',
+    'kiwi': '🥝', 'ananas': '🍍', 'mangue': '🥭', 'melon': '🍈',
+    'pasteque': '🍉', 'peche': '🍑', 'poire': '🍐', 'cerise': '🍒',
+    'fruit': '🍎', 'lime': '🍈', 'clementine': '🍊', 'cantaloup': '🍈',
+    // Vegetables
+    'pomme de terre russet': '🥔', 'pomme de terre': '🥔',
+    'champignon blanc': '🍄', 'champignon': '🍄',
+    'brocoli': '🥦', 'carotte': '🥕', 'concombre': '🥒', 'mais': '🌽',
+    'oignon': '🧅', 'ail': '🧄', 'tomate': '🍅', 'poivron': '🫑',
+    'laitue': '🥬', 'legume': '🥬', 'celeri': '🥬', 'epinard': '🥬',
+    'chou-fleur': '🥦', 'courgette': '🥒', 'aubergine': '🍆',
+    // Meat & Poultry
+    'poulet': '🍗', 'aile de poulet': '🍗', 'poitrine de poulet': '🍗',
+    'pilon de poulet': '🍗', 'cuisse de poulet': '🍗', 'haut de cuisse de poulet': '🍗',
+    'boeuf': '🥩', 'boeuf maigre': '🥩', 'steak': '🥩',
+    'jambon': '🍖', 'bacon': '🥓', 'saucisse': '🌭',
+    'agneau': '🍖', 'porc': '🍖', 'veau': '🥩', 'dinde': '🍗',
+    // Seafood
+    'saumon': '🐟', 'filet de saumon': '🐟', 'crevette': '🦐',
+    'crevette blanche': '🦐', 'thon': '🐟', 'tilapia': '🐟', 'truite': '🐟',
+    // Dairy & Cheese
+    'yogourt': '🥛', 'yogourt grec': '🥛', 'yogourt a boire': '🥛',
+    'lait': '🥛', 'fromage': '🧀', 'fromage rape': '🧀',
+    'fromage a la creme': '🧀', 'fromage feta': '🧀',
+    'beurre': '🧈', 'beurre d\'arachide': '🥜',
+    'creme glacee': '🍦', 'oeuf': '🥚', 'creme': '🥛',
+    // Bakery
+    'pain': '🍞', 'pain tranche': '🍞', 'bagel': '🥯',
+    'croissant': '🥐', 'baguette': '🥖', 'muffin': '🧁', 'gateau': '🎂',
+    // Pasta & Grains
+    'pate alimentaire': '🍝', 'pate': '🍝',
+    'riz': '🍚', 'cereale': '🥣', 'sauce pour pates': '🍝',
+    // Snacks
+    'biscuit': '🍪', 'croustille': '🍟', 'chocolat': '🍫',
+    'tortilla': '🫓', 'noix': '🥜', 'amande': '🥜',
+    // Beverages
+    'pepsi': '🥤', 'coca-cola': '🥤', 'cafe': '☕', 'cafe instantane': '☕',
+    'jus': '🧃', 'jus d\'orange': '🍊', 'the': '🍵',
+    'eau petillante': '💧', 'eau': '💧', 'biere': '🍺',
+    'vin blanc': '🍷', 'vin rouge': '🍷',
+    // Prepared & Canned
+    'pizza': '🍕', 'soupe': '🍲', 'bouillon': '🍲',
+    'hummus': '🫘', 'hoummos': '🫘',
+    // Condiments
+    'vinaigrette': '🫒', 'mayonnaise': '🥫',
+    'huile d\'olive extra vierge': '🫒', 'huile d\'olive': '🫒',
+    'ketchup': '🍅', 'moutarde': '🫙', 'miel': '🍯',
+    // Household
+    'papier hygienique': '🧻', 'essuie-tout': '🧻',
+    'detergent': '🧴', 'savon': '🧼',
+  };
+
+  const categoryConfig = {
+    'Fruits et légumes':          { gradient: ['#059669','#10B981'], emoji: '🥬' },
+    'Viandes et volailles':       { gradient: ['#DC2626','#EF4444'], emoji: '🍖' },
+    'Poissons et fruits de mer':  { gradient: ['#0284C7','#38BDF8'], emoji: '🐟' },
+    'Produits laitiers et oeufs': { gradient: ['#D97706','#FBBF24'], emoji: '🧀' },
+    'Boulangerie et pâtisserie':  { gradient: ['#B45309','#F59E0B'], emoji: '🍞' },
+    'Charcuterie et fromages':    { gradient: ['#BE185D','#F472B6'], emoji: '🧀' },
+    'Surgelés':                   { gradient: ['#6366F1','#818CF8'], emoji: '❄️' },
+    'Conserves et prêt-à-manger': { gradient: ['#9333EA','#A855F7'], emoji: '🥫' },
+    'Pâtes, riz et céréales':    { gradient: ['#CA8A04','#EAB308'], emoji: '🍝' },
+    'Condiments et sauces':      { gradient: ['#EA580C','#FB923C'], emoji: '🫙' },
+    'Collations et confiseries':  { gradient: ['#DB2777','#F472B6'], emoji: '🍪' },
+    'Boissons':                   { gradient: ['#7C3AED','#A78BFA'], emoji: '🥤' },
+    'Produits ménagers':          { gradient: ['#0891B2','#22D3EE'], emoji: '🧹' },
+    'Soins personnels et santé':  { gradient: ['#0D9488','#2DD4BF'], emoji: '💊' },
+    'Autre':                      { gradient: ['#64748B','#94A3B8'], emoji: '🛒' },
+  };
+
+  function getCategoryConfig(category) {
+    if (!category) return categoryConfig['Autre'];
+    if (categoryConfig[category]) return categoryConfig[category];
+    const stripped = category.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    for (const [key, val] of Object.entries(categoryConfig)) {
+      if (key.normalize('NFD').replace(/[\u0300-\u036f]/g, '') === stripped) return val;
+    }
+    return categoryConfig['Autre'];
+  }
+
+  function getProductVisual(deal) {
+    const cn = deal.comparable_name || '';
+    const cat = getCategoryConfig(deal.category);
+    // 1. Exact match
+    if (productEmoji[cn]) return { emoji: productEmoji[cn], gradient: cat.gradient };
+    // 2. Keyword match — longer keys first to prefer specific matches
+    const sortedKeys = Object.keys(productEmoji).sort((a, b) => b.length - a.length);
+    for (const key of sortedKeys) {
+      if (cn.includes(key) || key.includes(cn)) return { emoji: productEmoji[key], gradient: cat.gradient };
+    }
+    // 3. Category fallback
+    return { emoji: cat.emoji, gradient: cat.gradient };
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadDealStats();
+    loadRetailers();
+    loadDeals();
+  });
+
+  async function loadDealStats() {
+    try {
+      const res = await fetch('/api/deals/stats');
+      const data = await res.json();
+
+      document.getElementById('heroTitle').textContent =
+        `${data.total_deals} aubaines cette semaine`;
+
+      animateValue(document.getElementById('statDeals'), 0, data.total_deals, 800);
+      document.getElementById('statDiscount').textContent = `-${data.avg_discount_pct}%`;
+      document.getElementById('statSavings').textContent = `${Math.round(data.total_savings).toLocaleString('fr-CA')}$`;
+
+      // Category pills
+      const pillsEl = document.getElementById('categoryPills');
+      data.categories.forEach(cat => {
+        const pill = document.createElement('div');
+        pill.className = 'filter-pill';
+        pill.dataset.category = cat.category;
+        pill.onclick = function() { filterCategory(this); };
+        pill.innerHTML = `${cat.category} <span style="opacity:0.5; font-size: 0.68rem;">${cat.count}</span>`;
+        pillsEl.appendChild(pill);
+      });
+
+      // Retailer dropdown
+      const sel = document.getElementById('retailerFilter');
+      data.retailers.forEach(r => {
+        const opt = document.createElement('option');
+        opt.value = r.retailer;
+        opt.textContent = r.retailer;
+        sel.appendChild(opt);
+      });
+    } catch (e) {
+      console.error('Error loading deal stats:', e);
+    }
+  }
+
+  async function loadRetailers() {
+    // Already loaded via stats
+  }
+
+  function filterCategory(el) {
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    currentCategory = el.dataset.category || '';
+    currentPage = 1;
+    loadDeals();
+  }
+
+  async function loadDeals(page) {
+    if (page) currentPage = page;
+    const retailer = document.getElementById('retailerFilter').value;
+    const grid = document.getElementById('dealsGrid');
+    const loading = document.getElementById('dealsLoading');
+
+    loading.style.display = 'block';
+    grid.style.display = 'none';
+
+    try {
+      let url = `/api/deals?page=${currentPage}&limit=40`;
+      if (currentCategory) url += `&category=${encodeURIComponent(currentCategory)}`;
+      if (retailer) url += `&retailer=${encodeURIComponent(retailer)}`;
+
+      const res = await fetch(url);
+      const data = await res.json();
+
+      grid.innerHTML = '';
+      data.deals.forEach(deal => {
+        const retClass = getRetailerClass(deal.retailer);
+        const visual = getProductVisual(deal);
+        grid.innerHTML += `
+          <div class="deal-card card-hover">
+            <div class="card-header-visual" style="background: linear-gradient(135deg, ${visual.gradient[0]}, ${visual.gradient[1]});">
+              <span class="product-emoji">${visual.emoji}</span>
+            </div>
+            <div class="discount-circle badge-discount-lg">-${deal.discount_pct}%</div>
+            <div class="product-name">${deal.name}</div>
+            <div class="product-meta">
+              ${deal.quantity || ''} ${deal.origin ? '&middot; ' + deal.origin : ''}
+            </div>
+            <span class="badge-category mb-2">${deal.category}</span>
+            <div class="price-row">
+              <span class="sale-price">${formatPrice(deal.price)}</span>
+              <span class="reg-price">${formatPrice(deal.regular_price)}</span>
+            </div>
+            <div class="retailer-tag">
+              <span class="badge-retailer ${retClass}">
+                <i class="fas fa-store"></i> ${deal.retailer}
+              </span>
+            </div>
+          </div>
+        `;
+      });
+
+      renderPagination(data.page, data.pages);
+
+      loading.style.display = 'none';
+      grid.style.display = 'grid';
+
+      if (data.deals.length === 0) {
+        grid.innerHTML = '<div class="empty-state"><i class="fas fa-search"></i>Aucune aubaine trouvee pour ces filtres.</div>';
+        grid.style.display = 'grid';
+      }
+    } catch (e) {
+      console.error('Error loading deals:', e);
+      loading.style.display = 'none';
+    }
+  }
+
+  function renderPagination(page, totalPages) {
+    const el = document.getElementById('dealsPagination');
+    if (totalPages <= 1) { el.innerHTML = ''; return; }
+    let html = '<nav><ul class="pagination pagination-sm">';
+    html += `<li class="page-item ${page <= 1 ? 'disabled' : ''}"><button class="page-link" onclick="loadDeals(${page-1})"><i class="fas fa-chevron-left"></i></button></li>`;
+    for (let i = Math.max(1, page-2); i <= Math.min(totalPages, page+2); i++) {
+      html += `<li class="page-item ${i === page ? 'active' : ''}"><button class="page-link" onclick="loadDeals(${i})">${i}</button></li>`;
+    }
+    html += `<li class="page-item ${page >= totalPages ? 'disabled' : ''}"><button class="page-link" onclick="loadDeals(${page+1})"><i class="fas fa-chevron-right"></i></button></li>`;
+    html += '</ul></nav>';
+    el.innerHTML = html;
+  }
+</script>
+{% endblock %}

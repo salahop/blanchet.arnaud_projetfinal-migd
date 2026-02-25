@@ -20,9 +20,11 @@ This file documents the project context, architecture decisions, and development
 
 1. **Flyer Downloader** (`src/download_flyers.py`) - Downloads PDF flyers from retailer websites
 2. **VLM Extraction Pipeline** (`src/extraction/orchestrator.py`) - 6-step extraction using Vision Language Models
-3. **Visualization Service** (`src/viz_service.py`) - Flask web dashboard
-4. **Benchmarking** (`benchmark_accuracy_gpt52.py`) - Accuracy comparison against ground truth
-5. **MongoDB** - Data storage
+3. **Normalization** (`normalize_outputs.py`) - LLM + local post-processing for cross-retailer product matching
+4. **Database Loader** (`src/load_db.py`) - Loads normalized data into PostgreSQL star schema
+5. **Visualization Service** (`src/viz_service.py`) - Flask web dashboard with 5 consumer pages
+6. **Benchmarking** (`benchmark_accuracy_gpt52.py`) - Accuracy comparison against ground truth
+7. **PostgreSQL** - Star schema (dim_product, dim_retailer, dim_date, fact_price)
 
 ### VLM Extraction Pipeline (6 Steps)
 
@@ -59,6 +61,8 @@ projetfinal-migd/
 ├── benchmark_accuracy_gpt52.py    # Accuracy benchmark script (fuzzy matching)
 ├── ACCURACY_REPORT_GPT52.md       # Latest benchmark results
 ├── JOURNAL.md                     # Full development journal
+├── config/
+│   └── docker-compose.yml         # Docker: PostgreSQL + viz-service
 ├── src/
 │   ├── extraction/                # VLM extraction pipeline
 │   │   ├── orchestrator.py        # Main extraction orchestrator (6 steps)
@@ -70,7 +74,17 @@ projetfinal-migd/
 │   │   └── step6_validate.py
 │   ├── ocr_llm.py                 # VLM interface (OpenAI, Anthropic) with 429 retry
 │   ├── download_flyers.py         # Flyer downloader
-│   ├── viz_service.py             # Flask web dashboard
+│   ├── load_db.py                 # PostgreSQL star schema loader
+│   ├── viz_service.py             # Flask web dashboard (5 pages + API)
+│   ├── templates/                 # Jinja2 templates
+│   │   ├── base.html              # Base layout with sidebar navigation
+│   │   ├── deals.html             # Aubaines — deal cards with market badges
+│   │   ├── compare.html           # Comparateur — cross-retailer price comparison
+│   │   ├── basket.html            # Mon Panier — shopping list optimizer
+│   │   ├── trends.html            # Tendances — heatmap, ranking, insights
+│   │   ├── admin.html             # Admin BD — product browser
+│   │   ├── dashboard.html         # Tableau de bord (standalone layout)
+│   │   └── analysis.html          # Legacy analysis (standalone layout)
 │   └── download_economic_indicators.py  # Economic data
 ├── data/
 │   ├── flyers/                    # PDF flyers (e.g., adonis_20260205.pdf)
@@ -80,6 +94,68 @@ projetfinal-migd/
 │       ├── ground_truth/          # Manually verified GT files (*_gt.json)
 │       └── Results/               # Extraction results for benchmark pages
 └── CLAUDE.md                      # This file
+```
+
+## Web Dashboard
+
+### Pages
+
+| Page | URL | Description |
+|------|-----|-------------|
+| Aubaines | `/deals` | Deal cards with emoji headers, discount badges, market comparison badges, sorting (discount/market/faux rabais), category & retailer filters |
+| Comparateur | `/compare` | Search a product, see prices at all 6 retailers, price history chart, related products |
+| Mon Panier | `/basket` | Build a shopping list, compare total cost across retailers, smart split optimization |
+| Tendances | `/trends` | Category x retailer heatmap, retailer ranking (overall & by category), auto-generated insights |
+| Admin BD | `/admin` | Browse all products with search, category/retailer/date filters, pagination |
+| Tableau de Bord | `/` | Economic indicators (CPI, food inflation) from Statistics Canada |
+
+### Key API Endpoints
+
+| Endpoint | Description |
+|----------|-------------|
+| `/api/deals?page=&limit=&category=&retailer=&sort=` | Paginated deals with fair_price & vs_market_pct |
+| `/api/deals/stats` | Hero stats, category & retailer breakdowns |
+| `/api/compare/<product_name>` | Cross-retailer prices, history, related products |
+| `/api/suggestions?q=` | Autocomplete suggestions for product search |
+| `/api/basket/compare` (POST) | Compare basket cost, smart split |
+| `/api/trends/heatmap` | Category x retailer avg prices |
+| `/api/trends/ranking?category=` | Retailer ranking |
+| `/api/trends/insights` | Auto-generated text insights |
+| `/api/admin/products?page=&limit=&search=&category=&retailer=&date=` | Product browser |
+
+### Cross-Retailer Fair Price (Layer 1)
+
+The deals page computes a "fair price" for each product using the cross-retailer median:
+
+```sql
+PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY fp.price) -- median across 3+ retailers
+```
+
+Each deal shows:
+- `fair_price`: median price across retailers carrying the product (null if <3 retailers)
+- `vs_market_pct`: `ROUND((1 - price / median_price) * 100)` — positive = below market, negative = above
+- Market badge: green (15%+ below), teal (0-14% below), red (above market)
+
+Three sort modes:
+- **Plus gros rabais**: by `discount_pct DESC` (advertised discount)
+- **Meilleur vs marche**: by `vs_market_pct DESC` (genuinely cheapest vs market)
+- **Faux rabais**: by `vs_market_pct ASC` (above-market despite "on sale")
+
+### Unit Price Normalization
+
+`parse_quantity()` in `viz_service.py` parses quantity strings into `(count, unit_type)` for fair cross-retailer comparison. `enrich_with_unit_prices()` determines the dominant unit type and flags mismatches.
+
+### Docker
+
+```bash
+# Start services (PostgreSQL + viz-service)
+docker compose -f config/docker-compose.yml up -d
+
+# Restart viz-service after code changes
+docker compose -f config/docker-compose.yml restart viz-service
+
+# Load/reload data into PostgreSQL
+docker compose -f config/docker-compose.yml exec viz-service python3 src/load_db.py
 ```
 
 ## Running the Extraction
@@ -296,6 +372,22 @@ Extraction time: ~2.4 hours total (692 pages, 8 concurrent pages, ~3.5 pages/min
 
 ## Development History
 
+### 2026-02-23 - Web Dashboard, Fair Price & Normalization Fix
+
+- **PostgreSQL star schema**: Created `src/load_db.py` with dim_product, dim_retailer, dim_date, fact_price tables. Docker compose with PostgreSQL + viz-service
+- **Dashboard redesign**: Material Design 3 inspired, base.html with sidebar navigation, 5 consumer pages
+- **Deals page** (`/deals`): Hero stats, deal cards with product emoji headers (~90 product mappings), category-colored gradient backgrounds, discount badges, category/retailer dropdown filters, pagination
+- **Compare page** (`/compare`): Product search with autocomplete, cross-retailer price cards with unit price normalization, price history Chart.js line chart, related products
+- **Basket page** (`/basket`): Shopping list builder, cross-retailer cost comparison, "smart split" optimization (cheapest item per retailer)
+- **Trends page** (`/trends`): Category x retailer heatmap (Chart.js matrix), retailer ranking bar chart (overall & by category filter), auto-generated text insights (cheapest retailer, per-category leaders, inflation trends)
+- **Admin page** (`/admin`): Refactored product browser with search, multi-filter (category/retailer/date), fixed-column table, pagination
+- **parse_quantity()**: Unit price normalization — parses quantity strings (lb, kg, g, ml, L, unité, multi-packs), determines dominant unit type, flags mismatches for fair cross-retailer comparison
+- **Cross-retailer fair price (Layer 1)**: `PERCENTILE_CONT(0.5)` median across 3+ retailers, `vs_market_pct` computation, market badges on deal cards (great/good/above thresholds)
+- **Sort options**: "Plus gros rabais" (discount %), "Meilleur vs marche" (below market), "Faux rabais" (above market despite "on sale")
+- **Category filter**: Changed from horizontal pills to dropdown select
+- **Cereal brand exception**: Modified normalization prompt to always keep brand names for cereals (prevents "Céréales Kellogg's" → "Céréale")
+- Finding: ~40% of deals with market comparison data are priced ABOVE the market median despite being advertised as "on sale"
+
 ### 2026-02-22 - Product Normalization Pipeline
 
 - Created `normalize_outputs.py` for cross-retailer product comparison
@@ -390,3 +482,9 @@ Extraction time: ~2.4 hours total (692 pages, 8 concurrent pages, ~3.5 pages/min
 - **Normalization model**: GPT-5.2 is required for normalization — cheaper models (GPT-4.1-mini, GPT-4o-mini) produce 40-46% name divergence due to poor French instruction following. Use `--model` flag to change, but expect significant quality loss
 - **Confusable blacklist**: `normalize_outputs.py` has a blacklist of product pairs that are close in fuzzy ratio (>0.85) but semantically different (e.g., cuisse de poulet vs saucisse de poulet). Add new pairs to `CONFUSABLE_BLACKLIST`
 - **Empty-string safety**: `make_comparable()` has a fallback — if regex stripping removes the entire name (e.g., "Frite" matched by `\bfrit...\b`), the original is kept
+- **Docker compose**: Use `docker compose -f config/docker-compose.yml` — the compose file is in `config/`, not the project root
+- **Cereal brand exception**: The normalization prompt now has a cereal-specific rule to always keep brand names. Requires `--force` re-run to apply: `python3 normalize_outputs.py --force`
+- **Fair price threshold**: Only products at 3+ retailers get a fair_price (below that, median is unreliable). The `fair_prices` CTE uses `HAVING COUNT(DISTINCT r.name) >= 3`
+- **vs_market_pct**: Positive = below market (good deal), negative = above market (false rebate). Formula: `ROUND((1 - price / median_price) * 100)`
+- **dashboard.html and analysis.html**: These two pages have standalone layouts (not using base.html) with their own sidebar. All other pages use `base.html`
+- **Product emoji matching**: `getProductVisual()` in deals.html uses 3-tier matching: exact comparable_name → substring (longer keys first for specificity) → category fallback emoji

@@ -321,6 +321,88 @@ Après toutes les améliorations (prompt + post-traitement local) :
 7. **Le `--reprocess` est le meilleur levier d'itération** : gratuit et instantané (~5s), permet de tester les regex et le matching flou sans coût API
 8. **Toujours vérifier les cas limites des regex** : un pattern comme `\bfrite?\b` peut matcher un nom entier et le supprimer complètement
 
+## Phase 10 : Base de données PostgreSQL, tableau de bord et analyse de marché (23 février 2026)
+
+### Migration vers PostgreSQL
+
+Avec 17 349 produits normalisés prêts à être exploités, j'ai mis en place une base de données PostgreSQL en schéma étoile pour alimenter le tableau de bord web. Le script `src/load_db.py` charge les fichiers JSON normalisés dans quatre tables :
+
+- **dim_product** : `product_id`, `comparable_name`, `category` — un produit unique par `comparable_name`
+- **dim_retailer** : `retailer_id`, `name` — les 6 détaillants
+- **dim_date** : `date_id`, `date` — les 10 semaines de circulaires
+- **fact_price** : clés étrangères + `price`, `regular_price`, `quantity`, `origin`, `normalized_name` — une ligne par occurrence produit/détaillant/date
+
+Le tout est dockerisé via `config/docker-compose.yml` avec un conteneur PostgreSQL et un conteneur viz-service Flask.
+
+### Refonte complète du tableau de bord
+
+Le tableau de bord Flask (`src/viz_service.py`) a été entièrement refondu avec un design inspiré de Material Design 3. Un template de base (`base.html`) fournit une navigation latérale cohérente entre les 5 pages principales.
+
+**Page Aubaines (`/deals`)** — La page la plus riche. Chaque produit en solde est affiché dans une carte avec :
+- Un header visuel coloré avec un emoji du produit (~90 mappings de produits courants : fruits, légumes, viandes, fruits de mer, produits laitiers, boulangerie, boissons, etc.)
+- Le gradient de couleur correspond à la catégorie (15 catégories, chacune avec sa palette)
+- Le matching emoji fonctionne en 3 niveaux : correspondance exacte du `comparable_name` → correspondance par sous-chaîne (clés plus longues en premier pour la spécificité) → emoji de la catégorie par défaut
+- Un badge de rabais (ex: "-35%")
+- Un badge de comparaison au marché (vert/turquoise/rouge) quand les données sont disponibles
+
+Un hero section animé affiche les statistiques globales (nombre d'aubaines, rabais moyen, économies totales). Les filtres incluent un dropdown de catégorie, un dropdown de détaillant, et un tri avec trois options.
+
+**Page Comparateur (`/compare`)** — Recherche d'un produit avec autocomplétion, affichage des prix chez les 6 détaillants dans des cartes comparatives avec normalisation des prix unitaires, graphique d'historique des prix (Chart.js), et produits similaires cliquables.
+
+**Page Mon Panier (`/basket`)** — Construction d'une liste de courses, comparaison du coût total par détaillant, et optimisation "achat fractionné" qui identifie le détaillant le moins cher pour chaque article.
+
+**Page Tendances (`/trends`)** — Carte thermique catégorie × détaillant, classement des détaillants (global et par catégorie), et insights textuels auto-générés (détaillant le moins cher, leaders par catégorie, tendances d'inflation).
+
+**Page Admin BD (`/admin`)** — Navigateur de produits avec recherche, filtres multiples (catégorie, détaillant, date), tableau à colonnes fixes, et pagination.
+
+### Normalisation des prix unitaires
+
+Pour comparer les prix de façon équitable entre détaillants, j'ai développé `parse_quantity()` dans `viz_service.py`. Cette fonction analyse les chaînes de quantité (« 6 unité », « 1lb », « 454g », « 12x355ml », « le 100 g ») et retourne un tuple `(count, unit_type)`. La logique distingue :
+- Les prix au poids (lb, kg) — comparés en prix par unité de poids
+- Les prix per-100g (deli/charcuterie) — convertis en prix/kg
+- Les poids de produit (150g, 454g) — traités comme 1 unité (c'est le produit entier)
+- Les multi-packs (12x355ml) — traités comme N unités
+- Les volumes (750ml, 2L) — traités comme 1 unité
+
+`enrich_with_unit_prices()` détermine ensuite l'unité dominante pour un groupe de prix et signale les incompatibilités (ex: un détaillant vend au lb quand les autres vendent à l'unité).
+
+### Prix juste cross-détaillant (Layer 1)
+
+La fonctionnalité la plus significative : pour chaque produit en solde, calculer si le prix est réellement bon comparé au marché. L'approche utilise la médiane PostgreSQL (`PERCENTILE_CONT(0.5)`) sur tous les détaillants qui vendent ce produit la même semaine :
+
+```sql
+fair_prices AS (
+    SELECT p.comparable_name,
+           PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY fp.price) as median_price,
+           COUNT(DISTINCT r.name) as retailer_count
+    FROM fact_price fp ...
+    HAVING COUNT(DISTINCT r.name) >= 3
+)
+```
+
+Le seuil de 3 détaillants minimum évite les médianes peu fiables. Chaque aubaine reçoit un `vs_market_pct = ROUND((1 - prix / médiane) * 100)` — positif = en dessous du marché, négatif = au-dessus.
+
+Trois niveaux de badges visuels :
+- **Vert** (≥15% sous la médiane) : vraie aubaine
+- **Turquoise** (0-14% sous la médiane) : bon prix
+- **Rouge** (au-dessus de la médiane) : faux rabais — le prix « en solde » est plus cher que la médiane du marché
+
+**Découverte clé** : environ 40% des produits avec données de comparaison sont en fait au-dessus de la médiane du marché malgré leur rabais affiché. Un tri « Faux rabais » permet aux consommateurs de voir les pires cas.
+
+### Exception de marque pour les céréales
+
+Lors de l'analyse de la page d'aubaines, j'ai constaté que plusieurs produits de céréales apparaissaient simplement comme « Céréale » — sans marque. L'investigation a révélé que le prompt de normalisation LLM (Phase 1 de `normalize_outputs.py`) traite les marques de céréales (Kellogg's, Cheerios, etc.) comme des marques fabricant à retirer, alors que pour les céréales, la marque EST le différenciateur. « Céréale Kellogg's Frosted Flakes » et « Céréale Cheerios » sont des produits complètement différents — les réduire à « Céréale » perd toute l'information.
+
+Ce problème ne peut pas être corrigé localement (il se produit dans la Phase 1 LLM). J'ai ajouté une exception ciblée au prompt de normalisation :
+
+```
+CÉRÉALES: TOUJOURS garder la marque car c'est le seul différenciateur:
+"Céréales Kellogg's" → "Céréale Kellogg's", "Céréales Cheerios" → "Céréale Cheerios"
+(JAMAIS juste "Céréale")
+```
+
+Avec deux exemples explicites pour renforcer la règle. L'application de ce changement nécessite un `python3 normalize_outputs.py --force` (appels API).
+
 ---
 
 ## Rétrospective et leçons apprises
@@ -339,6 +421,9 @@ Après toutes les améliorations (prompt + post-traitement local) :
 - L'amélioration du prompt LLM plutôt que du post-traitement local — +9,2% de produits à 4+ détaillants
 - La liste noire de paires confusables pour empêcher les faux positifs du matching flou
 - Le fallback pour noms vides après stripping regex — protection contre les cas limites
+- La médiane cross-détaillant comme « prix juste » — simple, sans ML, et révèle que ~40% des « soldes » sont au-dessus du marché
+- La normalisation des prix unitaires (parse_quantity) pour comparer équitablement des formats différents
+- Les emojis par produit plutôt que par catégorie — bien meilleure pertinence visuelle, ~90 mappings couvrent la majorité des cas
 
 **Ce qui n'a pas fonctionné :**
 - PaddleOCR seul — trop d'erreurs sur les documents visuellement complexes
@@ -355,8 +440,12 @@ Après toutes les améliorations (prompt + post-traitement local) :
 
 **Pistes d'amélioration future :**
 - ~~Exécuter le nouveau prompt de normalisation amélioré~~ → Fait : +38 à 4+ détaillants (+9,2%)
+- ~~Ajouter un prix juste cross-détaillant~~ → Fait : médiane PERCENTILE_CONT(0.5) avec badges visuels
+- ~~Exception céréales dans le prompt de normalisation~~ → Fait : marque toujours gardée. Nécessite `--force` pour appliquer
 - Ré-essayer le DPI 400 maintenant que la compression par provider est en place
 - Ajouter plus de pages de benchmark pour une évaluation plus robuste
 - Explorer le fine-tuning d'un modèle de vision sur les circulaires d'épicerie
 - Distinguer les erreurs de quota (429 permanent) des rate limits (429 temporaire) dans `ocr_llm.py`
 - Explorer des approches d'embeddings sémantiques pour le matching cross-détaillant (au lieu du SequenceMatcher textuel)
+- Layer 2 : Prédiction de prix par modèle temporel (historique par produit — données actuellement trop creuses, 10 semaines, ~3 points par produit)
+- Layer 3 : Élasticité prix/promotion — ML sur les rabais récurrents vs les promotions exceptionnelles

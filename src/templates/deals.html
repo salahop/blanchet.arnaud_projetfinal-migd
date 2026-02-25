@@ -138,6 +138,21 @@
     right: 0.75rem;
     z-index: 2;
   }
+  .deal-card .market-badge {
+    position: absolute;
+    top: 48px;
+    left: 0.75rem;
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 0.15rem 0.45rem;
+    border-radius: var(--radius-full);
+    z-index: 2;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .market-badge.great { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
+  .market-badge.good  { background: #F0FDFA; color: #0D9488; border: 1px solid #99F6E4; }
+  .market-badge.above { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
   .deal-card .product-name {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-weight: 700;
@@ -206,6 +221,7 @@
     .deal-card .card-header-visual { height: 56px; margin: -0.75rem -0.75rem 0.6rem -0.75rem; }
     .deal-card .card-header-visual .product-emoji { font-size: 2rem; }
     .deal-card .discount-circle { top: 36px; }
+    .deal-card .market-badge { top: 36px; font-size: 0.55rem; padding: 0.1rem 0.35rem; }
     .deal-card .product-name { font-size: 0.82rem; padding-right: 2.75rem; }
     .deal-card .sale-price { font-size: 1.1rem; }
     .hero-stats { gap: 0.75rem; flex-wrap: wrap; }
@@ -246,9 +262,15 @@
   <!-- Filters -->
   <div class="filters-bar">
     <span class="filters-label"><i class="fas fa-filter me-1" style="font-size: 0.7rem; opacity: 0.5;"></i>Filtrer:</span>
-    <div class="filter-pill active" data-category="" onclick="filterCategory(this)">Tout</div>
-    <div id="categoryPills" style="display: contents;"></div>
-    <div class="ms-auto">
+    <select class="form-select form-select-sm" id="categoryFilter" style="width: auto;" onchange="filterCategory()">
+      <option value="">Toutes les categories</option>
+    </select>
+    <div class="ms-auto d-flex gap-2">
+      <select class="form-select form-select-sm" id="sortFilter" style="width: auto;" onchange="loadDeals()">
+        <option value="discount">Plus gros rabais</option>
+        <option value="market">Meilleur vs marche</option>
+        <option value="worst">Faux rabais</option>
+      </select>
       <select class="form-select form-select-sm" id="retailerFilter" style="width: auto;" onchange="loadDeals()">
         <option value="">Tous les detaillants</option>
       </select>
@@ -387,15 +409,13 @@
       document.getElementById('statDiscount').textContent = `-${data.avg_discount_pct}%`;
       document.getElementById('statSavings').textContent = `${Math.round(data.total_savings).toLocaleString('fr-CA')}$`;
 
-      // Category pills
-      const pillsEl = document.getElementById('categoryPills');
+      // Category dropdown
+      const catSel = document.getElementById('categoryFilter');
       data.categories.forEach(cat => {
-        const pill = document.createElement('div');
-        pill.className = 'filter-pill';
-        pill.dataset.category = cat.category;
-        pill.onclick = function() { filterCategory(this); };
-        pill.innerHTML = `${cat.category} <span style="opacity:0.5; font-size: 0.68rem;">${cat.count}</span>`;
-        pillsEl.appendChild(pill);
+        const opt = document.createElement('option');
+        opt.value = cat.category;
+        opt.textContent = `${cat.category} (${cat.count})`;
+        catSel.appendChild(opt);
       });
 
       // Retailer dropdown
@@ -415,10 +435,8 @@
     // Already loaded via stats
   }
 
-  function filterCategory(el) {
-    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
-    el.classList.add('active');
-    currentCategory = el.dataset.category || '';
+  function filterCategory() {
+    currentCategory = document.getElementById('categoryFilter').value;
     currentPage = 1;
     loadDeals();
   }
@@ -426,6 +444,7 @@
   async function loadDeals(page) {
     if (page) currentPage = page;
     const retailer = document.getElementById('retailerFilter').value;
+    const sortBy = document.getElementById('sortFilter').value;
     const grid = document.getElementById('dealsGrid');
     const loading = document.getElementById('dealsLoading');
 
@@ -433,7 +452,7 @@
     grid.style.display = 'none';
 
     try {
-      let url = `/api/deals?page=${currentPage}&limit=40`;
+      let url = `/api/deals?page=${currentPage}&limit=40&sort=${sortBy}`;
       if (currentCategory) url += `&category=${encodeURIComponent(currentCategory)}`;
       if (retailer) url += `&retailer=${encodeURIComponent(retailer)}`;
 
@@ -450,6 +469,11 @@
               <span class="product-emoji">${visual.emoji}</span>
             </div>
             <div class="discount-circle badge-discount-lg">-${deal.discount_pct}%</div>
+            ${deal.vs_market_pct != null ? `
+              <div class="market-badge ${deal.vs_market_pct >= 15 ? 'great' : deal.vs_market_pct >= 0 ? 'good' : 'above'}">
+                ${deal.vs_market_pct >= 0 ? '▼' : '▲'} ${Math.abs(deal.vs_market_pct)}% vs marche
+              </div>
+            ` : ''}
             <div class="product-name">${deal.name}</div>
             <div class="product-meta">
               ${deal.quantity || ''} ${deal.origin ? '&middot; ' + deal.origin : ''}

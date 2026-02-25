@@ -773,6 +773,7 @@ def get_deals():
     try:
         category = request.args.get('category', '')
         retailer = request.args.get('retailer', '')
+        sort = request.args.get('sort', 'discount')
         page = int(request.args.get('page', 1))
         limit = int(request.args.get('limit', 40))
         offset = (page - 1) * limit
@@ -781,6 +782,21 @@ def get_deals():
             WITH latest_date AS (
                 SELECT MAX(d.date) as max_date
                 FROM dim_date d JOIN fact_price fp ON d.date_id = fp.date_id
+            ),
+            fair_prices AS (
+                SELECT p.comparable_name,
+                       PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY fp.price) as median_price,
+                       COUNT(DISTINCT r.name) as retailer_count
+                FROM fact_price fp
+                JOIN dim_product p ON fp.product_id = p.product_id
+                JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                JOIN dim_date d ON fp.date_id = d.date_id
+                CROSS JOIN latest_date ld
+                WHERE d.date = ld.max_date
+                  AND fp.price IS NOT NULL
+                  AND p.category != 'Autre'
+                GROUP BY p.comparable_name
+                HAVING COUNT(DISTINCT r.name) >= 3
             ),
             deals AS (
                 SELECT
@@ -815,10 +831,24 @@ def get_deals():
             query += " AND r.name = %s"
             params.append(retailer)
 
-        query += """
+        if sort == 'market':
+            order_clause = "vs_market_pct DESC NULLS LAST, discount_pct DESC"
+        elif sort == 'worst':
+            order_clause = "vs_market_pct ASC NULLS LAST, discount_pct ASC"
+        else:
+            order_clause = "discount_pct DESC"
+
+        query += f"""
             )
-            SELECT * FROM deals
-            ORDER BY discount_pct DESC
+            SELECT d.*,
+                   ROUND(fpr.median_price::numeric, 2) as fair_price,
+                   fpr.retailer_count as fair_price_retailers,
+                   CASE WHEN fpr.median_price IS NOT NULL AND fpr.median_price > 0
+                        THEN ROUND((1 - d.price / fpr.median_price) * 100)
+                        ELSE NULL END as vs_market_pct
+            FROM deals d
+            LEFT JOIN fair_prices fpr ON d.comparable_name = fpr.comparable_name
+            ORDER BY {order_clause}
         """
 
         count_query = f"SELECT COUNT(*) as total FROM ({query}) sub"
@@ -834,11 +864,13 @@ def get_deals():
 
             for d in deals:
                 d['date'] = str(d['date'])
-                for f in ('price', 'regular_price', 'discount_dollars'):
+                for f in ('price', 'regular_price', 'discount_dollars', 'fair_price'):
                     if d.get(f) is not None:
                         d[f] = float(d[f])
                 if d.get('discount_pct') is not None:
                     d['discount_pct'] = int(d['discount_pct'])
+                if d.get('vs_market_pct') is not None:
+                    d['vs_market_pct'] = int(d['vs_market_pct'])
 
         return jsonify({
             'deals': deals,

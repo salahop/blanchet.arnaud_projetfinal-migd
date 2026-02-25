@@ -158,6 +158,7 @@ a) MARQUES — Retire la marque du fabricant, mais GARDE les marques qui disting
    - Retire la marque fabricant: "Yogourt Oikos" → "Yogourt grec", "Chocolat Lindt" → "Chocolat"
    - Garde si la marque EST le produit: "Pepsi" → "Pepsi", "Nutella" → "Nutella"
    - Garde si la marque distingue un format/système: "Capsule K-Cup" (≠ Nespresso), "Café Nespresso" (≠ K-Cup)
+   - CÉRÉALES: TOUJOURS garder la marque car c'est le seul différenciateur: "Céréales Kellogg's" → "Céréale Kellogg's", "Céréales Cheerios" → "Céréale Cheerios" (JAMAIS juste "Céréale")
    Si tu gardes la marque, N'AJOUTE PAS de préfixe générique redondant:
    - "Boissons PepsiCo" → "Pepsi" (pas "Boisson gazeuse Pepsi")
 
@@ -186,6 +187,8 @@ EXEMPLES:
    "Capsule de café Starbucks K-Cup" → "Capsule de café K-Cup"
    "Café Nespresso Starbucks" → "Capsule de café Nespresso"
    "Pomme Gala biologique" → "Pomme Gala"
+   "Céréales Kellogg's Frosted Flakes" → "Céréale Kellogg's Frosted Flakes"
+   "Céréales Cheerios" → "Céréale Cheerios"
 
 Produits:
 {products_text}

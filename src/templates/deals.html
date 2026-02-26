@@ -4,7 +4,7 @@
 {% block page_title %}Aubaines de la semaine{% endblock %}
 
 {% block extra_styles %}
-  /* ===== HERO SECTION ===== */
+  /* ===== HERO SECTION — FLYER STYLE ===== */
   .deals-hero {
     position: relative;
     z-index: 1;
@@ -13,48 +13,94 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.3rem 0.75rem;
-    background: rgba(255,255,255,0.15);
+    padding: 0.35rem 0.9rem;
+    background: rgba(255,255,255,0.18);
     backdrop-filter: blur(8px);
     border-radius: var(--radius-full);
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     margin-bottom: 0.75rem;
+    animation: fadeInUp 500ms var(--ease-out);
   }
   .hero-title {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 1.75rem;
+    font-size: 2rem;
     font-weight: 800;
     letter-spacing: -0.03em;
-    margin: 0 0 1rem;
+    margin: 0 0 0.5rem;
     line-height: 1.15;
+    animation: fadeInUp 600ms var(--ease-out);
+  }
+  .hero-subtitle {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    margin-bottom: 1.25rem;
+    font-weight: 400;
+    animation: fadeInUp 650ms var(--ease-out);
   }
   .hero-stats {
     display: flex;
-    gap: 1.5rem;
+    gap: 1rem;
+    animation: fadeInUp 700ms var(--ease-out);
   }
   .hero-stat {
-    background: rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.12);
     backdrop-filter: blur(8px);
-    border-radius: var(--radius-md);
-    padding: 0.75rem 1rem;
-    border: 1px solid rgba(255,255,255,0.12);
-    min-width: 110px;
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    border: 1px solid rgba(255,255,255,0.15);
+    min-width: 130px;
+    text-align: center;
   }
   .hero-stat-value {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 1.8rem;
+    font-size: 2rem;
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.03em;
   }
   .hero-stat-label {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     opacity: 0.75;
-    margin-top: 0.2rem;
+    margin-top: 0.3rem;
     font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* Decorative shapes in hero */
+  .hero-deco {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-deco-1 {
+    top: -20px; right: 60px;
+    width: 80px; height: 80px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+  }
+  .hero-deco-2 {
+    bottom: -15px; right: 200px;
+    width: 50px; height: 50px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+    animation: float 8s ease-in-out infinite 1s;
+  }
+  .hero-deco-3 {
+    top: 10px; right: 180px;
+    width: 30px; height: 30px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 4px;
+    transform: rotate(45deg);
+    animation: float 5s ease-in-out infinite 0.5s;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
   }
 
   /* ===== FILTERS ===== */
@@ -63,7 +109,12 @@
     flex-wrap: wrap;
     gap: 0.5rem;
     align-items: center;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-xs);
   }
   .filters-label {
     font-weight: 600;
@@ -80,33 +131,32 @@
   /* ===== DEALS GRID ===== */
   .deals-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1.25rem;
   }
 
-  /* ===== DEAL CARD ===== */
+  /* ===== DEAL CARD — FLYER STYLE ===== */
   .deal-card {
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    border: none;
     background: var(--surface);
-    padding: 1.1rem;
-    transition: all 250ms var(--ease-out);
+    transition: all 300ms var(--ease-out);
     position: relative;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     height: 100%;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
   }
   .deal-card:hover {
-    box-shadow: var(--shadow-lg);
-    transform: translateY(-4px);
-    border-color: var(--primary-light);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.06);
+    transform: translateY(-6px) scale(1.01);
   }
-  /* ===== CARD HEADER VISUAL ===== */
+
+  /* ===== CARD HEADER — LARGE VISUAL AREA ===== */
   .deal-card .card-header-visual {
-    height: 72px;
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-    margin: -1.1rem -1.1rem 0.85rem -1.1rem;
+    height: 110px;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -114,81 +164,211 @@
     overflow: hidden;
   }
   .deal-card .card-header-visual .product-emoji {
-    font-size: 2.5rem;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+    font-size: 3.5rem;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
     z-index: 1;
     transition: transform 400ms var(--ease-out);
     line-height: 1;
   }
   .deal-card:hover .card-header-visual .product-emoji {
-    transform: scale(1.2);
+    transform: scale(1.25) rotate(-5deg);
   }
   .deal-card .card-header-visual::after {
     content: '';
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.08) 1px, transparent 0);
-    background-size: 16px 16px;
+    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.1) 1px, transparent 0);
+    background-size: 18px 18px;
     pointer-events: none;
   }
-
-  .deal-card .discount-circle {
+  /* Shine sweep on hover */
+  .deal-card .card-header-visual::before {
+    content: '';
     position: absolute;
-    top: 48px;
-    right: 0.75rem;
+    top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 600ms var(--ease-out);
     z-index: 2;
+    pointer-events: none;
   }
+  .deal-card:hover .card-header-visual::before {
+    left: 150%;
+  }
+
+  /* ===== STARBURST DISCOUNT BADGE ===== */
+  .deal-card .discount-starburst {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 72px;
+    height: 72px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: starburst-appear 500ms var(--ease-out) backwards;
+  }
+  .discount-starburst-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #DC2626 0%, #EF4444 100%);
+    clip-path: polygon(50% 0%, 61% 11%, 75% 2%, 79% 18%, 95% 18%, 89% 33%, 100% 44%, 89% 55%, 95% 70%, 79% 70%, 75% 86%, 61% 77%, 50% 90%, 39% 77%, 25% 86%, 21% 70%, 5% 70%, 11% 55%, 0% 44%, 11% 33%, 5% 18%, 21% 18%, 25% 2%, 39% 11%);
+    transition: transform 300ms var(--ease-out);
+  }
+  .deal-card:hover .discount-starburst-bg {
+    transform: rotate(15deg) scale(1.08);
+  }
+  .discount-starburst-text {
+    position: relative;
+    z-index: 1;
+    color: white;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 900;
+    font-size: 0.95rem;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    line-height: 1;
+  }
+  @keyframes starburst-appear {
+    from { transform: scale(0) rotate(-30deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  /* ===== MARKET BADGE ===== */
   .deal-card .market-badge {
     position: absolute;
-    top: 48px;
+    top: 86px;
     left: 0.75rem;
-    font-size: 0.6rem;
+    font-size: 0.62rem;
     font-weight: 700;
-    padding: 0.15rem 0.45rem;
+    padding: 0.2rem 0.5rem;
     border-radius: var(--radius-full);
-    z-index: 2;
+    z-index: 3;
     letter-spacing: 0.02em;
     white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
   }
-  .market-badge.great { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
-  .market-badge.good  { background: #F0FDFA; color: #0D9488; border: 1px solid #99F6E4; }
-  .market-badge.above { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+  .market-badge.great { background: #ECFDF5; color: #059669; border: 1.5px solid #A7F3D0; }
+  .market-badge.good  { background: #F0FDFA; color: #0D9488; border: 1.5px solid #99F6E4; }
+  .market-badge.above { background: #FEF2F2; color: #DC2626; border: 1.5px solid #FECACA; }
+
+  /* ===== CARD BODY ===== */
+  .deal-card .card-body {
+    padding: 0.9rem 1.1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
   .deal-card .product-name {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-weight: 700;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     color: var(--dark);
     line-height: 1.3;
-    margin-bottom: 0.2rem;
-    padding-right: 3.5rem;
+    margin-bottom: 0.15rem;
     letter-spacing: -0.01em;
   }
   .deal-card .product-meta {
     font-size: 0.72rem;
     color: var(--tertiary);
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.5rem;
   }
-  .deal-card .price-row {
+
+  /* ===== PRICE SECTION — FLYER STYLE ===== */
+  .deal-card .price-section {
     margin-top: auto;
+    padding-top: 0.6rem;
+  }
+  .deal-card .price-main {
     display: flex;
     align-items: baseline;
     gap: 0.5rem;
-    padding-top: 0.5rem;
+    margin-bottom: 0.35rem;
   }
-  .deal-card .sale-price {
+  .deal-card .sale-price-split {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 1.35rem;
-    font-weight: 800;
-    color: var(--primary-dark);
-    letter-spacing: -0.03em;
+    font-weight: 900;
+    color: #DC2626;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .deal-card .sale-price-split .dollars {
+    font-size: 2rem;
+  }
+  .deal-card .sale-price-split .cents {
+    font-size: 1rem;
+    vertical-align: super;
+    margin-left: -2px;
+  }
+  .deal-card .sale-price-split .currency {
+    font-size: 1rem;
+    margin-left: 1px;
   }
   .deal-card .reg-price {
     font-size: 0.82rem;
     color: var(--tertiary);
     text-decoration: line-through;
+    text-decoration-color: #DC2626;
+    text-decoration-thickness: 2px;
   }
-  .deal-card .retailer-tag {
-    margin-top: 0.6rem;
+
+  /* ===== SAVINGS BANNER ===== */
+  .deal-card .savings-banner {
+    background: linear-gradient(90deg, #FEF2F2, #FFF1F2);
+    border: 1px solid #FECACA;
+    border-radius: var(--radius-sm);
+    padding: 0.3rem 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.5rem;
+  }
+  .savings-banner .savings-icon {
+    font-size: 0.7rem;
+    color: #DC2626;
+  }
+  .savings-banner .savings-text {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #DC2626;
+  }
+
+  /* ===== CARD FOOTER ===== */
+  .deal-card .card-footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-light);
+    margin-top: 0.5rem;
+  }
+
+  /* ===== FAUX RABAIS RIBBON ===== */
+  .faux-rabais-ribbon {
+    position: absolute;
+    top: 18px;
+    left: -32px;
+    z-index: 6;
+    background: linear-gradient(90deg, #DC2626, #EF4444);
+    color: white;
+    font-size: 0.55rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 2.2rem;
+    transform: rotate(-45deg);
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+  }
+
+  /* ===== UNIT PRICE ===== */
+  .unit-price-tag {
+    font-size: 0.65rem;
+    color: var(--secondary);
+    font-weight: 500;
+    background: var(--surface-dim);
+    padding: 0.1rem 0.4rem;
+    border-radius: var(--radius-xs);
   }
 
   /* ===== EMPTY STATE ===== */
@@ -215,26 +395,57 @@
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
+  /* ===== DEAL COUNT LABEL ===== */
+  .deals-count-label {
+    font-size: 0.78rem;
+    color: var(--secondary);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  .deals-count-label strong {
+    color: var(--dark);
+    font-weight: 700;
+  }
+
+  /* ===== CARD STAGGER ANIMATION ===== */
+  .deal-card {
+    animation: cardIn 400ms var(--ease-out) backwards;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(16px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ===== RESPONSIVE ===== */
   @media (max-width: 576px) {
     .deals-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-    .deal-card { padding: 0.75rem; }
-    .deal-card .card-header-visual { height: 56px; margin: -0.75rem -0.75rem 0.6rem -0.75rem; }
-    .deal-card .card-header-visual .product-emoji { font-size: 2rem; }
-    .deal-card .discount-circle { top: 36px; }
-    .deal-card .market-badge { top: 36px; font-size: 0.55rem; padding: 0.1rem 0.35rem; }
-    .deal-card .product-name { font-size: 0.82rem; padding-right: 2.75rem; }
-    .deal-card .sale-price { font-size: 1.1rem; }
-    .hero-stats { gap: 0.75rem; flex-wrap: wrap; }
-    .hero-stat { min-width: 90px; padding: 0.5rem 0.75rem; }
+    .deal-card .card-header-visual { height: 80px; }
+    .deal-card .card-header-visual .product-emoji { font-size: 2.5rem; }
+    .deal-card .discount-starburst { width: 56px; height: 56px; top: -4px; right: -4px; }
+    .discount-starburst-text { font-size: 0.78rem; }
+    .deal-card .market-badge { top: 60px; font-size: 0.55rem; padding: 0.12rem 0.35rem; }
+    .deal-card .card-body { padding: 0.6rem 0.75rem 0.75rem; }
+    .deal-card .product-name { font-size: 0.8rem; }
+    .deal-card .sale-price-split .dollars { font-size: 1.5rem; }
+    .deal-card .sale-price-split .cents { font-size: 0.8rem; }
+    .deal-card .savings-banner { padding: 0.2rem 0.4rem; }
+    .savings-banner .savings-text { font-size: 0.65rem; }
+    .hero-stats { gap: 0.5rem; flex-wrap: wrap; }
+    .hero-stat { min-width: 90px; padding: 0.6rem 0.75rem; }
     .hero-stat-value { font-size: 1.4rem; }
-    .hero-title { font-size: 1.3rem; }
+    .hero-title { font-size: 1.4rem; }
+    .faux-rabais-ribbon { font-size: 0.5rem; top: 14px; left: -34px; }
   }
 {% endblock %}
 
 {% block content %}
-  <!-- Hero Section -->
+  <!-- Hero Section — Flyer Banner Style -->
   <div class="hero-gradient p-4 p-lg-5 mb-4">
     <div class="deals-hero">
+      <div class="hero-deco hero-deco-1"></div>
+      <div class="hero-deco hero-deco-2"></div>
+      <div class="hero-deco hero-deco-3"></div>
+
       <div class="hero-eyebrow">
         <i class="fas fa-fire"></i>
         <span>Circulaires de la semaine</span>
@@ -242,6 +453,7 @@
       <h2 class="hero-title">
         <span id="heroTitle">Chargement des aubaines...</span>
       </h2>
+      <p class="hero-subtitle">Les meilleurs prix de 6 detaillants, compares pour vous.</p>
       <div class="hero-stats" id="heroStats">
         <div class="hero-stat">
           <div class="hero-stat-value" id="statDeals">--</div>
@@ -253,7 +465,7 @@
         </div>
         <div class="hero-stat">
           <div class="hero-stat-value" id="statSavings">--</div>
-          <div class="hero-stat-label">d'economies possibles</div>
+          <div class="hero-stat-label">d'economies</div>
         </div>
       </div>
     </div>
@@ -261,7 +473,7 @@
 
   <!-- Filters -->
   <div class="filters-bar">
-    <span class="filters-label"><i class="fas fa-filter me-1" style="font-size: 0.7rem; opacity: 0.5;"></i>Filtrer:</span>
+    <span class="filters-label"><i class="fas fa-sliders me-1" style="font-size: 0.72rem; opacity: 0.6;"></i>Filtrer</span>
     <select class="form-select form-select-sm" id="categoryFilter" style="width: auto;" onchange="filterCategory()">
       <option value="">Toutes les categories</option>
     </select>
@@ -276,6 +488,9 @@
       </select>
     </div>
   </div>
+
+  <!-- Deals Count -->
+  <div class="deals-count-label" id="dealsCountLabel" style="display: none;"></div>
 
   <!-- Deals Grid -->
   <div id="dealsLoading" class="loading-state">
@@ -391,9 +606,15 @@
     return { emoji: cat.emoji, gradient: cat.gradient };
   }
 
+  // Split price into dollars + cents for flyer-style display
+  function formatPriceSplit(n) {
+    if (n == null) return null;
+    const parts = n.toFixed(2).split('.');
+    return { dollars: parts[0], cents: parts[1] };
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     loadDealStats();
-    loadRetailers();
     loadDeals();
   });
 
@@ -412,9 +633,10 @@
       // Category dropdown
       const catSel = document.getElementById('categoryFilter');
       data.categories.forEach(cat => {
+        const cc = getCategoryConfig(cat.category);
         const opt = document.createElement('option');
         opt.value = cat.category;
-        opt.textContent = `${cat.category} (${cat.count})`;
+        opt.textContent = `${cc.emoji} ${cat.category} (${cat.count})`;
         catSel.appendChild(opt);
       });
 
@@ -431,10 +653,6 @@
     }
   }
 
-  async function loadRetailers() {
-    // Already loaded via stats
-  }
-
   function filterCategory() {
     currentCategory = document.getElementById('categoryFilter').value;
     currentPage = 1;
@@ -447,9 +665,11 @@
     const sortBy = document.getElementById('sortFilter').value;
     const grid = document.getElementById('dealsGrid');
     const loading = document.getElementById('dealsLoading');
+    const countLabel = document.getElementById('dealsCountLabel');
 
     loading.style.display = 'block';
     grid.style.display = 'none';
+    countLabel.style.display = 'none';
 
     try {
       let url = `/api/deals?page=${currentPage}&limit=40&sort=${sortBy}`;
@@ -459,34 +679,61 @@
       const res = await fetch(url);
       const data = await res.json();
 
+      // Show count
+      countLabel.innerHTML = `<strong>${data.total}</strong> produit${data.total > 1 ? 's' : ''} trouves &middot; Page ${data.page} / ${data.pages}`;
+      countLabel.style.display = 'block';
+
       grid.innerHTML = '';
-      data.deals.forEach(deal => {
+      data.deals.forEach((deal, idx) => {
         const retClass = getRetailerClass(deal.retailer);
         const visual = getProductVisual(deal);
+        const priceSplit = formatPriceSplit(deal.price);
+        const savings = (deal.regular_price && deal.price) ? (deal.regular_price - deal.price).toFixed(2).replace('.', ',') : null;
+        const isFauxRabais = deal.vs_market_pct != null && deal.vs_market_pct < -5;
+
         grid.innerHTML += `
-          <div class="deal-card card-hover">
+          <div class="deal-card" style="animation-delay: ${Math.min(idx * 30, 300)}ms;">
+            ${isFauxRabais ? '<div class="faux-rabais-ribbon">Faux rabais</div>' : ''}
             <div class="card-header-visual" style="background: linear-gradient(135deg, ${visual.gradient[0]}, ${visual.gradient[1]});">
               <span class="product-emoji">${visual.emoji}</span>
             </div>
-            <div class="discount-circle badge-discount-lg">-${deal.discount_pct}%</div>
+            <div class="discount-starburst">
+              <div class="discount-starburst-bg"></div>
+              <span class="discount-starburst-text">-${deal.discount_pct}%</span>
+            </div>
             ${deal.vs_market_pct != null ? `
               <div class="market-badge ${deal.vs_market_pct >= 15 ? 'great' : deal.vs_market_pct >= 0 ? 'good' : 'above'}">
                 ${deal.vs_market_pct >= 0 ? '▼' : '▲'} ${Math.abs(deal.vs_market_pct)}% vs marche
               </div>
             ` : ''}
-            <div class="product-name">${deal.name}</div>
-            <div class="product-meta">
-              ${deal.quantity || ''} ${deal.origin ? '&middot; ' + deal.origin : ''}
-            </div>
-            <span class="badge-category mb-2">${deal.category}</span>
-            <div class="price-row">
-              <span class="sale-price">${formatPrice(deal.price)}</span>
-              <span class="reg-price">${formatPrice(deal.regular_price)}</span>
-            </div>
-            <div class="retailer-tag">
-              <span class="badge-retailer ${retClass}">
-                <i class="fas fa-store"></i> ${deal.retailer}
-              </span>
+            <div class="card-body">
+              <div class="product-name">${deal.name}</div>
+              <div class="product-meta">
+                ${deal.quantity || ''} ${deal.origin ? '&middot; ' + deal.origin : ''}
+              </div>
+              <div class="price-section">
+                ${savings ? `
+                  <div class="savings-banner">
+                    <i class="fas fa-tag savings-icon"></i>
+                    <span class="savings-text">Economisez ${savings}$</span>
+                  </div>
+                ` : ''}
+                <div class="price-main">
+                  ${priceSplit ? `
+                    <span class="sale-price-split">
+                      <span class="dollars">${priceSplit.dollars}</span><span class="cents">,${priceSplit.cents}</span><span class="currency">$</span>
+                    </span>
+                  ` : ''}
+                  ${deal.regular_price ? `<span class="reg-price">${formatPrice(deal.regular_price)}</span>` : ''}
+                </div>
+                ${deal.unit_price ? `<span class="unit-price-tag">${formatPrice(deal.unit_price)}/${deal.unit_label || 'u'}</span>` : ''}
+              </div>
+              <div class="card-footer-row">
+                <span class="badge-category">${deal.category}</span>
+                <span class="badge-retailer ${retClass}">
+                  <i class="fas fa-store"></i> ${deal.retailer}
+                </span>
+              </div>
             </div>
           </div>
         `;

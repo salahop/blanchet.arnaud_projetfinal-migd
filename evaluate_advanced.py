@@ -33,14 +33,12 @@ sys.path.insert(0, str(Path(__file__).parent))
 from normalize_outputs import (
     make_comparable, build_fuzzy_groups, strip_accents,
     CONFUSABLE_BLACKLIST,
-)
-from normalize_mistral import (
     singularize_product_name, strip_brands_from_name,
     degeneralize_name, compute_unit_price,
     _apply_cross_category_merges,
 )
 
-NORMALIZED_DIR = Path("data/normalized_output_mistral")
+NORMALIZED_DIR = Path("data/normalized_output")
 
 
 # ========================================================================
@@ -664,7 +662,7 @@ def main():
     parser.add_argument("--bootstrap", action="store_true")
     parser.add_argument("--gold", action="store_true")
     parser.add_argument("--all", action="store_true", help="Run all analyses")
-    parser.add_argument("--dir", default="data/normalized_output_mistral")
+    parser.add_argument("--dir", default="data/normalized_output")
 
     args = parser.parse_args()
     global NORMALIZED_DIR

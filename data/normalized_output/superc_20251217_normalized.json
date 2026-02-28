@@ -15,7 +15,9 @@
       "normalized_name": "Carotte",
       "category": "Fruits et légumes",
       "_split_from": "Carottes ou oignons jaunes",
-      "comparable_name": "carotte"
+      "comparable_name": "carotte",
+      "unit_price": 1.46,
+      "unit_type": "$/kg"
     },
     {
       "name": "Oignon jaune",
@@ -29,33 +31,39 @@
       "normalized_name": "Oignon jaune",
       "category": "Fruits et légumes",
       "_split_from": "Carottes ou oignons jaunes",
-      "comparable_name": "oignon jaune"
+      "comparable_name": "oignon jaune",
+      "unit_price": 1.46,
+      "unit_type": "$/kg"
     },
     {
       "name": "Vin rouge",
       "retailer": "superc",
       "date": "20251217",
-      "page": 1,
-      "quantity": "750 ml",
-      "price": 10.0,
-      "regular_price": 14.99,
+      "page": 2,
+      "quantity": "4 L",
+      "price": 8.0,
+      "regular_price": 50.59,
       "normalized_name": "Vin rouge",
       "category": "Boissons",
-      "_split_from": "Vin rouge, blanc ou rosé",
-      "comparable_name": "vin rouge"
+      "_split_from": "Vin rouge ou blanc",
+      "comparable_name": "vin rouge",
+      "unit_price": 2.0,
+      "unit_type": "$/L"
     },
     {
       "name": "Vin blanc",
       "retailer": "superc",
       "date": "20251217",
-      "page": 1,
-      "quantity": "750 ml",
-      "price": 10.0,
-      "regular_price": 14.99,
+      "page": 2,
+      "quantity": "4 L",
+      "price": 8.0,
+      "regular_price": 50.59,
       "normalized_name": "Vin blanc",
       "category": "Boissons",
-      "_split_from": "Vin rouge, blanc ou rosé",
-      "comparable_name": "vin blanc"
+      "_split_from": "Vin rouge ou blanc",
+      "comparable_name": "vin blanc",
+      "unit_price": 2.0,
+      "unit_type": "$/L"
     },
     {
       "name": "Vin rosé",
@@ -68,7 +76,9 @@
       "normalized_name": "Vin rosé",
       "category": "Boissons",
       "_split_from": "Vin rouge, blanc ou rosé",
-      "comparable_name": "vin rose"
+      "comparable_name": "vin rose",
+      "unit_price": 13.33,
+      "unit_type": "$/L"
     },
     {
       "name": "Rôti du roi bardé",
@@ -80,8 +90,10 @@
       "regular_price": 11.99,
       "origin": "Canada",
       "category": "Viandes et volailles",
-      "normalized_name": "Rôti du roi",
-      "comparable_name": "roti du roi"
+      "normalized_name": "Rôti de porc bardé",
+      "comparable_name": "roti de porc barde",
+      "unit_price": 14.93,
+      "unit_type": "$/kg"
     },
     {
       "name": "Tomates rouges en grappe",
@@ -93,8 +105,10 @@
       "price": 0.94,
       "regular_price": 3.49,
       "category": "Fruits et légumes",
-      "normalized_name": "Tomate en grappe",
-      "comparable_name": "tomate en grappe"
+      "normalized_name": "Tomate rouge",
+      "comparable_name": "tomate rouge",
+      "unit_price": 2.07,
+      "unit_type": "$/kg"
     },
     {
       "name": "Viande pour fondue Selection",
@@ -105,8 +119,10 @@
       "price": 5.95,
       "regular_price": 7.99,
       "category": "Viandes et volailles",
-      "normalized_name": "Viande à fondue",
-      "comparable_name": "viande a fondue"
+      "normalized_name": "Viande pour fondue",
+      "comparable_name": "viande pour fondue",
+      "unit_price": 5.95,
+      "unit_type": "$/unit"
     },
     {
       "name": "Oranges Navel",
@@ -119,7 +135,9 @@
       "regular_price": 5.99,
       "category": "Fruits et légumes",
       "normalized_name": "Orange Navel",
-      "comparable_name": "orange navel"
+      "comparable_name": "orange navel",
+      "unit_price": 2.09,
+      "unit_type": "$/kg"
     },
     {
       "name": "Jeune dindon Flamingo",
@@ -131,30 +149,10 @@
       "price": 1.44,
       "regular_price": 3.49,
       "category": "Viandes et volailles",
-      "normalized_name": "Jeune dindon",
-      "comparable_name": "jeune dindon"
-    },
-    {
-      "name": "Filets de saumon",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 1,
-      "quantity": "1lb",
-      "price": 9.99,
-      "category": "Poissons et fruits de mer",
-      "normalized_name": "Filet de saumon",
-      "comparable_name": "filet de saumon"
-    },
-    {
-      "name": "Oeufs gros calibre",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 1,
-      "quantity": "12 unité",
-      "price": 3.99,
-      "category": "Produits laitiers et oeufs",
-      "normalized_name": "Oeuf gros",
-      "comparable_name": "oeuf"
+      "normalized_name": "Dindon",
+      "comparable_name": "dindon",
+      "unit_price": 3.17,
+      "unit_type": "$/kg"
     },
     {
       "name": "Filets de saumon Atlantique frais",
@@ -166,7 +164,22 @@
       "regular_price": 14.99,
       "category": "Poissons et fruits de mer",
       "normalized_name": "Filet de saumon",
-      "comparable_name": "filet de saumon"
+      "comparable_name": "filet de saumon",
+      "unit_price": 19.71,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Oeufs gros calibre",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 1,
+      "quantity": "12 unité",
+      "price": 3.99,
+      "category": "Produits laitiers et oeufs",
+      "normalized_name": "Oeuf gros calibre",
+      "comparable_name": "oeuf calibre",
+      "unit_price": 3.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Oeufs blancs Selection",
@@ -178,7 +191,9 @@
       "regular_price": 4.09,
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf blanc",
-      "comparable_name": "oeuf blanc"
+      "comparable_name": "oeuf blanc",
+      "unit_price": 2.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Capsules de café Tassimo",
@@ -190,59 +205,69 @@
       "regular_price": 14.59,
       "category": "Boissons",
       "normalized_name": "Capsule de café Tassimo",
-      "comparable_name": "capsule de cafe tassimo"
+      "comparable_name": "capsule de cafe tassimo",
+      "unit_price": 5.88,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Bière Corona Extra",
+      "name": "Corona Extra",
       "retailer": "superc",
       "date": "20251217",
       "page": 1,
       "quantity": "24 unité",
       "price": 29.09,
       "regular_price": 41.18,
-      "normalized_name": "Bière Corona Extra",
+      "normalized_name": "Corona Extra",
       "category": "Boissons",
       "_split_from": "Bière Corona Extra, Stella Artois, Heineken ou Heineken Silver",
-      "comparable_name": "biere corona extra"
+      "comparable_name": "corona extra",
+      "unit_price": 29.09,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Bière Stella Artois",
+      "name": "Stella Artois",
       "retailer": "superc",
       "date": "20251217",
       "page": 1,
       "quantity": "24 unité",
       "price": 29.09,
       "regular_price": 41.18,
-      "normalized_name": "Bière Stella Artois",
+      "normalized_name": "Stella Artois",
       "category": "Boissons",
       "_split_from": "Bière Corona Extra, Stella Artois, Heineken ou Heineken Silver",
-      "comparable_name": "biere stella artois"
+      "comparable_name": "stella artois",
+      "unit_price": 29.09,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Bière Heineken",
+      "name": "Heineken",
       "retailer": "superc",
       "date": "20251217",
       "page": 1,
       "quantity": "24 unité",
       "price": 29.09,
       "regular_price": 41.18,
-      "normalized_name": "Bière Heineken",
+      "normalized_name": "Heineken",
       "category": "Boissons",
       "_split_from": "Bière Corona Extra, Stella Artois, Heineken ou Heineken Silver",
-      "comparable_name": "biere heineken"
+      "comparable_name": "heineken",
+      "unit_price": 29.09,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Bière Heineken Silver",
+      "name": "Heineken Silver",
       "retailer": "superc",
       "date": "20251217",
       "page": 1,
       "quantity": "24 unité",
       "price": 29.09,
       "regular_price": 41.18,
-      "normalized_name": "Bière Heineken Silver",
+      "normalized_name": "Heineken Silver",
       "category": "Boissons",
       "_split_from": "Bière Corona Extra, Stella Artois, Heineken ou Heineken Silver",
-      "comparable_name": "biere heineken silver"
+      "comparable_name": "heineken silver",
+      "unit_price": 29.09,
+      "unit_type": "$/unit"
     },
     {
       "name": "Chocolat Lindt Célébration",
@@ -253,7 +278,9 @@
       "price": 8.49,
       "category": "Collations et confiseries",
       "normalized_name": "Chocolat",
-      "comparable_name": "chocolat"
+      "comparable_name": "chocolat",
+      "unit_price": 8.49,
+      "unit_type": "$/unit"
     },
     {
       "name": "Pomme de terre rouge",
@@ -267,10 +294,12 @@
       "normalized_name": "Pomme de terre rouge",
       "category": "Fruits et légumes",
       "_split_from": "Pommes de terre rouges, russet ou à chair jaune",
-      "comparable_name": "pomme de terre rouge"
+      "comparable_name": "pomme de terre rouge",
+      "unit_price": 0.88,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Pomme de terre Russet",
+      "name": "Pomme de terre russet",
       "retailer": "superc",
       "date": "20251217",
       "page": 2,
@@ -278,10 +307,12 @@
       "quantity": "10lb",
       "price": 3.99,
       "regular_price": 5.49,
-      "normalized_name": "Pomme de terre Russet",
+      "normalized_name": "Pomme de terre russet",
       "category": "Fruits et légumes",
       "_split_from": "Pommes de terre rouges, russet ou à chair jaune",
-      "comparable_name": "pomme de terre russet"
+      "comparable_name": "pomme de terre russet",
+      "unit_price": 0.88,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pomme de terre à chair jaune",
@@ -295,7 +326,9 @@
       "normalized_name": "Pomme de terre à chair jaune",
       "category": "Fruits et légumes",
       "_split_from": "Pommes de terre rouges, russet ou à chair jaune",
-      "comparable_name": "pomme de terre a chair jaune"
+      "comparable_name": "pomme de terre a chair jaune",
+      "unit_price": 0.88,
+      "unit_type": "$/kg"
     },
     {
       "name": "Biscuits Célébration Leclerc",
@@ -306,8 +339,10 @@
       "price": 2.49,
       "regular_price": 4.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Biscuit",
-      "comparable_name": "biscuit"
+      "normalized_name": "Biscuit Célébration",
+      "comparable_name": "biscuit celebration",
+      "unit_price": 7.11,
+      "unit_type": "$/kg"
     },
     {
       "name": "Crevettes blanches du Pacifique Irrésistible",
@@ -319,19 +354,9 @@
       "regular_price": 18.0,
       "category": "Poissons et fruits de mer",
       "normalized_name": "Crevette blanche",
-      "comparable_name": "crevette blanche"
-    },
-    {
-      "name": "Pommes de terre Russet",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 2,
-      "quantity": "10lb",
-      "price": 3.99,
-      "regular_price": 5.99,
-      "category": "Fruits et légumes",
-      "normalized_name": "Pomme de terre Russet",
-      "comparable_name": "pomme de terre russet"
+      "comparable_name": "crevette blanche",
+      "unit_price": 18.56,
+      "unit_type": "$/kg"
     },
     {
       "name": "Jus réfrigéré Simply",
@@ -343,7 +368,9 @@
       "regular_price": 9.49,
       "category": "Boissons",
       "normalized_name": "Jus",
-      "comparable_name": "jus"
+      "comparable_name": "jus",
+      "unit_price": 2.61,
+      "unit_type": "$/L"
     },
     {
       "name": "Pommes de terre McCain surgelées",
@@ -355,7 +382,9 @@
       "regular_price": 5.49,
       "category": "Surgelés",
       "normalized_name": "Pomme de terre surgelée",
-      "comparable_name": "pomme de terre surgelee"
+      "comparable_name": "pomme de terre surgelee",
+      "unit_price": 3.99,
+      "unit_type": "$/kg"
     },
     {
       "name": "Hummus Fontaine Santé",
@@ -368,33 +397,39 @@
       "regular_price": 5.29,
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Hummus",
-      "comparable_name": "hummus"
+      "comparable_name": "hummus",
+      "unit_price": 10.57,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Kraft Singles",
+      "name": "Fromage fondu en tranche",
       "retailer": "superc",
       "date": "20251217",
       "page": 2,
       "origin": "Québec",
       "quantity": "unité",
       "price": 2.99,
-      "normalized_name": "Kraft Singles",
-      "category": "Charcuterie et fromages",
+      "normalized_name": "Fromage fondu en tranche",
+      "category": "Produits laitiers et oeufs",
       "_split_from": "Kraft Singles ou préparation de fromage fondu Kraft Cheez Whiz",
-      "comparable_name": "kraft singles"
+      "comparable_name": "fromage fondu en tranche",
+      "unit_price": 2.99,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Kraft Cheez Whiz",
+      "name": "Préparation de fromage fondu",
       "retailer": "superc",
       "date": "20251217",
       "page": 2,
       "origin": "Québec",
       "quantity": "unité",
       "price": 2.99,
-      "normalized_name": "Kraft Cheez Whiz",
-      "category": "Charcuterie et fromages",
+      "normalized_name": "Préparation de fromage fondu",
+      "category": "Produits laitiers et oeufs",
       "_split_from": "Kraft Singles ou préparation de fromage fondu Kraft Cheez Whiz",
-      "comparable_name": "kraft cheez whiz"
+      "comparable_name": "preparation de fromage fondu",
+      "unit_price": 2.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "La Tourtière du Saguenay–Lac-Saint-Jean",
@@ -406,7 +441,9 @@
       "price": 9.99,
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Tourtière",
-      "comparable_name": "tourtiere"
+      "comparable_name": "tourtiere",
+      "unit_price": 9.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Préparation de fromage fondu Singles Kraft",
@@ -416,47 +453,11 @@
       "quantity": "410-450 g",
       "price": 3.97,
       "regular_price": 5.99,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Kraft Singles",
-      "comparable_name": "kraft singles"
-    },
-    {
-      "name": "Tourtière du Saguenay–Lac-St-Jean Michel Barrette",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 2,
-      "quantity": "2,5 kg",
-      "price": 22.99,
-      "regular_price": 28.99,
-      "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Tourtière",
-      "comparable_name": "tourtiere"
-    },
-    {
-      "name": "Vin rouge",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 2,
-      "quantity": "4 L",
-      "price": 8.0,
-      "regular_price": 50.59,
-      "normalized_name": "Vin rouge",
-      "category": "Boissons",
-      "_split_from": "Vin rouge ou blanc",
-      "comparable_name": "vin rouge"
-    },
-    {
-      "name": "Vin blanc",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 2,
-      "quantity": "4 L",
-      "price": 8.0,
-      "regular_price": 50.59,
-      "normalized_name": "Vin blanc",
-      "category": "Boissons",
-      "_split_from": "Vin rouge ou blanc",
-      "comparable_name": "vin blanc"
+      "category": "Produits laitiers et oeufs",
+      "normalized_name": "Préparation de fromage fondu en tranche",
+      "comparable_name": "preparation de fromage fondu en tranche",
+      "unit_price": 8.82,
+      "unit_type": "$/kg"
     },
     {
       "name": "Boisson gazeuse Pepsi",
@@ -468,7 +469,9 @@
       "regular_price": 14.29,
       "category": "Boissons",
       "normalized_name": "Pepsi",
-      "comparable_name": "pepsi"
+      "comparable_name": "pepsi",
+      "unit_price": 1.47,
+      "unit_type": "$/L"
     },
     {
       "name": "Bananes",
@@ -480,7 +483,9 @@
       "price": 0.69,
       "category": "Fruits et légumes",
       "normalized_name": "Banane",
-      "comparable_name": "banane"
+      "comparable_name": "banane",
+      "unit_price": 1.52,
+      "unit_type": "$/kg"
     },
     {
       "name": "Lime",
@@ -494,7 +499,9 @@
       "normalized_name": "Lime",
       "category": "Fruits et légumes",
       "_split_from": "Lime ou citron",
-      "comparable_name": "lime"
+      "comparable_name": "lime",
+      "unit_price": 0.79,
+      "unit_type": "$/unit"
     },
     {
       "name": "Citron",
@@ -508,10 +515,12 @@
       "normalized_name": "Citron",
       "category": "Fruits et légumes",
       "_split_from": "Lime ou citron",
-      "comparable_name": "citron"
+      "comparable_name": "citron",
+      "unit_price": 0.79,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Ananas Tropical Gold",
+      "name": "Ananas",
       "retailer": "superc",
       "date": "20251217",
       "page": 3,
@@ -519,10 +528,12 @@
       "quantity": "unité",
       "price": 2.99,
       "regular_price": 3.99,
-      "normalized_name": "Ananas Tropical Gold",
+      "normalized_name": "Ananas",
       "category": "Fruits et légumes",
       "_split_from": "Ananas Tropical Gold ou fruit du dragon (pitahaya)",
-      "comparable_name": "ananas tropical gold"
+      "comparable_name": "ananas",
+      "unit_price": 2.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Fruit du dragon",
@@ -536,7 +547,9 @@
       "normalized_name": "Fruit du dragon",
       "category": "Fruits et légumes",
       "_split_from": "Ananas Tropical Gold ou fruit du dragon (pitahaya)",
-      "comparable_name": "fruit du dragon"
+      "comparable_name": "fruit du dragon",
+      "unit_price": 2.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Cantaloup",
@@ -550,7 +563,9 @@
       "normalized_name": "Cantaloup",
       "category": "Fruits et légumes",
       "_split_from": "Gros cantaloup ou melon miel",
-      "comparable_name": "cantaloup"
+      "comparable_name": "cantaloup",
+      "unit_price": 3.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Melon miel",
@@ -564,7 +579,9 @@
       "normalized_name": "Melon miel",
       "category": "Fruits et légumes",
       "_split_from": "Gros cantaloup ou melon miel",
-      "comparable_name": "melon miel"
+      "comparable_name": "melon miel",
+      "unit_price": 3.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Chou vert",
@@ -578,7 +595,9 @@
       "normalized_name": "Chou vert",
       "category": "Fruits et légumes",
       "_split_from": "Chou vert ou rutabagas ou chou plat",
-      "comparable_name": "chou vert"
+      "comparable_name": "chou vert",
+      "unit_price": 2.18,
+      "unit_type": "$/kg"
     },
     {
       "name": "Rutabaga",
@@ -592,7 +611,9 @@
       "normalized_name": "Rutabaga",
       "category": "Fruits et légumes",
       "_split_from": "Chou vert ou rutabagas ou chou plat",
-      "comparable_name": "rutabaga"
+      "comparable_name": "rutabaga",
+      "unit_price": 2.18,
+      "unit_type": "$/kg"
     },
     {
       "name": "Chou plat",
@@ -606,7 +627,9 @@
       "normalized_name": "Chou plat",
       "category": "Fruits et légumes",
       "_split_from": "Chou vert ou rutabagas ou chou plat",
-      "comparable_name": "chou plat"
+      "comparable_name": "chou plat",
+      "unit_price": 2.18,
+      "unit_type": "$/kg"
     },
     {
       "name": "Concombre anglais sans pépins",
@@ -618,7 +641,9 @@
       "price": 1.99,
       "category": "Fruits et légumes",
       "normalized_name": "Concombre anglais",
-      "comparable_name": "concombre anglais"
+      "comparable_name": "concombre anglais",
+      "unit_price": 1.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Pomme Délicieuse jaune",
@@ -631,7 +656,9 @@
       "normalized_name": "Pomme Délicieuse jaune",
       "category": "Fruits et légumes",
       "_split_from": "Pommes délicieuses jaunes ou rouges, gala, honey crisp, granny smith ou fuji",
-      "comparable_name": "pomme delicieuse jaune"
+      "comparable_name": "pomme delicieuse jaune",
+      "unit_price": 5.49,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pomme Délicieuse rouge",
@@ -644,7 +671,9 @@
       "normalized_name": "Pomme Délicieuse rouge",
       "category": "Fruits et légumes",
       "_split_from": "Pommes délicieuses jaunes ou rouges, gala, honey crisp, granny smith ou fuji",
-      "comparable_name": "pomme delicieuse rouge"
+      "comparable_name": "pomme delicieuse rouge",
+      "unit_price": 5.49,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pomme Gala",
@@ -657,7 +686,9 @@
       "normalized_name": "Pomme Gala",
       "category": "Fruits et légumes",
       "_split_from": "Pommes délicieuses jaunes ou rouges, gala, honey crisp, granny smith ou fuji",
-      "comparable_name": "pomme gala"
+      "comparable_name": "pomme gala",
+      "unit_price": 5.49,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pomme Honeycrisp",
@@ -670,7 +701,9 @@
       "normalized_name": "Pomme Honeycrisp",
       "category": "Fruits et légumes",
       "_split_from": "Pommes délicieuses jaunes ou rouges, gala, honey crisp, granny smith ou fuji",
-      "comparable_name": "pomme honeycrisp"
+      "comparable_name": "pomme honeycrisp",
+      "unit_price": 5.49,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pomme Granny Smith",
@@ -683,7 +716,9 @@
       "normalized_name": "Pomme Granny Smith",
       "category": "Fruits et légumes",
       "_split_from": "Pommes délicieuses jaunes ou rouges, gala, honey crisp, granny smith ou fuji",
-      "comparable_name": "pomme granny smith"
+      "comparable_name": "pomme granny smith",
+      "unit_price": 5.49,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pomme Fuji",
@@ -696,7 +731,9 @@
       "normalized_name": "Pomme Fuji",
       "category": "Fruits et légumes",
       "_split_from": "Pommes délicieuses jaunes ou rouges, gala, honey crisp, granny smith ou fuji",
-      "comparable_name": "pomme fuji"
+      "comparable_name": "pomme fuji",
+      "unit_price": 5.49,
+      "unit_type": "$/kg"
     },
     {
       "name": "Avocats",
@@ -709,33 +746,39 @@
       "regular_price": 5.99,
       "category": "Fruits et légumes",
       "normalized_name": "Avocat",
-      "comparable_name": "avocat"
+      "comparable_name": "avocat",
+      "unit_price": 3.99,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Raisin rouge sans pépins",
+      "name": "Raisin rouge",
       "retailer": "superc",
       "date": "20251217",
       "page": 3,
       "origin": "Chili",
       "quantity": "1lb",
       "price": 3.99,
-      "normalized_name": "Raisin rouge sans pépins",
+      "normalized_name": "Raisin rouge",
       "category": "Fruits et légumes",
       "_split_from": "Raisins rouges ou verts sans pépins",
-      "comparable_name": "raisin rouge"
+      "comparable_name": "raisin rouge",
+      "unit_price": 8.8,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Raisin vert sans pépins",
+      "name": "Raisin vert",
       "retailer": "superc",
       "date": "20251217",
       "page": 3,
       "origin": "Chili",
       "quantity": "1lb",
       "price": 3.99,
-      "normalized_name": "Raisin vert sans pépins",
+      "normalized_name": "Raisin vert",
       "category": "Fruits et légumes",
       "_split_from": "Raisins rouges ou verts sans pépins",
-      "comparable_name": "raisin vert"
+      "comparable_name": "raisin vert",
+      "unit_price": 8.8,
+      "unit_type": "$/kg"
     },
     {
       "name": "Céleri",
@@ -748,20 +791,24 @@
       "regular_price": 3.49,
       "category": "Fruits et légumes",
       "normalized_name": "Céleri",
-      "comparable_name": "celeri"
+      "comparable_name": "celeri",
+      "unit_price": 2.99,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Jus Pom Wonderful",
+      "name": "Jus de grenade",
       "retailer": "superc",
       "date": "20251217",
       "page": 3,
       "quantity": "unité",
       "price": 4.99,
       "regular_price": 6.99,
-      "normalized_name": "Jus Pom Wonderful",
+      "normalized_name": "Jus de grenade",
       "category": "Boissons",
       "_split_from": "Jus Pom Wonderful Fresh ou jus Loop",
-      "comparable_name": "jus pom wonderful"
+      "comparable_name": "jus de grenade",
+      "unit_price": 4.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Jus Loop",
@@ -774,7 +821,9 @@
       "normalized_name": "Jus Loop",
       "category": "Boissons",
       "_split_from": "Jus Pom Wonderful Fresh ou jus Loop",
-      "comparable_name": "jus loop"
+      "comparable_name": "jus loop",
+      "unit_price": 4.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Abricot",
@@ -787,7 +836,9 @@
       "normalized_name": "Abricot",
       "category": "Fruits et légumes",
       "_split_from": "Abricots, nectarines ou pêches",
-      "comparable_name": "abricot"
+      "comparable_name": "abricot",
+      "unit_price": 13.21,
+      "unit_type": "$/kg"
     },
     {
       "name": "Nectarine",
@@ -800,7 +851,9 @@
       "normalized_name": "Nectarine",
       "category": "Fruits et légumes",
       "_split_from": "Abricots, nectarines ou pêches",
-      "comparable_name": "nectarine"
+      "comparable_name": "nectarine",
+      "unit_price": 13.21,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pêche",
@@ -813,809 +866,9 @@
       "normalized_name": "Pêche",
       "category": "Fruits et légumes",
       "_split_from": "Abricots, nectarines ou pêches",
-      "comparable_name": "peche"
-    },
-    {
-      "name": "Clémentines",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 3,
-      "origin": "Maroc",
-      "quantity": "3lb",
-      "price": 5.99,
-      "category": "Fruits et légumes",
-      "normalized_name": "Clémentine",
-      "comparable_name": "clementine"
-    },
-    {
-      "name": "Mini poivrons doux",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 3,
-      "origin": "Canada",
-      "quantity": "454g",
-      "price": 2.99,
-      "regular_price": 3.99,
-      "category": "Fruits et légumes",
-      "normalized_name": "Mini poivron doux",
-      "comparable_name": "mini poivron doux"
-    },
-    {
-      "name": "Arachides de Virginie grillées Irresistible",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 3,
-      "quantity": "1kg",
-      "price": 5.99,
-      "category": "Collations et confiseries",
-      "normalized_name": "Arachide",
-      "comparable_name": "arachide"
-    },
-    {
-      "name": "Tomates raisins de serre mélangées",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 3,
-      "origin": "Canada, Mexique",
-      "quantity": "1,5lb",
-      "price": 6.99,
-      "category": "Fruits et légumes",
-      "normalized_name": "Tomate raisin",
-      "comparable_name": "tomate raisin"
-    },
-    {
-      "name": "Plaquemines (kakis)",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 3,
-      "origin": "Espagne",
-      "quantity": "unité",
-      "price": 9.99,
-      "category": "Fruits et légumes",
-      "normalized_name": "Kaki",
-      "comparable_name": "kaki"
-    },
-    {
-      "name": "Figues fraîches",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 3,
-      "origin": "Pérou",
-      "quantity": "unité",
-      "price": 9.99,
-      "category": "Fruits et légumes",
-      "normalized_name": "Figue",
-      "comparable_name": "figue"
-    },
-    {
-      "name": "Canneberges séchées Craisins Ocean Spray",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 3,
-      "quantity": "680g",
-      "price": 6.99,
-      "category": "Fruits et légumes",
-      "normalized_name": "Canneberge séchée",
-      "comparable_name": "canneberge sechee"
-    },
-    {
-      "name": "Ail haché Derlea",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 3,
-      "quantity": "1kg",
-      "price": 6.99,
-      "category": "Fruits et légumes",
-      "normalized_name": "Ail haché",
-      "comparable_name": "ail hache"
-    },
-    {
-      "name": "Grenades",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 3,
-      "origin": "Égypte",
-      "quantity": "unité",
-      "price": 9.99,
-      "regular_price": 14.99,
-      "category": "Fruits et légumes",
-      "normalized_name": "Grenade",
-      "comparable_name": "grenade"
-    },
-    {
-      "name": "Poitrines de poulet frais halal",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 4,
-      "quantity": "1lb",
-      "price": 7.99,
-      "category": "Viandes et volailles",
-      "normalized_name": "Poitrine de poulet",
-      "comparable_name": "poitrine de poulet"
-    },
-    {
-      "name": "Boeuf haché halal",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 4,
-      "quantity": "1lb",
-      "price": 7.49,
-      "category": "Viandes et volailles",
-      "normalized_name": "Boeuf haché",
-      "comparable_name": "boeuf hache"
-    },
-    {
-      "name": "Poitrines de poulet frais désossées",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 4,
-      "quantity": "1lb",
-      "price": 7.49,
-      "category": "Viandes et volailles",
-      "normalized_name": "Poitrine de poulet désossée",
-      "comparable_name": "poitrine de poulet"
-    },
-    {
-      "name": "Boeuf haché mi-maigre",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 4,
-      "quantity": "1lb",
-      "price": 6.99,
-      "category": "Viandes et volailles",
-      "normalized_name": "Boeuf haché mi-maigre",
-      "comparable_name": "boeuf hache maigre"
-    },
-    {
-      "name": "Lanière de boeuf",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 4,
-      "quantity": "1lb",
-      "price": 9.99,
-      "regular_price": 11.99,
-      "normalized_name": "Lanière de boeuf",
-      "category": "Viandes et volailles",
-      "_split_from": "Lanières de boeuf ou de poulet",
-      "comparable_name": "laniere de boeuf"
-    },
-    {
-      "name": "Lanière de poulet",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 4,
-      "quantity": "1lb",
-      "price": 9.99,
-      "regular_price": 11.99,
-      "normalized_name": "Lanière de poulet",
-      "category": "Viandes et volailles",
-      "_split_from": "Lanières de boeuf ou de poulet",
-      "comparable_name": "laniere de poulet"
-    },
-    {
-      "name": "Osso buco de porc frais",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 4,
-      "quantity": "1lb",
-      "price": 5.49,
-      "regular_price": 6.49,
-      "category": "Viandes et volailles",
-      "normalized_name": "Osso buco de porc",
-      "comparable_name": "osso buco de porc"
-    },
-    {
-      "name": "Galettes de pommes de terre Cavendish",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 4,
-      "quantity": "1,2 kg",
-      "price": 7.49,
-      "regular_price": 8.49,
-      "category": "Surgelés",
-      "normalized_name": "Galette de pomme de terre",
-      "comparable_name": "galette de pomme de terre"
-    },
-    {
-      "name": "Boulettes de porc et de boeuf Irrésistible",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 4,
-      "quantity": "680 g",
-      "price": 10.99,
-      "regular_price": 12.99,
-      "category": "Viandes et volailles",
-      "normalized_name": "Boulette de porc et boeuf",
-      "comparable_name": "boulette de porc et boeuf"
-    },
-    {
-      "name": "Pâtes farcies Irrésistible",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 4,
-      "quantity": "725 g",
-      "price": 6.0,
-      "regular_price": 7.99,
-      "category": "Pâtes, riz et céréales",
-      "normalized_name": "Pâte farcie",
-      "comparable_name": "pate farcie"
-    },
-    {
-      "name": "Fromage Boursin",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 4,
-      "quantity": "150 g",
-      "price": 5.99,
-      "regular_price": 7.99,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Fromage Boursin",
-      "comparable_name": "fromage boursin"
-    },
-    {
-      "name": "Ailes de poulet St-Hubert",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 4,
-      "quantity": "510 g",
-      "price": 12.99,
-      "regular_price": 15.99,
-      "category": "Viandes et volailles",
-      "normalized_name": "Aile de poulet",
-      "comparable_name": "aile de poulet"
-    },
-    {
-      "name": "Morceaux de poulet buffalo Pinty’s",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 4,
-      "quantity": "453 g",
-      "price": 7.99,
-      "regular_price": 9.99,
-      "category": "Surgelés",
-      "normalized_name": "Morceau de poulet buffalo",
-      "comparable_name": "morceau de poulet buffalo"
-    },
-    {
-      "name": "Fondue Gibier Canabec",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 4,
-      "quantity": "200 g",
-      "price": 13.99,
-      "regular_price": 16.99,
-      "category": "Viandes et volailles",
-      "normalized_name": "Fondue de gibier",
-      "comparable_name": "fondue de gibier"
-    },
-    {
-      "name": "Fromage havarti Castello",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 4,
-      "quantity": "200 g",
-      "price": 6.99,
-      "regular_price": 7.99,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Fromage havarti",
-      "comparable_name": "fromage havarti"
-    },
-    {
-      "name": "Fromages et charcuteries (sélection, 37 variétés)",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 4,
-      "quantity": "unité",
-      "price": 6.0,
-      "regular_price": 9.49,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Plateau de fromages et charcuteries",
-      "comparable_name": "plateau de fromages et charcuteries"
-    },
-    {
-      "name": "Boîte de chocolat chaud Laura Secord",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 5,
-      "quantity": "28 g",
-      "category": "Boissons",
-      "normalized_name": "Chocolat chaud",
-      "comparable_name": "chocolat chaud"
-    },
-    {
-      "name": "Gâteau aux fruits",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 5,
-      "quantity": "unité",
-      "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Gâteau aux fruits",
-      "comparable_name": "gateau aux fruits"
-    },
-    {
-      "name": "Pepsi",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "2L",
-      "price": 2.79,
-      "normalized_name": "Pepsi",
-      "category": "Boissons",
-      "_split_from": "Boisson gazeuse Pepsi ou Coke",
-      "comparable_name": "pepsi"
-    },
-    {
-      "name": "Coke",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "2L",
-      "price": 2.79,
-      "normalized_name": "Coke",
-      "category": "Boissons",
-      "_split_from": "Boisson gazeuse Pepsi ou Coke",
-      "comparable_name": "coke"
-    },
-    {
-      "name": "Papier hygiénique",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "12 rouleaux méga",
-      "price": 13.99,
-      "normalized_name": "Papier hygiénique",
-      "category": "Produits ménagers",
-      "_split_from": "Papier hygiénique Charmin Ultra Soft ou essuie-tout Bounty",
-      "comparable_name": "papier hygienique"
-    },
-    {
-      "name": "Essuie-tout",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "12 rouleaux méga",
-      "price": 13.99,
-      "normalized_name": "Essuie-tout",
-      "category": "Produits ménagers",
-      "_split_from": "Papier hygiénique Charmin Ultra Soft ou essuie-tout Bounty",
-      "comparable_name": "essuie-tout"
-    },
-    {
-      "name": "Sauce pour pâtes Mikes",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "700 ml",
-      "price": 3.99,
-      "regular_price": 4.49,
-      "category": "Condiments et sauces",
-      "normalized_name": "Sauce pour pâtes",
-      "comparable_name": "sauce pour pates"
-    },
-    {
-      "name": "Papier hygiénique Charmin Ultra Soft",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "12 rouleaux",
-      "price": 12.99,
-      "regular_price": 22.99,
-      "category": "Produits ménagers",
-      "normalized_name": "Papier hygiénique",
-      "comparable_name": "papier hygienique"
-    },
-    {
-      "name": "Carte prépayée Vanilla Visa",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "unité",
-      "price": 15.0,
-      "normalized_name": "Carte prépayée Vanilla Visa",
-      "category": "Autre",
-      "_split_from": "Cartes prépayées Vanilla Visa et Mastercard",
-      "comparable_name": "carte prepayee vanilla visa"
-    },
-    {
-      "name": "Carte prépayée Vanilla Mastercard",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "unité",
-      "price": 15.0,
-      "normalized_name": "Carte prépayée Vanilla Mastercard",
-      "category": "Autre",
-      "_split_from": "Cartes prépayées Vanilla Visa et Mastercard",
-      "comparable_name": "carte prepayee vanilla mastercard"
-    },
-    {
-      "name": "Céréales Post Honeycomb",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "311g",
-      "price": 4.99,
-      "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale Honeycomb",
-      "comparable_name": "cereales honeycomb"
-    },
-    {
-      "name": "Épices Club House",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "30g",
-      "price": 4.99,
-      "category": "Condiments et sauces",
-      "normalized_name": "Épice",
-      "comparable_name": "epice"
-    },
-    {
-      "name": "Olives Pilaros",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "1L",
-      "price": 7.99,
-      "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Olive",
-      "comparable_name": "olive"
-    },
-    {
-      "name": "Détergent pour la lessive Tide",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "4.43L",
-      "price": 22.99,
-      "category": "Produits ménagers",
-      "normalized_name": "Détergent à lessive",
-      "comparable_name": "detergent a lessive"
-    },
-    {
-      "name": "Craquelins Premium Plus Christie",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "454g",
-      "price": 3.77,
-      "category": "Collations et confiseries",
-      "normalized_name": "Craquelin Premium Plus",
-      "comparable_name": "craquelin plus"
-    },
-    {
-      "name": "Crème glacée Moments des fêtes Chapman's",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "1.5L",
-      "price": 4.99,
-      "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee"
-    },
-    {
-      "name": "Bâtonnets de pain Grissini",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "125g",
-      "price": 1.79,
-      "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Gressin",
-      "comparable_name": "gressin"
-    },
-    {
-      "name": "Vinaigrette irrésistible",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "355ml",
-      "price": 2.99,
-      "category": "Condiments et sauces",
-      "normalized_name": "Vinaigrette",
-      "comparable_name": "vinaigrette"
-    },
-    {
-      "name": "Gâteau aux fruits Irrésistible",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "454g",
-      "price": 8.99,
-      "regular_price": 9.99,
-      "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Gâteau aux fruits",
-      "comparable_name": "gateau aux fruits"
-    },
-    {
-      "name": "Pains tranchés Campagnolo St-Méthode",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "510-560g ch.",
-      "price": 1.4,
-      "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Pain tranché",
-      "comparable_name": "pain tranche"
-    },
-    {
-      "name": "Croissants nature Selection",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "500g",
-      "price": 5.49,
-      "regular_price": 10.99,
-      "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Croissant nature",
-      "comparable_name": "croissant nature"
-    },
-    {
-      "name": "Pain belge",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "445g",
-      "price": 3.99,
-      "regular_price": 4.99,
-      "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Pain belge",
-      "comparable_name": "pain belge"
-    },
-    {
-      "name": "Ensemble pour maison en pain d’épices Irrésistible",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "1,65kg",
-      "price": 15.99,
-      "regular_price": 16.99,
-      "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Maison en pain d'épices",
-      "comparable_name": "maison en pain d'epices"
-    },
-    {
-      "name": "Mini éclairs Irrésistible",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "445g",
-      "price": 8.77,
-      "regular_price": 10.99,
-      "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Mini éclair",
-      "comparable_name": "mini eclair"
-    },
-    {
-      "name": "Petits gâteaux Vachon May West",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "147g",
-      "price": 3.77,
-      "regular_price": 4.99,
-      "category": "Collations et confiseries",
-      "normalized_name": "Gâteau May West",
-      "comparable_name": "gateau may west"
-    },
-    {
-      "name": "Tortillas Pom",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 6,
-      "quantity": "483-510g",
-      "price": 3.99,
-      "regular_price": 4.99,
-      "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Tortilla",
-      "comparable_name": "tortilla"
-    },
-    {
-      "name": "Biscuits Délices Gourmands Irrésistible",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 7,
-      "quantity": "700g",
-      "price": 8.99,
-      "regular_price": 9.99,
-      "category": "Collations et confiseries",
-      "normalized_name": "Biscuit",
-      "comparable_name": "biscuit"
-    },
-    {
-      "name": "Biscuits sablés écossais au beurre Irrésistible",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 7,
-      "quantity": "500g",
-      "price": 9.99,
-      "regular_price": 10.99,
-      "category": "Collations et confiseries",
-      "normalized_name": "Biscuit sablé écossais au beurre",
-      "comparable_name": "biscuit sable ecossais au beurre"
-    },
-    {
-      "name": "Biscuits pain d’épices Irrésistible",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 7,
-      "quantity": "200g",
-      "price": 1.99,
-      "category": "Collations et confiseries",
-      "normalized_name": "Biscuit pain d'épices",
-      "comparable_name": "biscuit pain d'epices"
-    },
-    {
-      "name": "Biscuits belges Irrésistible",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 7,
-      "quantity": "650g",
-      "price": 14.99,
-      "regular_price": 18.99,
-      "category": "Collations et confiseries",
-      "normalized_name": "Biscuit belge",
-      "comparable_name": "biscuit belge"
-    },
-    {
-      "name": "Biscuits au beurre Danesita",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 7,
-      "quantity": "340g",
-      "price": 4.99,
-      "category": "Collations et confiseries",
-      "normalized_name": "Biscuit au beurre",
-      "comparable_name": "biscuit au beurre"
-    },
-    {
-      "name": "Crème glacée Irrésistible",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 7,
-      "quantity": "1,5L",
-      "price": 4.99,
-      "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee"
-    },
-    {
-      "name": "Chocolats pralinés Irrésistible",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 7,
-      "quantity": "250g",
-      "price": 9.99,
-      "category": "Collations et confiseries",
-      "normalized_name": "Chocolat praliné",
-      "comparable_name": "chocolat praline"
-    },
-    {
-      "name": "Bâtonnets à la menthe et chocolat noir Irrésistible",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 7,
-      "quantity": "75g",
-      "price": 2.79,
-      "category": "Collations et confiseries",
-      "normalized_name": "Bâtonnet à la menthe et chocolat noir",
-      "comparable_name": "batonnet a la menthe et chocolat noir"
-    },
-    {
-      "name": "Friandises glacées Irrésistible",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 7,
-      "quantity": "472 ml",
-      "price": 4.99,
-      "category": "Surgelés",
-      "normalized_name": "Friandise glacée",
-      "comparable_name": "friandise glacee"
-    },
-    {
-      "name": "Chocolats aux noisettes Irrésistible",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 7,
-      "quantity": "112 g",
-      "price": 4.99,
-      "category": "Collations et confiseries",
-      "normalized_name": "Chocolat aux noisettes",
-      "comparable_name": "chocolat aux noisettes"
-    },
-    {
-      "name": "Gaufrettes aux noisettes Irrésistible",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 7,
-      "quantity": "300 g",
-      "price": 4.49,
-      "category": "Collations et confiseries",
-      "normalized_name": "Gaufrette aux noisettes",
-      "comparable_name": "gaufrette aux noisettes"
-    },
-    {
-      "name": "Truffes Irrésistible",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 7,
-      "quantity": "200 g",
-      "price": 3.79,
-      "category": "Collations et confiseries",
-      "normalized_name": "Truffe",
-      "comparable_name": "truffe"
-    },
-    {
-      "name": "Rochers aux pacanes Irrésistible",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 7,
-      "quantity": "500 g",
-      "price": 9.99,
-      "regular_price": 10.99,
-      "category": "Collations et confiseries",
-      "normalized_name": "Rocher aux pacanes",
-      "comparable_name": "rocher aux pacanes"
-    },
-    {
-      "name": "Chocolats européens Merci Storck",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 7,
-      "quantity": "400 g",
-      "price": 13.99,
-      "regular_price": 14.99,
-      "category": "Collations et confiseries",
-      "normalized_name": "Chocolat Merci",
-      "comparable_name": "chocolat merci"
-    },
-    {
-      "name": "Bouchées de chocolat Ferrero Rocher",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 7,
-      "quantity": "200 g",
-      "price": 10.99,
-      "category": "Collations et confiseries",
-      "normalized_name": "Bouchée de chocolat Ferrero Rocher",
-      "comparable_name": "bouchee de chocolat ferrero rocher"
-    },
-    {
-      "name": "Chocolats à la menthe After Eight Nestlé",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 7,
-      "quantity": "200 g",
-      "price": 7.99,
-      "regular_price": 8.99,
-      "category": "Collations et confiseries",
-      "normalized_name": "Chocolat à la menthe",
-      "comparable_name": "chocolat a la menthe"
-    },
-    {
-      "name": "Chocolats Lindor Lindt",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 7,
-      "quantity": "150 g",
-      "price": 8.99,
-      "regular_price": 9.99,
-      "category": "Collations et confiseries",
-      "normalized_name": "Chocolat Lindor",
-      "comparable_name": "chocolat lindor"
-    },
-    {
-      "name": "Chocolat Toblerone",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 7,
-      "quantity": "360 g",
-      "price": 10.99,
-      "regular_price": 13.99,
-      "category": "Collations et confiseries",
-      "normalized_name": "Chocolat Toblerone",
-      "comparable_name": "chocolat toblerone"
+      "comparable_name": "peche",
+      "unit_price": 13.21,
+      "unit_type": "$/kg"
     },
     {
       "name": "Clémentines avec tige et feuilles",
@@ -1628,7 +881,863 @@
       "regular_price": 3.99,
       "category": "Fruits et légumes",
       "normalized_name": "Clémentine",
-      "comparable_name": "clementine"
+      "comparable_name": "clementine",
+      "unit_price": 6.59,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Mini poivrons doux",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 3,
+      "origin": "Canada",
+      "quantity": "454g",
+      "price": 2.99,
+      "regular_price": 3.99,
+      "category": "Fruits et légumes",
+      "normalized_name": "Poivron doux mini",
+      "comparable_name": "poivron doux mini",
+      "unit_price": 6.59,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Arachides de Virginie grillées Irresistible",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 3,
+      "quantity": "1kg",
+      "price": 5.99,
+      "category": "Collations et confiseries",
+      "normalized_name": "Arachide grillée",
+      "comparable_name": "arachide grillee",
+      "unit_price": 5.99,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Tomates raisins de serre mélangées",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 3,
+      "origin": "Canada, Mexique",
+      "quantity": "1,5lb",
+      "price": 6.99,
+      "category": "Fruits et légumes",
+      "normalized_name": "Tomate raisin",
+      "comparable_name": "tomate raisin",
+      "unit_price": 10.27,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Plaquemines (kakis)",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 3,
+      "origin": "Espagne",
+      "quantity": "unité",
+      "price": 9.99,
+      "category": "Fruits et légumes",
+      "normalized_name": "Plaquemine",
+      "comparable_name": "plaquemine",
+      "unit_price": 9.99,
+      "unit_type": "$/unit"
+    },
+    {
+      "name": "Figues fraîches",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 3,
+      "origin": "Pérou",
+      "quantity": "unité",
+      "price": 9.99,
+      "category": "Fruits et légumes",
+      "normalized_name": "Figue",
+      "comparable_name": "figue",
+      "unit_price": 9.99,
+      "unit_type": "$/unit"
+    },
+    {
+      "name": "Canneberges séchées Craisins Ocean Spray",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 3,
+      "quantity": "680g",
+      "price": 6.99,
+      "category": "Collations et confiseries",
+      "normalized_name": "Canneberge séchée",
+      "comparable_name": "canneberge sechee",
+      "unit_price": 10.28,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Ail haché Derlea",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 3,
+      "quantity": "1kg",
+      "price": 6.99,
+      "category": "Fruits et légumes",
+      "normalized_name": "Ail haché",
+      "comparable_name": "ail hache",
+      "unit_price": 6.99,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Grenades",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 3,
+      "origin": "Égypte",
+      "quantity": "unité",
+      "price": 9.99,
+      "regular_price": 14.99,
+      "category": "Fruits et légumes",
+      "normalized_name": "Grenade",
+      "comparable_name": "grenade",
+      "unit_price": 9.99,
+      "unit_type": "$/unit"
+    },
+    {
+      "name": "Poitrines de poulet frais halal",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 4,
+      "quantity": "1lb",
+      "price": 7.99,
+      "category": "Viandes et volailles",
+      "normalized_name": "Poitrine de poulet halal",
+      "comparable_name": "poitrine de poulet halal",
+      "unit_price": 17.61,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Boeuf haché halal",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 4,
+      "quantity": "1lb",
+      "price": 7.49,
+      "category": "Viandes et volailles",
+      "normalized_name": "Boeuf haché halal",
+      "comparable_name": "boeuf hache halal",
+      "unit_price": 16.51,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Poitrines de poulet frais désossées",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 4,
+      "quantity": "1lb",
+      "price": 7.49,
+      "category": "Viandes et volailles",
+      "normalized_name": "Poitrine de poulet désossée",
+      "comparable_name": "poitrine de poulet",
+      "unit_price": 16.51,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Boeuf haché mi-maigre",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 4,
+      "quantity": "1lb",
+      "price": 6.99,
+      "category": "Viandes et volailles",
+      "normalized_name": "Boeuf haché mi-maigre",
+      "comparable_name": "boeuf hache maigre",
+      "unit_price": 15.41,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Lanière de boeuf",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 4,
+      "quantity": "1lb",
+      "price": 9.99,
+      "regular_price": 11.99,
+      "normalized_name": "Lanière de boeuf",
+      "category": "Viandes et volailles",
+      "_split_from": "Lanières de boeuf ou de poulet",
+      "comparable_name": "laniere de boeuf",
+      "unit_price": 22.02,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Lanière de poulet",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 4,
+      "quantity": "1lb",
+      "price": 9.99,
+      "regular_price": 11.99,
+      "normalized_name": "Lanière de poulet",
+      "category": "Viandes et volailles",
+      "_split_from": "Lanières de boeuf ou de poulet",
+      "comparable_name": "laniere de poulet",
+      "unit_price": 22.02,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Osso buco de porc frais",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 4,
+      "quantity": "1lb",
+      "price": 5.49,
+      "regular_price": 6.49,
+      "category": "Viandes et volailles",
+      "normalized_name": "Osso buco de porc",
+      "comparable_name": "osso buco de porc",
+      "unit_price": 12.1,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Galettes de pommes de terre Cavendish",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 4,
+      "quantity": "1,2 kg",
+      "price": 7.49,
+      "regular_price": 8.49,
+      "category": "Surgelés",
+      "normalized_name": "Galette de pomme de terre",
+      "comparable_name": "galette de pomme de terre",
+      "unit_price": 6.24,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Boulettes de porc et de boeuf Irrésistible",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 4,
+      "quantity": "680 g",
+      "price": 10.99,
+      "regular_price": 12.99,
+      "category": "Viandes et volailles",
+      "normalized_name": "Boulette de porc et boeuf",
+      "comparable_name": "boulette de porc et boeuf",
+      "unit_price": 16.16,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Pâtes farcies Irrésistible",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 4,
+      "quantity": "725 g",
+      "price": 6.0,
+      "regular_price": 7.99,
+      "category": "Pâtes, riz et céréales",
+      "normalized_name": "Pâte farcie",
+      "comparable_name": "pate farcie",
+      "unit_price": 8.28,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Fromage Boursin",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 4,
+      "quantity": "150 g",
+      "price": 5.99,
+      "regular_price": 7.99,
+      "category": "Produits laitiers et oeufs",
+      "normalized_name": "Fromage Boursin",
+      "comparable_name": "fromage boursin",
+      "unit_price": 39.93,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Ailes de poulet St-Hubert",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 4,
+      "quantity": "510 g",
+      "price": 12.99,
+      "regular_price": 15.99,
+      "category": "Viandes et volailles",
+      "normalized_name": "Aile de poulet",
+      "comparable_name": "aile de poulet",
+      "unit_price": 25.47,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Morceaux de poulet buffalo Pinty’s",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 4,
+      "quantity": "453 g",
+      "price": 7.99,
+      "regular_price": 9.99,
+      "category": "Viandes et volailles",
+      "normalized_name": "Morceau de poulet buffalo",
+      "comparable_name": "morceau de poulet buffalo",
+      "unit_price": 17.64,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Fondue Gibier Canabec",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 4,
+      "quantity": "200 g",
+      "price": 13.99,
+      "regular_price": 16.99,
+      "category": "Charcuterie et fromages",
+      "normalized_name": "Fondue gibier",
+      "comparable_name": "fondue gibier",
+      "unit_price": 69.95,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Fromage havarti Castello",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 4,
+      "quantity": "200 g",
+      "price": 6.99,
+      "regular_price": 7.99,
+      "category": "Produits laitiers et oeufs",
+      "normalized_name": "Fromage havarti",
+      "comparable_name": "fromage havarti",
+      "unit_price": 34.95,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Fromages et charcuteries (sélection, 37 variétés)",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 4,
+      "quantity": "unité",
+      "price": 6.0,
+      "regular_price": 9.49,
+      "category": "Autre",
+      "normalized_name": "Fromages et charcuteries (sélection, 37 variétés)",
+      "comparable_name": "fromages et charcuteries",
+      "unit_price": 6.0,
+      "unit_type": "$/unit"
+    },
+    {
+      "name": "Boîte de chocolat chaud Laura Secord",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 5,
+      "quantity": "28 g",
+      "category": "Boissons",
+      "normalized_name": "Chocolat chaud",
+      "comparable_name": "chocolat chaud"
+    },
+    {
+      "name": "Gâteau aux fruits Irrésistible",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 6,
+      "quantity": "454g",
+      "price": 8.99,
+      "regular_price": 9.99,
+      "category": "Boulangerie et pâtisserie",
+      "normalized_name": "Gâteau aux fruit",
+      "comparable_name": "gateau aux fruit",
+      "unit_price": 19.8,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Boisson gazeuse Pepsi ou Coke",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 6,
+      "quantity": "2L",
+      "price": 2.79,
+      "category": "Boissons",
+      "normalized_name": "Boisson gazeuse Pepsi ou Coke",
+      "comparable_name": "boisson gazeuse pepsi ou coke",
+      "unit_price": 1.4,
+      "unit_type": "$/L"
+    },
+    {
+      "name": "Papier hygiénique Charmin Ultra Soft ou essuie-tout Bounty",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 6,
+      "quantity": "12 rouleaux méga",
+      "price": 13.99,
+      "category": "Produits ménagers",
+      "normalized_name": "Papier hygiénique Charmin Ultra Soft ou essuie-tout Bounty",
+      "comparable_name": "papier hygienique charmin ultra soft ou essuie-tout bounty",
+      "unit_price": 13.99,
+      "unit_type": "$/unit"
+    },
+    {
+      "name": "Sauce pour pâtes Mikes",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 6,
+      "quantity": "700 ml",
+      "price": 3.99,
+      "regular_price": 4.49,
+      "category": "Condiments et sauces",
+      "normalized_name": "Sauce pour pâtes",
+      "comparable_name": "sauce pour pates",
+      "unit_price": 5.7,
+      "unit_type": "$/L"
+    },
+    {
+      "name": "Papier hygiénique Charmin Ultra Soft",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 6,
+      "quantity": "12 rouleaux",
+      "price": 12.99,
+      "regular_price": 22.99,
+      "category": "Produits ménagers",
+      "normalized_name": "Papier hygiénique",
+      "comparable_name": "papier hygienique",
+      "unit_price": 12.99,
+      "unit_type": "$/unit"
+    },
+    {
+      "name": "Cartes prépayées Vanilla Visa et Mastercard",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 6,
+      "quantity": "unité",
+      "price": 15.0,
+      "category": "Autre",
+      "normalized_name": "Cartes prépayées Vanilla Visa et Mastercard",
+      "comparable_name": "cartes prepayees vanilla visa et mastercard",
+      "unit_price": 15.0,
+      "unit_type": "$/unit"
+    },
+    {
+      "name": "Céréales Post Honeycomb",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 6,
+      "quantity": "311g",
+      "price": 4.99,
+      "category": "Pâtes, riz et céréales",
+      "normalized_name": "Céréale Honeycomb",
+      "comparable_name": "cereale honeycomb",
+      "unit_price": 16.05,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Épices Club House",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 6,
+      "quantity": "30g",
+      "price": 4.99,
+      "category": "Condiments et sauces",
+      "normalized_name": "Épice",
+      "comparable_name": "epice",
+      "unit_price": 166.33,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Olives Pilaros",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 6,
+      "quantity": "1L",
+      "price": 7.99,
+      "category": "Conserves et prêt-à-manger",
+      "normalized_name": "Olive",
+      "comparable_name": "olive",
+      "unit_price": 7.99,
+      "unit_type": "$/L"
+    },
+    {
+      "name": "Détergent pour la lessive Tide",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 6,
+      "quantity": "4.43L",
+      "price": 22.99,
+      "category": "Produits ménagers",
+      "normalized_name": "Détergent à lessive",
+      "comparable_name": "detergent a lessive",
+      "unit_price": 5.19,
+      "unit_type": "$/L"
+    },
+    {
+      "name": "Craquelins Premium Plus Christie",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 6,
+      "quantity": "454g",
+      "price": 3.77,
+      "category": "Collations et confiseries",
+      "normalized_name": "Craquelins Premium Plus",
+      "comparable_name": "craquelins plus",
+      "unit_price": 8.3,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Crème glacée Moments des fêtes Chapman's",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 6,
+      "quantity": "1.5L",
+      "price": 4.99,
+      "category": "Surgelés",
+      "normalized_name": "Crème glacée",
+      "comparable_name": "creme glacee",
+      "unit_price": 3.33,
+      "unit_type": "$/L"
+    },
+    {
+      "name": "Bâtonnets de pain Grissini",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 6,
+      "quantity": "125g",
+      "price": 1.79,
+      "category": "Boulangerie et pâtisserie",
+      "normalized_name": "Bâtonnet de pain grissini",
+      "comparable_name": "batonnet de pain grissini",
+      "unit_price": 14.32,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Vinaigrette irrésistible",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 6,
+      "quantity": "355ml",
+      "price": 2.99,
+      "category": "Condiments et sauces",
+      "normalized_name": "Vinaigrette",
+      "comparable_name": "vinaigrette",
+      "unit_price": 8.42,
+      "unit_type": "$/L"
+    },
+    {
+      "name": "Pains tranchés Campagnolo St-Méthode",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 6,
+      "quantity": "510-560g ch.",
+      "price": 1.4,
+      "category": "Boulangerie et pâtisserie",
+      "normalized_name": "Pain tranché",
+      "comparable_name": "pain tranche",
+      "unit_price": 2.5,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Croissants nature Selection",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 6,
+      "quantity": "500g",
+      "price": 5.49,
+      "regular_price": 10.99,
+      "category": "Boulangerie et pâtisserie",
+      "normalized_name": "Croissant nature",
+      "comparable_name": "croissant nature",
+      "unit_price": 10.98,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Pain belge",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 6,
+      "quantity": "445g",
+      "price": 3.99,
+      "regular_price": 4.99,
+      "category": "Boulangerie et pâtisserie",
+      "normalized_name": "Pain belge",
+      "comparable_name": "pain belge",
+      "unit_price": 8.97,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Ensemble pour maison en pain d’épices Irrésistible",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 6,
+      "quantity": "1,65kg",
+      "price": 15.99,
+      "regular_price": 16.99,
+      "category": "Boulangerie et pâtisserie",
+      "normalized_name": "Ensemble pour maison en pain d’épice",
+      "comparable_name": "ensemble pour maison en pain d'epice",
+      "unit_price": 9.69,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Mini éclairs Irrésistible",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 6,
+      "quantity": "445g",
+      "price": 8.77,
+      "regular_price": 10.99,
+      "category": "Boulangerie et pâtisserie",
+      "normalized_name": "Mini éclair",
+      "comparable_name": "mini-eclair",
+      "unit_price": 19.71,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Petits gâteaux Vachon May West",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 6,
+      "quantity": "147g",
+      "price": 3.77,
+      "regular_price": 4.99,
+      "category": "Boulangerie et pâtisserie",
+      "normalized_name": "Petit gâteau May West",
+      "comparable_name": "gateau may west",
+      "unit_price": 25.65,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Tortillas Pom",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 6,
+      "quantity": "483-510g",
+      "price": 3.99,
+      "regular_price": 4.99,
+      "category": "Boulangerie et pâtisserie",
+      "normalized_name": "Tortilla",
+      "comparable_name": "tortilla",
+      "unit_price": 7.82,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Biscuits Délices Gourmands Irrésistible",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 7,
+      "quantity": "700g",
+      "price": 8.99,
+      "regular_price": 9.99,
+      "category": "Collations et confiseries",
+      "normalized_name": "Biscuit gourmand",
+      "comparable_name": "biscuit gourmand",
+      "unit_price": 12.84,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Biscuits sablés écossais au beurre Irrésistible",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 7,
+      "quantity": "500g",
+      "price": 9.99,
+      "regular_price": 10.99,
+      "category": "Collations et confiseries",
+      "normalized_name": "Biscuit sablé écossais au beurre",
+      "comparable_name": "biscuit sable ecossais au beurre",
+      "unit_price": 19.98,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Biscuits pain d’épices Irrésistible",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 7,
+      "quantity": "200g",
+      "price": 1.99,
+      "category": "Collations et confiseries",
+      "normalized_name": "Biscuit pain d’épice",
+      "comparable_name": "biscuit pain d'epice",
+      "unit_price": 9.95,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Biscuits belges Irrésistible",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 7,
+      "quantity": "650g",
+      "price": 14.99,
+      "regular_price": 18.99,
+      "category": "Collations et confiseries",
+      "normalized_name": "Biscuit belge",
+      "comparable_name": "biscuit belge",
+      "unit_price": 23.06,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Biscuits au beurre Danesita",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 7,
+      "quantity": "340g",
+      "price": 4.99,
+      "category": "Collations et confiseries",
+      "normalized_name": "Biscuit au beurre",
+      "comparable_name": "biscuit au beurre",
+      "unit_price": 14.68,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Chocolats pralinés Irrésistible",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 7,
+      "quantity": "250g",
+      "price": 9.99,
+      "category": "Collations et confiseries",
+      "normalized_name": "Chocolat praliné",
+      "comparable_name": "chocolat praline",
+      "unit_price": 39.96,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Bâtonnets à la menthe et chocolat noir Irrésistible",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 7,
+      "quantity": "75g",
+      "price": 2.79,
+      "category": "Collations et confiseries",
+      "normalized_name": "Bâtonnet menthe et chocolat noir",
+      "comparable_name": "batonnet menthe et chocolat noir",
+      "unit_price": 37.2,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Friandises glacées Irrésistible",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 7,
+      "quantity": "472 ml",
+      "price": 4.99,
+      "category": "Surgelés",
+      "normalized_name": "Friandise glacée",
+      "comparable_name": "friandise glacee",
+      "unit_price": 10.57,
+      "unit_type": "$/L"
+    },
+    {
+      "name": "Chocolats aux noisettes Irrésistible",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 7,
+      "quantity": "112 g",
+      "price": 4.99,
+      "category": "Collations et confiseries",
+      "normalized_name": "Chocolat aux noisette",
+      "comparable_name": "chocolat aux noisette",
+      "unit_price": 44.55,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Gaufrettes aux noisettes Irrésistible",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 7,
+      "quantity": "300 g",
+      "price": 4.49,
+      "category": "Collations et confiseries",
+      "normalized_name": "Gaufrette aux noisette",
+      "comparable_name": "gaufrette aux noisette",
+      "unit_price": 14.97,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Truffes Irrésistible",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 7,
+      "quantity": "200 g",
+      "price": 3.79,
+      "category": "Collations et confiseries",
+      "normalized_name": "Truffe",
+      "comparable_name": "truffe",
+      "unit_price": 18.95,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Rochers aux pacanes Irrésistible",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 7,
+      "quantity": "500 g",
+      "price": 9.99,
+      "regular_price": 10.99,
+      "category": "Collations et confiseries",
+      "normalized_name": "Rocher aux pacane",
+      "comparable_name": "rocher aux pacane",
+      "unit_price": 19.98,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Chocolats européens Merci Storck",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 7,
+      "quantity": "400 g",
+      "price": 13.99,
+      "regular_price": 14.99,
+      "category": "Collations et confiseries",
+      "normalized_name": "Chocolat Merci",
+      "comparable_name": "chocolat merci",
+      "unit_price": 34.98,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Bouchées de chocolat Ferrero Rocher",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 7,
+      "quantity": "200 g",
+      "price": 10.99,
+      "category": "Collations et confiseries",
+      "normalized_name": "Bouchée de chocolat Ferrero Rocher",
+      "comparable_name": "bouchee de chocolat ferrero rocher",
+      "unit_price": 54.95,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Chocolats à la menthe After Eight Nestlé",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 7,
+      "quantity": "200 g",
+      "price": 7.99,
+      "regular_price": 8.99,
+      "category": "Collations et confiseries",
+      "normalized_name": "Chocolat à la menthe After Eight",
+      "comparable_name": "chocolat a la menthe after eight",
+      "unit_price": 39.95,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Chocolats Lindor Lindt",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 7,
+      "quantity": "150 g",
+      "price": 8.99,
+      "regular_price": 9.99,
+      "category": "Collations et confiseries",
+      "normalized_name": "Chocolat Lindor",
+      "comparable_name": "chocolat lindor",
+      "unit_price": 59.93,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Chocolat Toblerone",
+      "retailer": "superc",
+      "date": "20251217",
+      "page": 7,
+      "quantity": "360 g",
+      "price": 10.99,
+      "regular_price": 13.99,
+      "category": "Collations et confiseries",
+      "normalized_name": "Chocolat Toblerone",
+      "comparable_name": "chocolat toblerone",
+      "unit_price": 30.53,
+      "unit_type": "$/kg"
     },
     {
       "name": "Ail tressé",
@@ -1641,7 +1750,9 @@
       "regular_price": 3.99,
       "category": "Fruits et légumes",
       "normalized_name": "Ail",
-      "comparable_name": "ail"
+      "comparable_name": "ail",
+      "unit_price": 5.98,
+      "unit_type": "$/kg"
     },
     {
       "name": "Fromage akawie Cedar",
@@ -1651,9 +1762,11 @@
       "quantity": "250g",
       "price": 7.99,
       "regular_price": 9.49,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Fromage akawi",
-      "comparable_name": "fromage akawie"
+      "category": "Produits laitiers et oeufs",
+      "normalized_name": "Fromage akawie",
+      "comparable_name": "fromage akawie",
+      "unit_price": 31.96,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pilons de poulet frais Zabiha Halal",
@@ -1665,7 +1778,9 @@
       "regular_price": 4.77,
       "category": "Viandes et volailles",
       "normalized_name": "Pilon de poulet",
-      "comparable_name": "pilon de poulet"
+      "comparable_name": "pilon de poulet",
+      "unit_price": 8.8,
+      "unit_type": "$/kg"
     },
     {
       "name": "Légumineuses Cedar",
@@ -1677,19 +1792,24 @@
       "regular_price": 2.69,
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Légumineuse",
-      "comparable_name": "legumineuse"
+      "comparable_name": "legumineuse",
+      "unit_price": 2.46,
+      "unit_type": "$/L"
     },
     {
-      "name": "Farine tout usage Five Roses ou Robin Hood",
+      "name": "Farine tout usage",
       "retailer": "superc",
       "date": "20251217",
       "page": 8,
       "quantity": "10kg",
       "price": 13.99,
       "regular_price": 17.99,
-      "category": "Pâtes, riz et céréales",
       "normalized_name": "Farine tout usage",
-      "comparable_name": "farine tout usage"
+      "category": "Pâtes, riz et céréales",
+      "_split_from": "Farine tout usage Five Roses ou Robin Hood",
+      "comparable_name": "farine tout usage",
+      "unit_price": 1.4,
+      "unit_type": "$/kg"
     },
     {
       "name": "Atemoya",
@@ -1702,7 +1822,9 @@
       "regular_price": 6.99,
       "category": "Fruits et légumes",
       "normalized_name": "Atemoya",
-      "comparable_name": "atemoya"
+      "comparable_name": "atemoya",
+      "unit_price": 6.59,
+      "unit_type": "$/kg"
     },
     {
       "name": "Artichaut",
@@ -1716,10 +1838,12 @@
       "normalized_name": "Artichaut",
       "category": "Fruits et légumes",
       "_split_from": "Artichaut ou rabiole",
-      "comparable_name": "artichaut"
+      "comparable_name": "artichaut",
+      "unit_price": 2.18,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Rabiole",
+      "name": "Topinambour",
       "retailer": "superc",
       "date": "20251217",
       "page": 8,
@@ -1727,10 +1851,12 @@
       "quantity": "1lb",
       "price": 0.99,
       "regular_price": 1.99,
-      "normalized_name": "Rabiole",
+      "normalized_name": "Topinambour",
       "category": "Fruits et légumes",
       "_split_from": "Artichaut ou rabiole",
-      "comparable_name": "rabiole"
+      "comparable_name": "topinambour",
+      "unit_price": 2.18,
+      "unit_type": "$/kg"
     },
     {
       "name": "Riz à grains longs Cedar",
@@ -1741,8 +1867,10 @@
       "price": 7.99,
       "regular_price": 12.99,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Riz à grains longs",
-      "comparable_name": "riz a grains longs"
+      "normalized_name": "Riz à grain long",
+      "comparable_name": "riz a grain long",
+      "unit_price": 2.0,
+      "unit_type": "$/kg"
     },
     {
       "name": "Sardines Geparco",
@@ -1753,8 +1881,10 @@
       "price": 4.99,
       "regular_price": 5.99,
       "category": "Poissons et fruits de mer",
-      "normalized_name": "Sardine",
-      "comparable_name": "sardine"
+      "normalized_name": "Sardine en conserve",
+      "comparable_name": "sardine en conserve",
+      "unit_price": 6.65,
+      "unit_type": "$/kg"
     },
     {
       "name": "Chapelure Aurora",
@@ -1764,9 +1894,11 @@
       "quantity": "425g",
       "price": 3.99,
       "regular_price": 4.49,
-      "category": "Conserves et prêt-à-manger",
+      "category": "Pâtes, riz et céréales",
       "normalized_name": "Chapelure",
-      "comparable_name": "chapelure"
+      "comparable_name": "chapelure",
+      "unit_price": 9.39,
+      "unit_type": "$/kg"
     },
     {
       "name": "Olives farcies Manzanilla Unico",
@@ -1777,8 +1909,10 @@
       "price": 5.99,
       "regular_price": 6.99,
       "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Olive farcie Manzanilla",
-      "comparable_name": "olive farcie manzanilla"
+      "normalized_name": "Olive farcie",
+      "comparable_name": "olive farcie",
+      "unit_price": 7.99,
+      "unit_type": "$/L"
     },
     {
       "name": "Boisson gazeuse Coke",
@@ -1790,7 +1924,9 @@
       "regular_price": 2.79,
       "category": "Boissons",
       "normalized_name": "Coke",
-      "comparable_name": "coke"
+      "comparable_name": "coke",
+      "unit_price": 0.83,
+      "unit_type": "$/L"
     },
     {
       "name": "Câpres Unico",
@@ -1802,7 +1938,9 @@
       "regular_price": 2.99,
       "category": "Condiments et sauces",
       "normalized_name": "Câpre",
-      "comparable_name": "capre"
+      "comparable_name": "capre",
+      "unit_price": 19.12,
+      "unit_type": "$/L"
     },
     {
       "name": "Tahini Al-Rabih",
@@ -1814,7 +1952,9 @@
       "regular_price": 6.99,
       "category": "Condiments et sauces",
       "normalized_name": "Tahini",
-      "comparable_name": "tahini"
+      "comparable_name": "tahini",
+      "unit_price": 13.19,
+      "unit_type": "$/kg"
     },
     {
       "name": "Mini pita Selection",
@@ -1825,8 +1965,10 @@
       "price": 1.88,
       "regular_price": 3.33,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Mini pita",
-      "comparable_name": "mini pita"
+      "normalized_name": "Pita",
+      "comparable_name": "pita",
+      "unit_price": 9.4,
+      "unit_type": "$/kg"
     },
     {
       "name": "Gaufrettes Loacker",
@@ -1838,7 +1980,9 @@
       "regular_price": 3.49,
       "category": "Collations et confiseries",
       "normalized_name": "Gaufrette",
-      "comparable_name": "gaufrette"
+      "comparable_name": "gaufrette",
+      "unit_price": 17.09,
+      "unit_type": "$/kg"
     },
     {
       "name": "Biscuits Biscoff Lotus",
@@ -1850,7 +1994,9 @@
       "regular_price": 3.99,
       "category": "Collations et confiseries",
       "normalized_name": "Biscuit Biscoff",
-      "comparable_name": "biscuit biscoff"
+      "comparable_name": "biscuit biscoff",
+      "unit_price": 13.96,
+      "unit_type": "$/kg"
     },
     {
       "name": "Plateau de fruits prêts-à-manger",
@@ -1859,48 +2005,11 @@
       "page": 9,
       "quantity": "1,13 kg",
       "price": 12.99,
-      "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Plateau de fruits",
-      "comparable_name": "plateau de fruits"
-    },
-    {
-      "name": "Plateau de légumes prêts-à-manger",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 9,
-      "quantity": "708 g",
-      "price": 9.49,
-      "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Plateau de légumes",
-      "comparable_name": "plateau de legumes"
-    },
-    {
-      "name": "Plateau de légumes",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 9,
-      "origin": "Canada",
-      "quantity": "920g",
-      "price": 13.99,
-      "regular_price": 14.99,
-      "normalized_name": "Plateau de légumes",
-      "category": "Conserves et prêt-à-manger",
-      "_split_from": "Plateau de légumes ou de fruits Sun Rich",
-      "comparable_name": "plateau de legumes"
-    },
-    {
-      "name": "Plateau de fruits",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 9,
-      "origin": "Canada",
-      "quantity": "920g",
-      "price": 13.99,
-      "regular_price": 14.99,
-      "normalized_name": "Plateau de fruits",
-      "category": "Conserves et prêt-à-manger",
-      "_split_from": "Plateau de légumes ou de fruits Sun Rich",
-      "comparable_name": "plateau de fruits"
+      "category": "Fruits et légumes",
+      "normalized_name": "Plateau de fruits prêt-à-manger",
+      "comparable_name": "plateau de fruits pret-a-manger",
+      "unit_price": 11.5,
+      "unit_type": "$/kg"
     },
     {
       "name": "Plateau de légumes Sun Rich",
@@ -1911,9 +2020,11 @@
       "quantity": "706g",
       "price": 9.49,
       "regular_price": 9.99,
-      "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Plateau de légumes",
-      "comparable_name": "plateau de legumes"
+      "category": "Fruits et légumes",
+      "normalized_name": "Plateau de légumes prêt-à-manger",
+      "comparable_name": "plateau de legumes pret-a-manger",
+      "unit_price": 13.44,
+      "unit_type": "$/kg"
     },
     {
       "name": "Salsa Sun Rich",
@@ -1925,7 +2036,9 @@
       "price": 4.99,
       "category": "Condiments et sauces",
       "normalized_name": "Salsa",
-      "comparable_name": "salsa"
+      "comparable_name": "salsa",
+      "unit_price": 16.63,
+      "unit_type": "$/kg"
     },
     {
       "name": "Tranches de pommes avec trempette Sun Rich",
@@ -1935,9 +2048,11 @@
       "origin": "Canada",
       "quantity": "306g",
       "price": 5.99,
-      "category": "Conserves et prêt-à-manger",
+      "category": "Fruits et légumes",
       "normalized_name": "Tranche de pomme avec trempette",
-      "comparable_name": "tranche de pomme avec trempette"
+      "comparable_name": "tranche de pomme avec trempette",
+      "unit_price": 19.58,
+      "unit_type": "$/kg"
     },
     {
       "name": "Ananas évidé",
@@ -1950,20 +2065,24 @@
       "normalized_name": "Ananas évidé",
       "category": "Fruits et légumes",
       "_split_from": "Ananas évidé Sun Rich ou quartiers de melon d’eau Sun Rich",
-      "comparable_name": "ananas evide"
+      "comparable_name": "ananas evide",
+      "unit_price": 11.98,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Quartier de melon d'eau",
+      "name": "Quartier de melon d’eau",
       "retailer": "superc",
       "date": "20251217",
       "page": 9,
       "origin": "Canada",
       "quantity": "500g ou 430g",
       "price": 5.99,
-      "normalized_name": "Quartier de melon d'eau",
+      "normalized_name": "Quartier de melon d’eau",
       "category": "Fruits et légumes",
       "_split_from": "Ananas évidé Sun Rich ou quartiers de melon d’eau Sun Rich",
-      "comparable_name": "quartier de melon d'eau"
+      "comparable_name": "quartier de melon d'eau",
+      "unit_price": 11.98,
+      "unit_type": "$/kg"
     },
     {
       "name": "Trio de melons Sun Rich",
@@ -1974,9 +2093,11 @@
       "quantity": "322g, 227g, 340g",
       "price": 4.99,
       "regular_price": 5.49,
-      "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Trio de melons",
-      "comparable_name": "trio de melons"
+      "category": "Fruits et légumes",
+      "normalized_name": "Trio de melon",
+      "comparable_name": "trio de melon",
+      "unit_price": 15.5,
+      "unit_type": "$/kg"
     },
     {
       "name": "Plateau saisonnier Sun Rich",
@@ -1986,9 +2107,11 @@
       "origin": "Canada",
       "quantity": "1,05kg",
       "price": 11.99,
-      "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Plateau saisonnier",
-      "comparable_name": "plateau saisonnier"
+      "category": "Fruits et légumes",
+      "normalized_name": "Plateau de fruits et légumes saisonnier",
+      "comparable_name": "plateau de fruits et legumes saisonnier",
+      "unit_price": 11.42,
+      "unit_type": "$/kg"
     },
     {
       "name": "Trio de lances Sun Rich",
@@ -1998,22 +2121,11 @@
       "origin": "Canada",
       "quantity": "980g",
       "price": 12.99,
-      "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Trio de lances",
-      "comparable_name": "trio de lances"
-    },
-    {
-      "name": "Plateau de fruits Sun Rich",
-      "retailer": "superc",
-      "date": "20251217",
-      "page": 9,
-      "origin": "Canada",
-      "quantity": "1,6 kg",
-      "price": 19.99,
-      "regular_price": 21.99,
-      "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Plateau de fruits",
-      "comparable_name": "plateau de fruits"
+      "category": "Fruits et légumes",
+      "normalized_name": "Trio de lances de légume",
+      "comparable_name": "trio de lances de legume",
+      "unit_price": 13.26,
+      "unit_type": "$/kg"
     }
   ],
   "_normalization_completed": true

@@ -384,8 +384,8 @@ def export_gold_standard(normalized_dir, output_file="data/gold_standard.csv"):
 
 def main():
     parser = argparse.ArgumentParser(description="Evaluate normalization quality")
-    parser.add_argument("--dir", default="data/normalized_output_mistral",
-                        help="Normalized output directory (default: Mistral)")
+    parser.add_argument("--dir", default="data/normalized_output",
+                        help="Normalized output directory")
     parser.add_argument("--threshold-sweep", action="store_true",
                         help="Show precision at multiple thresholds")
     parser.add_argument("--export-gold", action="store_true",

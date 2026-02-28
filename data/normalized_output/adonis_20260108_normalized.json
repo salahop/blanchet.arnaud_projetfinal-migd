@@ -4,33 +4,21 @@
   "total_pages": 6,
   "products": [
     {
-      "name": "Boeuf haché",
+      "name": "Duo veau et boeuf haché",
       "retailer": "adonis",
       "date": "20260108",
       "page": 1,
       "quantity": "1lb",
       "price": 4.99,
       "regular_price": 8.99,
-      "normalized_name": "Boeuf haché",
       "category": "Viandes et volailles",
-      "_split_from": "Duo veau et boeuf haché",
-      "comparable_name": "boeuf hache"
+      "normalized_name": "Viande hachée veau et boeuf",
+      "comparable_name": "viande hachee veau et boeuf",
+      "unit_price": 11.0,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Veau haché",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 1,
-      "quantity": "1lb",
-      "price": 4.99,
-      "regular_price": 8.99,
-      "normalized_name": "Veau haché",
-      "category": "Viandes et volailles",
-      "_split_from": "Duo veau et boeuf haché",
-      "comparable_name": "veau hache"
-    },
-    {
-      "name": "Orange",
+      "name": "Orange sans pépins",
       "retailer": "adonis",
       "date": "20260108",
       "page": 1,
@@ -38,10 +26,12 @@
       "quantity": "1lb",
       "price": 0.99,
       "regular_price": 2.49,
-      "normalized_name": "Orange",
+      "normalized_name": "Orange sans pépin",
       "category": "Fruits et légumes",
       "_split_from": "Oranges sans pépins ou poires Bartlett",
-      "comparable_name": "orange"
+      "comparable_name": "orange",
+      "unit_price": 2.18,
+      "unit_type": "$/kg"
     },
     {
       "name": "Poire Bartlett",
@@ -55,20 +45,24 @@
       "normalized_name": "Poire Bartlett",
       "category": "Fruits et légumes",
       "_split_from": "Oranges sans pépins ou poires Bartlett",
-      "comparable_name": "poire bartlett"
+      "comparable_name": "poire bartlett",
+      "unit_price": 2.18,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Brocoli",
+      "name": "Brocoli couronne",
       "retailer": "adonis",
       "date": "20260108",
       "page": 1,
       "origin": "Canada",
       "quantity": "unité",
       "price": 0.99,
-      "normalized_name": "Brocoli",
+      "normalized_name": "Brocoli couronne",
       "category": "Fruits et légumes",
       "_split_from": "Brocoli couronne ou champignons blancs",
-      "comparable_name": "brocoli"
+      "comparable_name": "brocoli couronne",
+      "unit_price": 0.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Champignon blanc",
@@ -81,7 +75,9 @@
       "normalized_name": "Champignon blanc",
       "category": "Fruits et légumes",
       "_split_from": "Brocoli couronne ou champignons blancs",
-      "comparable_name": "champignon blanc"
+      "comparable_name": "champignon blanc",
+      "unit_price": 0.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Filet de morue",
@@ -93,7 +89,9 @@
       "regular_price": 13.99,
       "category": "Poissons et fruits de mer",
       "normalized_name": "Filet de morue",
-      "comparable_name": "filet de morue"
+      "comparable_name": "filet de morue",
+      "unit_price": 24.23,
+      "unit_type": "$/kg"
     },
     {
       "name": "Poitrines de poulet désossées régulières ou marinées",
@@ -105,7 +103,9 @@
       "regular_price": 10.99,
       "category": "Viandes et volailles",
       "normalized_name": "Poitrine de poulet désossée",
-      "comparable_name": "poitrine de poulet"
+      "comparable_name": "poitrine de poulet",
+      "unit_price": 13.21,
+      "unit_type": "$/kg"
     },
     {
       "name": "Rôti français non bardé",
@@ -116,8 +116,10 @@
       "price": 7.99,
       "regular_price": 13.99,
       "category": "Viandes et volailles",
-      "normalized_name": "Rôti français",
-      "comparable_name": "roti francais"
+      "normalized_name": "Rôti de boeuf français",
+      "comparable_name": "roti de boeuf francais",
+      "unit_price": 17.61,
+      "unit_type": "$/kg"
     },
     {
       "name": "Tomates rouges en grappes",
@@ -130,7 +132,9 @@
       "regular_price": 2.99,
       "category": "Fruits et légumes",
       "normalized_name": "Tomate en grappe",
-      "comparable_name": "tomate en grappe"
+      "comparable_name": "tomate en grappe",
+      "unit_price": 4.39,
+      "unit_type": "$/kg"
     },
     {
       "name": "Avocats",
@@ -143,40 +147,9 @@
       "regular_price": 5.99,
       "category": "Fruits et légumes",
       "normalized_name": "Avocat",
-      "comparable_name": "avocat"
-    },
-    {
-      "name": "Saumon fumé norvégien",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 1,
-      "quantity": "300g",
-      "origin": "Norvège",
-      "category": "Poissons et fruits de mer",
-      "normalized_name": "Saumon fumé",
-      "comparable_name": "saumon fume"
-    },
-    {
-      "name": "Fromage Cedar",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 1,
-      "quantity": "454g",
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Fromage",
-      "comparable_name": "fromage"
-    },
-    {
-      "name": "Poulet pané Zabiha",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 1,
-      "quantity": "800 g",
-      "price": 8.99,
-      "regular_price": 14.99,
-      "category": "Surgelés",
-      "normalized_name": "Poulet pané",
-      "comparable_name": "poulet pane"
+      "comparable_name": "avocat",
+      "unit_price": 2.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Saumon fumé Royal Harbour",
@@ -189,7 +162,38 @@
       "regular_price": 12.99,
       "category": "Poissons et fruits de mer",
       "normalized_name": "Saumon fumé",
-      "comparable_name": "saumon fume"
+      "comparable_name": "saumon fume",
+      "unit_price": 44.95,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Fromage cheddar",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 5,
+      "quantity": "100 g",
+      "price": 3.49,
+      "regular_price": 5.79,
+      "normalized_name": "Fromage cheddar",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Fromage original Jarlsberg, grand cheddar Agropur ou brie L’Extra",
+      "comparable_name": "fromage cheddar",
+      "unit_price": 34.9,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Poulet pané Zabiha",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 1,
+      "quantity": "800 g",
+      "price": 8.99,
+      "regular_price": 14.99,
+      "category": "Viandes et volailles",
+      "normalized_name": "Poulet pané",
+      "comparable_name": "poulet pane",
+      "unit_price": 11.24,
+      "unit_type": "$/kg"
     },
     {
       "name": "Amande",
@@ -202,32 +206,39 @@
       "normalized_name": "Amande",
       "category": "Collations et confiseries",
       "_split_from": "Amandes Cedar et abricots secs dénoyautés Cedar",
-      "comparable_name": "amande"
+      "comparable_name": "amande",
+      "unit_price": 13.19,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Abricot sec",
+      "name": "Abricot sec dénoyauté",
       "retailer": "adonis",
       "date": "20260108",
       "page": 1,
       "quantity": "400-454 g et 400 g",
       "price": 5.99,
       "regular_price": 8.99,
-      "normalized_name": "Abricot sec",
+      "normalized_name": "Abricot sec dénoyauté",
       "category": "Collations et confiseries",
       "_split_from": "Amandes Cedar et abricots secs dénoyautés Cedar",
-      "comparable_name": "abricot sec"
+      "comparable_name": "abricot sec denoyaute",
+      "unit_price": 13.19,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Fromage halloomi Phoenicia ou Cedar",
+      "name": "Fromage halloumi",
       "retailer": "adonis",
       "date": "20260108",
       "page": 1,
       "quantity": "le 100 g",
       "price": 1.99,
       "regular_price": 2.79,
-      "category": "Charcuterie et fromages",
       "normalized_name": "Fromage halloumi",
-      "comparable_name": "fromage halloumi"
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Fromage halloomi Phoenicia ou Cedar",
+      "comparable_name": "fromage halloumi",
+      "unit_price": 19.9,
+      "unit_type": "$/kg"
     },
     {
       "name": "Jambon parisien Tour Eiffel",
@@ -239,7 +250,9 @@
       "regular_price": 2.79,
       "category": "Charcuterie et fromages",
       "normalized_name": "Jambon parisien",
-      "comparable_name": "jambon parisien"
+      "comparable_name": "jambon parisien",
+      "unit_price": 17.9,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pizzas moyennes Adonis",
@@ -250,8 +263,10 @@
       "price": 7.99,
       "regular_price": 8.99,
       "category": "Surgelés",
-      "normalized_name": "Pizza",
-      "comparable_name": "pizza"
+      "normalized_name": "Pizza garnie surgelée",
+      "comparable_name": "pizza garnie surgelee",
+      "unit_price": 7.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Fromage en bloc Armstrong",
@@ -261,47 +276,55 @@
       "quantity": "400 g",
       "price": 4.99,
       "regular_price": 11.99,
-      "category": "Charcuterie et fromages",
+      "category": "Produits laitiers et oeufs",
       "normalized_name": "Fromage en bloc",
-      "comparable_name": "fromage en bloc"
+      "comparable_name": "fromage en bloc",
+      "unit_price": 12.47,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Fromage Krinos",
+      "name": "Fromage triple feta style macédoine",
       "retailer": "adonis",
       "date": "20260108",
-      "page": 1,
-      "origin": "Bulgarie",
-      "quantity": "1 kg",
-      "price": 16.99,
-      "regular_price": 26.99,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Fromage",
-      "comparable_name": "fromage"
+      "page": 5,
+      "quantity": "100 g",
+      "price": 1.79,
+      "regular_price": 2.49,
+      "category": "Produits laitiers et oeufs",
+      "normalized_name": "Fromage feta",
+      "comparable_name": "fromage feta",
+      "unit_price": 17.9,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Riz basmati Kubba ou Phoenicia 555",
+      "name": "Riz basmati",
       "retailer": "adonis",
       "date": "20260108",
       "page": 1,
       "quantity": "4,54 kg",
       "price": 9.99,
       "regular_price": 19.99,
-      "category": "Pâtes, riz et céréales",
       "normalized_name": "Riz basmati",
-      "comparable_name": "riz basmati"
+      "category": "Pâtes, riz et céréales",
+      "_split_from": "Riz basmati Kubba ou Phoenicia 555",
+      "comparable_name": "riz basmati",
+      "unit_price": 2.2,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Pâte alimentaire",
+      "name": "Pâte",
       "retailer": "adonis",
       "date": "20260108",
       "page": 1,
       "quantity": "700-900 g",
       "price": 1.67,
       "regular_price": 3.79,
-      "normalized_name": "Pâte alimentaire",
+      "normalized_name": "Pâte",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Pâtes ou sauces pour pâtes Primo",
-      "comparable_name": "pate alimentaire"
+      "comparable_name": "pate",
+      "unit_price": 1.86,
+      "unit_type": "$/kg"
     },
     {
       "name": "Sauce pour pâtes",
@@ -314,20 +337,24 @@
       "normalized_name": "Sauce pour pâtes",
       "category": "Condiments et sauces",
       "_split_from": "Pâtes ou sauces pour pâtes Primo",
-      "comparable_name": "sauce pour pates"
+      "comparable_name": "sauce pour pates",
+      "unit_price": 1.86,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Gourgane",
+      "name": "Fève gourgane",
       "retailer": "adonis",
       "date": "20260108",
       "page": 1,
       "quantity": "796 ml",
       "price": 1.67,
       "regular_price": 3.29,
-      "normalized_name": "Gourgane",
+      "normalized_name": "Fève gourgane",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Fèves gourganes ou pois chiches Cedar",
-      "comparable_name": "gourgane"
+      "comparable_name": "feve gourgane",
+      "unit_price": 2.1,
+      "unit_type": "$/L"
     },
     {
       "name": "Pois chiche",
@@ -340,7 +367,9 @@
       "normalized_name": "Pois chiche",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Fèves gourganes ou pois chiches Cedar",
-      "comparable_name": "pois chiche"
+      "comparable_name": "pois chiche",
+      "unit_price": 2.1,
+      "unit_type": "$/L"
     },
     {
       "name": "Légumineuses Cedar",
@@ -352,7 +381,9 @@
       "regular_price": 3.49,
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Légumineuse",
-      "comparable_name": "legumineuse"
+      "comparable_name": "legumineuse",
+      "unit_price": 1.84,
+      "unit_type": "$/kg"
     },
     {
       "name": "Boulgour Aoun",
@@ -364,19 +395,23 @@
       "regular_price": 3.99,
       "category": "Pâtes, riz et céréales",
       "normalized_name": "Boulgour",
-      "comparable_name": "boulgour"
+      "comparable_name": "boulgour",
+      "unit_price": 1.86,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Huile d'olive extra vierge Cedar",
+      "name": "Huile d'olive extra vierge Cleopatra",
       "retailer": "adonis",
       "date": "20260108",
-      "page": 1,
-      "quantity": "2,8 L",
-      "price": 24.99,
-      "regular_price": 32.99,
+      "page": 6,
+      "quantity": "750ml",
+      "price": 7.99,
+      "regular_price": 9.99,
       "category": "Condiments et sauces",
       "normalized_name": "Huile d'olive extra vierge",
-      "comparable_name": "huile d'olive extra vierge"
+      "comparable_name": "huile d'olive extra vierge",
+      "unit_price": 10.65,
+      "unit_type": "$/L"
     },
     {
       "name": "Café moulu turc Maâtouk",
@@ -388,19 +423,9 @@
       "regular_price": 6.99,
       "category": "Boissons",
       "normalized_name": "Café moulu turc",
-      "comparable_name": "cafe moulu turc"
-    },
-    {
-      "name": "Sauce à pâte Classico",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 1,
-      "quantity": "218-600 ml",
-      "price": 3.27,
-      "regular_price": 5.99,
-      "category": "Condiments et sauces",
-      "normalized_name": "Sauce pour pâtes",
-      "comparable_name": "sauce pour pates"
+      "comparable_name": "cafe moulu turc",
+      "unit_price": 19.95,
+      "unit_type": "$/kg"
     },
     {
       "name": "Papier hygiénique",
@@ -413,7 +438,9 @@
       "normalized_name": "Papier hygiénique",
       "category": "Produits ménagers",
       "_split_from": "Papier hygiénique Cashmere ou essuie-tout Sponge Towels Ultra",
-      "comparable_name": "papier hygienique"
+      "comparable_name": "papier hygienique",
+      "unit_price": 6.77,
+      "unit_type": "$/unit"
     },
     {
       "name": "Essuie-tout",
@@ -426,7 +453,9 @@
       "normalized_name": "Essuie-tout",
       "category": "Produits ménagers",
       "_split_from": "Papier hygiénique Cashmere ou essuie-tout Sponge Towels Ultra",
-      "comparable_name": "essuie-tout"
+      "comparable_name": "essuie-tout",
+      "unit_price": 6.77,
+      "unit_type": "$/unit"
     },
     {
       "name": "Thon en conserve",
@@ -439,7 +468,9 @@
       "normalized_name": "Thon en conserve",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Thon Rio Mare ou jus de citron Quick Lemon",
-      "comparable_name": "thon en conserve"
+      "comparable_name": "thon en conserve",
+      "unit_price": 24.96,
+      "unit_type": "$/kg"
     },
     {
       "name": "Jus de citron",
@@ -450,9 +481,11 @@
       "price": 5.99,
       "regular_price": 9.99,
       "normalized_name": "Jus de citron",
-      "category": "Condiments et sauces",
+      "category": "Boissons",
       "_split_from": "Thon Rio Mare ou jus de citron Quick Lemon",
-      "comparable_name": "jus de citron"
+      "comparable_name": "jus de citron",
+      "unit_price": 24.96,
+      "unit_type": "$/kg"
     },
     {
       "name": "Bleuet",
@@ -466,7 +499,9 @@
       "normalized_name": "Bleuet",
       "category": "Fruits et légumes",
       "_split_from": "Bleuets chopine ou fraises",
-      "comparable_name": "bleuet"
+      "comparable_name": "bleuet",
+      "unit_price": 10.99,
+      "unit_type": "$/kg"
     },
     {
       "name": "Fraise",
@@ -480,7 +515,9 @@
       "normalized_name": "Fraise",
       "category": "Fruits et légumes",
       "_split_from": "Bleuets chopine ou fraises",
-      "comparable_name": "fraise"
+      "comparable_name": "fraise",
+      "unit_price": 10.99,
+      "unit_type": "$/kg"
     },
     {
       "name": "Chou-fleur",
@@ -493,7 +530,9 @@
       "regular_price": 5.99,
       "category": "Fruits et légumes",
       "normalized_name": "Chou-fleur",
-      "comparable_name": "chou-fleur"
+      "comparable_name": "chou-fleur",
+      "unit_price": 3.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Pêche",
@@ -507,7 +546,9 @@
       "normalized_name": "Pêche",
       "category": "Fruits et légumes",
       "_split_from": "Pêches ou nectarines",
-      "comparable_name": "peche"
+      "comparable_name": "peche",
+      "unit_price": 2.99,
+      "unit_type": "$/kg"
     },
     {
       "name": "Nectarine",
@@ -521,45 +562,9 @@
       "normalized_name": "Nectarine",
       "category": "Fruits et légumes",
       "_split_from": "Pêches ou nectarines",
-      "comparable_name": "nectarine"
-    },
-    {
-      "name": "Bleuets",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 2,
-      "quantity": "unité",
-      "price": 4.99,
-      "regular_price": 6.99,
-      "category": "Fruits et légumes",
-      "normalized_name": "Bleuet",
-      "comparable_name": "bleuet"
-    },
-    {
-      "name": "Pêches",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 2,
-      "quantity": "1lb",
-      "price": 3.99,
-      "regular_price": 4.99,
-      "category": "Fruits et légumes",
-      "normalized_name": "Pêche",
-      "comparable_name": "peche"
-    },
-    {
-      "name": "Chou plat",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 2,
-      "origin": "Québec, États-Unis",
-      "quantity": "1lb",
-      "price": 1.49,
-      "regular_price": 1.99,
-      "normalized_name": "Chou plat",
-      "category": "Fruits et légumes",
-      "_split_from": "Chou plat, vert, rouge ou de Savoie",
-      "comparable_name": "chou plat"
+      "comparable_name": "nectarine",
+      "unit_price": 2.99,
+      "unit_type": "$/kg"
     },
     {
       "name": "Chou vert",
@@ -573,7 +578,9 @@
       "normalized_name": "Chou vert",
       "category": "Fruits et légumes",
       "_split_from": "Chou plat, vert, rouge ou de Savoie",
-      "comparable_name": "chou vert"
+      "comparable_name": "chou vert",
+      "unit_price": 3.28,
+      "unit_type": "$/kg"
     },
     {
       "name": "Chou rouge",
@@ -587,7 +594,9 @@
       "normalized_name": "Chou rouge",
       "category": "Fruits et légumes",
       "_split_from": "Chou plat, vert, rouge ou de Savoie",
-      "comparable_name": "chou rouge"
+      "comparable_name": "chou rouge",
+      "unit_price": 3.28,
+      "unit_type": "$/kg"
     },
     {
       "name": "Chou de Savoie",
@@ -601,7 +610,9 @@
       "normalized_name": "Chou de Savoie",
       "category": "Fruits et légumes",
       "_split_from": "Chou plat, vert, rouge ou de Savoie",
-      "comparable_name": "chou de savoie"
+      "comparable_name": "chou de savoie",
+      "unit_price": 3.28,
+      "unit_type": "$/kg"
     },
     {
       "name": "Coriandre",
@@ -615,10 +626,12 @@
       "normalized_name": "Coriandre",
       "category": "Fruits et légumes",
       "_split_from": "Coriandre ou mini carottes coupées pelées Bolthouse Farms",
-      "comparable_name": "coriandre"
+      "comparable_name": "coriandre",
+      "unit_price": 4.91,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Mini carotte",
+      "name": "Carotte coupée",
       "retailer": "adonis",
       "date": "20260108",
       "page": 2,
@@ -626,10 +639,12 @@
       "quantity": "340g",
       "price": 1.67,
       "regular_price": 2.49,
-      "normalized_name": "Mini carotte",
+      "normalized_name": "Carotte coupée",
       "category": "Fruits et légumes",
       "_split_from": "Coriandre ou mini carottes coupées pelées Bolthouse Farms",
-      "comparable_name": "mini carotte"
+      "comparable_name": "carotte coupee",
+      "unit_price": 4.91,
+      "unit_type": "$/kg"
     },
     {
       "name": "Cantaloup",
@@ -642,7 +657,9 @@
       "regular_price": 5.99,
       "category": "Fruits et légumes",
       "normalized_name": "Cantaloup",
-      "comparable_name": "cantaloup"
+      "comparable_name": "cantaloup",
+      "unit_price": 3.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Abricots",
@@ -655,7 +672,9 @@
       "regular_price": 7.99,
       "category": "Fruits et légumes",
       "normalized_name": "Abricot",
-      "comparable_name": "abricot"
+      "comparable_name": "abricot",
+      "unit_price": 13.21,
+      "unit_type": "$/kg"
     },
     {
       "name": "Chou frisé",
@@ -669,7 +688,9 @@
       "normalized_name": "Chou frisé",
       "category": "Fruits et légumes",
       "_split_from": "Chou frisé ou épinard en bottes",
-      "comparable_name": "chou frise"
+      "comparable_name": "chou frise",
+      "unit_price": 1.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Épinard",
@@ -683,7 +704,9 @@
       "normalized_name": "Épinard",
       "category": "Fruits et légumes",
       "_split_from": "Chou frisé ou épinard en bottes",
-      "comparable_name": "epinard"
+      "comparable_name": "epinard",
+      "unit_price": 1.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Concombre anglais",
@@ -697,7 +720,9 @@
       "normalized_name": "Concombre anglais",
       "category": "Fruits et légumes",
       "_split_from": "Concombre anglais ou salade chou colorée Dole",
-      "comparable_name": "concombre anglais"
+      "comparable_name": "concombre anglais",
+      "unit_price": 6.3,
+      "unit_type": "$/kg"
     },
     {
       "name": "Salade de chou",
@@ -711,7 +736,9 @@
       "normalized_name": "Salade de chou",
       "category": "Fruits et légumes",
       "_split_from": "Concombre anglais ou salade chou colorée Dole",
-      "comparable_name": "salade de chou"
+      "comparable_name": "salade de chou",
+      "unit_price": 6.3,
+      "unit_type": "$/kg"
     },
     {
       "name": "Tomates raisins serre",
@@ -724,7 +751,9 @@
       "regular_price": 7.99,
       "category": "Fruits et légumes",
       "normalized_name": "Tomate raisin",
-      "comparable_name": "tomate raisin"
+      "comparable_name": "tomate raisin",
+      "unit_price": 8.81,
+      "unit_type": "$/kg"
     },
     {
       "name": "Poivrons doux assortis",
@@ -737,7 +766,9 @@
       "regular_price": 6.99,
       "category": "Fruits et légumes",
       "normalized_name": "Poivron doux",
-      "comparable_name": "poivron doux"
+      "comparable_name": "poivron doux",
+      "unit_price": 5.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Clémentines avec feuilles (sans pépins)",
@@ -750,7 +781,9 @@
       "regular_price": 4.99,
       "category": "Fruits et légumes",
       "normalized_name": "Clémentine",
-      "comparable_name": "clementine"
+      "comparable_name": "clementine",
+      "unit_price": 6.59,
+      "unit_type": "$/kg"
     },
     {
       "name": "Citrons",
@@ -763,7 +796,9 @@
       "regular_price": 0.99,
       "category": "Fruits et légumes",
       "normalized_name": "Citron",
-      "comparable_name": "citron"
+      "comparable_name": "citron",
+      "unit_price": 0.5,
+      "unit_type": "$/unit"
     },
     {
       "name": "Courgettes baladi",
@@ -776,20 +811,9 @@
       "regular_price": 2.99,
       "category": "Fruits et légumes",
       "normalized_name": "Courgette",
-      "comparable_name": "courgette"
-    },
-    {
-      "name": "Tomates rouges en grappes",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 2,
-      "origin": "Canada, Mexique",
-      "quantity": "1lb",
-      "price": 1.99,
-      "regular_price": 2.99,
-      "category": "Fruits et légumes",
-      "normalized_name": "Tomate en grappe",
-      "comparable_name": "tomate en grappe"
+      "comparable_name": "courgette",
+      "unit_price": 3.73,
+      "unit_type": "$/kg"
     },
     {
       "name": "Laitues coeurs de romaine",
@@ -802,7 +826,9 @@
       "regular_price": 6.99,
       "category": "Fruits et légumes",
       "normalized_name": "Laitue romaine",
-      "comparable_name": "laitue romaine"
+      "comparable_name": "laitue romaine",
+      "unit_price": 2.0,
+      "unit_type": "$/unit"
     },
     {
       "name": "Aubergines",
@@ -815,7 +841,9 @@
       "regular_price": 2.99,
       "category": "Fruits et légumes",
       "normalized_name": "Aubergine",
-      "comparable_name": "aubergine"
+      "comparable_name": "aubergine",
+      "unit_price": 4.39,
+      "unit_type": "$/kg"
     },
     {
       "name": "Concombres libanais",
@@ -828,20 +856,9 @@
       "regular_price": 3.99,
       "category": "Fruits et légumes",
       "normalized_name": "Concombre libanais",
-      "comparable_name": "concombre libanais"
-    },
-    {
-      "name": "Avocats",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 2,
-      "origin": "Mexique",
-      "quantity": "unité",
-      "price": 2.99,
-      "regular_price": 5.99,
-      "category": "Fruits et légumes",
-      "normalized_name": "Avocat",
-      "comparable_name": "avocat"
+      "comparable_name": "concombre libanais",
+      "unit_price": 2.0,
+      "unit_type": "$/kg"
     },
     {
       "name": "Concombres",
@@ -853,7 +870,9 @@
       "regular_price": 3.99,
       "category": "Fruits et légumes",
       "normalized_name": "Concombre",
-      "comparable_name": "concombre"
+      "comparable_name": "concombre",
+      "unit_price": 2.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Kiwis en panier",
@@ -866,20 +885,9 @@
       "regular_price": 7.99,
       "category": "Fruits et légumes",
       "normalized_name": "Kiwi",
-      "comparable_name": "kiwi"
-    },
-    {
-      "name": "Oranges",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 2,
-      "origin": "Afrique du Sud",
-      "quantity": "3lb",
-      "price": 3.99,
-      "regular_price": 5.99,
-      "category": "Fruits et légumes",
-      "normalized_name": "Orange",
-      "comparable_name": "orange"
+      "comparable_name": "kiwi",
+      "unit_price": 6.6,
+      "unit_type": "$/kg"
     },
     {
       "name": "Persil italien",
@@ -892,7 +900,9 @@
       "regular_price": 1.99,
       "category": "Fruits et légumes",
       "normalized_name": "Persil italien",
-      "comparable_name": "persil italien"
+      "comparable_name": "persil italien",
+      "unit_price": 0.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Oignons verts",
@@ -905,7 +915,9 @@
       "regular_price": 1.99,
       "category": "Fruits et légumes",
       "normalized_name": "Oignon vert",
-      "comparable_name": "oignon vert"
+      "comparable_name": "oignon vert",
+      "unit_price": 0.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Pomme de terre jaune",
@@ -919,7 +931,9 @@
       "normalized_name": "Pomme de terre jaune",
       "category": "Fruits et légumes",
       "_split_from": "Pommes de terre jaunes, russet ou rouges",
-      "comparable_name": "pomme de terre jaune"
+      "comparable_name": "pomme de terre jaune",
+      "unit_price": 1.1,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pomme de terre russet",
@@ -933,7 +947,9 @@
       "normalized_name": "Pomme de terre russet",
       "category": "Fruits et légumes",
       "_split_from": "Pommes de terre jaunes, russet ou rouges",
-      "comparable_name": "pomme de terre russet"
+      "comparable_name": "pomme de terre russet",
+      "unit_price": 1.1,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pomme de terre rouge",
@@ -947,7 +963,9 @@
       "normalized_name": "Pomme de terre rouge",
       "category": "Fruits et légumes",
       "_split_from": "Pommes de terre jaunes, russet ou rouges",
-      "comparable_name": "pomme de terre rouge"
+      "comparable_name": "pomme de terre rouge",
+      "unit_price": 1.1,
+      "unit_type": "$/kg"
     },
     {
       "name": "Oignons jaunes",
@@ -960,7 +978,9 @@
       "regular_price": 4.99,
       "category": "Fruits et légumes",
       "normalized_name": "Oignon jaune",
-      "comparable_name": "oignon jaune"
+      "comparable_name": "oignon jaune",
+      "unit_price": 1.32,
+      "unit_type": "$/kg"
     },
     {
       "name": "Persil frisé",
@@ -973,7 +993,9 @@
       "regular_price": 1.99,
       "category": "Fruits et légumes",
       "normalized_name": "Persil frisé",
-      "comparable_name": "persil frise"
+      "comparable_name": "persil frise",
+      "unit_price": 0.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Menthe fraîche en botte",
@@ -985,8 +1007,10 @@
       "price": 0.99,
       "regular_price": 1.79,
       "category": "Fruits et légumes",
-      "normalized_name": "Menthe",
-      "comparable_name": "menthe"
+      "normalized_name": "Menthe fraîche",
+      "comparable_name": "menthe fraiche",
+      "unit_price": 0.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Shawarma de boeuf",
@@ -998,7 +1022,9 @@
       "regular_price": 12.99,
       "category": "Viandes et volailles",
       "normalized_name": "Shawarma de boeuf",
-      "comparable_name": "shawarma de boeuf"
+      "comparable_name": "shawarma de boeuf",
+      "unit_price": 22.02,
+      "unit_type": "$/kg"
     },
     {
       "name": "Cuisse de poulet avec dos",
@@ -1009,20 +1035,25 @@
       "price": 3.49,
       "regular_price": 4.49,
       "category": "Viandes et volailles",
-      "normalized_name": "Cuisse de poulet avec dos",
-      "comparable_name": "cuisse de poulet"
+      "normalized_name": "Cuisse de poulet",
+      "comparable_name": "cuisse de poulet",
+      "unit_price": 7.69,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Filet de porc régulier ou mariné",
+      "name": "Filet de porc",
       "retailer": "adonis",
       "date": "20260108",
       "page": 3,
       "quantity": "1lb",
       "price": 4.99,
       "regular_price": 7.99,
-      "category": "Viandes et volailles",
       "normalized_name": "Filet de porc",
-      "comparable_name": "filet de porc"
+      "category": "Viandes et volailles",
+      "_split_from": "Filet de porc régulier ou mariné",
+      "comparable_name": "filet de porc",
+      "unit_price": 11.0,
+      "unit_type": "$/kg"
     },
     {
       "name": "Shawarma de poulet",
@@ -1034,7 +1065,9 @@
       "regular_price": 10.99,
       "category": "Viandes et volailles",
       "normalized_name": "Shawarma de poulet",
-      "comparable_name": "shawarma de poulet"
+      "comparable_name": "shawarma de poulet",
+      "unit_price": 17.61,
+      "unit_type": "$/kg"
     },
     {
       "name": "Cubes de boeuf",
@@ -1046,7 +1079,9 @@
       "regular_price": 12.99,
       "category": "Viandes et volailles",
       "normalized_name": "Cube de boeuf",
-      "comparable_name": "cube de boeuf"
+      "comparable_name": "cube de boeuf",
+      "unit_price": 19.82,
+      "unit_type": "$/kg"
     },
     {
       "name": "Bifteck de faux filet de boeuf format familial",
@@ -1057,8 +1092,10 @@
       "price": 21.99,
       "regular_price": 28.99,
       "category": "Viandes et volailles",
-      "normalized_name": "Bifteck de faux-filet de boeuf",
-      "comparable_name": "bifteck de faux-filet de boeuf"
+      "normalized_name": "Bifteck de faux-filet",
+      "comparable_name": "bifteck de faux-filet",
+      "unit_price": 48.48,
+      "unit_type": "$/kg"
     },
     {
       "name": "Tranches de gigot d’agneau",
@@ -1070,45 +1107,39 @@
       "regular_price": 19.99,
       "category": "Viandes et volailles",
       "normalized_name": "Tranche de gigot d'agneau",
-      "comparable_name": "tranche de gigot d'agneau"
+      "comparable_name": "tranche de gigot d'agneau",
+      "unit_price": 33.05,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Escalope de veau de lait",
+      "name": "Escalope de veau",
       "retailer": "adonis",
       "date": "20260108",
       "page": 3,
       "quantity": "1lb",
       "price": 19.99,
       "regular_price": 22.99,
-      "normalized_name": "Escalope de veau de lait",
+      "normalized_name": "Escalope de veau",
       "category": "Viandes et volailles",
       "_split_from": "Escalopes ou cubes de veau de lait",
-      "comparable_name": "escalope de veau de lait"
+      "comparable_name": "escalope de veau",
+      "unit_price": 44.07,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Cube de veau de lait",
+      "name": "Cube de veau",
       "retailer": "adonis",
       "date": "20260108",
       "page": 3,
       "quantity": "1lb",
       "price": 19.99,
       "regular_price": 22.99,
-      "normalized_name": "Cube de veau de lait",
+      "normalized_name": "Cube de veau",
       "category": "Viandes et volailles",
       "_split_from": "Escalopes ou cubes de veau de lait",
-      "comparable_name": "cube de veau de lait"
-    },
-    {
-      "name": "Poitrine de poulet désossé",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 3,
-      "quantity": "1lb",
-      "price": 5.99,
-      "regular_price": 9.99,
-      "category": "Viandes et volailles",
-      "normalized_name": "Poitrine de poulet désossée",
-      "comparable_name": "poitrine de poulet"
+      "comparable_name": "cube de veau",
+      "unit_price": 44.07,
+      "unit_type": "$/kg"
     },
     {
       "name": "Rôti de palette de veau de grain frais",
@@ -1120,29 +1151,9 @@
       "regular_price": 13.99,
       "category": "Viandes et volailles",
       "normalized_name": "Rôti de palette de veau",
-      "comparable_name": "roti de palette de veau"
-    },
-    {
-      "name": "Sauce pour pâtes",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 3,
-      "quantity": "300ml-330g",
-      "normalized_name": "Sauce pour pâtes",
-      "category": "Pâtes, riz et céréales",
-      "_split_from": "Sauce ou pâtes O'Sole Mio",
-      "comparable_name": "sauce pour pates"
-    },
-    {
-      "name": "Pâtes",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 3,
-      "quantity": "300ml-330g",
-      "normalized_name": "Pâtes",
-      "category": "Pâtes, riz et céréales",
-      "_split_from": "Sauce ou pâtes O'Sole Mio",
-      "comparable_name": "pates"
+      "comparable_name": "roti de palette de veau",
+      "unit_price": 26.43,
+      "unit_type": "$/kg"
     },
     {
       "name": "Cuisse de poulet confite",
@@ -1151,7 +1162,7 @@
       "page": 3,
       "quantity": "630g-870g",
       "normalized_name": "Cuisse de poulet confite",
-      "category": "Conserves et prêt-à-manger",
+      "category": "Viandes et volailles",
       "_split_from": "Cuisses de poulet confites ou poulet portugais Plaisirs Gastronomiques",
       "comparable_name": "cuisse de poulet confite"
     },
@@ -1162,7 +1173,7 @@
       "page": 3,
       "quantity": "630g-870g",
       "normalized_name": "Poulet portugais",
-      "category": "Conserves et prêt-à-manger",
+      "category": "Viandes et volailles",
       "_split_from": "Cuisses de poulet confites ou poulet portugais Plaisirs Gastronomiques",
       "comparable_name": "poulet portugais"
     },
@@ -1186,19 +1197,39 @@
       "regular_price": 9.99,
       "category": "Surgelés",
       "normalized_name": "Feuilleté surgelé",
-      "comparable_name": "feuillete surgele"
+      "comparable_name": "feuillete surgele",
+      "unit_price": 10.24,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Côtes de dos de porc style texan ou BBQ St-Hubert",
+      "name": "Côte de dos de porc style texan",
       "retailer": "adonis",
       "date": "20260108",
       "page": 3,
       "quantity": "625g",
       "price": 14.99,
       "regular_price": 18.99,
+      "normalized_name": "Côte de dos de porc style texan",
       "category": "Viandes et volailles",
-      "normalized_name": "Côte de dos de porc",
-      "comparable_name": "cote de dos de porc"
+      "_split_from": "Côtes de dos de porc style texan ou BBQ St-Hubert",
+      "comparable_name": "cote de dos de porc texan",
+      "unit_price": 23.98,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Côte de dos de porc barbecue",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 3,
+      "quantity": "625g",
+      "price": 14.99,
+      "regular_price": 18.99,
+      "normalized_name": "Côte de dos de porc barbecue",
+      "category": "Viandes et volailles",
+      "_split_from": "Côtes de dos de porc style texan ou BBQ St-Hubert",
+      "comparable_name": "cote de dos de porc barbecue",
+      "unit_price": 23.98,
+      "unit_type": "$/kg"
     },
     {
       "name": "Lasagne à la viande surgelée Irrésistible",
@@ -1209,450 +1240,10 @@
       "price": 9.99,
       "regular_price": 11.99,
       "category": "Surgelés",
-      "normalized_name": "Lasagne à la viande",
-      "comparable_name": "lasagne a la viande"
-    },
-    {
-      "name": "Jambon fumé Selection",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 3,
-      "quantity": "250g",
-      "price": 3.99,
-      "regular_price": 4.99,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Jambon fumé",
-      "comparable_name": "jambon fume"
-    },
-    {
-      "name": "Daurade Royale",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "1lb",
-      "price": 8.99,
-      "regular_price": 10.99,
-      "category": "Poissons et fruits de mer",
-      "normalized_name": "Daurade royale",
-      "comparable_name": "daurade royale"
-    },
-    {
-      "name": "Sardines fraîches",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "1lb",
-      "price": 5.99,
-      "regular_price": 7.99,
-      "category": "Poissons et fruits de mer",
-      "normalized_name": "Sardine fraîche",
-      "comparable_name": "sardine fraiche"
-    },
-    {
-      "name": "Filet de saumon coho",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "1lb",
-      "price": 9.99,
-      "category": "Poissons et fruits de mer",
-      "normalized_name": "Filet de saumon coho",
-      "comparable_name": "filet de saumon coho"
-    },
-    {
-      "name": "Darne de thon",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "1lb",
-      "price": 12.99,
-      "regular_price": 15.99,
-      "category": "Poissons et fruits de mer",
-      "normalized_name": "Darne de thon",
-      "comparable_name": "darne de thon"
-    },
-    {
-      "name": "Crevettes blanches du Pacifique crues faciles à peler 13-15 Irresistible",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "908g",
-      "price": 19.99,
-      "regular_price": 26.99,
-      "category": "Poissons et fruits de mer",
-      "normalized_name": "Crevette blanche crue facile à peler",
-      "comparable_name": "crevette blanche crue facile a peler"
-    },
-    {
-      "name": "Rondelles de calmar surgelées Blue Tide",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "454g",
-      "price": 7.99,
-      "regular_price": 8.99,
-      "category": "Surgelés",
-      "normalized_name": "Rondelle de calmar surgelée",
-      "comparable_name": "rondelle de calmar surgelee"
-    },
-    {
-      "name": "Crevettes blanches crues décortiquées 41/50 Blue Tide",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "340g",
-      "price": 5.99,
-      "regular_price": 6.99,
-      "category": "Poissons et fruits de mer",
-      "normalized_name": "Crevette blanche crue décortiquée",
-      "comparable_name": "crevette blanche cuite decortiquee"
-    },
-    {
-      "name": "Filets de pangasius Blue Tide",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "907g",
-      "price": 10.99,
-      "regular_price": 11.99,
-      "category": "Poissons et fruits de mer",
-      "normalized_name": "Filet de pangasius",
-      "comparable_name": "filet de pangasius"
-    },
-    {
-      "name": "Yogourt Danone ou Yoplait",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "16x100g",
-      "price": 6.49,
-      "regular_price": 9.29,
-      "category": "Produits laitiers et oeufs",
-      "normalized_name": "Yogourt",
-      "comparable_name": "yogourt"
-    },
-    {
-      "name": "Yogourt à boire Activia",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "8x93ml",
-      "price": 6.49,
-      "regular_price": 7.29,
-      "category": "Produits laitiers et oeufs",
-      "normalized_name": "Yogourt à boire",
-      "comparable_name": "yogourt a boire"
-    },
-    {
-      "name": "Bâtonnets de beurre salé ou non-salé Lactantia",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "origin": "Canada",
-      "quantity": "454g",
-      "price": 6.99,
-      "regular_price": 8.69,
-      "category": "Produits laitiers et oeufs",
-      "normalized_name": "Beurre",
-      "comparable_name": "beurre"
-    },
-    {
-      "name": "Yogourt grec",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "650-750-900g",
-      "price": 6.49,
-      "regular_price": 8.49,
-      "normalized_name": "Yogourt grec",
-      "category": "Produits laitiers et oeufs",
-      "_split_from": "Yogourt grec ou méditerranée Liberté",
-      "comparable_name": "yogourt grec"
-    },
-    {
-      "name": "Yogourt méditerranée",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "650-750-900g",
-      "price": 6.49,
-      "regular_price": 8.49,
-      "normalized_name": "Yogourt méditerranée",
-      "category": "Produits laitiers et oeufs",
-      "_split_from": "Yogourt grec ou méditerranée Liberté",
-      "comparable_name": "yogourt mediterranee"
-    },
-    {
-      "name": "Kéfir Liberté",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "1L",
-      "price": 6.99,
-      "category": "Produits laitiers et oeufs",
-      "normalized_name": "Kéfir",
-      "comparable_name": "kefir"
-    },
-    {
-      "name": "Fromage feta Saputo",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "200g",
-      "price": 6.99,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Fromage feta",
-      "comparable_name": "fromage feta"
-    },
-    {
-      "name": "Yogourt Astro",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "12x100g",
-      "price": 4.99,
-      "regular_price": 7.49,
-      "category": "Produits laitiers et oeufs",
-      "normalized_name": "Yogourt",
-      "comparable_name": "yogourt"
-    },
-    {
-      "name": "Yogourt Oikos",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "1,5kg",
-      "price": 10.99,
-      "regular_price": 12.99,
-      "category": "Produits laitiers et oeufs",
-      "normalized_name": "Yogourt grec",
-      "comparable_name": "yogourt grec"
-    },
-    {
-      "name": "Yogourt végétal Riviera",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "500-650g",
-      "price": 5.49,
-      "regular_price": 7.39,
-      "category": "Produits laitiers et oeufs",
-      "normalized_name": "Yogourt végétal",
-      "comparable_name": "yogourt vegetal"
-    },
-    {
-      "name": "Lait Lait’s Go",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "325ml",
-      "price": 1.99,
-      "regular_price": 2.99,
-      "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait",
-      "comparable_name": "lait"
-    },
-    {
-      "name": "Crème 5%",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "473ml",
-      "price": 2.99,
-      "regular_price": 4.49,
-      "normalized_name": "Crème 5%",
-      "category": "Produits laitiers et oeufs",
-      "_split_from": "Crème 5%, 10% ou 15% Lactantia",
-      "comparable_name": "creme 35%"
-    },
-    {
-      "name": "Crème 10%",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "473ml",
-      "price": 2.99,
-      "regular_price": 4.49,
-      "normalized_name": "Crème 10%",
-      "category": "Produits laitiers et oeufs",
-      "_split_from": "Crème 5%, 10% ou 15% Lactantia",
-      "comparable_name": "creme 10%"
-    },
-    {
-      "name": "Crème 15%",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "473ml",
-      "price": 2.99,
-      "regular_price": 4.49,
-      "normalized_name": "Crème 15%",
-      "category": "Produits laitiers et oeufs",
-      "_split_from": "Crème 5%, 10% ou 15% Lactantia",
-      "comparable_name": "creme 15%"
-    },
-    {
-      "name": "Fromage en tranches Black Diamond",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "410g",
-      "price": 2.99,
-      "regular_price": 4.99,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Fromage en tranches",
-      "comparable_name": "fromage en tranches"
-    },
-    {
-      "name": "Fromage Puck",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "120g",
-      "price": 2.99,
-      "regular_price": 3.99,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Fromage Puck",
-      "comparable_name": "fromage puck"
-    },
-    {
-      "name": "Fromage à la crème Lactantia",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "227-250g",
-      "price": 2.99,
-      "regular_price": 3.99,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Fromage à la crème",
-      "comparable_name": "fromage a la creme"
-    },
-    {
-      "name": "Jus Oasis",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 4,
-      "quantity": "1,5-1,6L",
-      "price": 4.99,
-      "regular_price": 6.99,
-      "category": "Boissons",
-      "normalized_name": "Jus",
-      "comparable_name": "jus"
-    },
-    {
-      "name": "Mortadelle San Daniele",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 5,
-      "quantity": "100 g",
-      "price": 1.79,
-      "regular_price": 2.49,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Mortadelle",
-      "comparable_name": "mortadelle"
-    },
-    {
-      "name": "Prosciutto irrésistible",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 5,
-      "quantity": "2x100 g",
-      "price": 8.99,
-      "regular_price": 10.99,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Prosciutto",
-      "comparable_name": "prosciutto"
-    },
-    {
-      "name": "Fromage Jarlsberg",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 5,
-      "quantity": "100 g",
-      "price": 3.49,
-      "regular_price": 5.79,
-      "normalized_name": "Fromage Jarlsberg",
-      "category": "Charcuterie et fromages",
-      "_split_from": "Fromage original Jarlsberg, grand cheddar Agropur ou brie L’Extra",
-      "comparable_name": "fromage jarlsberg"
-    },
-    {
-      "name": "Cheddar",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 5,
-      "quantity": "100 g",
-      "price": 3.49,
-      "regular_price": 5.79,
-      "normalized_name": "Cheddar",
-      "category": "Charcuterie et fromages",
-      "_split_from": "Fromage original Jarlsberg, grand cheddar Agropur ou brie L’Extra",
-      "comparable_name": "cheddar"
-    },
-    {
-      "name": "Brie",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 5,
-      "quantity": "100 g",
-      "price": 3.49,
-      "regular_price": 5.79,
-      "normalized_name": "Brie",
-      "category": "Charcuterie et fromages",
-      "_split_from": "Fromage original Jarlsberg, grand cheddar Agropur ou brie L’Extra",
-      "comparable_name": "brie"
-    },
-    {
-      "name": "Labneh",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 5,
-      "quantity": "240-400 g",
-      "price": 4.99,
-      "regular_price": 7.49,
-      "normalized_name": "Labneh",
-      "category": "Charcuterie et fromages",
-      "_split_from": "Labneh ou tartinade crémeuse Puck",
-      "comparable_name": "labneh"
-    },
-    {
-      "name": "Tartinade crémeuse",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 5,
-      "quantity": "240-400 g",
-      "price": 4.99,
-      "regular_price": 7.49,
-      "normalized_name": "Tartinade crémeuse",
-      "category": "Charcuterie et fromages",
-      "_split_from": "Labneh ou tartinade crémeuse Puck",
-      "comparable_name": "tartinade cremeuse"
-    },
-    {
-      "name": "Capicollo",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 5,
-      "quantity": "100 g",
-      "price": 1.99,
-      "regular_price": 2.79,
-      "normalized_name": "Capicollo",
-      "category": "Charcuterie et fromages",
-      "_split_from": "Capicollo ou prosciutto cotto Mastro",
-      "comparable_name": "capicollo"
-    },
-    {
-      "name": "Prosciutto cotto",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 5,
-      "quantity": "100 g",
-      "price": 1.99,
-      "regular_price": 2.79,
-      "normalized_name": "Prosciutto cotto",
-      "category": "Charcuterie et fromages",
-      "_split_from": "Capicollo ou prosciutto cotto Mastro",
-      "comparable_name": "prosciutto cotto"
+      "normalized_name": "Lasagne à la viande surgelée",
+      "comparable_name": "lasagne a la viande surgelee",
+      "unit_price": 8.84,
+      "unit_type": "$/kg"
     },
     {
       "name": "Jambon fumé",
@@ -1665,7 +1256,441 @@
       "normalized_name": "Jambon fumé",
       "category": "Charcuterie et fromages",
       "_split_from": "Jambon fumé ou forêt noire Maple Leaf",
-      "comparable_name": "jambon fume"
+      "comparable_name": "jambon fume",
+      "unit_price": 22.9,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Daurade Royale",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 4,
+      "quantity": "1lb",
+      "price": 8.99,
+      "regular_price": 10.99,
+      "category": "Poissons et fruits de mer",
+      "normalized_name": "Daurade",
+      "comparable_name": "daurade",
+      "unit_price": 19.82,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Sardines fraîches",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 4,
+      "quantity": "1lb",
+      "price": 5.99,
+      "regular_price": 7.99,
+      "category": "Poissons et fruits de mer",
+      "normalized_name": "Sardine",
+      "comparable_name": "sardine",
+      "unit_price": 13.21,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Filet de saumon coho",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 4,
+      "quantity": "1lb",
+      "price": 9.99,
+      "category": "Poissons et fruits de mer",
+      "normalized_name": "Filet de saumon coho",
+      "comparable_name": "filet de saumon coho",
+      "unit_price": 22.02,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Darne de thon",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 4,
+      "quantity": "1lb",
+      "price": 12.99,
+      "regular_price": 15.99,
+      "category": "Poissons et fruits de mer",
+      "normalized_name": "Darne de thon",
+      "comparable_name": "darne de thon",
+      "unit_price": 28.64,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Crevettes blanches crues décortiquées 41/50 Blue Tide",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 4,
+      "quantity": "340g",
+      "price": 5.99,
+      "regular_price": 6.99,
+      "category": "Poissons et fruits de mer",
+      "normalized_name": "Crevette blanche",
+      "comparable_name": "crevette blanche",
+      "unit_price": 17.62,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Rondelles de calmar surgelées Blue Tide",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 4,
+      "quantity": "454g",
+      "price": 7.99,
+      "regular_price": 8.99,
+      "category": "Surgelés",
+      "normalized_name": "Rondelle de calmar surgelée",
+      "comparable_name": "rondelle de calmar surgelee",
+      "unit_price": 17.6,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Filets de pangasius Blue Tide",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 4,
+      "quantity": "907g",
+      "price": 10.99,
+      "regular_price": 11.99,
+      "category": "Poissons et fruits de mer",
+      "normalized_name": "Filet de pangasius",
+      "comparable_name": "filet de pangasius",
+      "unit_price": 12.12,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Yogourt Astro",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 4,
+      "quantity": "12x100g",
+      "price": 4.99,
+      "regular_price": 7.49,
+      "category": "Produits laitiers et oeufs",
+      "normalized_name": "Yogourt",
+      "comparable_name": "yogourt",
+      "unit_price": 4.16,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Yogourt à boire Activia",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 4,
+      "quantity": "8x93ml",
+      "price": 6.49,
+      "regular_price": 7.29,
+      "category": "Produits laitiers et oeufs",
+      "normalized_name": "Yogourt à boire probiotique",
+      "comparable_name": "yogourt a boire probiotique",
+      "unit_price": 8.72,
+      "unit_type": "$/L"
+    },
+    {
+      "name": "Bâtonnet de beurre salé",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 4,
+      "origin": "Canada",
+      "quantity": "454g",
+      "price": 6.99,
+      "regular_price": 8.69,
+      "normalized_name": "Bâtonnet de beurre salé",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Bâtonnets de beurre salé ou non-salé Lactantia",
+      "comparable_name": "batonnet de beurre sale",
+      "unit_price": 15.4,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Bâtonnet de beurre",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 4,
+      "origin": "Canada",
+      "quantity": "454g",
+      "price": 6.99,
+      "regular_price": 8.69,
+      "normalized_name": "Bâtonnet de beurre",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Bâtonnets de beurre salé ou non-salé Lactantia",
+      "comparable_name": "batonnet de beurre",
+      "unit_price": 15.4,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Yogourt grec",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 4,
+      "quantity": "650-750-900g",
+      "price": 6.49,
+      "regular_price": 8.49,
+      "normalized_name": "Yogourt grec",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Yogourt grec ou méditerranée Liberté",
+      "comparable_name": "yogourt grec",
+      "unit_price": 7.21,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Yogourt méditerranéen",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 4,
+      "quantity": "650-750-900g",
+      "price": 6.49,
+      "regular_price": 8.49,
+      "normalized_name": "Yogourt méditerranéen",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Yogourt grec ou méditerranée Liberté",
+      "comparable_name": "yogourt mediterraneen",
+      "unit_price": 7.21,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Kéfir Liberté",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 4,
+      "quantity": "1L",
+      "price": 6.99,
+      "category": "Produits laitiers et oeufs",
+      "normalized_name": "Kéfir",
+      "comparable_name": "kefir",
+      "unit_price": 6.99,
+      "unit_type": "$/L"
+    },
+    {
+      "name": "Yogourt végétal Riviera",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 4,
+      "quantity": "500-650g",
+      "price": 5.49,
+      "regular_price": 7.39,
+      "category": "Produits laitiers et oeufs",
+      "normalized_name": "Yogourt végétal",
+      "comparable_name": "yogourt vegetal",
+      "unit_price": 8.45,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Lait Lait’s Go",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 4,
+      "quantity": "325ml",
+      "price": 1.99,
+      "regular_price": 2.99,
+      "category": "Produits laitiers et oeufs",
+      "normalized_name": "Lait",
+      "comparable_name": "lait",
+      "unit_price": 6.12,
+      "unit_type": "$/L"
+    },
+    {
+      "name": "Crème 5%",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 4,
+      "quantity": "473ml",
+      "price": 2.99,
+      "regular_price": 4.49,
+      "normalized_name": "Crème 5%",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Crème 5%, 10% ou 15% Lactantia",
+      "comparable_name": "creme 5%",
+      "unit_price": 6.32,
+      "unit_type": "$/L"
+    },
+    {
+      "name": "Crème 10%",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 4,
+      "quantity": "473ml",
+      "price": 2.99,
+      "regular_price": 4.49,
+      "normalized_name": "Crème 10%",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Crème 5%, 10% ou 15% Lactantia",
+      "comparable_name": "creme 10%",
+      "unit_price": 6.32,
+      "unit_type": "$/L"
+    },
+    {
+      "name": "Fromage en tranches Black Diamond",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 4,
+      "quantity": "410g",
+      "price": 2.99,
+      "regular_price": 4.99,
+      "category": "Produits laitiers et oeufs",
+      "normalized_name": "Fromage en tranche",
+      "comparable_name": "fromage en tranche",
+      "unit_price": 7.29,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Fromage Puck",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 4,
+      "quantity": "120g",
+      "price": 2.99,
+      "regular_price": 3.99,
+      "category": "Produits laitiers et oeufs",
+      "normalized_name": "Fromage blanc",
+      "comparable_name": "fromage blanc",
+      "unit_price": 24.92,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Fromage à la crème Lactantia",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 4,
+      "quantity": "227-250g",
+      "price": 2.99,
+      "regular_price": 3.99,
+      "category": "Produits laitiers et oeufs",
+      "normalized_name": "Fromage à la crème",
+      "comparable_name": "fromage a la creme",
+      "unit_price": 11.96,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Jus Oasis",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 4,
+      "quantity": "1,5-1,6L",
+      "price": 4.99,
+      "regular_price": 6.99,
+      "category": "Boissons",
+      "normalized_name": "Jus",
+      "comparable_name": "jus",
+      "unit_price": 3.12,
+      "unit_type": "$/L"
+    },
+    {
+      "name": "Mortadelle San Daniele",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 5,
+      "quantity": "100 g",
+      "price": 1.79,
+      "regular_price": 2.49,
+      "category": "Charcuterie et fromages",
+      "normalized_name": "Mortadelle",
+      "comparable_name": "mortadelle",
+      "unit_price": 17.9,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Prosciutto irrésistible",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 5,
+      "quantity": "2x100 g",
+      "price": 8.99,
+      "regular_price": 10.99,
+      "category": "Charcuterie et fromages",
+      "normalized_name": "Prosciutto",
+      "comparable_name": "prosciutto",
+      "unit_price": 44.95,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Fromage Jarlsberg",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 5,
+      "quantity": "100 g",
+      "price": 3.49,
+      "regular_price": 5.79,
+      "normalized_name": "Fromage Jarlsberg",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Fromage original Jarlsberg, grand cheddar Agropur ou brie L’Extra",
+      "comparable_name": "fromage jarlsberg",
+      "unit_price": 34.9,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Fromage brie",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 5,
+      "quantity": "100 g",
+      "price": 3.49,
+      "regular_price": 5.79,
+      "normalized_name": "Fromage brie",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Fromage original Jarlsberg, grand cheddar Agropur ou brie L’Extra",
+      "comparable_name": "fromage brie",
+      "unit_price": 34.9,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Labneh",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 5,
+      "quantity": "240-400 g",
+      "price": 4.99,
+      "regular_price": 7.49,
+      "normalized_name": "Labneh",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Labneh ou tartinade crémeuse Puck",
+      "comparable_name": "labneh",
+      "unit_price": 12.47,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Tartinade crémeuse",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 5,
+      "quantity": "240-400 g",
+      "price": 4.99,
+      "regular_price": 7.49,
+      "normalized_name": "Tartinade crémeuse",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Labneh ou tartinade crémeuse Puck",
+      "comparable_name": "tartinade cremeuse",
+      "unit_price": 12.47,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Capicollo",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 5,
+      "quantity": "100 g",
+      "price": 1.99,
+      "regular_price": 2.79,
+      "normalized_name": "Capicollo",
+      "category": "Charcuterie et fromages",
+      "_split_from": "Capicollo ou prosciutto cotto Mastro",
+      "comparable_name": "capicollo",
+      "unit_price": 19.9,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Prosciutto cotto",
+      "retailer": "adonis",
+      "date": "20260108",
+      "page": 5,
+      "quantity": "100 g",
+      "price": 1.99,
+      "regular_price": 2.79,
+      "normalized_name": "Prosciutto cotto",
+      "category": "Charcuterie et fromages",
+      "_split_from": "Capicollo ou prosciutto cotto Mastro",
+      "comparable_name": "prosciutto cotto",
+      "unit_price": 19.9,
+      "unit_type": "$/kg"
     },
     {
       "name": "Jambon forêt noire",
@@ -1678,31 +1703,9 @@
       "normalized_name": "Jambon forêt noire",
       "category": "Charcuterie et fromages",
       "_split_from": "Jambon fumé ou forêt noire Maple Leaf",
-      "comparable_name": "jambon foret noire"
-    },
-    {
-      "name": "Fromage halardi en saumure",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 5,
-      "quantity": "100 g",
-      "price": 2.29,
-      "regular_price": 2.79,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Fromage halloumi en saumure",
-      "comparable_name": "fromage halloumi en saumure"
-    },
-    {
-      "name": "Fromage triple feta style macédoine",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 5,
-      "quantity": "100 g",
-      "price": 1.79,
-      "regular_price": 2.49,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Fromage feta",
-      "comparable_name": "fromage feta"
+      "comparable_name": "jambon foret noire",
+      "unit_price": 22.9,
+      "unit_type": "$/kg"
     },
     {
       "name": "Viandes froides Fantino & Mondello",
@@ -1714,7 +1717,9 @@
       "regular_price": 8.99,
       "category": "Charcuterie et fromages",
       "normalized_name": "Viande froide",
-      "comparable_name": "viande froide"
+      "comparable_name": "viande froide",
+      "unit_price": 55.92,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pâté Bretagne",
@@ -1725,8 +1730,10 @@
       "price": 2.99,
       "regular_price": 4.49,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Pâté",
-      "comparable_name": "pate"
+      "normalized_name": "Pâté de campagne",
+      "comparable_name": "pate de campagne",
+      "unit_price": 19.93,
+      "unit_type": "$/kg"
     },
     {
       "name": "Saucisson irrésistible Artisan",
@@ -1737,8 +1744,10 @@
       "price": 8.99,
       "regular_price": 11.49,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Saucisson",
-      "comparable_name": "saucisson"
+      "normalized_name": "Saucisson sec",
+      "comparable_name": "saucisson sec",
+      "unit_price": 29.97,
+      "unit_type": "$/kg"
     },
     {
       "name": "Saucisson Salamina",
@@ -1749,8 +1758,10 @@
       "price": 5.49,
       "regular_price": 6.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Saucisson salami",
-      "comparable_name": "saucisson de salami"
+      "normalized_name": "Salami",
+      "comparable_name": "salami",
+      "unit_price": 18.3,
+      "unit_type": "$/kg"
     },
     {
       "name": "Fromage Kashkaval Makler",
@@ -1760,9 +1771,11 @@
       "quantity": "100 g",
       "price": 2.49,
       "regular_price": 3.79,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Fromage kashkaval",
-      "comparable_name": "fromage kashkaval"
+      "category": "Produits laitiers et oeufs",
+      "normalized_name": "Fromage Kashkaval",
+      "comparable_name": "fromage kashkaval",
+      "unit_price": 24.9,
+      "unit_type": "$/kg"
     },
     {
       "name": "Trempette kopanisti Santorini",
@@ -1772,9 +1785,11 @@
       "quantity": "100 g",
       "price": 2.49,
       "regular_price": 3.49,
-      "category": "Conserves et prêt-à-manger",
+      "category": "Condiments et sauces",
       "normalized_name": "Trempette kopanisti",
-      "comparable_name": "trempette kopanisti"
+      "comparable_name": "trempette kopanisti",
+      "unit_price": 24.9,
+      "unit_type": "$/kg"
     },
     {
       "name": "Fromage Alexis de Portneuf",
@@ -1784,9 +1799,11 @@
       "quantity": "125 g",
       "price": 4.49,
       "regular_price": 6.49,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Fromage",
-      "comparable_name": "fromage"
+      "category": "Produits laitiers et oeufs",
+      "normalized_name": "Fromage Alexis de Portneuf",
+      "comparable_name": "fromage alexis de portneuf",
+      "unit_price": 35.92,
+      "unit_type": "$/kg"
     },
     {
       "name": "Fromage Sir Laurier",
@@ -1797,9 +1814,11 @@
       "price": 5.99,
       "regular_price": 8.49,
       "normalized_name": "Fromage Sir Laurier",
-      "category": "Charcuterie et fromages",
+      "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage Sir Laurier, Lady Laurier, Alexis de Portneuf ou Boursin",
-      "comparable_name": "fromage sir laurier"
+      "comparable_name": "fromage sir laurier",
+      "unit_price": 35.24,
+      "unit_type": "$/kg"
     },
     {
       "name": "Fromage Lady Laurier",
@@ -1810,35 +1829,26 @@
       "price": 5.99,
       "regular_price": 8.49,
       "normalized_name": "Fromage Lady Laurier",
-      "category": "Charcuterie et fromages",
+      "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage Sir Laurier, Lady Laurier, Alexis de Portneuf ou Boursin",
-      "comparable_name": "fromage lady laurier"
+      "comparable_name": "fromage lady laurier",
+      "unit_price": 35.24,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Fromage",
+      "name": "Fromage Boursin",
       "retailer": "adonis",
       "date": "20260108",
       "page": 5,
       "quantity": "150-170 g",
       "price": 5.99,
       "regular_price": 8.49,
-      "normalized_name": "Fromage",
-      "category": "Charcuterie et fromages",
+      "normalized_name": "Fromage Boursin",
+      "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage Sir Laurier, Lady Laurier, Alexis de Portneuf ou Boursin",
-      "comparable_name": "fromage"
-    },
-    {
-      "name": "Boursin",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 5,
-      "quantity": "150-170 g",
-      "price": 5.99,
-      "regular_price": 8.49,
-      "normalized_name": "Boursin",
-      "category": "Charcuterie et fromages",
-      "_split_from": "Fromage Sir Laurier, Lady Laurier, Alexis de Portneuf ou Boursin",
-      "comparable_name": "boursin"
+      "comparable_name": "fromage boursin",
+      "unit_price": 35.24,
+      "unit_type": "$/kg"
     },
     {
       "name": "Hummus",
@@ -1849,9 +1859,11 @@
       "price": 3.99,
       "regular_price": 4.79,
       "normalized_name": "Hummus",
-      "category": "Conserves et prêt-à-manger",
+      "category": "Condiments et sauces",
       "_split_from": "Hummus classique, baba ghannouj ou sauce à l’ail Adonis",
-      "comparable_name": "hummus"
+      "comparable_name": "hummus",
+      "unit_price": 15.96,
+      "unit_type": "$/kg"
     },
     {
       "name": "Baba ghannouj",
@@ -1862,9 +1874,11 @@
       "price": 3.99,
       "regular_price": 4.79,
       "normalized_name": "Baba ghannouj",
-      "category": "Conserves et prêt-à-manger",
+      "category": "Condiments et sauces",
       "_split_from": "Hummus classique, baba ghannouj ou sauce à l’ail Adonis",
-      "comparable_name": "baba gannouj"
+      "comparable_name": "baba gannouj",
+      "unit_price": 15.96,
+      "unit_type": "$/kg"
     },
     {
       "name": "Sauce à l'ail",
@@ -1877,7 +1891,9 @@
       "normalized_name": "Sauce à l'ail",
       "category": "Condiments et sauces",
       "_split_from": "Hummus classique, baba ghannouj ou sauce à l’ail Adonis",
-      "comparable_name": "sauce a l'ail"
+      "comparable_name": "sauce a l'ail",
+      "unit_price": 15.96,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pain pita Adonis",
@@ -1889,7 +1905,9 @@
       "regular_price": 2.79,
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Pain pita",
-      "comparable_name": "pain pita"
+      "comparable_name": "pain pita",
+      "unit_price": 4.17,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pain markouk Bistan",
@@ -1901,7 +1919,9 @@
       "regular_price": 4.99,
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Pain markouk",
-      "comparable_name": "pain markouk"
+      "comparable_name": "pain markouk",
+      "unit_price": 7.69,
+      "unit_type": "$/kg"
     },
     {
       "name": "Salades préemballées",
@@ -1911,9 +1931,11 @@
       "quantity": "350-500g",
       "price": 7.99,
       "regular_price": 8.99,
-      "category": "Fruits et légumes",
+      "category": "Conserves et prêt-à-manger",
       "normalized_name": "Salade préemballée",
-      "comparable_name": "salade preemballee"
+      "comparable_name": "salade preemballee",
+      "unit_price": 15.98,
+      "unit_type": "$/kg"
     },
     {
       "name": "Fasoulia au boeuf",
@@ -1926,7 +1948,9 @@
       "normalized_name": "Fasoulia au boeuf",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Fasoulia au boeuf ou poulet au riz sauce suprême",
-      "comparable_name": "fasoulia au boeuf"
+      "comparable_name": "fasoulia au boeuf",
+      "unit_price": 19.82,
+      "unit_type": "$/kg"
     },
     {
       "name": "Poulet au riz sauce suprême",
@@ -1939,7 +1963,9 @@
       "normalized_name": "Poulet au riz sauce suprême",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Fasoulia au boeuf ou poulet au riz sauce suprême",
-      "comparable_name": "poulet au riz sauce supreme"
+      "comparable_name": "poulet au riz sauce supreme",
+      "unit_price": 19.82,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pizzas congelées",
@@ -1950,8 +1976,10 @@
       "price": 5.99,
       "regular_price": 6.49,
       "category": "Surgelés",
-      "normalized_name": "Pizza congelée",
-      "comparable_name": "pizza congelee"
+      "normalized_name": "Pizza surgelée",
+      "comparable_name": "pizza surgelee",
+      "unit_price": 5.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Sandwich poulet souvlaki",
@@ -1964,7 +1992,9 @@
       "normalized_name": "Sandwich poulet souvlaki",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Duo sandwich poulet souvlaki et petite salade grecque",
-      "comparable_name": "sandwich poulet souvlaki"
+      "comparable_name": "sandwich poulet souvlaki",
+      "unit_price": 10.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Salade grecque",
@@ -1975,9 +2005,11 @@
       "price": 10.99,
       "regular_price": 12.99,
       "normalized_name": "Salade grecque",
-      "category": "Fruits et légumes",
+      "category": "Conserves et prêt-à-manger",
       "_split_from": "Duo sandwich poulet souvlaki et petite salade grecque",
-      "comparable_name": "salade grecque"
+      "comparable_name": "salade grecque",
+      "unit_price": 10.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Pouding Adonis",
@@ -1989,7 +2021,9 @@
       "regular_price": 4.29,
       "category": "Collations et confiseries",
       "normalized_name": "Pouding",
-      "comparable_name": "pouding"
+      "comparable_name": "pouding",
+      "unit_price": 15.96,
+      "unit_type": "$/kg"
     },
     {
       "name": "Petites bouchées Adonis",
@@ -2000,8 +2034,10 @@
       "price": 4.99,
       "regular_price": 6.0,
       "category": "Collations et confiseries",
-      "normalized_name": "Petite bouchée",
-      "comparable_name": "bouchee"
+      "normalized_name": "Bouchée sucrée",
+      "comparable_name": "bouchee sucree",
+      "unit_price": 4.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Znouj el Sit",
@@ -2011,9 +2047,11 @@
       "quantity": "unité",
       "price": 2.5,
       "regular_price": 2.99,
-      "category": "Collations et confiseries",
-      "normalized_name": "Znouj el sit",
-      "comparable_name": "znouj el sit"
+      "category": "Conserves et prêt-à-manger",
+      "normalized_name": "Znouj el Sit",
+      "comparable_name": "znouj el sit",
+      "unit_price": 2.5,
+      "unit_type": "$/unit"
     },
     {
       "name": "Tortilla Mejicano",
@@ -2023,9 +2061,11 @@
       "quantity": "400-540g",
       "price": 2.99,
       "regular_price": 3.99,
-      "category": "Boulangerie et pâtisserie",
+      "category": "Pâtes, riz et céréales",
       "normalized_name": "Tortilla",
-      "comparable_name": "tortilla"
+      "comparable_name": "tortilla",
+      "unit_price": 5.54,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pains tranchés Villaggio",
@@ -2037,7 +2077,9 @@
       "regular_price": 4.79,
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Pain tranché",
-      "comparable_name": "pain tranche"
+      "comparable_name": "pain tranche",
+      "unit_price": 4.44,
+      "unit_type": "$/kg"
     },
     {
       "name": "Bagel Pom",
@@ -2049,7 +2091,9 @@
       "regular_price": 4.99,
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Bagel",
-      "comparable_name": "bagel"
+      "comparable_name": "bagel",
+      "unit_price": 3.49,
+      "unit_type": "$/unit"
     },
     {
       "name": "Pain Première Moisson",
@@ -2060,8 +2104,10 @@
       "price": 4.99,
       "regular_price": 5.99,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Pain",
-      "comparable_name": "pain"
+      "normalized_name": "Pain artisanal",
+      "comparable_name": "pain artisanal",
+      "unit_price": 9.5,
+      "unit_type": "$/kg"
     },
     {
       "name": "Huile de maïs Cedar",
@@ -2074,7 +2120,9 @@
       "origin": "Canada",
       "category": "Condiments et sauces",
       "normalized_name": "Huile de maïs",
-      "comparable_name": "huile de mais"
+      "comparable_name": "huile de mais",
+      "unit_price": 3.87,
+      "unit_type": "$/L"
     },
     {
       "name": "Haricot blanc",
@@ -2087,7 +2135,9 @@
       "normalized_name": "Haricot blanc",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Haricots blancs ou haricots romains Cedar",
-      "comparable_name": "haricot blanc"
+      "comparable_name": "haricot blanc",
+      "unit_price": 3.86,
+      "unit_type": "$/kg"
     },
     {
       "name": "Haricot romain",
@@ -2100,7 +2150,9 @@
       "normalized_name": "Haricot romain",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Haricots blancs ou haricots romains Cedar",
-      "comparable_name": "haricot romain"
+      "comparable_name": "haricot romain",
+      "unit_price": 3.86,
+      "unit_type": "$/kg"
     },
     {
       "name": "Viande en conserve Cedar",
@@ -2111,9 +2163,11 @@
       "quantity": "340g",
       "price": 3.49,
       "regular_price": 4.79,
-      "category": "Conserves et prêt-à-manger",
+      "category": "Viandes et volailles",
       "normalized_name": "Viande en conserve",
-      "comparable_name": "viande en conserve"
+      "comparable_name": "viande en conserve",
+      "unit_price": 10.26,
+      "unit_type": "$/kg"
     },
     {
       "name": "Citron confit Cedar",
@@ -2125,7 +2179,9 @@
       "regular_price": 4.99,
       "category": "Condiments et sauces",
       "normalized_name": "Citron confit",
-      "comparable_name": "citron confit"
+      "comparable_name": "citron confit",
+      "unit_price": 5.29,
+      "unit_type": "$/L"
     },
     {
       "name": "Sardines Cedar",
@@ -2138,20 +2194,24 @@
       "regular_price": 2.29,
       "category": "Poissons et fruits de mer",
       "normalized_name": "Sardine en conserve",
-      "comparable_name": "sardine en conserve"
+      "comparable_name": "sardine en conserve",
+      "unit_price": 10.42,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Bière Sapporo",
+      "name": "Sapporo",
       "retailer": "adonis",
       "date": "20260108",
       "page": 6,
       "quantity": "12 x 355 ml",
       "price": 19.99,
       "regular_price": 26.99,
-      "normalized_name": "Bière Sapporo",
+      "normalized_name": "Sapporo",
       "category": "Boissons",
       "_split_from": "Bière Sapporo ou Unibroue",
-      "comparable_name": "biere sapporo"
+      "comparable_name": "sapporo",
+      "unit_price": 4.69,
+      "unit_type": "$/L"
     },
     {
       "name": "Bière Unibroue",
@@ -2164,7 +2224,9 @@
       "normalized_name": "Bière Unibroue",
       "category": "Boissons",
       "_split_from": "Bière Sapporo ou Unibroue",
-      "comparable_name": "biere unibroue"
+      "comparable_name": "biere unibroue",
+      "unit_price": 4.69,
+      "unit_type": "$/L"
     },
     {
       "name": "Bière sans alcool Laziza",
@@ -2176,7 +2238,9 @@
       "regular_price": 9.99,
       "category": "Boissons",
       "normalized_name": "Bière sans alcool",
-      "comparable_name": "biere sans alcool"
+      "comparable_name": "biere sans alcool",
+      "unit_price": 3.53,
+      "unit_type": "$/L"
     },
     {
       "name": "Eau gazeuse Montellier",
@@ -2186,8 +2250,10 @@
       "quantity": "6 x 1 L",
       "price": 8.99,
       "category": "Boissons",
-      "normalized_name": "Eau gazeuse",
-      "comparable_name": "eau gazeuse"
+      "normalized_name": "Eau pétillante",
+      "comparable_name": "eau petillante",
+      "unit_price": 1.5,
+      "unit_type": "$/L"
     },
     {
       "name": "Boissons gazeuses Coca-Cola",
@@ -2199,7 +2265,9 @@
       "regular_price": 9.49,
       "category": "Boissons",
       "normalized_name": "Coca-Cola",
-      "comparable_name": "coca-cola"
+      "comparable_name": "coca-cola",
+      "unit_price": 2.11,
+      "unit_type": "$/L"
     },
     {
       "name": "Croustille Ruffles",
@@ -2209,10 +2277,12 @@
       "quantity": "180-235 g",
       "price": 4.75,
       "regular_price": 5.29,
-      "normalized_name": "Croustille Ruffles",
+      "normalized_name": "Croustille Ruffle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Ruffles ou Doritos",
-      "comparable_name": "croustille ruffles"
+      "comparable_name": "croustille ruffle",
+      "unit_price": 20.21,
+      "unit_type": "$/kg"
     },
     {
       "name": "Croustille Doritos",
@@ -2225,7 +2295,9 @@
       "normalized_name": "Croustille Doritos",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Ruffles ou Doritos",
-      "comparable_name": "croustille doritos"
+      "comparable_name": "croustille doritos",
+      "unit_price": 20.21,
+      "unit_type": "$/kg"
     },
     {
       "name": "Eau de source naturelle Naya",
@@ -2237,7 +2309,9 @@
       "regular_price": 6.29,
       "category": "Boissons",
       "normalized_name": "Eau de source",
-      "comparable_name": "eau de source"
+      "comparable_name": "eau de source",
+      "unit_price": 0.37,
+      "unit_type": "$/L"
     },
     {
       "name": "Jus Del Monte",
@@ -2248,8 +2322,10 @@
       "price": 1.99,
       "regular_price": 2.99,
       "category": "Boissons",
-      "normalized_name": "Jus",
-      "comparable_name": "jus"
+      "normalized_name": "Jus de fruit",
+      "comparable_name": "jus de fruit",
+      "unit_price": 2.07,
+      "unit_type": "$/L"
     },
     {
       "name": "Gaufrettes Quadratini Loacker",
@@ -2260,8 +2336,10 @@
       "price": 4.99,
       "regular_price": 6.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Gaufrette",
-      "comparable_name": "gaufrette"
+      "normalized_name": "Gaufrette Quadratini",
+      "comparable_name": "gaufrette quadratini",
+      "unit_price": 19.96,
+      "unit_type": "$/kg"
     },
     {
       "name": "Biscuits thé Ulker",
@@ -2272,8 +2350,10 @@
       "price": 0.99,
       "regular_price": 1.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Biscuit au thé",
-      "comparable_name": "biscuit au the"
+      "normalized_name": "Biscuit thé",
+      "comparable_name": "biscuit the",
+      "unit_price": 5.66,
+      "unit_type": "$/kg"
     },
     {
       "name": "Café instantané Nescafé",
@@ -2285,7 +2365,9 @@
       "regular_price": 9.29,
       "category": "Boissons",
       "normalized_name": "Café instantané",
-      "comparable_name": "cafe instantane"
+      "comparable_name": "cafe instantane",
+      "unit_price": 79.9,
+      "unit_type": "$/kg"
     },
     {
       "name": "Boisson d’avoine sans gluten Oatly",
@@ -2297,7 +2379,9 @@
       "regular_price": 6.49,
       "category": "Boissons",
       "normalized_name": "Boisson d'avoine",
-      "comparable_name": "boisson d'avoine"
+      "comparable_name": "boisson d'avoine",
+      "unit_price": 4.22,
+      "unit_type": "$/L"
     },
     {
       "name": "Céréales Kellogg’s",
@@ -2309,7 +2393,9 @@
       "regular_price": 8.79,
       "category": "Pâtes, riz et céréales",
       "normalized_name": "Céréale",
-      "comparable_name": "cereale"
+      "comparable_name": "cereale",
+      "unit_price": 8.45,
+      "unit_type": "$/kg"
     },
     {
       "name": "Beurre d'arachide",
@@ -2320,22 +2406,26 @@
       "price": 6.99,
       "regular_price": 9.29,
       "normalized_name": "Beurre d'arachide",
-      "category": "Collations et confiseries",
+      "category": "Condiments et sauces",
       "_split_from": "Beurre d’arachide ou tartinade de noisettes Kraft",
-      "comparable_name": "beurre d'arachide"
+      "comparable_name": "beurre d'arachide",
+      "unit_price": 6.99,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Tartinade de noisettes",
+      "name": "Tartinade de noisette",
       "retailer": "adonis",
       "date": "20260108",
       "page": 6,
       "quantity": "1 kg, 725 g",
       "price": 6.99,
       "regular_price": 9.29,
-      "normalized_name": "Tartinade de noisettes",
-      "category": "Collations et confiseries",
+      "normalized_name": "Tartinade de noisette",
+      "category": "Condiments et sauces",
       "_split_from": "Beurre d’arachide ou tartinade de noisettes Kraft",
-      "comparable_name": "tartinade de noisettes"
+      "comparable_name": "tartinade de noisette",
+      "unit_price": 6.99,
+      "unit_type": "$/kg"
     },
     {
       "name": "Légumes surgelés Selection",
@@ -2347,45 +2437,39 @@
       "regular_price": 4.69,
       "category": "Surgelés",
       "normalized_name": "Légume surgelé",
-      "comparable_name": "legume surgele"
+      "comparable_name": "legume surgele",
+      "unit_price": 4.65,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Pizza congelée Stefano Faita",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 6,
-      "quantity": "392-424g",
-      "price": 6.99,
-      "regular_price": 7.99,
-      "category": "Surgelés",
-      "normalized_name": "Pizza congelée",
-      "comparable_name": "pizza congelee"
-    },
-    {
-      "name": "Repas surgelé",
+      "name": "Repas surgelé Crave",
       "retailer": "adonis",
       "date": "20260108",
       "page": 6,
       "quantity": "262-320g",
       "price": 3.99,
       "regular_price": 5.49,
-      "normalized_name": "Repas surgelé",
+      "normalized_name": "Repas surgelé Crave",
       "category": "Surgelés",
       "_split_from": "Repas surgelé Crave Smart One ou K-Dinner",
-      "comparable_name": "repas surgele"
+      "comparable_name": "repas surgele crave",
+      "unit_price": 12.47,
+      "unit_type": "$/kg"
     },
     {
-      "name": "K-Dinner",
+      "name": "Repas surgelé K-Dinner",
       "retailer": "adonis",
       "date": "20260108",
       "page": 6,
       "quantity": "262-320g",
       "price": 3.99,
       "regular_price": 5.49,
-      "normalized_name": "K-Dinner",
+      "normalized_name": "Repas surgelé K-Dinner",
       "category": "Surgelés",
       "_split_from": "Repas surgelé Crave Smart One ou K-Dinner",
-      "comparable_name": "k-dinner"
+      "comparable_name": "repas surgele k-dinner",
+      "unit_price": 12.47,
+      "unit_type": "$/kg"
     },
     {
       "name": "Dessert glacé ashta",
@@ -2398,7 +2482,9 @@
       "normalized_name": "Dessert glacé ashta",
       "category": "Surgelés",
       "_split_from": "Dessert glacé ashta, pistache ou mangue Antabli",
-      "comparable_name": "dessert glace ashta"
+      "comparable_name": "dessert glace ashta",
+      "unit_price": 12.98,
+      "unit_type": "$/L"
     },
     {
       "name": "Dessert glacé pistache",
@@ -2411,7 +2497,9 @@
       "normalized_name": "Dessert glacé pistache",
       "category": "Surgelés",
       "_split_from": "Dessert glacé ashta, pistache ou mangue Antabli",
-      "comparable_name": "dessert glace pistache"
+      "comparable_name": "dessert glace pistache",
+      "unit_price": 12.98,
+      "unit_type": "$/L"
     },
     {
       "name": "Dessert glacé mangue",
@@ -2424,7 +2512,9 @@
       "normalized_name": "Dessert glacé mangue",
       "category": "Surgelés",
       "_split_from": "Dessert glacé ashta, pistache ou mangue Antabli",
-      "comparable_name": "dessert glace mangue"
+      "comparable_name": "dessert glace mangue",
+      "unit_price": 12.98,
+      "unit_type": "$/L"
     },
     {
       "name": "Fruits surgelés Irrésistible",
@@ -2436,19 +2526,9 @@
       "regular_price": 6.99,
       "category": "Surgelés",
       "normalized_name": "Fruit surgelé",
-      "comparable_name": "fruit surgele"
-    },
-    {
-      "name": "Huile d'olive extra vierge Cleopatra",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 6,
-      "quantity": "750ml",
-      "price": 7.99,
-      "regular_price": 9.99,
-      "category": "Condiments et sauces",
-      "normalized_name": "Huile d'olive extra vierge",
-      "comparable_name": "huile d'olive extra vierge"
+      "comparable_name": "fruit surgele",
+      "unit_price": 10.82,
+      "unit_type": "$/kg"
     },
     {
       "name": "Mayonnaise Hellmann's",
@@ -2460,7 +2540,9 @@
       "regular_price": 7.99,
       "category": "Condiments et sauces",
       "normalized_name": "Mayonnaise",
-      "comparable_name": "mayonnaise"
+      "comparable_name": "mayonnaise",
+      "unit_price": 7.85,
+      "unit_type": "$/L"
     },
     {
       "name": "Nouilles instantanées Indomie",
@@ -2472,7 +2554,9 @@
       "regular_price": 5.99,
       "category": "Pâtes, riz et céréales",
       "normalized_name": "Nouille instantanée",
-      "comparable_name": "nouille instantanee"
+      "comparable_name": "nouille instantanee",
+      "unit_price": 9.39,
+      "unit_type": "$/kg"
     },
     {
       "name": "Dates maamoul Alkaramah",
@@ -2483,8 +2567,10 @@
       "price": 3.49,
       "regular_price": 4.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Maamoul aux dattes",
-      "comparable_name": "maamoul aux dattes"
+      "normalized_name": "Datte maamoul",
+      "comparable_name": "datte maamoul",
+      "unit_price": 10.91,
+      "unit_type": "$/kg"
     },
     {
       "name": "Couscous Cedar",
@@ -2496,7 +2582,9 @@
       "regular_price": 3.99,
       "category": "Pâtes, riz et céréales",
       "normalized_name": "Couscous",
-      "comparable_name": "couscous"
+      "comparable_name": "couscous",
+      "unit_price": 3.3,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pâte tomate Lindo",
@@ -2508,7 +2596,9 @@
       "regular_price": 5.49,
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Pâte de tomate",
-      "comparable_name": "pate de tomate"
+      "comparable_name": "pate de tomate",
+      "unit_price": 4.99,
+      "unit_type": "$/kg"
     },
     {
       "name": "Lait de noix de coco Cedar",
@@ -2519,34 +2609,10 @@
       "price": 1.67,
       "regular_price": 1.99,
       "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Lait de coco",
-      "comparable_name": "lait de coco"
-    },
-    {
-      "name": "Concombre mariné",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 6,
-      "quantity": "1L",
-      "price": 5.99,
-      "regular_price": 6.99,
-      "normalized_name": "Concombre mariné",
-      "category": "Conserves et prêt-à-manger",
-      "_split_from": "Concombres marinés ou concombres sauvages marinés Cedar",
-      "comparable_name": "concombre"
-    },
-    {
-      "name": "Concombre sauvage mariné",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 6,
-      "quantity": "1L",
-      "price": 5.99,
-      "regular_price": 6.99,
-      "normalized_name": "Concombre sauvage mariné",
-      "category": "Conserves et prêt-à-manger",
-      "_split_from": "Concombres marinés ou concombres sauvages marinés Cedar",
-      "comparable_name": "concombre sauvage"
+      "normalized_name": "Lait de noix de coco",
+      "comparable_name": "lait de noix de coco",
+      "unit_price": 4.2,
+      "unit_type": "$/L"
     },
     {
       "name": "Semoule de blé durum Cedar",
@@ -2558,60 +2624,38 @@
       "price": 10.99,
       "regular_price": 11.99,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Semoule de blé dur",
-      "comparable_name": "semoule de ble dur"
+      "normalized_name": "Semoule de blé durum",
+      "comparable_name": "semoule de ble durum",
+      "unit_price": 2.75,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Riz grain long patna",
+      "name": "Riz grain long patna ou étuvé Cedar",
       "retailer": "adonis",
       "date": "20260108",
       "page": 6,
       "quantity": "4 kg",
       "price": 9.99,
       "regular_price": 10.99,
-      "normalized_name": "Riz grain long patna",
       "category": "Pâtes, riz et céréales",
-      "_split_from": "Riz grain long patna ou étuvé Cedar",
-      "comparable_name": "riz grain long patna"
+      "normalized_name": "Riz grain long",
+      "comparable_name": "riz a grain long",
+      "unit_price": 2.5,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Riz étuvé",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 6,
-      "quantity": "4 kg",
-      "price": 9.99,
-      "regular_price": 10.99,
-      "normalized_name": "Riz étuvé",
-      "category": "Pâtes, riz et céréales",
-      "_split_from": "Riz grain long patna ou étuvé Cedar",
-      "comparable_name": "riz etuve"
-    },
-    {
-      "name": "Piment rouge rôti",
+      "name": "Piment rouge rôti ou piment vert Cedar",
       "retailer": "adonis",
       "date": "20260108",
       "page": 6,
       "quantity": "500 ml",
       "price": 5.49,
       "regular_price": 5.99,
-      "normalized_name": "Piment rouge rôti",
-      "category": "Conserves et prêt-à-manger",
-      "_split_from": "Piment rouge rôti ou piment vert Cedar",
-      "comparable_name": "piment rouge roti"
-    },
-    {
-      "name": "Piment vert",
-      "retailer": "adonis",
-      "date": "20260108",
-      "page": 6,
-      "quantity": "500 ml",
-      "price": 5.49,
-      "regular_price": 5.99,
-      "normalized_name": "Piment vert",
-      "category": "Fruits et légumes",
-      "_split_from": "Piment rouge rôti ou piment vert Cedar",
-      "comparable_name": "piment vert"
+      "category": "Viandes et volailles",
+      "normalized_name": "Piment rouge rôti ou piment vert",
+      "comparable_name": "piment rouge roti ou piment vert",
+      "unit_price": 10.98,
+      "unit_type": "$/L"
     },
     {
       "name": "Sucre Redpath",
@@ -2623,7 +2667,9 @@
       "regular_price": 3.79,
       "category": "Pâtes, riz et céréales",
       "normalized_name": "Sucre",
-      "comparable_name": "sucre"
+      "comparable_name": "sucre",
+      "unit_price": 1.5,
+      "unit_type": "$/kg"
     }
   ],
   "_normalization_completed": true

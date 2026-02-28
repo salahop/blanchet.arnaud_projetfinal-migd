@@ -15,8 +15,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 
 import unittest
-from normalize_outputs import make_comparable, strip_accents, CONFUSABLE_BLACKLIST
-from normalize_mistral import (
+from normalize_outputs import (
+    make_comparable, strip_accents, CONFUSABLE_BLACKLIST,
     singularize_french, singularize_product_name,
     parse_weight_kg, parse_volume_litre, compute_unit_price,
     strip_brands_from_name, degeneralize_name, classify_unit,

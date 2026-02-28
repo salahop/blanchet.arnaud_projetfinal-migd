@@ -9,11 +9,15 @@ Reads extracted flyer JSON files from data/output/, enriches each product with:
 Multi-product entries (e.g., "Avocats ou oranges") are split into separate
 product entries by the LLM when they represent truly different products.
 
+Uses Mistral Large for LLM normalization, plus extensive local post-processing:
+brand stripping, de-generalization, singularization, fuzzy grouping, unit prices,
+recategorization, and deduplication.
+
 Usage:
     python3 normalize_outputs.py              # Normalize all missing files
     python3 normalize_outputs.py --dry-run    # Show what would be processed
-    python3 normalize_outputs.py --retailer metro --force  # Force re-normalize
-    python3 normalize_outputs.py --concurrency 3           # Parallel API calls
+    python3 normalize_outputs.py --force      # Force re-normalize
+    python3 normalize_outputs.py --reprocess  # Re-run local post-processing only (no API)
 """
 
 import argparse
@@ -57,58 +61,16 @@ CATEGORIES = [
 
 CATEGORIES_STR = "\n".join(f"- {c}" for c in CATEGORIES)
 
-BATCH_SIZE = 50
+MISTRAL_MODEL = "mistral-large-2512"
+MISTRAL_BATCH_SIZE = 30  # Smaller batches to avoid JSON truncation
 
-# Model to use for normalization (set via --model flag, default: gpt-5.2)
-NORMALIZATION_MODEL = "gpt-5.2"
+# Feature flags
+ENABLE_SINGULARIZATION = True
 
 
-def call_openai_text(prompt, max_tokens=2000, temperature=0.1):
-    """Call OpenAI with text-only (no vision). Returns parsed JSON."""
-    api_key = os.getenv("OPENAI_API_KEY")
-    if not api_key:
-        raise RuntimeError("OPENAI_API_KEY not set")
-
-    headers = {
-        "Authorization": f"Bearer {api_key}",
-        "Content-Type": "application/json",
-    }
-    payload = {
-        "model": NORMALIZATION_MODEL,
-        "messages": [
-            {"role": "system", "content": "Tu es un expert en classification de produits d'épicerie québécoise. Réponds uniquement en JSON valide."},
-            {"role": "user", "content": prompt},
-        ],
-        "temperature": temperature,
-        "max_completion_tokens": max_tokens,
-    }
-
-    attempt = 0
-    while True:
-        attempt += 1
-        try:
-            response = requests.post(
-                "https://api.openai.com/v1/chat/completions",
-                headers=headers,
-                json=payload,
-            )
-            if response.status_code == 429:
-                wait = min(2 ** (attempt - 1) * 5, 120)
-                print(f"  429 rate limit — waiting {wait}s (attempt {attempt})")
-                time.sleep(wait)
-                continue
-            response.raise_for_status()
-            content = response.json()["choices"][0]["message"]["content"]
-            return _parse_json(content)
-        except requests.exceptions.RequestException as e:
-            if hasattr(response, "status_code") and response.status_code == 429:
-                continue
-            print(f"  OpenAI error: {e}")
-            return []
-        except Exception as e:
-            print(f"  Error: {e}")
-            return []
-
+# ---------------------------------------------------------------------------
+# JSON parsing utility
+# ---------------------------------------------------------------------------
 
 def _parse_json(content):
     """Parse JSON from LLM response, handling markdown wrappers."""
@@ -130,75 +92,6 @@ def _parse_json(content):
                 pass
         print(f"  Failed to parse JSON: {clean[:200]}...")
         return []
-
-
-def build_prompt(products_batch):
-    """Build the normalization prompt for a batch of products."""
-    product_lines = []
-    for i, product in enumerate(products_batch):
-        product_lines.append(f"{i + 1}. {product['name']}")
-
-    products_text = "\n".join(product_lines)
-
-    return f"""Pour chaque produit ci-dessous, tu dois:
-
-1. SÉPARER si le nom contient 2 produits DIFFÉRENTS reliés par "ou":
-   - "Avocats ou oranges" → SÉPARER (2 fruits différents)
-   - "Filet de saumon régulier ou mariné" → NE PAS séparer (variantes du même produit)
-   - "Pepsi ou 7Up" → SÉPARER (2 boissons différentes)
-   - "Boeuf haché maigre ou mi-maigre" → NE PAS séparer (variantes du même produit)
-
-2. Donner une "category" parmi cette liste:
-{CATEGORIES_STR}
-
-3. Donner un "normalized_name" générique pour comparer entre épiceries.
-
-RÈGLES POUR LE NOM NORMALISÉ:
-
-a) MARQUES — Retire la marque du fabricant, mais GARDE les marques qui distinguent un type de produit:
-   - Retire la marque fabricant: "Yogourt Oikos" → "Yogourt grec", "Chocolat Lindt" → "Chocolat"
-   - Garde si la marque EST le produit: "Pepsi" → "Pepsi", "Nutella" → "Nutella"
-   - Garde si la marque distingue un format/système: "Capsule K-Cup" (≠ Nespresso), "Café Nespresso" (≠ K-Cup)
-   - CÉRÉALES: TOUJOURS garder la marque car c'est le seul différenciateur: "Céréales Kellogg's" → "Céréale Kellogg's", "Céréales Cheerios" → "Céréale Cheerios" (JAMAIS juste "Céréale")
-   Si tu gardes la marque, N'AJOUTE PAS de préfixe générique redondant:
-   - "Boissons PepsiCo" → "Pepsi" (pas "Boisson gazeuse Pepsi")
-
-b) COHÉRENCE — Utilise toujours la même structure pour le même produit:
-   - Structure: [Produit] [Variété/système si pertinent]
-   - "Capsule de café K-Cup Starbucks", "Café en capsule K-Cup", "Café K-Cup" → toujours "Capsule de café K-Cup"
-   - "Jus d'orange Tropicana", "Jus Tropicana" → toujours "Jus d'orange"
-
-c) SINGULIER français: "Avocat" pas "Avocats"
-
-d) RETIRE: taille/poids, format/contenant (sachet, pot, boîte, cannette), origines/provenances, marques fabricant, descripteurs de qualité (naturel, artisanal, premium)
-
-e) GARDE les attributs qui distinguent des produits différents:
-   - Coupe/préparation: "Poitrine de poulet" ≠ "Cuisse de poulet"
-   - Pourcentage gras du lait: "Lait 2%" ≠ "Lait 3.25%"
-   - Variété de fruit/légume: "Pomme Gala" ≠ "Pomme Honeycrisp"
-   - Sous-type de produit: "Yogourt grec" ≠ "Yogourt à boire"
-
-EXEMPLES:
-   "Tisane en sachet Celestial" → "Tisane"
-   "Biscuit Oreo" → "Biscuit Oreo" (Oreo est le produit)
-   "Détergent à lessive liquide Tide" → "Détergent à lessive"
-   "Filet de saumon de l'Atlantique" → "Filet de saumon"
-   "Yogourt grec Liberté 2%" → "Yogourt grec"
-   "Lait Natrel 2%" → "Lait 2%"
-   "Capsule de café Starbucks K-Cup" → "Capsule de café K-Cup"
-   "Café Nespresso Starbucks" → "Capsule de café Nespresso"
-   "Pomme Gala biologique" → "Pomme Gala"
-   "Céréales Kellogg's Frosted Flakes" → "Céréale Kellogg's Frosted Flakes"
-   "Céréales Cheerios" → "Céréale Cheerios"
-
-Produits:
-{products_text}
-
-Réponds en JSON. Si un produit est SÉPARÉ, retourne plusieurs entrées avec le même idx:
-[
-  {{"idx": 1, "category": "...", "normalized_name": "..."}},
-  ...
-]"""
 
 
 # ---------------------------------------------------------------------------
@@ -246,14 +139,12 @@ STRIP_PATTERNS = [
 STRIP_RE = [re.compile(p, re.IGNORECASE) for p in STRIP_PATTERNS]
 
 # Pairs that SequenceMatcher scores >= 0.85 but are NOT the same product.
-# Each entry is a frozenset of two comparable_name strings (after accent stripping).
 CONFUSABLE_BLACKLIST = {
     frozenset(("cuisse de poulet", "saucisse de poulet")),
     frozenset(("bavette", "boulette")),
     frozenset(("veau", "agneau")),
     frozenset(("bavette de boeuf", "boulette de boeuf")),
     frozenset(("cuisse de dinde", "saucisse de dinde")),
-    # New pairs from normalization critique
     frozenset(("nourriture pour chien", "nourriture pour chat")),
     frozenset(("pomme de terre rouge", "pomme de terre russet")),
     frozenset(("pomme de terre grelot", "pomme de terre russet")),
@@ -280,18 +171,13 @@ def strip_accents(s):
 def make_comparable(name):
     """Create a coarser product name for cross-retailer matching."""
     original = name.lower().strip()
-    # Strip accents
     original = strip_accents(original)
-    # Normalize ligatures (œ→oe, æ→ae) and fancy quotes
     original = original.replace('œ', 'oe').replace('Œ', 'Oe').replace('æ', 'ae').replace('Æ', 'Ae')
     original = original.replace('\u2019', "'").replace('\u2018', "'").replace('\u201c', '"').replace('\u201d', '"')
-    # Apply descriptor stripping
     result = original
     for pattern in STRIP_RE:
         result = pattern.sub('', result)
-    # Collapse whitespace
     result = re.sub(r'\s+', ' ', result).strip()
-    # If stripping removed everything, keep the original (e.g. "Frite", "Mélange")
     return result if result else original
 
 
@@ -300,40 +186,31 @@ def build_fuzzy_groups(products):
 
     Returns a dict mapping (category, comparable_raw) -> canonical_comparable.
     """
-    # Group by category
     by_category = defaultdict(list)
     for p in products:
         cat = p.get('category', 'Autre')
         comp = make_comparable(p.get('normalized_name', p.get('name', '')))
         by_category[cat].append(comp)
 
-    # Within each category, build frequency counts
-    canonical_map = {}  # (category, raw_comparable) -> canonical
+    canonical_map = {}
     for cat, names in by_category.items():
         freq = Counter(names)
         unique_names = list(freq.keys())
-
-        # Sort by frequency (most common first) to bias canonical toward popular names
         unique_names.sort(key=lambda n: -freq[n])
 
-        # Union-Find style grouping with SequenceMatcher
-        group_of = {}  # name -> canonical
+        group_of = {}
         for name in unique_names:
             if name in group_of:
                 continue
-            # This name starts a new group
             group_of[name] = name
-            # Find all unassigned names similar to this one
             for other in unique_names:
                 if other in group_of:
                     continue
                 if SequenceMatcher(None, name, other).ratio() >= 0.90:
-                    # Check confusable blacklist before merging
                     if frozenset((name, other)) in CONFUSABLE_BLACKLIST:
                         continue
                     group_of[other] = name
 
-        # Map (category, raw) -> canonical
         for name, canon in group_of.items():
             canonical_map[(cat, name)] = canon
 
@@ -342,13 +219,10 @@ def build_fuzzy_groups(products):
 
 def post_process_names(products):
     """Add comparable_name field via local processing (no LLM calls)."""
-    # Build fuzzy groups across all products
     canonical_map = build_fuzzy_groups(products)
-
     for p in products:
         cat = p.get('category', 'Autre')
         raw_comparable = make_comparable(p.get('normalized_name', p.get('name', '')))
-        # Look up canonical from fuzzy grouping
         canonical = canonical_map.get((cat, raw_comparable), raw_comparable)
         p['comparable_name'] = canonical
 
@@ -364,7 +238,6 @@ def is_normalized(filepath):
         products = data.get("products", [])
         if not products:
             return False
-        # Check that all products have the required fields
         for p in products:
             if "category" not in p or "normalized_name" not in p:
                 return False
@@ -373,8 +246,685 @@ def is_normalized(filepath):
         return False
 
 
+def scan_files(output_dir, normalized_dir, retailer_filter=None, force=False):
+    """Scan for files that need normalization."""
+    work = []
+    for f in sorted(output_dir.glob("*.json")):
+        parts = f.stem.split("_")
+        if len(parts) < 2:
+            continue
+        retailer = parts[0]
+        if retailer_filter and retailer != retailer_filter:
+            continue
+        normalized_path = normalized_dir / f"{f.stem}_normalized.json"
+        if force or not is_normalized(normalized_path):
+            work.append((f, normalized_path))
+    return work
+
+
+# ---------------------------------------------------------------------------
+# French singularization — deterministic, rule-based
+# ---------------------------------------------------------------------------
+
+# Words that are invariable (same singular/plural)
+INVARIABLE_WORDS = {
+    "ananas", "mais", "maïs", "radis", "brebis", "souris", "perdrix",
+    "noix", "voix", "croix", "bras", "dos", "jus", "pus", "abus",
+    "repas", "bois", "mois", "pois", "choix", "riz", "nez", "fils",
+    "os", "us", "anis", "biscottis", "hummus", "couscous", "houmous",
+    "granolas",  # keep as-is (common product name)
+    # Inherently plural food words
+    "pâtes", "pates", "lentilles", "rillettes", "épinards", "epinards",
+    "grains", "céréales", "cereales", "frites", "croustilles",
+    "biscuits", "craquelins", "chips", "flocons",
+}
+
+def singularize_french(word):
+    """Singularize a French word (last word only for compound names).
+
+    Rules applied in order:
+    1. Invariable words → unchanged
+    2. -eaux → -eau (gâteaux → gâteau)
+    3. -aux → -al (journaux → journal), with exceptions
+    4. -es → -e (oranges → orange) when len > 4
+    5. -s removal (avocats → avocat), excluding -ss, -us, -is, -os endings
+    """
+    if not word or len(word) < 2:
+        return word
+
+    low = word.lower()
+
+    # Check invariable list
+    if low in INVARIABLE_WORDS:
+        return word
+
+    # -eaux → -eau (gâteaux → gâteau, morceaux → morceau)
+    if low.endswith("eaux"):
+        return word[:-1]  # remove trailing 'x'
+
+    # -aux → -al (but NOT chaux, faux, taux)
+    AUX_EXCEPTIONS = {"chaux", "faux", "taux", "noyaux"}
+    if low.endswith("aux") and low not in AUX_EXCEPTIONS:
+        return word[:-2] + "l"  # journaux → journal
+
+    # -es → -e (oranges → orange, tomates → tomate)
+    # But NOT for short words or words ending in -ses, -tes where root is < 3 chars
+    if low.endswith("es") and len(low) > 4:
+        return word[:-1]  # remove trailing 's'
+
+    # Generic -s removal
+    if low.endswith("s") and not low.endswith(("ss", "us", "is", "os")):
+        return word[:-1]
+
+    return word
+
+
+def singularize_product_name(name):
+    """Singularize the last word of a product name (French noun head)."""
+    if not name:
+        return name
+    parts = name.split()
+    if not parts:
+        return name
+    parts[-1] = singularize_french(parts[-1])
+    return " ".join(parts)
+
+
+# ---------------------------------------------------------------------------
+# Local de-generalization — enriches over-generic normalized names using
+# subtype info extracted from the original product name.
+# ---------------------------------------------------------------------------
+
+# Map of over-generic comparable_names → extraction patterns to find subtypes
+# Each entry: (generic_name, [(pattern_in_original, subtype_suffix)])
+# The pattern is searched in the ORIGINAL product name (case-insensitive)
+DEGENERALIZE_RULES = {
+    'soupe': [
+        (r'\bpoulet\b.*\bnouille', 'poulet et nouille'),
+        (r'\btomate\b', 'tomate'),
+        (r'\bminestrone\b', 'minestrone'),
+        (r'\blégumes?\b', 'legume'),
+        (r'\bbrocoli\b', 'brocoli'),
+        (r'\boignon\b', 'oignon'),
+        (r'\bpois\b', 'pois'),
+        (r'\bcrème\b.*\b(champignon|brocoli|poulet)', 'creme'),
+        (r'\bcondensée?\b', 'condensee'),
+        (r'\bwon\s*ton\b', 'wonton'),
+        (r'\bpho\b', 'pho'),
+    ],
+    'lait': [
+        (r'\b3[\.,]25\s*%', '3.25%'),
+        (r'\b2\s*%', '2%'),
+        (r'\b1\s*%', '1%'),
+        (r'\bécrémé\b|\b0\s*%', 'ecreme'),
+        (r'\bchocolat\b', 'au chocolat'),
+        (r'\bsans lactose\b', 'sans lactose'),
+        (r'\bfiltré\b', 'filtre'),
+        (r'\bavoine\b', 'avoine'),
+        (r'\bamande\b', 'amande'),
+        (r'\bsoja\b', 'soja'),
+    ],
+    'croustille': [
+        (r"\bLay'?s\b", "Lay's"),
+        (r"\bMiss Vickie'?s\b", "Miss Vickie's"),
+        (r'\bDoritos?\b', 'Doritos'),
+        (r'\bTostitos?\b', 'Tostitos'),
+        (r'\bPringles?\b', 'Pringles'),
+        (r'\bRuffles?\b', 'Ruffles'),
+        (r'\bKettle\b', 'Kettle'),
+        (r'\bCape Cod\b', 'Cape Cod'),
+        (r'\bTerra\b', 'Terra'),
+        (r'\bSun Chips?\b', 'Sun Chips'),
+    ],
+    'cereale': [
+        (r'\bCheerios?\b', 'Cheerios'),
+        (r'\bFrosted Flakes?\b', 'Frosted Flakes'),
+        (r'\bSpecial K\b', 'Special K'),
+        (r'\bShreddies?\b', 'Shreddies'),
+        (r'\bMini[- ]Wheats?\b', 'Mini-Wheats'),
+        (r'\bRaisin Bran\b', 'Raisin Bran'),
+        (r'\bFroot Loops?\b', 'Froot Loops'),
+        (r'\bVector\b', 'Vector'),
+        (r'\bLife\b', 'Life'),
+        (r'\bgranola\b', 'granola'),
+        (r'\bgruau\b', 'gruau'),
+        (r'\bavoine\b', 'avoine'),
+    ],
+    'biscuit': [
+        (r'\bOreo\b', 'Oreo'),
+        (r'\bChristie\b', 'Christie'),
+        (r'\bDare\b', 'Dare'),
+        (r'\bVoortman\b', 'Voortman'),
+        (r'\bLeclerc\b', 'Leclerc'),
+        (r'\bfig\b|Fig', 'figue'),
+        (r'\bsocial\b', 'Social Tea'),
+    ],
+    'pizza': [
+        (r'\bDelissio\b', 'surgelee'),
+        (r'\bMcCain\b', 'surgelee'),
+        (r'\bDr\.?\s*Oetker\b', 'surgelee'),
+        (r'\bgarni', 'garnie'),
+        (r'\bpepperoni\b', 'pepperoni'),
+        (r'\bfromage\b', 'fromage'),
+        (r'\bhawaïenne?\b|hawaienne', 'hawaienne'),
+    ],
+    'fromage': [
+        (r'\bcheddar\b', 'cheddar'),
+        (r'\bmozzarella\b', 'mozzarella'),
+        (r'\bbrie\b', 'brie'),
+        (r'\bfeta\b', 'feta'),
+        (r'\bricotta\b', 'ricotta'),
+        (r'\bparmesan\b', 'parmesan'),
+        (r'\bgouda\b', 'gouda'),
+        (r'\bfondu', 'fondu'),
+        (r'\bà la crème\b|cream cheese', 'à la crème'),
+        (r'\ben grain', 'en grains'),
+        (r'\bcamembert\b', 'camembert'),
+        (r'\bsuisse\b', 'suisse'),
+        (r'\bprovolone\b', 'provolone'),
+        (r'\bhavarti\b', 'havarti'),
+    ],
+    'sauce': [
+        (r'\btomate\b', 'tomate'),
+        (r'\bpâtes?\b|pasta', 'pour pâtes'),
+        (r'\bsoja\b|soya', 'soja'),
+        (r'\bbarbecue\b|bbq', 'barbecue'),
+        (r'\bpiquante\b|hot sauce', 'piquante'),
+        (r'\bteriyaki\b', 'teriyaki'),
+        (r'\bCordon Bleu\b', 'Cordon Bleu'),
+        (r'\bEsta\b', 'Esta'),
+        (r'\bHP\b', 'HP'),
+    ],
+    'pain': [
+        (r'\btranch', 'tranché'),
+        (r'\bhamburg', 'hamburger'),
+        (r'\bhot dog\b', 'hot dog'),
+        (r'\bbrioch', 'brioché'),
+        (r'\bpita\b', 'pita'),
+        (r'\bnaan?\b', 'naan'),
+        (r'\btortilla\b', 'tortilla'),
+        (r'\bbaguette\b', 'baguette'),
+        (r'\bmultigrain\b|blé entier|grains? entier', 'multigrains'),
+        (r'\bblanc\b', 'blanc'),
+    ],
+    'pate': [
+        (r'\balimentaire\b|spaghetti|penne|fusilli|macaroni|linguine|fettuccine|rigatoni|farfalle', 'alimentaire'),
+        (r'\bfeuilletée?\b', 'feuilletée'),
+        (r'\btarte\b', 'à tarte'),
+        (r'\bpizza\b', 'à pizza'),
+        (r'\bwonton\b|won ton', 'wonton'),
+    ],
+    'bouillon': [
+        (r'\bpoulet\b', 'de poulet'),
+        (r'\bboeuf\b|bœuf', 'de boeuf'),
+        (r'\blégume', 'de légumes'),
+        (r'\bfondue?\b', 'pour fondue'),
+    ],
+    'tartinade': [
+        (r'\bchocolat\b|nutella|noisette', 'chocolat'),
+        (r'\barachide\b|peanut', "d'arachide"),
+        (r'\bfromage\b|cream cheese', 'fromage'),
+        (r'\bLotus\b|Biscoff', 'Lotus Biscoff'),
+    ],
+    'friandise': [
+        (r'\bchocolat\b', 'chocolat'),
+        (r'\bcaramel\b', 'caramel'),
+        (r'\bgomme\b|jujube|bonbon', 'bonbon'),
+        (r'\bréglisse\b', 'réglisse'),
+        (r'\bYork\b', 'York'),
+        (r'\bKit Kat\b', 'Kit Kat'),
+        (r'\bReese\b', "Reese's"),
+    ],
+    'nettoyant': [
+        (r'\bcuvette\b|toilett', 'pour cuvette'),
+        (r'\bvitre\b|window', 'pour vitres'),
+        (r'\btout usage\b|multi', 'tout usage'),
+        (r'\bplancher\b|floor', 'pour plancher'),
+        (r'\bPine[- ]?Sol\b', 'Pine-Sol'),
+        (r'\bHertel\b', 'Hertel'),
+    ],
+    'craquelin': [
+        (r'\bGoldfish\b', 'Goldfish'),
+        (r'\bRitz\b', 'Ritz'),
+        (r'\bTriscuit\b', 'Triscuit'),
+        (r'\bVinta\b', 'Vinta'),
+        (r'\bBreton\b', 'Breton'),
+        (r'\bWheat Thins?\b', 'Wheat Thins'),
+    ],
+}
+
+# Pre-compile patterns
+_DEGENERALIZE_COMPILED = {}
+for generic, rules in DEGENERALIZE_RULES.items():
+    _DEGENERALIZE_COMPILED[generic] = [(re.compile(pat, re.IGNORECASE), suffix) for pat, suffix in rules]
+
+
+def degeneralize_name(normalized_name, original_name, comparable_name):
+    """If normalized_name is over-generic, try to extract a subtype from original_name.
+
+    Returns the enriched normalized_name, or the original if no improvement found.
+    """
+    if not comparable_name or not original_name:
+        return normalized_name
+
+    rules = _DEGENERALIZE_COMPILED.get(comparable_name)
+    if not rules:
+        return normalized_name
+
+    for pattern, suffix in rules:
+        if pattern.search(original_name):
+            # Check if the suffix is already in the normalized name
+            if suffix.lower() not in normalized_name.lower():
+                return f"{normalized_name} {suffix}"
+
+    return normalized_name
+
+
+# ---------------------------------------------------------------------------
+# Local recategorization rules — rescue products from "Autre" using keyword
+# patterns matched against the original product name.
+# Each rule: (compiled_regex, target_category)
+# Applied in order; first match wins.
+# ---------------------------------------------------------------------------
+RECATEGORIZE_RULES = [
+    # Animaux (pet food, litter, treats)
+    (re.compile(r'\b(chien|chat|animal|animaux|litière|litiere|pet food|dog food|cat food|purina|whiskas|pedigree|iams|friskies|cesar|meow mix|fancy feast|gâterie pour (chien|chat)|nourriture pour (chien|chat)|aliment pour (chien|chat))\b', re.IGNORECASE), 'Animaux'),
+
+    # Viandes et volailles
+    (re.compile(r'\b(poulet|dinde|porc|boeuf|bœuf|veau|agneau|filet mignon|côtelette|cotelette|escalope|rôti|roti|cuisse de poulet|aile de poulet|poitrine de poulet|haut de cuisse|steak|saucisse|bacon|jambon)\b', re.IGNORECASE), 'Viandes et volailles'),
+
+    # Poissons et fruits de mer
+    (re.compile(r'\b(saumon|crevette|thon|morue|tilapia|truite|sardine|crabe|homard|pétoncle|calmars?|pangasius|aiglefin|sole|mahi)\b', re.IGNORECASE), 'Poissons et fruits de mer'),
+
+    # Produits laitiers et oeufs
+    (re.compile(r'\b(fromage|yogourt|yaourt|beurre|crème|creme|margarine|lait|oeuf|œuf|tofu|kéfir|kefir)\b', re.IGNORECASE), 'Produits laitiers et oeufs'),
+
+    # Charcuterie et fromages
+    (re.compile(r'\b(charcuterie|prosciutto|salami|pepperoni|soppressata|mortadelle|capicol)\b', re.IGNORECASE), 'Charcuterie et fromages'),
+
+    # Boulangerie et pâtisserie
+    (re.compile(r'\b(pain|bagel|croissant|muffin|brioche|beignet|donut|gâteau|gateau|tarte|pâtisserie|patisserie|baguette|tortilla|pita|naan)\b', re.IGNORECASE), 'Boulangerie et pâtisserie'),
+
+    # Surgelés
+    (re.compile(r'\b(surgelé|surgelée|surgele|surgelee|congelé|congele|frozen|pizza surgelée?|frites? surgelée?)\b', re.IGNORECASE), 'Surgelés'),
+
+    # Conserves et prêt-à-manger
+    (re.compile(r'\b(conserve|soupe|bouillon|trempette|houmous|hummus|guacamole|salsa|prêt-à-manger)\b', re.IGNORECASE), 'Conserves et prêt-à-manger'),
+
+    # Pâtes, riz et céréales
+    (re.compile(r'\b(pâtes?|pate alimentaire|spaghetti|penne|fusilli|macaroni|riz|céréale|cereale|gruau|farine|sucre|cassonade|levure|avoine|quinoa)\b', re.IGNORECASE), 'Pâtes, riz et céréales'),
+
+    # Condiments et sauces
+    (re.compile(r'\b(sauce|ketchup|moutarde|mayonnaise|vinaigre|huile d\'olive|marinée?|confiture|miel|sirop|cornichon|relish|vinaigrette)\b', re.IGNORECASE), 'Condiments et sauces'),
+
+    # Collations et confiseries
+    (re.compile(r'\b(chocolat|bonbon|friandise|barre granola|barre de céréale|croustille|chips|craquelin|noix|arachide|amande|pistache|biscuit|barre protéinée?|gomme|jujube|réglisse)\b', re.IGNORECASE), 'Collations et confiseries'),
+
+    # Boissons
+    (re.compile(r'\b(jus|eau |boisson|café|cafe|thé|the\b|kombucha|smoothie|limonade|soda|cola|pepsi|coca)\b', re.IGNORECASE), 'Boissons'),
+
+    # Produits ménagers
+    (re.compile(r'\b(nettoyant|détergent|detergent|lessive|savon à vaisselle|éponge|essuie-tout|papier hygiénique|papier toilette|sac à ordure|désodorisant|javellisant|assouplissant|lingette)\b', re.IGNORECASE), 'Produits ménagers'),
+
+    # Soins personnels et santé
+    (re.compile(r'\b(shampo|dentifrice|déodorant|deodorant|rasoir|couche|diaper|bébé|bebe|nourrisson|baby|savon|lotion|crème solaire|vitamines?|médicament|bandage|pansement)\b', re.IGNORECASE), 'Soins personnels et santé'),
+
+    # Fruits et légumes (catch remaining produce)
+    (re.compile(r'\b(pomme de terre|patate|oignon|carotte|tomate|laitue|salade|brocoli|chou-fleur|concombre|poivron|courgette|aubergine|champignon|épinard|céleri|avocat|banane|orange|citron|pomme|poire|fraise|framboise|bleuet|raisin|melon|ananas|mangue|kiwi|clémentine)\b', re.IGNORECASE), 'Fruits et légumes'),
+]
+
+
+# Map invalid LLM-generated categories to the correct valid category
+CATEGORY_FIXES = {
+    'Prêt-à-manger': 'Conserves et prêt-à-manger',
+    'Pret-a-manger': 'Conserves et prêt-à-manger',
+    'Épicerie': 'Pâtes, riz et céréales',
+    'Epicerie': 'Pâtes, riz et céréales',
+    'Café et thé': 'Boissons',
+    'Bébé': 'Soins personnels et santé',
+    'Produits pour bébé': 'Soins personnels et santé',
+}
+
+
+def recategorize_autre(products):
+    """Reassign products from 'Autre' to correct categories using keyword rules.
+
+    Also fixes invalid categories generated by the LLM (e.g., 'Prêt-à-manger' → 'Conserves et prêt-à-manger').
+    Only keyword rules apply to products currently in 'Autre'. Returns the count of recategorized products.
+    """
+    n_recat = 0
+    recat_counts = Counter()
+
+    # First pass: fix invalid LLM categories
+    n_fixed = 0
+    for p in products:
+        cat = p.get('category', '')
+        if cat in CATEGORY_FIXES:
+            p['category'] = CATEGORY_FIXES[cat]
+            n_fixed += 1
+
+    # Second pass: recategorize Autre using keyword rules
+    for p in products:
+        if p.get('category') != 'Autre':
+            continue
+        # Check original name (most complete info) and normalized_name
+        original = p.get('name', '') or ''
+        normalized = p.get('normalized_name', '') or ''
+        text = f"{original} {normalized}"
+        for pattern, target_cat in RECATEGORIZE_RULES:
+            if pattern.search(text):
+                p['category'] = target_cat
+                recat_counts[target_cat] += 1
+                n_recat += 1
+                break
+
+    if n_fixed:
+        print(f"Invalid categories fixed: {n_fixed}")
+    return n_recat, recat_counts
+
+
+# ---------------------------------------------------------------------------
+# Brand-stripping gazetteer — extracted from GPT-5.2's normalization behavior.
+# These are manufacturer/store brand names that GPT correctly strips but Mistral
+# tends to retain. Applied as local post-processing on normalized_name.
+# ---------------------------------------------------------------------------
+BRANDS_TO_STRIP = [
+    # Quebec store brands (highest frequency)
+    "Selection", "Irrésistible", "Irresistible", "Compliments", "Sans Nom",
+    "PC Menu Bleu", "PC", "Mieux-être", "Plaisirs Gastronomiques",
+    "Délices du Marché", "Délices du Marche", "C'est prêt", "Metrogo",
+    "Great Value", "Nos Compliments",
+    # Major national brands
+    "Kellogg's", "Kelloggs", "Kraft", "Ricardo", "Christie", "Liberté",
+    "Liberte", "Lactantia", "St-Hubert", "Lafleur", "Pom", "Saputo",
+    "Dare", "Olymel", "Première Moisson", "Premiere Moisson", "Quaker",
+    "Kim Phat", "Heinz", "Famille Fontaine", "Maple Leaf", "Campbell's",
+    "Campbells", "General Mills", "Blue Dragon", "Catelli", "Primo",
+    "Del Monte", "Clover Leaf", "Tropicana", "Oikos", "Olympic", "Activia",
+    "Starbucks", "Gatorade", "CLIF", "Clif", "Orville Redenbacher",
+    "McCafé", "McCafe", "Häagen-Dazs", "Haagen-Dazs", "Lay's", "Lays",
+    "St-Méthode", "St-Methode", "Country Harvest", "Isabelle Huot",
+    "Bodyarmor", "Core Power", "Hertel", "La Parisienne", "Buldak",
+    "Balocco", "Aurora", "Puck", "Montellier",
+    # Additional brands from analysis
+    "Cedar", "Phoenicia", "Adonis", "Al Rif", "Al'ard",
+    "Beatrice", "Ben's Original", "Bens Original", "Betty Crocker",
+    "Burnbrae", "Cavendish", "Coaticook", "Danone", "Dempster's",
+    "Dempsters", "Dettol", "Downy", "Dawn", "Fantino & Mondello",
+    "Frito-Lay", "Frito Lay", "Grace", "Habitant",
+    "Hellmann's", "Hellmanns", "Hidden Valley", "Highline", "Hershey's",
+    "Hersheys", "Irresistibles", "Janes", "Knorr", "Kraft Dinner",
+    "La Cage", "Lantic", "Lesters", "Lipton", "Maxwell House",
+    "McCain", "Minute Maid", "Mott's", "Motts", "Natrel", "Nature's Path",
+    "Natures Path", "Neilson", "Nestlé", "Nestle", "Nielsen",
+    "Old El Paso", "Olivieri", "Parmalat", "Pepperidge Farm",
+    "Philadelphia", "Pillsbury", "Planters", "Post",
+    "President's Choice", "Presidents Choice", "Redpath", "Robin Hood",
+    "Schneiders", "Sealtest", "Sensations", "Smucker's", "Smuckers",
+    "Swanson", "Swiss Chalet", "Tang", "Tetley", "Tim Hortons",
+    "Tostitos", "Unico", "VH", "Villaggio", "Voortman",
+    "Weston", "Wonder", "Yoplait",
+    # Middle-Eastern / Ethnic brands (common at Adonis)
+    "Al Wadi", "Al Zafir", "Almaza", "Arz", "Basha", "Cortas",
+    "El Zami", "Elzymi", "Frescolio", "Gardenia", "Iktimal",
+    "Khabibi", "Le Baker", "Mira", "Pakmaya", "Shana", "Yamama",
+    # Cleaning / Household brands
+    "Bounty", "Cashmere", "Charmin", "Cottonelle", "Clorox",
+    "Febreze", "Gain", "Glad", "Mr. Clean", "Mr Clean", "OxiClean",
+    "Palmolive", "Purex", "Resolve", "Royale", "Scotties",
+    "Swiffer", "Tide", "Vim", "Windex", "Ziploc",
+    # Personal care brands
+    "Aveeno", "Colgate", "Crest", "Dove", "Garnier", "Gillette",
+    "Head & Shoulders", "Head and Shoulders", "Irish Spring", "Listerine",
+    "Nivea", "Old Spice", "Oral-B", "Oral B", "Pantene", "Secret",
+    "Sensodyne", "Speed Stick", "St. Ives", "St Ives", "Vaseline",
+    # Beverage brands (keep as product name, NOT stripped)
+    # "Pepsi", "Coca-Cola", "7Up", "Sprite", "Dr Pepper",
+    # "Canada Dry", "Mountain Dew", "Fanta",
+    # Snack brands that ARE the product (keep)
+    # "Oreo", "KitKat", "Toblerone", "Nutella", "Cheetos", "Doritos",
+    # "Pringles", "Ruffles", "Goldfish",
+]
+
+# Brands that ARE the product — never strip these
+BRANDS_TO_KEEP = {
+    "pepsi", "coca-cola", "coca cola", "coke", "7up", "sprite", "dr pepper",
+    "canada dry", "mountain dew", "fanta", "crush", "schweppes", "perrier",
+    "san pellegrino", "bubly",
+    "oreo", "kitkat", "kit kat", "toblerone", "nutella", "cheetos", "doritos",
+    "pringles", "ruffles", "goldfish", "m&m", "reese", "smarties", "aero",
+    "snickers", "mars", "twix", "bounty",  # bounty candy, not paper towel
+    "cheerios", "froot loops", "frosted flakes", "mini-wheats", "mini wheats",
+    "shreddies", "raisin bran", "special k", "life",
+    "nutri-grain", "vector", "nature valley",
+    "v8", "gatorade",  # Note: Gatorade is stripped as brand, V8 kept — see logic below
+    "st-viateur", "st viateur",  # St-Viateur bagels are a product type
+    "la vache qui rit",
+    "nespresso", "k-cup", "kcup",
+}
+
+# Pre-compile brand patterns for efficient matching.
+# We compile patterns from the ORIGINAL brand names (preserving accents)
+# so that when applied to the original string, accents are preserved.
+# Since BRANDS_TO_STRIP includes both accented and non-accented forms
+# (e.g., "Irrésistible" AND "Irresistible"), both forms are matched.
+_brand_patterns = []
+for brand in sorted(BRANDS_TO_STRIP, key=len, reverse=True):  # longest first
+    brand_lower = brand.lower()
+    pattern = re.compile(
+        r'\b' + re.escape(brand) + r"(?:'s)?" + r'\b',
+        re.IGNORECASE
+    )
+    _brand_patterns.append((brand_lower, pattern))
+
+
+def strip_brands_from_name(normalized_name):
+    """Strip manufacturer brand names from a normalized product name.
+
+    This compensates for Mistral's tendency to retain brands that should be removed.
+    Uses the same logic as GPT-5.2's implicit brand stripping.
+    Preserves accents in the remaining text.
+    """
+    if not isinstance(normalized_name, str) or not normalized_name:
+        return normalized_name
+
+    name_lower = strip_accents(normalized_name.lower())
+
+    # Check if the name IS a kept brand (don't strip)
+    for kept in BRANDS_TO_KEEP:
+        if kept in name_lower:
+            return normalized_name
+
+    # Apply brand patterns directly to original string (preserves accents)
+    result = normalized_name
+    for brand_lower, pattern in _brand_patterns:
+        if brand_lower in result.lower():
+            result = pattern.sub('', result)
+
+    # Clean up whitespace
+    result = re.sub(r'\s+', ' ', result).strip()
+    # Remove trailing/leading punctuation artifacts
+    result = result.strip(' ,-/')
+
+    # If stripping removed everything, keep original
+    return result if result else normalized_name
+
+
+def strip_brands_from_products(products):
+    """Apply brand stripping to all products' normalized_name field."""
+    stripped_count = 0
+    for p in products:
+        nn = p.get("normalized_name", "")
+        if not nn:
+            continue
+        new_nn = strip_brands_from_name(nn)
+        if new_nn != nn:
+            # Preserve original casing for the kept parts where possible
+            p["normalized_name"] = new_nn
+            stripped_count += 1
+    return stripped_count
+
+
+# ---------------------------------------------------------------------------
+# v3 prompt — our best-performing Mistral prompt (compact, GPT-like structure
+# with surgical category fixes)
+# ---------------------------------------------------------------------------
+
+def build_mistral_prompt(products_batch):
+    """Build the v3 Mistral prompt — GPT's structure with surgical category fixes."""
+    product_lines = []
+    for i, product in enumerate(products_batch):
+        product_lines.append(f"{i + 1}. {product['name']}")
+
+    products_text = "\n".join(product_lines)
+
+    return f"""Pour chaque produit ci-dessous, tu dois:
+
+1. SÉPARER si le nom contient 2 produits DIFFÉRENTS reliés par "ou":
+   - "Avocats ou oranges" → SÉPARER (2 fruits différents)
+   - "Filet de saumon régulier ou mariné" → NE PAS séparer (variantes du même produit)
+   - "Pepsi ou 7Up" → SÉPARER (2 boissons différentes)
+   - "Boeuf haché maigre ou mi-maigre" → NE PAS séparer (variantes du même produit)
+
+2. Donner une "category" parmi EXACTEMENT cette liste (n'invente AUCUNE autre catégorie):
+{CATEGORIES_STR}
+
+   CAS AMBIGUS:
+   - Biscuits, craquelins, barres, chips → "Collations et confiseries" (PAS Boulangerie)
+   - Fromage (en barre, râpé, cream cheese, feta, brie, cheddar) → "Produits laitiers et oeufs" (PAS Charcuterie)
+   - Couches, mouchoirs → "Produits ménagers"
+
+3. Donner un "normalized_name" générique pour comparer entre épiceries.
+
+RÈGLES POUR LE NOM NORMALISÉ:
+
+a) MARQUES — Retire la marque du fabricant, mais GARDE les marques qui distinguent un type de produit:
+   - Retire la marque fabricant: "Yogourt Oikos" → "Yogourt grec", "Chocolat Lindt" → "Chocolat"
+   - Garde si la marque EST le produit: "Pepsi" → "Pepsi", "Nutella" → "Nutella"
+   - Garde si la marque distingue un format/système: "Capsule K-Cup" (≠ Nespresso), "Café Nespresso" (≠ K-Cup)
+   - CÉRÉALES: TOUJOURS garder la marque car c'est le seul différenciateur: "Céréales Kellogg's" → "Céréale Kellogg's", "Céréales Cheerios" → "Céréale Cheerios" (JAMAIS juste "Céréale")
+   Si tu gardes la marque, N'AJOUTE PAS de préfixe générique redondant:
+   - "Boissons PepsiCo" → "Pepsi" (pas "Boisson gazeuse Pepsi")
+
+b) COHÉRENCE — Utilise toujours la même structure pour le même produit:
+   - Structure: [Produit] [Sous-type] [Variété si pertinent]
+   - "Capsule de café K-Cup Starbucks", "Café en capsule K-Cup", "Café K-Cup" → toujours "Capsule de café K-Cup"
+   - "Jus d'orange Tropicana", "Jus Tropicana" → toujours "Jus d'orange"
+
+c) SINGULIER français: "Avocat" pas "Avocats"
+
+d) RETIRE: taille/poids, format/contenant (sachet, pot, boîte, cannette), origines/provenances, marques fabricant, descripteurs marketing (naturel, artisanal, premium, sélection)
+
+e) GARDE OBLIGATOIREMENT ces attributs qui distinguent des produits différents:
+   - Sous-type de produit: "Yogourt grec" ≠ "Yogourt à boire" ≠ "Yogourt nature"
+   - Type de fromage: "Fromage cheddar" ≠ "Fromage brie" ≠ "Fromage à la crème" ≠ "Fromage mozzarella"
+   - Coupe de viande: "Poitrine de poulet" ≠ "Cuisse de poulet" ≠ "Aile de poulet"
+   - Pourcentage de gras: "Lait 2%" ≠ "Lait 3.25%", "Boeuf haché maigre" ≠ "Boeuf haché mi-maigre"
+   - Variété de fruit/légume: "Pomme Gala" ≠ "Pomme Honeycrisp"
+   - Préparation: "haché", "fumé", "surgelé", "cru", "cuit", "pané"
+   - Type de café: "Café moulu" ≠ "Café en grains" ≠ "Capsule de café"
+   - Type de pain: "Pain blanc" ≠ "Pain de blé entier" ≠ "Pain hamburger"
+   - Type de soupe: "Soupe poulet et nouille" ≠ "Soupe tomate" ≠ "Soupe minestrone"
+   - Format si ça change le produit: "Thon en conserve" ≠ "Thon frais"
+
+   ATTENTION: NE JAMAIS normaliser à juste "Yogourt", "Fromage", "Soupe", "Croustille", "Céréale", "Pain", "Pâte", "Pizza", "Lait" ou "Jus" sans sous-type. Si le nom original ne donne pas assez de détails, garde le maximum d'information disponible.
+
+EXEMPLES:
+   "Tisane en sachet Celestial" → "Tisane"
+   "Biscuit Oreo" → "Biscuit Oreo" (Oreo est le produit)
+   "Détergent à lessive liquide Tide" → "Détergent à lessive"
+   "Filet de saumon de l'Atlantique" → "Filet de saumon"
+   "Yogourt grec Liberté 2%" → "Yogourt grec"
+   "Yogourt Activia probiotique" → "Yogourt probiotique"
+   "Yogourt à boire DanActive" → "Yogourt à boire"
+   "Yogourt Iögo nature" → "Yogourt nature"
+   "Lait Natrel 2%" → "Lait 2%"
+   "Lait au chocolat" → "Lait au chocolat"
+   "Fromage cheddar Black Diamond" → "Fromage cheddar"
+   "Fromage brie Président" → "Fromage brie"
+   "Fromage à la crème Philadelphia" → "Fromage à la crème"
+   "Fromage mozzarella râpé Saputo" → "Fromage mozzarella"
+   "Fromage Puck" → "Fromage blanc" (Puck est un fabricant, produit = fromage blanc)
+   "Capsule de café Starbucks K-Cup" → "Capsule de café K-Cup"
+   "Café Nespresso Starbucks" → "Capsule de café Nespresso"
+   "Café moulu Maxwell House" → "Café moulu"
+   "Pomme Gala biologique" → "Pomme Gala"
+   "Céréales Kellogg's Frosted Flakes" → "Céréale Frosted Flake"
+   "Céréales Cheerios" → "Céréale Cheerio"
+   "Eau pétillante Montellier" → "Eau pétillante"
+   "Soupe poulet et nouille Campbell's" → "Soupe poulet et nouille"
+   "Soupe tomate Habitant" → "Soupe tomate"
+   "Croustille Lay's nature" → "Croustille nature"
+   "Croustille Ruffles crème sure et oignon" → "Croustille crème sure et oignon"
+   "Pizza Delissio garnie" → "Pizza garnie surgelée"
+   "Pain blanc Villaggio" → "Pain blanc"
+   "Pain hamburger POM" → "Pain hamburger"
+   "Pâtes spaghetti Catelli" → "Pâte spaghetti"
+   "Pâté de foie" → "Pâté de foie"
+   "Jus d'orange Tropicana" → "Jus d'orange"
+   "Jus de pomme Oasis" → "Jus de pomme"
+
+SÉPARATION — Quand tu sépares, la marque EST le nom si c'est une boisson/bière:
+   - "Bière Budweiser ou Coors Light" → "Budweiser", "Coors Light" (PAS "Bière Budweiser")
+   - "Pepsi ou 7Up" → "Pepsi", "7Up"
+
+Produits:
+{products_text}
+
+Réponds en JSON uniquement:
+[{{"idx": 1, "category": "...", "normalized_name": "..."}}, ...]"""
+
+
+def call_mistral_text(prompt, max_tokens=5000, temperature=0.1):
+    """Call Mistral with text-only (no vision). Returns parsed JSON."""
+    api_key = os.getenv("MISTRAL_API_KEY")
+    if not api_key:
+        raise RuntimeError("MISTRAL_API_KEY not set")
+
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+    payload = {
+        "model": MISTRAL_MODEL,
+        "messages": [
+            {"role": "system", "content": "Tu es un expert en classification de produits d'épicerie québécoise. Réponds uniquement en JSON valide."},
+            {"role": "user", "content": prompt},
+        ],
+        "temperature": temperature,
+        "max_tokens": max_tokens,
+        "response_format": {"type": "json_object"},
+    }
+
+    attempt = 0
+    while True:
+        attempt += 1
+        try:
+            response = requests.post(
+                "https://api.mistral.ai/v1/chat/completions",
+                headers=headers,
+                json=payload,
+            )
+            if response.status_code == 429:
+                wait = min(2 ** (attempt - 1) * 5, 120)
+                print(f"  429 rate limit — waiting {wait}s (attempt {attempt})")
+                time.sleep(wait)
+                continue
+            response.raise_for_status()
+            content = response.json()["choices"][0]["message"]["content"]
+            return _parse_json(content)
+        except requests.exceptions.RequestException as e:
+            if hasattr(response, "status_code") and response.status_code == 429:
+                continue
+            print(f"  Mistral error: {e}")
+            return []
+        except Exception as e:
+            print(f"  Error: {e}")
+            return []
+
+
 def normalize_file(input_path, output_path):
-    """Normalize a single flyer file."""
+    """Normalize a single flyer file using Mistral."""
     data = json.loads(input_path.read_text())
     products = data.get("products", [])
 
@@ -391,51 +941,95 @@ def normalize_file(input_path, output_path):
     total_api_calls = 0
     total_splits = 0
 
-    for batch_start in range(0, len(products), BATCH_SIZE):
-        batch = products[batch_start:batch_start + BATCH_SIZE]
-        prompt = build_prompt(batch)
+    for batch_start in range(0, len(products), MISTRAL_BATCH_SIZE):
+        batch = products[batch_start:batch_start + MISTRAL_BATCH_SIZE]
+        prompt = build_mistral_prompt(batch)
 
-        result = call_openai_text(prompt, max_tokens=3000)
+        result = call_mistral_text(prompt, max_tokens=5000)
         total_api_calls += 1
 
+        if not result:
+            pass
+
+        # Handle Mistral wrapping response in an object with a key
+        if isinstance(result, dict):
+            for key in ("products", "results", "data", "items"):
+                if key in result and isinstance(result[key], list):
+                    result = result[key]
+                    break
+            else:
+                if "idx" in result:
+                    result = [result]
+                else:
+                    result = []
+
         if not result or not isinstance(result, list):
-            print(f"  Warning: empty LLM response for batch {batch_start}-{batch_start + len(batch)}")
-            # Fallback: keep products without normalization
+            print(f"  Warning: empty Mistral response for batch {batch_start}-{batch_start + len(batch)}")
             for p in batch:
                 p["category"] = "Autre"
                 p["normalized_name"] = p["name"]
                 normalized_products.append(p)
             continue
 
-        # Index LLM results by idx
-        results_by_idx = {}
+        # Flatten Mistral's nested "separated" format into flat entries
+        # Mistral may return: {"idx":1, "separated":[{"category":"..","normalized_name":".."},..]}
+        # We need:            [{"idx":1, "category":"..","normalized_name":".."},...]
+        flat_result = []
         for entry in result:
+            if not isinstance(entry, dict):
+                continue
             idx = entry.get("idx")
             if idx is None:
                 continue
+            # Check for nested "separated" / "products" / "splits" structure
+            nested = entry.get("separated") or entry.get("products") or entry.get("splits")
+            if isinstance(nested, list) and nested:
+                for sub in nested:
+                    if isinstance(sub, dict):
+                        sub["idx"] = idx
+                        flat_result.append(sub)
+            else:
+                flat_result.append(entry)
+
+        # Index results by idx, sanitizing malformed entries
+        results_by_idx = {}
+        for entry in flat_result:
+            if not isinstance(entry, dict):
+                continue
+            idx = entry.get("idx")
+            if idx is None:
+                continue
+            # Sanitize: normalized_name must be a non-empty string
+            nn = entry.get("normalized_name")
+            if isinstance(nn, list):
+                entry["normalized_name"] = str(nn[0]) if nn else ""
+            elif isinstance(nn, dict):
+                entry["normalized_name"] = nn.get("name", "") or nn.get("normalized_name", "") or ""
+            elif not isinstance(nn, str):
+                entry["normalized_name"] = str(nn) if nn else ""
+            cat = entry.get("category")
+            if not isinstance(cat, str):
+                entry["category"] = "Autre"
             if idx not in results_by_idx:
                 results_by_idx[idx] = []
             results_by_idx[idx].append(entry)
 
         # Merge results back into products
         for i, product in enumerate(batch):
-            idx = i + 1  # 1-indexed in the prompt
+            idx = i + 1
             entries = results_by_idx.get(idx, [])
 
             if not entries:
-                # No LLM result for this product - use fallback
                 product["category"] = "Autre"
                 product["normalized_name"] = product["name"]
                 normalized_products.append(product)
                 continue
 
             if len(entries) == 1:
-                # Single product (no split)
                 product["category"] = entries[0].get("category", "Autre")
                 product["normalized_name"] = entries[0].get("normalized_name", product["name"])
                 normalized_products.append(product)
             else:
-                # Split: duplicate product for each entry
                 total_splits += 1
                 original_name = product["name"]
                 for entry in entries:
@@ -446,7 +1040,12 @@ def normalize_file(input_path, output_path):
                     split_product["_split_from"] = original_name
                     normalized_products.append(split_product)
 
-    # Local post-processing: add comparable_name
+    # Local post-processing step 1: strip brands from normalized_name
+    n_stripped = strip_brands_from_products(normalized_products)
+    if n_stripped:
+        print(f"    Brands stripped from {n_stripped} products")
+
+    # Local post-processing step 2: add comparable_name (shared with GPT pipeline)
     post_process_names(normalized_products)
 
     # Write normalized file
@@ -462,35 +1061,352 @@ def normalize_file(input_path, output_path):
     return len(normalized_products), total_splits, total_api_calls
 
 
-def scan_files(output_dir, normalized_dir, retailer_filter=None, force=False):
-    """Scan for files that need normalization."""
-    work = []
-    for f in sorted(output_dir.glob("*.json")):
-        # Parse retailer from filename
-        parts = f.stem.split("_")
-        if len(parts) < 2:
+# ---------------------------------------------------------------------------
+# LLM-validated fuzzy grouping
+# ---------------------------------------------------------------------------
+
+VALIDATION_CACHE_FILE = Path("data/normalized_output/_validation_cache.json")
+
+def _load_validation_cache():
+    """Load cached LLM validation results."""
+    if VALIDATION_CACHE_FILE.exists():
+        return json.loads(VALIDATION_CACHE_FILE.read_text())
+    return {}
+
+def _save_validation_cache(cache):
+    """Save LLM validation results to disk."""
+    VALIDATION_CACHE_FILE.write_text(json.dumps(cache, indent=2, ensure_ascii=False))
+
+def _validate_merge_llm(name_a, name_b, category, cache):
+    """Ask Mistral whether two product names refer to the same product.
+
+    Returns True if same product, False if different.
+    Uses cache to avoid duplicate API calls.
+    """
+    # Canonical cache key (sorted to be order-independent)
+    key = "|".join(sorted([name_a, name_b])) + "|" + category
+    if key in cache:
+        return cache[key]
+
+    prompt = f"""Deux produits dans la catégorie "{category}":
+A: "{name_a}"
+B: "{name_b}"
+
+Est-ce que A et B désignent le MÊME produit (juste des variantes d'écriture, singulier/pluriel, ou abréviations)?
+Ou sont-ils des produits DIFFÉRENTS?
+
+Réponds en JSON: {{"same": true}} ou {{"same": false}}"""
+
+    result = call_mistral_text(prompt, max_tokens=200, temperature=0)
+    if isinstance(result, dict):
+        same = result.get("same", False)
+    elif isinstance(result, list) and len(result) > 0 and isinstance(result[0], dict):
+        same = result[0].get("same", False)
+    else:
+        same = False
+
+    cache[key] = same
+    return same
+
+
+def build_fuzzy_groups_validated(products):
+    """Like build_fuzzy_groups but validates ambiguous merges (0.90-0.95) with Mistral.
+
+    Returns a dict mapping (category, comparable_raw) -> canonical_comparable.
+    """
+    by_category = defaultdict(list)
+    for p in products:
+        cat = p.get('category', 'Autre')
+        comp = make_comparable(p.get('normalized_name', p.get('name', '')))
+        by_category[cat].append(comp)
+
+    cache = _load_validation_cache()
+    initial_cache_size = len(cache)
+    total_validated = 0
+    total_rejected = 0
+
+    canonical_map = {}
+    for cat, names in by_category.items():
+        freq = Counter(names)
+        unique_names = list(freq.keys())
+        unique_names.sort(key=lambda n: -freq[n])
+
+        group_of = {}
+        for name in unique_names:
+            if name in group_of:
+                continue
+            group_of[name] = name
+            for other in unique_names:
+                if other in group_of:
+                    continue
+                ratio = SequenceMatcher(None, name, other).ratio()
+                if ratio >= 0.95:
+                    # Auto-accept high similarity
+                    if frozenset((name, other)) in CONFUSABLE_BLACKLIST:
+                        continue
+                    group_of[other] = name
+                elif ratio >= 0.90:
+                    # Validate with LLM
+                    if frozenset((name, other)) in CONFUSABLE_BLACKLIST:
+                        continue
+                    total_validated += 1
+                    if _validate_merge_llm(name, other, cat, cache):
+                        group_of[other] = name
+                    else:
+                        total_rejected += 1
+
+        for name, canon in group_of.items():
+            canonical_map[(cat, name)] = canon
+
+    new_entries = len(cache) - initial_cache_size
+    if new_entries > 0:
+        _save_validation_cache(cache)
+        print(f"  LLM validations: {total_validated} checked, {total_rejected} rejected, {new_entries} new cache entries")
+    else:
+        print(f"  LLM validations: {total_validated} checked (all cached), {total_rejected} rejected")
+
+    return canonical_map
+
+
+# ---------------------------------------------------------------------------
+# Embedding-based fuzzy grouping
+# ---------------------------------------------------------------------------
+
+EMBEDDING_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+EMBEDDING_THRESHOLD = 0.85  # cosine similarity threshold for grouping
+
+def build_fuzzy_groups_embedding(products):
+    """Group products by category using sentence embeddings instead of SequenceMatcher.
+
+    Returns a dict mapping (category, comparable_raw) -> canonical_comparable.
+    """
+    import numpy as np
+    from sentence_transformers import SentenceTransformer
+
+    print(f"  Loading embedding model: {EMBEDDING_MODEL_NAME}")
+    model = SentenceTransformer(EMBEDDING_MODEL_NAME)
+
+    by_category = defaultdict(list)
+    for p in products:
+        cat = p.get('category', 'Autre')
+        comp = make_comparable(p.get('normalized_name', p.get('name', '')))
+        by_category[cat].append(comp)
+
+    canonical_map = {}
+    total_merges = 0
+
+    for cat, names in by_category.items():
+        freq = Counter(names)
+        unique_names = list(freq.keys())
+        unique_names.sort(key=lambda n: -freq[n])
+
+        if len(unique_names) <= 1:
+            for name in unique_names:
+                canonical_map[(cat, name)] = name
             continue
-        retailer = parts[0]
 
-        if retailer_filter and retailer != retailer_filter:
+        # Encode all names in one batch
+        embeddings = model.encode(unique_names, normalize_embeddings=True, show_progress_bar=False)
+
+        # Compute cosine similarity matrix (embeddings are normalized, so dot product = cosine)
+        sim_matrix = np.dot(embeddings, embeddings.T)
+
+        # Union-Find style grouping
+        group_of = {}
+        for i, name in enumerate(unique_names):
+            if name in group_of:
+                continue
+            group_of[name] = name
+            for j in range(i + 1, len(unique_names)):
+                other = unique_names[j]
+                if other in group_of:
+                    continue
+                if sim_matrix[i, j] >= EMBEDDING_THRESHOLD:
+                    if frozenset((name, other)) in CONFUSABLE_BLACKLIST:
+                        continue
+                    group_of[other] = name
+                    total_merges += 1
+
+        for name, canon in group_of.items():
+            canonical_map[(cat, name)] = canon
+
+    print(f"  Embedding merges: {total_merges}")
+    return canonical_map
+
+
+def classify_unit(quantity_str):
+    """Classify a quantity string into a unit type for grouping.
+
+    Returns one of: 'weight', 'volume', 'count', 'unknown'
+    """
+    if not quantity_str or not isinstance(quantity_str, str):
+        return 'unknown'
+    q = quantity_str.lower().strip()
+
+    # Weight-based (allow digit-adjacent: "1lb", "454g")
+    if re.search(r'(?:\d|^|\b)(kg|g|lb|lbs|oz)\b', q):
+        return 'weight'
+    # Volume-based
+    if re.search(r'(?:\d|^|\b)(ml|l|litre|litres|fl)\b', q):
+        return 'volume'
+    # Count-based
+    if re.search(r'\b(unit[ée]s?|un|pcs?|paires?|rouleaux?|feuilles?|sachets?|capsules?|dosettes?|tranches?|barres?)\b', q):
+        return 'count'
+    # Numeric with unit
+    if re.search(r'\d+\s*x\s*\d+', q):
+        return 'count'  # multi-packs like "6x200g"
+
+    return 'unknown'
+
+
+def parse_weight_kg(quantity_str):
+    """Parse quantity string and return weight in kilograms, or None if not weight-based."""
+    if not quantity_str or not isinstance(quantity_str, str):
+        return None
+    q = quantity_str.lower().strip().replace(',', '.')
+
+    # Handle multiplier formats: "2x700g", "3 x 500 g"
+    multiplier = 1.0
+    mult_match = re.match(r'(\d+)\s*[x/×]\s*', q)
+    if mult_match:
+        multiplier = float(mult_match.group(1))
+        q = q[mult_match.end():]
+
+    # kg
+    m = re.search(r'([\d.]+)\s*kg', q)
+    if m:
+        return float(m.group(1)) * multiplier
+
+    # g (grams)
+    m = re.search(r'([\d.]+)\s*g\b', q)
+    if m:
+        return float(m.group(1)) / 1000.0 * multiplier
+
+    # lb (pounds)
+    m = re.search(r'([\d.]+)\s*(?:lb|lbs)\b', q)
+    if m:
+        return float(m.group(1)) * 0.453592 * multiplier
+
+    # oz (ounces)
+    m = re.search(r'([\d.]+)\s*oz\b', q)
+    if m:
+        return float(m.group(1)) * 0.0283495 * multiplier
+
+    return None
+
+
+def parse_volume_litre(quantity_str):
+    """Parse quantity string and return volume in litres, or None if not volume-based."""
+    if not quantity_str or not isinstance(quantity_str, str):
+        return None
+    q = quantity_str.lower().strip().replace(',', '.')
+
+    # Handle multiplier
+    multiplier = 1.0
+    mult_match = re.match(r'(\d+)\s*[x/×]\s*', q)
+    if mult_match:
+        multiplier = float(mult_match.group(1))
+        q = q[mult_match.end():]
+
+    # L / litre
+    m = re.search(r'([\d.]+)\s*(?:l|litre|litres)\b', q)
+    if m:
+        return float(m.group(1)) * multiplier
+
+    # ml
+    m = re.search(r'([\d.]+)\s*ml\b', q)
+    if m:
+        return float(m.group(1)) / 1000.0 * multiplier
+
+    return None
+
+
+def compute_unit_price(product):
+    """Compute unit price ($/kg for weight, $/L for volume, raw price otherwise).
+
+    Returns (unit_price, unit_type) or (None, None).
+    """
+    price = product.get('price')
+    if not price or not isinstance(price, (int, float)) or price <= 0:
+        return None, None
+
+    qty = product.get('quantity', '')
+
+    # Try weight
+    kg = parse_weight_kg(qty)
+    if kg and kg > 0:
+        return round(price / kg, 2), '$/kg'
+
+    # Try volume
+    litres = parse_volume_litre(qty)
+    if litres and litres > 0:
+        return round(price / litres, 2), '$/L'
+
+    # Count or unknown: use raw price
+    return price, '$/unit'
+
+
+def _apply_cross_category_merges(canonical_map, all_products, threshold=0.95):
+    """Merge products across different categories if name similarity >= threshold.
+
+    This handles cases where the same product is categorized differently by
+    different retailers (e.g., "bacon" in Charcuterie vs Viandes).
+    Only merges if the comparable_name after within-category grouping is very similar.
+    """
+    # Build a map of canonical_name -> set of categories it appears in
+    name_cats = defaultdict(set)
+    name_freq = Counter()
+    for (cat, raw), canon in canonical_map.items():
+        name_cats[canon].add(cat)
+        name_freq[canon] += 1
+
+    # Get all unique canonical names across all categories
+    all_canons = list(set(canonical_map.values()))
+    all_canons.sort(key=lambda n: -name_freq[n])
+
+    # Build cross-category merge map
+    cross_merge = {}  # old_canon -> new_canon
+    n_merges = 0
+
+    for i, name_a in enumerate(all_canons):
+        if name_a in cross_merge:
             continue
+        for j in range(i + 1, len(all_canons)):
+            name_b = all_canons[j]
+            if name_b in cross_merge:
+                continue
+            # Only consider if they DON'T share a category (within-cat already handled)
+            if name_cats[name_a] & name_cats[name_b]:
+                continue
+            ratio = SequenceMatcher(None, name_a, name_b).ratio()
+            if ratio >= threshold:
+                if frozenset((name_a, name_b)) in CONFUSABLE_BLACKLIST:
+                    continue
+                cross_merge[name_b] = name_a
+                n_merges += 1
 
-        normalized_path = normalized_dir / f"{f.stem}_normalized.json"
+    # Apply cross-category merges to the canonical_map
+    if cross_merge:
+        for key in list(canonical_map.keys()):
+            canon = canonical_map[key]
+            if canon in cross_merge:
+                canonical_map[key] = cross_merge[canon]
 
-        if force or not is_normalized(normalized_path):
-            work.append((f, normalized_path))
-
-    return work
+    return n_merges
 
 
-def reprocess_local(retailer_filter=None):
-    """Re-run local post-processing on existing normalized files (no LLM calls)."""
+def reprocess_local(retailer_filter=None, use_llm_validation=False, use_embeddings=False):
+    """Re-run local post-processing on existing Mistral normalized files."""
     print("=" * 60)
-    print("  LOCAL REPROCESSING (no API calls)")
+    if use_llm_validation:
+        print("  LOCAL REPROCESSING (with LLM validation)")
+    elif use_embeddings:
+        print("  LOCAL REPROCESSING (with embedding similarity)")
+    else:
+        print("  LOCAL REPROCESSING (no API calls)")
     print("=" * 60)
     print()
 
-    # Collect ALL products across all files for global fuzzy grouping
     files = sorted(NORMALIZED_DIR.glob("*_normalized.json"))
     if retailer_filter:
         files = [f for f in files if f.stem.startswith(retailer_filter + "_")]
@@ -499,44 +1415,156 @@ def reprocess_local(retailer_filter=None):
 
     all_products = []
     file_data = []
+    total_stripped = 0
+    n_empty_recovered = 0
     for f in files:
         data = json.loads(f.read_text())
         products = data.get("products", [])
+        # Recover empty normalized_names: fall back to original name stripped of brands
+        for p in products:
+            nn = p.get('normalized_name', '')
+            if not nn or not nn.strip():
+                original = p.get('_split_from', p.get('name', ''))
+                if original:
+                    recovered = strip_brands_from_name(original)
+                    p['normalized_name'] = recovered if recovered else original
+                    n_empty_recovered += 1
+        # Re-strip brands
+        n = strip_brands_from_products(products)
+        total_stripped += n
         file_data.append((f, data, products))
         all_products.extend(products)
 
     print(f"Total products: {len(all_products)}")
+    print(f"Empty names recovered: {n_empty_recovered}")
+    print(f"Brands stripped: {total_stripped}")
+
+    # Recategorize Autre products using keyword rules
+    n_recat, recat_counts = recategorize_autre(all_products)
+    print(f"Recategorized from Autre: {n_recat}")
+    if recat_counts:
+        for cat, cnt in recat_counts.most_common():
+            print(f"  → {cat}: {cnt}")
+
+    # De-generalize over-generic names using subtype info from original name
+    n_degen = 0
+    for p in all_products:
+        nn = p.get('normalized_name', '')
+        original = p.get('_split_from', p.get('name', ''))
+        if nn and original:
+            temp_comparable = make_comparable(nn)
+            enriched = degeneralize_name(nn, original, temp_comparable)
+            if enriched != nn:
+                p['normalized_name'] = enriched
+                n_degen += 1
+    print(f"De-generalized: {n_degen}")
+
+    # Brand recovery: if normalized_name is a single generic word, use original name
+    GENERIC_SINGLE_WORDS = {
+        'produit', 'lingette', 'repas', 'collation', 'mélange',
+        'detergent', 'nettoyant', 'boisson', 'breuvage', 'confiture',
+        'conserve', 'dessert', 'aliment', 'article', 'item',
+        # Category words that degeneralize may miss (brand-only, no subtype)
+        'fromage', 'sauce', 'soupe', 'bouillon', 'tartinade',
+        'friandise', 'craquelin', 'pâte', 'pate',
+    }
+    n_brand_recovered = 0
+    for p in all_products:
+        nn = p.get('normalized_name', '').strip()
+        nn_lower = nn.lower()
+        if nn_lower in GENERIC_SINGLE_WORDS:
+            original = p.get('name', '')
+            if original and len(original) > len(nn):
+                recovered = original[:50].strip()
+                if recovered:
+                    p['normalized_name'] = recovered
+                    n_brand_recovered += 1
+    print(f"Brand-recovered generic names: {n_brand_recovered}")
+
+    # Singularize normalized_name (last word only)
+    if ENABLE_SINGULARIZATION:
+        n_sing = 0
+        for p in all_products:
+            nn = p.get('normalized_name', '')
+            if nn:
+                singular = singularize_product_name(nn)
+                if singular != nn:
+                    p['normalized_name'] = singular
+                    n_sing += 1
+        print(f"Names singularized: {n_sing}")
     print()
 
-    # Build global fuzzy groups across ALL products
-    print("Building fuzzy groups...")
-    canonical_map = build_fuzzy_groups(all_products)
+    # Build global fuzzy groups (within-category)
+    if use_embeddings:
+        print("Building fuzzy groups with embeddings...")
+        canonical_map = build_fuzzy_groups_embedding(all_products)
+    elif use_llm_validation:
+        print("Building fuzzy groups with LLM validation...")
+        canonical_map = build_fuzzy_groups_validated(all_products)
+    else:
+        print("Building fuzzy groups...")
+        canonical_map = build_fuzzy_groups(all_products)
+
+    # Cross-category matching: merge products in different categories if very high similarity
+    n_cross = _apply_cross_category_merges(canonical_map, all_products)
+    if n_cross:
+        print(f"Cross-category merges: {n_cross}")
+
     unique_comparables = set(canonical_map.values())
     print(f"Unique comparable names: {len(unique_comparables)}")
     print()
 
-    # Apply to each file
+    # Apply to each file: comparable_name + unit_price + dedup
+    n_unit_prices = 0
+    n_deduped_total = 0
     for filepath, data, products in file_data:
         for p in products:
             cat = p.get('category', 'Autre')
             raw_comparable = make_comparable(p.get('normalized_name', p.get('name', '')))
             canonical = canonical_map.get((cat, raw_comparable), raw_comparable)
             p['comparable_name'] = canonical
+            # Compute unit price
+            up, ut = compute_unit_price(p)
+            if up is not None:
+                p['unit_price'] = up
+                p['unit_type'] = ut
+                n_unit_prices += 1
+
+        # Deduplicate within same (retailer, date, comparable_name)
+        # Each file is one retailer+date, so just group by comparable_name
+        seen = defaultdict(list)
+        for p in products:
+            seen[p.get('comparable_name', '')].append(p)
+        deduped = []
+        for cn, group in seen.items():
+            if len(group) == 1:
+                deduped.append(group[0])
+            else:
+                # Keep lowest price; break ties by most complete data
+                best = min(group, key=lambda x: (
+                    x.get('price') if x.get('price') is not None else 999999,
+                    -(1 if x.get('regular_price') else 0),
+                    -(1 if x.get('quantity') else 0),
+                ))
+                deduped.append(best)
+                n_deduped_total += len(group) - 1
+        products = deduped
 
         data['products'] = products
         filepath.write_text(json.dumps(data, indent=2, ensure_ascii=False))
 
     print(f"Reprocessed {len(files)} files.")
+    print(f"Unit prices computed: {n_unit_prices}")
+    print(f"Duplicates removed: {n_deduped_total}")
 
-    # Quick stats
-    from collections import defaultdict as dd
-    prices = dd(set)
+    # Stats
+    prices = defaultdict(set)
     for p in all_products:
         if p.get('price') and p.get('comparable_name'):
             prices[p['comparable_name']].add(p.get('retailer', ''))
     matched_4 = sum(1 for v in prices.values() if len(v) >= 4)
     matched_6 = sum(1 for v in prices.values() if len(v) >= 6)
-    print(f"Products at 4+ retailers: {matched_4} (was 362 with normalized_name)")
+    print(f"Products at 4+ retailers: {matched_4}")
     print(f"Products at 6 retailers: {matched_6}")
     print()
 
@@ -548,35 +1576,37 @@ def main():
     )
     parser.add_argument("--dry-run", action="store_true", help="Show what would be processed")
     parser.add_argument("--retailer", type=str, help="Only process this retailer")
-    parser.add_argument("--force", action="store_true", help="Force re-normalize even if already done")
-    parser.add_argument("--concurrency", type=int, default=4, help="Number of files to process in parallel (default: 4)")
+    parser.add_argument("--force", action="store_true", help="Force re-normalize")
+    parser.add_argument("--concurrency", type=int, default=4, help="Parallel files (default: 4)")
     parser.add_argument("--reprocess", action="store_true",
-                        help="Re-run local post-processing only (no LLM calls). "
+                        help="Re-run local post-processing only (no API calls). "
                              "Updates comparable_name on existing normalized files.")
-    parser.add_argument("--model", type=str, default="gpt-5.2",
-                        help="OpenAI model to use (default: gpt-5.2). "
-                             "Cheaper options: gpt-4.1-mini, gpt-4o-mini, gpt-4.1-nano")
+    parser.add_argument("--reprocess-with-validation", action="store_true",
+                        help="Like --reprocess but validates ambiguous fuzzy merges with LLM API")
+    parser.add_argument("--reprocess-with-embeddings", action="store_true",
+                        help="Like --reprocess but uses embedding similarity instead of SequenceMatcher")
 
     args = parser.parse_args()
 
-    # Set global model
-    global NORMALIZATION_MODEL
-    NORMALIZATION_MODEL = args.model
+    if args.reprocess_with_validation:
+        reprocess_local(args.retailer, use_llm_validation=True)
+        return
 
-    # Handle --reprocess mode (local only, no API calls)
+    if args.reprocess_with_embeddings:
+        reprocess_local(args.retailer, use_embeddings=True)
+        return
+
     if args.reprocess:
         reprocess_local(args.retailer)
         return
 
     print("=" * 60)
-    print(f"  PRODUCT NORMALIZATION (model: {NORMALIZATION_MODEL})")
+    print(f"  PRODUCT NORMALIZATION (model: {MISTRAL_MODEL})")
     print("=" * 60)
     print()
 
-    # Ensure directories exist
     NORMALIZED_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Scan
     work = scan_files(OUTPUT_DIR, NORMALIZED_DIR, args.retailer, args.force)
     total_existing = len(list(OUTPUT_DIR.glob("*.json"))) - len(work)
 
@@ -602,7 +1632,6 @@ def main():
         print("Dry run complete. Use without --dry-run to start normalization.")
         return
 
-    # Process files with concurrency
     start_time = time.time()
     progress_lock = threading.Lock()
     progress = {"files": 0, "products": 0, "splits": 0, "api_calls": 0}

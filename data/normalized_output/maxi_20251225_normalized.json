@@ -14,7 +14,9 @@
       "regular_price": 4.39,
       "category": "Fruits et légumes",
       "normalized_name": "Raisin rouge sans pépin",
-      "comparable_name": "raisin rouge"
+      "comparable_name": "raisin rouge",
+      "unit_price": 4.39,
+      "unit_type": "$/kg"
     },
     {
       "name": "Filet de porc frais",
@@ -26,7 +28,9 @@
       "origin": "Canada",
       "category": "Viandes et volailles",
       "normalized_name": "Filet de porc",
-      "comparable_name": "filet de porc"
+      "comparable_name": "filet de porc",
+      "unit_price": 6.59,
+      "unit_type": "$/kg"
     },
     {
       "name": "Côtes de dos de porc barbecue Bâton Rouge",
@@ -38,8 +42,10 @@
       "price": 7.99,
       "regular_price": 9.99,
       "category": "Viandes et volailles",
-      "normalized_name": "Côtes levées de dos de porc BBQ",
-      "comparable_name": "cotes levees de dos de porc"
+      "normalized_name": "Côte de dos de porc barbecue",
+      "comparable_name": "cote de dos de porc barbecue",
+      "unit_price": 14.14,
+      "unit_type": "$/kg"
     },
     {
       "name": "Avocats",
@@ -51,7 +57,9 @@
       "price": 0.88,
       "category": "Fruits et légumes",
       "normalized_name": "Avocat",
-      "comparable_name": "avocat"
+      "comparable_name": "avocat",
+      "unit_price": 0.88,
+      "unit_type": "$/unit"
     },
     {
       "name": "Tomate raisin",
@@ -64,20 +72,24 @@
       "normalized_name": "Tomate raisin",
       "category": "Fruits et légumes",
       "_split_from": "Tomates raisins ou mini concombres",
-      "comparable_name": "tomate raisin"
+      "comparable_name": "tomate raisin",
+      "unit_price": 7.03,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Mini concombre",
+      "name": "Concombre mini",
       "retailer": "maxi",
       "date": "20251225",
       "page": 1,
       "origin": "Canada, États-Unis, Mexique",
       "quantity": "283g",
       "price": 1.99,
-      "normalized_name": "Mini concombre",
+      "normalized_name": "Concombre mini",
       "category": "Fruits et légumes",
       "_split_from": "Tomates raisins ou mini concombres",
-      "comparable_name": "mini concombre"
+      "comparable_name": "concombre mini",
+      "unit_price": 7.03,
+      "unit_type": "$/kg"
     },
     {
       "name": "Barres de fromage mozzarella Saputo",
@@ -87,9 +99,11 @@
       "quantity": "500g",
       "price": 5.55,
       "origin": "Canada",
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Bâtonnet de fromage mozzarella",
-      "comparable_name": "batonnet de fromage mozzarella"
+      "category": "Produits laitiers et oeufs",
+      "normalized_name": "Fromage mozzarella",
+      "comparable_name": "fromage mozzarella",
+      "unit_price": 11.1,
+      "unit_type": "$/kg"
     },
     {
       "name": "Poivrons doux",
@@ -100,7 +114,9 @@
       "price": 2.99,
       "category": "Fruits et légumes",
       "normalized_name": "Poivron doux",
-      "comparable_name": "poivron doux"
+      "comparable_name": "poivron doux",
+      "unit_price": 6.59,
+      "unit_type": "$/kg"
     },
     {
       "name": "Côtes levées de porc BBQ Bâton Rouge",
@@ -110,8 +126,10 @@
       "quantity": "585g",
       "price": 2.0,
       "category": "Viandes et volailles",
-      "normalized_name": "Côtes levées de porc BBQ",
-      "comparable_name": "cotes levees de porc"
+      "normalized_name": "Côte levée de porc barbecue",
+      "comparable_name": "cote levee de porc barbecue",
+      "unit_price": 3.42,
+      "unit_type": "$/kg"
     },
     {
       "name": "Bacon La Cage",
@@ -123,7 +141,9 @@
       "price": 5.99,
       "category": "Charcuterie et fromages",
       "normalized_name": "Bacon",
-      "comparable_name": "bacon"
+      "comparable_name": "bacon",
+      "unit_price": 11.98,
+      "unit_type": "$/kg"
     },
     {
       "name": "Poivron rouge",
@@ -136,7 +156,9 @@
       "normalized_name": "Poivron rouge",
       "category": "Fruits et légumes",
       "_split_from": "Poivrons rouges, jaunes ou orange",
-      "comparable_name": "poivron rouge"
+      "comparable_name": "poivron rouge",
+      "unit_price": 6.59,
+      "unit_type": "$/kg"
     },
     {
       "name": "Poivron jaune",
@@ -149,7 +171,9 @@
       "normalized_name": "Poivron jaune",
       "category": "Fruits et légumes",
       "_split_from": "Poivrons rouges, jaunes ou orange",
-      "comparable_name": "poivron jaune"
+      "comparable_name": "poivron jaune",
+      "unit_price": 6.59,
+      "unit_type": "$/kg"
     },
     {
       "name": "Poivron orange",
@@ -162,7 +186,9 @@
       "normalized_name": "Poivron orange",
       "category": "Fruits et légumes",
       "_split_from": "Poivrons rouges, jaunes ou orange",
-      "comparable_name": "poivron orange"
+      "comparable_name": "poivron orange",
+      "unit_price": 6.59,
+      "unit_type": "$/kg"
     },
     {
       "name": "Ailes de poulet La Cage",
@@ -173,18 +199,9 @@
       "price": 8.99,
       "category": "Viandes et volailles",
       "normalized_name": "Aile de poulet",
-      "comparable_name": "aile de poulet"
-    },
-    {
-      "name": "Bacon Lafleur",
-      "retailer": "maxi",
-      "date": "20251225",
-      "page": 1,
-      "quantity": "375-500g",
-      "price": 5.99,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon"
+      "comparable_name": "aile de poulet",
+      "unit_price": 16.35,
+      "unit_type": "$/kg"
     },
     {
       "name": "Mélange de salade Attitude Fraîche",
@@ -196,7 +213,9 @@
       "price": 2.77,
       "category": "Fruits et légumes",
       "normalized_name": "Mélange de salade",
-      "comparable_name": "melange de salade"
+      "comparable_name": "melange de salade",
+      "unit_price": 19.51,
+      "unit_type": "$/kg"
     },
     {
       "name": "Craquelin",
@@ -208,7 +227,9 @@
       "normalized_name": "Craquelin",
       "category": "Collations et confiseries",
       "_split_from": "Craquelins ou biscuits Christie",
-      "comparable_name": "craquelin"
+      "comparable_name": "craquelin",
+      "unit_price": 7.65,
+      "unit_type": "$/kg"
     },
     {
       "name": "Biscuit",
@@ -217,10 +238,12 @@
       "page": 1,
       "quantity": "180-260g ou 224-303g",
       "price": 1.99,
-      "normalized_name": "Biscuit",
+      "normalized_name": "Biscuit Christie",
       "category": "Collations et confiseries",
       "_split_from": "Craquelins ou biscuits Christie",
-      "comparable_name": "biscuit"
+      "comparable_name": "biscuit christie",
+      "unit_price": 7.65,
+      "unit_type": "$/kg"
     },
     {
       "name": "Mayonnaise MAG",
@@ -231,7 +254,9 @@
       "price": 5.0,
       "category": "Condiments et sauces",
       "normalized_name": "Mayonnaise",
-      "comparable_name": "mayonnaise"
+      "comparable_name": "mayonnaise",
+      "unit_price": 0.01,
+      "unit_type": "$/L"
     },
     {
       "name": "Pommes Naturellement imparfaits sans nom",
@@ -243,19 +268,23 @@
       "price": 5.0,
       "category": "Fruits et légumes",
       "normalized_name": "Pomme",
-      "comparable_name": "pomme"
+      "comparable_name": "pomme",
+      "unit_price": 1.84,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Beurre d'arachide",
+      "name": "Beurre d’arachide",
       "retailer": "maxi",
       "date": "20251225",
       "page": 1,
       "quantity": "750g/1kg ou 725g",
       "price": 5.77,
-      "normalized_name": "Beurre d'arachide",
+      "normalized_name": "Beurre d’arachide",
       "category": "Condiments et sauces",
       "_split_from": "Beurre d’arachide ou tartinade aux noisettes Kraft",
-      "comparable_name": "beurre d'arachide"
+      "comparable_name": "beurre d'arachide",
+      "unit_price": 5.77,
+      "unit_type": "$/kg"
     },
     {
       "name": "Tartinade aux noisettes",
@@ -264,10 +293,12 @@
       "page": 1,
       "quantity": "750g/1kg ou 725g",
       "price": 5.77,
-      "normalized_name": "Tartinade aux noisettes",
+      "normalized_name": "Tartinade aux noisette",
       "category": "Condiments et sauces",
       "_split_from": "Beurre d’arachide ou tartinade aux noisettes Kraft",
-      "comparable_name": "tartinade aux noisettes"
+      "comparable_name": "tartinade aux noisette",
+      "unit_price": 5.77,
+      "unit_type": "$/kg"
     },
     {
       "name": "Houmous",
@@ -277,9 +308,11 @@
       "quantity": "227-260g",
       "price": 2.99,
       "normalized_name": "Houmous",
-      "category": "Condiments et sauces",
+      "category": "Conserves et prêt-à-manger",
       "_split_from": "Houmous ou trempette Fontaine Santé",
-      "comparable_name": "houmous"
+      "comparable_name": "houmous",
+      "unit_price": 11.5,
+      "unit_type": "$/kg"
     },
     {
       "name": "Trempette",
@@ -289,35 +322,41 @@
       "quantity": "227-260g",
       "price": 2.99,
       "normalized_name": "Trempette",
-      "category": "Condiments et sauces",
+      "category": "Conserves et prêt-à-manger",
       "_split_from": "Houmous ou trempette Fontaine Santé",
-      "comparable_name": "trempette"
+      "comparable_name": "trempette",
+      "unit_price": 11.5,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Chair de crevette sauvage",
+      "name": "Chair de crevette",
       "retailer": "maxi",
       "date": "20251225",
       "page": 1,
       "origin": "Argentine",
       "quantity": "300g",
       "price": 6.0,
-      "normalized_name": "Chair de crevette sauvage",
+      "normalized_name": "Chair de crevette",
       "category": "Poissons et fruits de mer",
       "_split_from": "Chair de crevettes sauvages d’Argentine Maria Del Rey ou crevettes blanches cuites ou crues SeaQuest ou pétoncles de baie SeaQuest",
-      "comparable_name": "chair de crevette sauvage"
+      "comparable_name": "chair de crevette",
+      "unit_price": 20.0,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Crevette blanche",
+      "name": "Crevette blanche cuite",
       "retailer": "maxi",
       "date": "20251225",
       "page": 1,
       "origin": "Argentine",
       "quantity": "300g",
       "price": 6.0,
-      "normalized_name": "Crevette blanche",
+      "normalized_name": "Crevette blanche cuite",
       "category": "Poissons et fruits de mer",
       "_split_from": "Chair de crevettes sauvages d’Argentine Maria Del Rey ou crevettes blanches cuites ou crues SeaQuest ou pétoncles de baie SeaQuest",
-      "comparable_name": "crevette blanche"
+      "comparable_name": "crevette blanche cuite",
+      "unit_price": 20.0,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pétoncle de baie",
@@ -330,7 +369,9 @@
       "normalized_name": "Pétoncle de baie",
       "category": "Poissons et fruits de mer",
       "_split_from": "Chair de crevettes sauvages d’Argentine Maria Del Rey ou crevettes blanches cuites ou crues SeaQuest ou pétoncles de baie SeaQuest",
-      "comparable_name": "petoncle de baie"
+      "comparable_name": "petoncle de baie",
+      "unit_price": 20.0,
+      "unit_type": "$/kg"
     },
     {
       "name": "Eau de source",
@@ -342,31 +383,23 @@
       "normalized_name": "Eau de source",
       "category": "Boissons",
       "_split_from": "Eau de source naturelle Naya ou Eska",
-      "comparable_name": "eau de source"
+      "comparable_name": "eau de source",
+      "unit_price": 0.29,
+      "unit_type": "$/L"
     },
     {
-      "name": "Eau de source",
+      "name": "Croustille",
       "retailer": "maxi",
       "date": "20251225",
-      "page": 1,
-      "quantity": "24x500ml",
-      "price": 3.5,
-      "normalized_name": "Eau de source",
-      "category": "Boissons",
-      "_split_from": "Eau de source naturelle Naya ou Eska",
-      "comparable_name": "eau de source"
-    },
-    {
-      "name": "Croustilles Lay’s",
-      "retailer": "maxi",
-      "date": "20251225",
-      "page": 1,
-      "origin": "Canada",
-      "quantity": "177-235g",
-      "price": 2.77,
-      "category": "Collations et confiseries",
+      "page": 5,
+      "quantity": "90-199 g",
+      "price": 2.5,
       "normalized_name": "Croustille",
-      "comparable_name": "croustille"
+      "category": "Collations et confiseries",
+      "_split_from": "Croustilles ou galettes de riz Crispy minis Quaker",
+      "comparable_name": "croustille",
+      "unit_price": 12.56,
+      "unit_type": "$/kg"
     },
     {
       "name": "Bière Heineken",
@@ -376,81 +409,81 @@
       "quantity": "24x330-355ml",
       "price": 31.88,
       "category": "Boissons",
-      "normalized_name": "Bière",
-      "comparable_name": "biere"
+      "normalized_name": "Heineken",
+      "comparable_name": "heineken",
+      "unit_price": 3.74,
+      "unit_type": "$/L"
     },
     {
-      "name": "Bière Budweiser",
+      "name": "Budweiser",
       "retailer": "maxi",
       "date": "20251225",
       "page": 1,
       "quantity": "48x355ml",
       "price": 15.35,
-      "normalized_name": "Bière Budweiser",
+      "normalized_name": "Budweiser",
       "category": "Boissons",
       "_split_from": "Bière Budweiser ou Michelob Ultra ou Bud Light",
-      "comparable_name": "biere budweiser"
+      "comparable_name": "budweiser",
+      "unit_price": 0.9,
+      "unit_type": "$/L"
     },
     {
-      "name": "Bière Michelob Ultra",
+      "name": "Michelob Ultra",
       "retailer": "maxi",
       "date": "20251225",
       "page": 1,
       "quantity": "48x355ml",
       "price": 15.35,
-      "normalized_name": "Bière Michelob Ultra",
+      "normalized_name": "Michelob Ultra",
       "category": "Boissons",
       "_split_from": "Bière Budweiser ou Michelob Ultra ou Bud Light",
-      "comparable_name": "biere michelob ultra"
+      "comparable_name": "michelob ultra",
+      "unit_price": 0.9,
+      "unit_type": "$/L"
     },
     {
-      "name": "Bière Bud Light",
+      "name": "Bud Light",
       "retailer": "maxi",
       "date": "20251225",
       "page": 1,
       "quantity": "48x355ml",
       "price": 15.35,
-      "normalized_name": "Bière Bud Light",
+      "normalized_name": "Bud Light",
       "category": "Boissons",
       "_split_from": "Bière Budweiser ou Michelob Ultra ou Bud Light",
-      "comparable_name": "biere bud light"
+      "comparable_name": "bud light",
+      "unit_price": 0.9,
+      "unit_type": "$/L"
     },
     {
-      "name": "Pepsi",
+      "name": "Boissons gazeuses Pepsi mini",
       "retailer": "maxi",
       "date": "20251225",
-      "page": 1,
-      "quantity": "12x355ml",
-      "price": 6.04,
+      "page": 4,
+      "quantity": "6x222 ml",
+      "price": 4.0,
+      "category": "Boissons",
       "normalized_name": "Pepsi",
-      "category": "Boissons",
-      "_split_from": "Boissons gazeuses Pepsi ou Coca-Cola",
-      "comparable_name": "pepsi"
+      "comparable_name": "pepsi",
+      "unit_price": 3.0,
+      "unit_type": "$/L"
     },
     {
-      "name": "Coca-Cola",
+      "name": "Boissons gazeuses Coca-Cola",
       "retailer": "maxi",
       "date": "20251225",
-      "page": 1,
-      "quantity": "12x355ml",
-      "price": 6.04,
-      "normalized_name": "Coca-Cola",
+      "page": 6,
+      "quantity": "6x222 mL",
+      "price": 4.0,
       "category": "Boissons",
-      "_split_from": "Boissons gazeuses Pepsi ou Coca-Cola",
-      "comparable_name": "coca-cola"
+      "normalized_name": "Coca-Cola",
+      "comparable_name": "coca-cola",
+      "unit_price": 3.0,
+      "unit_type": "$/L"
     },
     {
       "name": "Plat allant au four de conception suisse Kuhn Rikon",
-      "retailer": "maxi",
-      "date": "20251225",
-      "page": 2,
-      "quantity": "unité",
-      "category": "Autre",
-      "normalized_name": "Plat allant au four",
-      "comparable_name": "plat allant au four"
-    },
-    {
-      "name": "Plat allant au four Kuhn Rikon",
       "retailer": "maxi",
       "date": "20251225",
       "page": 2,
@@ -479,7 +512,9 @@
       "price": 0.77,
       "category": "Fruits et légumes",
       "normalized_name": "Citron",
-      "comparable_name": "citron"
+      "comparable_name": "citron",
+      "unit_price": 0.77,
+      "unit_type": "$/unit"
     },
     {
       "name": "Grenade",
@@ -491,7 +526,9 @@
       "price": 2.99,
       "category": "Fruits et légumes",
       "normalized_name": "Grenade",
-      "comparable_name": "grenade"
+      "comparable_name": "grenade",
+      "unit_price": 2.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Poire Bartlett",
@@ -504,7 +541,9 @@
       "normalized_name": "Poire Bartlett",
       "category": "Fruits et légumes",
       "_split_from": "Poires Bartlett ou Bosc ou pommes Sweetango",
-      "comparable_name": "poire bartlett"
+      "comparable_name": "poire bartlett",
+      "unit_price": 4.41,
+      "unit_type": "$/kg"
     },
     {
       "name": "Poire Bosc",
@@ -517,7 +556,9 @@
       "normalized_name": "Poire Bosc",
       "category": "Fruits et légumes",
       "_split_from": "Poires Bartlett ou Bosc ou pommes Sweetango",
-      "comparable_name": "poire bosc"
+      "comparable_name": "poire bosc",
+      "unit_price": 4.41,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pomme Sweetango",
@@ -530,7 +571,9 @@
       "normalized_name": "Pomme Sweetango",
       "category": "Fruits et légumes",
       "_split_from": "Poires Bartlett ou Bosc ou pommes Sweetango",
-      "comparable_name": "pomme sweetango"
+      "comparable_name": "pomme sweetango",
+      "unit_price": 4.41,
+      "unit_type": "$/kg"
     },
     {
       "name": "Mandarines Délices du Marché",
@@ -542,7 +585,9 @@
       "price": 3.77,
       "category": "Fruits et légumes",
       "normalized_name": "Mandarine",
-      "comparable_name": "mandarine"
+      "comparable_name": "mandarine",
+      "unit_price": 5.54,
+      "unit_type": "$/kg"
     },
     {
       "name": "Fraises Naturellement imparfaites sans nom",
@@ -554,7 +599,9 @@
       "price": 5.0,
       "category": "Fruits et légumes",
       "normalized_name": "Fraise",
-      "comparable_name": "fraise"
+      "comparable_name": "fraise",
+      "unit_price": 14.71,
+      "unit_type": "$/kg"
     },
     {
       "name": "Concombres anglais",
@@ -566,7 +613,9 @@
       "price": 1.77,
       "category": "Fruits et légumes",
       "normalized_name": "Concombre anglais",
-      "comparable_name": "concombre anglais"
+      "comparable_name": "concombre anglais",
+      "unit_price": 1.77,
+      "unit_type": "$/unit"
     },
     {
       "name": "Choux de Bruxelles",
@@ -577,8 +626,10 @@
       "quantity": "454g",
       "price": 2.5,
       "category": "Fruits et légumes",
-      "normalized_name": "Chou de Bruxelles",
-      "comparable_name": "chou de bruxelles"
+      "normalized_name": "Chou de Bruxelle",
+      "comparable_name": "chou de bruxelle",
+      "unit_price": 5.51,
+      "unit_type": "$/kg"
     },
     {
       "name": "Tomates sur vigne",
@@ -590,7 +641,9 @@
       "price": 2.77,
       "category": "Fruits et légumes",
       "normalized_name": "Tomate sur vigne",
-      "comparable_name": "tomate sur vigne"
+      "comparable_name": "tomate sur vigne",
+      "unit_price": 6.11,
+      "unit_type": "$/kg"
     },
     {
       "name": "Champignons entiers blancs PC",
@@ -601,8 +654,10 @@
       "quantity": "227g",
       "price": 2.0,
       "category": "Fruits et légumes",
-      "normalized_name": "Champignon blanc entier",
-      "comparable_name": "champignon blanc entier"
+      "normalized_name": "Champignon blanc",
+      "comparable_name": "champignon blanc",
+      "unit_price": 8.81,
+      "unit_type": "$/kg"
     },
     {
       "name": "Couronnes de brocoli",
@@ -613,11 +668,13 @@
       "quantity": "unité",
       "price": 2.5,
       "category": "Fruits et légumes",
-      "normalized_name": "Couronne de brocoli",
-      "comparable_name": "couronne de brocoli"
+      "normalized_name": "Brocoli",
+      "comparable_name": "brocoli",
+      "unit_price": 2.5,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Pomme de terre jaune",
+      "name": "Pommes de terre jaunes La Gabrielle ou La Raphaëlle",
       "retailer": "maxi",
       "date": "20251225",
       "page": 3,
@@ -625,24 +682,11 @@
       "quantity": "2lb",
       "price": 3.0,
       "regular_price": 12.5,
-      "normalized_name": "Pomme de terre jaune",
       "category": "Fruits et légumes",
-      "_split_from": "Pommes de terre jaunes La Gabrielle ou La Raphaëlle",
-      "comparable_name": "pomme de terre jaune"
-    },
-    {
-      "name": "Pomme de terre jaune",
-      "retailer": "maxi",
-      "date": "20251225",
-      "page": 3,
-      "origin": "Canada",
-      "quantity": "2lb",
-      "price": 3.0,
-      "regular_price": 12.5,
       "normalized_name": "Pomme de terre jaune",
-      "category": "Fruits et légumes",
-      "_split_from": "Pommes de terre jaunes La Gabrielle ou La Raphaëlle",
-      "comparable_name": "pomme de terre jaune"
+      "comparable_name": "pomme de terre jaune",
+      "unit_price": 3.31,
+      "unit_type": "$/kg"
     },
     {
       "name": "Carottes Délices du Marché",
@@ -654,7 +698,9 @@
       "price": 2.0,
       "category": "Fruits et légumes",
       "normalized_name": "Carotte",
-      "comparable_name": "carotte"
+      "comparable_name": "carotte",
+      "unit_price": 1.47,
+      "unit_type": "$/kg"
     },
     {
       "name": "Céleri",
@@ -666,19 +712,9 @@
       "price": 3.0,
       "category": "Fruits et légumes",
       "normalized_name": "Céleri",
-      "comparable_name": "celeri"
-    },
-    {
-      "name": "Avocats Délices du Marché",
-      "retailer": "maxi",
-      "date": "20251225",
-      "page": 3,
-      "origin": "Mexique, Pérou, Colombie",
-      "quantity": "unité",
-      "price": 3.77,
-      "category": "Fruits et légumes",
-      "normalized_name": "Avocat",
-      "comparable_name": "avocat"
+      "comparable_name": "celeri",
+      "unit_price": 3.0,
+      "unit_type": "$/unit"
     },
     {
       "name": "Chou-fleur",
@@ -690,7 +726,9 @@
       "price": 4.99,
       "category": "Fruits et légumes",
       "normalized_name": "Chou-fleur",
-      "comparable_name": "chou-fleur"
+      "comparable_name": "chou-fleur",
+      "unit_price": 4.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Cœurs de laitue romaine Andy Boy",
@@ -701,8 +739,10 @@
       "quantity": "unité",
       "price": 5.99,
       "category": "Fruits et légumes",
-      "normalized_name": "Cœur de laitue romaine",
-      "comparable_name": "coeur de laitue romaine"
+      "normalized_name": "Laitue romaine",
+      "comparable_name": "laitue romaine",
+      "unit_price": 5.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Pistache salée",
@@ -715,7 +755,9 @@
       "normalized_name": "Pistache salée",
       "category": "Collations et confiseries",
       "_split_from": "Pistaches salées PC ou non salées Menu Bleu",
-      "comparable_name": "pistache salee"
+      "comparable_name": "pistache salee",
+      "unit_price": 19.96,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pistache",
@@ -728,7 +770,9 @@
       "normalized_name": "Pistache",
       "category": "Collations et confiseries",
       "_split_from": "Pistaches salées PC ou non salées Menu Bleu",
-      "comparable_name": "pistache"
+      "comparable_name": "pistache",
+      "unit_price": 19.96,
+      "unit_type": "$/kg"
     },
     {
       "name": "Baguette blanche",
@@ -760,8 +804,8 @@
       "origin": "Canada",
       "quantity": "344-400 g",
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Gâteau quatre-quarts",
-      "comparable_name": "gateau quatre-quarts"
+      "normalized_name": "Gâteau quatre-quart",
+      "comparable_name": "gateau quatre-quart"
     },
     {
       "name": "Petits gâteaux confetti (cupcakes)",
@@ -771,8 +815,8 @@
       "origin": "Québec",
       "quantity": "6 un.",
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Cupcake confetti",
-      "comparable_name": "cupcake confetti"
+      "normalized_name": "Cupcake",
+      "comparable_name": "cupcake"
     },
     {
       "name": "Gâteaux rectangulaires Délices du Marché",
@@ -792,8 +836,8 @@
       "page": 3,
       "quantity": "300 g",
       "category": "Collations et confiseries",
-      "normalized_name": "Biscuit",
-      "comparable_name": "biscuit"
+      "normalized_name": "Biscuit Sara Lee",
+      "comparable_name": "biscuit sara lee"
     },
     {
       "name": "Bagels Country Harvest",
@@ -818,16 +862,6 @@
       "comparable_name": "pain"
     },
     {
-      "name": "Pain POM",
-      "retailer": "maxi",
-      "date": "20251225",
-      "page": 3,
-      "quantity": "650-675 g",
-      "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Pain",
-      "comparable_name": "pain"
-    },
-    {
       "name": "Confiture",
       "retailer": "maxi",
       "date": "20251225",
@@ -837,7 +871,9 @@
       "normalized_name": "Confiture",
       "category": "Condiments et sauces",
       "_split_from": "Confiture, marmelade, gelée ou tartinade Dora",
-      "comparable_name": "confiture"
+      "comparable_name": "confiture",
+      "unit_price": 8.0,
+      "unit_type": "$/L"
     },
     {
       "name": "Marmelade",
@@ -849,7 +885,9 @@
       "normalized_name": "Marmelade",
       "category": "Condiments et sauces",
       "_split_from": "Confiture, marmelade, gelée ou tartinade Dora",
-      "comparable_name": "marmelade"
+      "comparable_name": "marmelade",
+      "unit_price": 8.0,
+      "unit_type": "$/L"
     },
     {
       "name": "Gelée",
@@ -861,7 +899,9 @@
       "normalized_name": "Gelée",
       "category": "Condiments et sauces",
       "_split_from": "Confiture, marmelade, gelée ou tartinade Dora",
-      "comparable_name": "gelee"
+      "comparable_name": "gelee",
+      "unit_price": 8.0,
+      "unit_type": "$/L"
     },
     {
       "name": "Tartinade",
@@ -873,7 +913,9 @@
       "normalized_name": "Tartinade",
       "category": "Condiments et sauces",
       "_split_from": "Confiture, marmelade, gelée ou tartinade Dora",
-      "comparable_name": "tartinade"
+      "comparable_name": "tartinade",
+      "unit_price": 8.0,
+      "unit_type": "$/L"
     },
     {
       "name": "Cocktail de fruits Allen's",
@@ -882,58 +924,53 @@
       "page": 4,
       "quantity": "1L",
       "price": 1.25,
-      "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Cocktail de fruits",
-      "comparable_name": "cocktail de fruits"
+      "category": "Boissons",
+      "normalized_name": "Cocktail de fruit",
+      "comparable_name": "cocktail de fruit",
+      "unit_price": 1.25,
+      "unit_type": "$/L"
     },
     {
-      "name": "Boisson Minute Maid",
+      "name": "Minute Maid",
       "retailer": "maxi",
       "date": "20251225",
       "page": 4,
       "quantity": "8/10x200 ml",
       "price": 3.77,
-      "normalized_name": "Boisson Minute Maid",
+      "normalized_name": "Minute Maid",
       "category": "Boissons",
       "_split_from": "Boissons Minute Maid, Dél-ice ou Fuze",
-      "comparable_name": "boisson minute maid"
+      "comparable_name": "minute maid",
+      "unit_price": 2.36,
+      "unit_type": "$/L"
     },
     {
-      "name": "Boisson Dél-ice",
+      "name": "Dél-ice",
       "retailer": "maxi",
       "date": "20251225",
       "page": 4,
       "quantity": "8/10x200 ml",
       "price": 3.77,
-      "normalized_name": "Boisson Dél-ice",
+      "normalized_name": "Dél-ice",
       "category": "Boissons",
       "_split_from": "Boissons Minute Maid, Dél-ice ou Fuze",
-      "comparable_name": "boisson del-ice"
+      "comparable_name": "del-ice",
+      "unit_price": 2.36,
+      "unit_type": "$/L"
     },
     {
-      "name": "Boisson Fuze",
+      "name": "Fuze",
       "retailer": "maxi",
       "date": "20251225",
       "page": 4,
       "quantity": "8/10x200 ml",
       "price": 3.77,
-      "normalized_name": "Boisson Fuze",
+      "normalized_name": "Fuze",
       "category": "Boissons",
       "_split_from": "Boissons Minute Maid, Dél-ice ou Fuze",
-      "comparable_name": "boisson fuze"
-    },
-    {
-      "name": "Croustille",
-      "retailer": "maxi",
-      "date": "20251225",
-      "page": 4,
-      "origin": "Canada",
-      "quantity": "170-300 g",
-      "price": 2.55,
-      "normalized_name": "Croustille",
-      "category": "Collations et confiseries",
-      "_split_from": "Croustilles ou grignotines Yum Yum",
-      "comparable_name": "croustille"
+      "comparable_name": "fuze",
+      "unit_price": 2.36,
+      "unit_type": "$/L"
     },
     {
       "name": "Grignotine",
@@ -946,18 +983,23 @@
       "normalized_name": "Grignotine",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles ou grignotines Yum Yum",
-      "comparable_name": "grignotine"
+      "comparable_name": "grignotine",
+      "unit_price": 8.5,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Yogourt Astro, iÖGO ou Liberté classique",
+      "name": "Yogourt",
       "retailer": "maxi",
       "date": "20251225",
       "page": 4,
       "quantity": "650/750 g",
       "price": 3.33,
-      "category": "Produits laitiers et oeufs",
       "normalized_name": "Yogourt",
-      "comparable_name": "yogourt"
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Yogourt Astro, iÖGO ou Liberté classique",
+      "comparable_name": "yogourt",
+      "unit_price": 0.01,
+      "unit_type": "$/kg"
     },
     {
       "name": "Eau pétillante",
@@ -969,19 +1011,23 @@
       "normalized_name": "Eau pétillante",
       "category": "Boissons",
       "_split_from": "Eau pétillante Montellier ou thé glacé Peace Tea",
-      "comparable_name": "eau petillante"
+      "comparable_name": "eau petillante",
+      "unit_price": 1.25,
+      "unit_type": "$/L"
     },
     {
-      "name": "Thé glacé",
+      "name": "Thé glacé Peace Tea",
       "retailer": "maxi",
       "date": "20251225",
       "page": 4,
       "quantity": "1L ou 695ml",
       "price": 1.25,
-      "normalized_name": "Thé glacé",
+      "normalized_name": "Thé glacé Peace Tea",
       "category": "Boissons",
       "_split_from": "Eau pétillante Montellier ou thé glacé Peace Tea",
-      "comparable_name": "the glace"
+      "comparable_name": "the glace peace tea",
+      "unit_price": 1.25,
+      "unit_type": "$/L"
     },
     {
       "name": "Barres de chocolat Nestlé format collation",
@@ -992,7 +1038,9 @@
       "price": 2.25,
       "category": "Collations et confiseries",
       "normalized_name": "Barre de chocolat",
-      "comparable_name": "barre de chocolat"
+      "comparable_name": "barre de chocolat",
+      "unit_price": 2.25,
+      "unit_type": "$/unit"
     },
     {
       "name": "Sauce pour pâtes Classico",
@@ -1003,19 +1051,23 @@
       "price": 3.27,
       "category": "Condiments et sauces",
       "normalized_name": "Sauce pour pâtes",
-      "comparable_name": "sauce pour pates"
+      "comparable_name": "sauce pour pates",
+      "unit_price": 0.01,
+      "unit_type": "$/L"
     },
     {
-      "name": "Arachide grillée à sec",
+      "name": "Arachide grillée",
       "retailer": "maxi",
       "date": "20251225",
       "page": 4,
       "quantity": "300g ou 200g",
       "price": 5.0,
-      "normalized_name": "Arachide grillée à sec",
+      "normalized_name": "Arachide grillée",
       "category": "Collations et confiseries",
       "_split_from": "Arachides grillées à sec ou noix de cajou PC",
-      "comparable_name": "arachide grillee a sec"
+      "comparable_name": "arachide grillee",
+      "unit_price": 16.67,
+      "unit_type": "$/kg"
     },
     {
       "name": "Noix de cajou",
@@ -1027,7 +1079,9 @@
       "normalized_name": "Noix de cajou",
       "category": "Collations et confiseries",
       "_split_from": "Arachides grillées à sec ou noix de cajou PC",
-      "comparable_name": "noix de cajou"
+      "comparable_name": "noix de cajou",
+      "unit_price": 16.67,
+      "unit_type": "$/kg"
     },
     {
       "name": "Boissons désaltérantes Gatorade",
@@ -1037,19 +1091,10 @@
       "quantity": "6x591ml/8x355ml",
       "price": 5.88,
       "category": "Boissons",
-      "normalized_name": "Boisson pour sportifs",
-      "comparable_name": "boisson pour sportifs"
-    },
-    {
-      "name": "Arachides grillées Délices du Marché",
-      "retailer": "maxi",
-      "date": "20251225",
-      "page": 4,
-      "quantity": "400g",
-      "price": 7.0,
-      "category": "Collations et confiseries",
-      "normalized_name": "Arachide grillée",
-      "comparable_name": "arachide grillee"
+      "normalized_name": "Boisson énergisante Gatorade",
+      "comparable_name": "boisson energisante gatorade",
+      "unit_price": 1.66,
+      "unit_type": "$/L"
     },
     {
       "name": "Soda Poppi",
@@ -1060,7 +1105,9 @@
       "price": 9.0,
       "category": "Boissons",
       "normalized_name": "Soda Poppi",
-      "comparable_name": "soda poppi"
+      "comparable_name": "soda poppi",
+      "unit_price": 6.34,
+      "unit_type": "$/L"
     },
     {
       "name": "Mélange de collation Bassé",
@@ -1072,18 +1119,9 @@
       "price": 5.5,
       "category": "Collations et confiseries",
       "normalized_name": "Mélange de collation",
-      "comparable_name": "melange de collation"
-    },
-    {
-      "name": "Boissons gazeuses Pepsi mini",
-      "retailer": "maxi",
-      "date": "20251225",
-      "page": 4,
-      "quantity": "6x222 ml",
-      "price": 4.0,
-      "category": "Boissons",
-      "normalized_name": "Pepsi",
-      "comparable_name": "pepsi"
+      "comparable_name": "melange de collation",
+      "unit_price": 9.17,
+      "unit_type": "$/kg"
     },
     {
       "name": "Capsules de café Agga",
@@ -1094,7 +1132,9 @@
       "price": 5.77,
       "category": "Boissons",
       "normalized_name": "Capsule de café",
-      "comparable_name": "capsule de cafe"
+      "comparable_name": "capsule de cafe",
+      "unit_price": 5.77,
+      "unit_type": "$/unit"
     },
     {
       "name": "Maïs soufflé Skinny Pop",
@@ -1105,7 +1145,9 @@
       "price": 3.5,
       "category": "Collations et confiseries",
       "normalized_name": "Maïs soufflé",
-      "comparable_name": "mais souffle"
+      "comparable_name": "mais souffle",
+      "unit_price": 0.19,
+      "unit_type": "$/kg"
     },
     {
       "name": "Biscuit croquant",
@@ -1117,7 +1159,9 @@
       "normalized_name": "Biscuit croquant",
       "category": "Collations et confiseries",
       "_split_from": "Biscuits croquants, bouchées de granola ou coupes d’avoine MadeGood",
-      "comparable_name": "biscuit croquant"
+      "comparable_name": "biscuit croquant",
+      "unit_price": 25.0,
+      "unit_type": "$/kg"
     },
     {
       "name": "Bouchée de granola",
@@ -1129,19 +1173,23 @@
       "normalized_name": "Bouchée de granola",
       "category": "Collations et confiseries",
       "_split_from": "Biscuits croquants, bouchées de granola ou coupes d’avoine MadeGood",
-      "comparable_name": "bouchee granola"
+      "comparable_name": "bouchee de granola",
+      "unit_price": 25.0,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Coupe d’avoine",
+      "name": "Coupe d'avoine",
       "retailer": "maxi",
       "date": "20251225",
       "page": 4,
       "quantity": "175-200 g",
       "price": 5.0,
-      "normalized_name": "Coupe d’avoine",
+      "normalized_name": "Coupe d'avoine",
       "category": "Collations et confiseries",
       "_split_from": "Biscuits croquants, bouchées de granola ou coupes d’avoine MadeGood",
-      "comparable_name": "coupe d'avoine"
+      "comparable_name": "coupe d'avoine",
+      "unit_price": 25.0,
+      "unit_type": "$/kg"
     },
     {
       "name": "Boisson aux amandes",
@@ -1150,10 +1198,12 @@
       "page": 4,
       "quantity": "1,75/1,89 L",
       "price": 3.5,
-      "normalized_name": "Boisson aux amandes",
+      "normalized_name": "Boisson aux amande",
       "category": "Boissons",
       "_split_from": "Boisson aux amandes ou soya Earth's Own",
-      "comparable_name": "boisson aux amandes"
+      "comparable_name": "boisson aux amande",
+      "unit_price": 1.85,
+      "unit_type": "$/L"
     },
     {
       "name": "Boisson au soya",
@@ -1165,7 +1215,9 @@
       "normalized_name": "Boisson au soya",
       "category": "Boissons",
       "_split_from": "Boisson aux amandes ou soya Earth's Own",
-      "comparable_name": "boisson au soya"
+      "comparable_name": "boisson au soya",
+      "unit_price": 1.85,
+      "unit_type": "$/L"
     },
     {
       "name": "Assouplissant textile",
@@ -1177,19 +1229,23 @@
       "normalized_name": "Assouplissant textile",
       "category": "Produits ménagers",
       "_split_from": "Assouplissant textile ou rehausseur Downy ou Gain ou détergent à lessive Tide Pods",
-      "comparable_name": "assouplissant textile"
+      "comparable_name": "assouplissant textile",
+      "unit_price": 15.77,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Rehausseur de lessive",
+      "name": "Rehausseur de parfum textile",
       "retailer": "maxi",
       "date": "20251225",
       "page": 4,
       "quantity": "57 un.",
       "price": 15.77,
-      "normalized_name": "Rehausseur de lessive",
+      "normalized_name": "Rehausseur de parfum textile",
       "category": "Produits ménagers",
       "_split_from": "Assouplissant textile ou rehausseur Downy ou Gain ou détergent à lessive Tide Pods",
-      "comparable_name": "rehausseur de lessive"
+      "comparable_name": "rehausseur de parfum textile",
+      "unit_price": 15.77,
+      "unit_type": "$/unit"
     },
     {
       "name": "Détergent à lessive en capsule",
@@ -1201,18 +1257,51 @@
       "normalized_name": "Détergent à lessive en capsule",
       "category": "Produits ménagers",
       "_split_from": "Assouplissant textile ou rehausseur Downy ou Gain ou détergent à lessive Tide Pods",
-      "comparable_name": "detergent a lessive en capsule"
+      "comparable_name": "detergent a lessive en capsule",
+      "unit_price": 15.77,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Boissons énergisantes Guru, Alani ou Redbull",
+      "name": "Guru",
       "retailer": "maxi",
       "date": "20251225",
       "page": 4,
       "quantity": "355 mL ou 250 mL",
       "price": 3.0,
+      "normalized_name": "Guru",
       "category": "Boissons",
-      "normalized_name": "Boisson énergisante",
-      "comparable_name": "boisson energisante"
+      "_split_from": "Boissons énergisantes Guru, Alani ou Redbull",
+      "comparable_name": "guru",
+      "unit_price": 8.45,
+      "unit_type": "$/L"
+    },
+    {
+      "name": "Alani",
+      "retailer": "maxi",
+      "date": "20251225",
+      "page": 4,
+      "quantity": "355 mL ou 250 mL",
+      "price": 3.0,
+      "normalized_name": "Alani",
+      "category": "Boissons",
+      "_split_from": "Boissons énergisantes Guru, Alani ou Redbull",
+      "comparable_name": "alani",
+      "unit_price": 8.45,
+      "unit_type": "$/L"
+    },
+    {
+      "name": "Red Bull",
+      "retailer": "maxi",
+      "date": "20251225",
+      "page": 4,
+      "quantity": "355 mL ou 250 mL",
+      "price": 3.0,
+      "normalized_name": "Red Bull",
+      "category": "Boissons",
+      "_split_from": "Boissons énergisantes Guru, Alani ou Redbull",
+      "comparable_name": "red bull",
+      "unit_price": 8.45,
+      "unit_type": "$/L"
     },
     {
       "name": "Vin désalcoolisé PC",
@@ -1223,7 +1312,9 @@
       "price": 7.5,
       "category": "Boissons",
       "normalized_name": "Vin désalcoolisé",
-      "comparable_name": "vin desalcoolise"
+      "comparable_name": "vin desalcoolise",
+      "unit_price": 10.0,
+      "unit_type": "$/L"
     },
     {
       "name": "Vin rouge",
@@ -1235,7 +1326,9 @@
       "normalized_name": "Vin rouge",
       "category": "Boissons",
       "_split_from": "Vin Nicolas Laloux Cuvée Bohème rouge ou blanc",
-      "comparable_name": "vin rouge"
+      "comparable_name": "vin rouge",
+      "unit_price": 11.0,
+      "unit_type": "$/L"
     },
     {
       "name": "Vin blanc",
@@ -1247,31 +1340,9 @@
       "normalized_name": "Vin blanc",
       "category": "Boissons",
       "_split_from": "Vin Nicolas Laloux Cuvée Bohème rouge ou blanc",
-      "comparable_name": "vin blanc"
-    },
-    {
-      "name": "Vin rouge",
-      "retailer": "maxi",
-      "date": "20251225",
-      "page": 4,
-      "quantity": "750 mL",
-      "price": 12.5,
-      "normalized_name": "Vin rouge",
-      "category": "Boissons",
-      "_split_from": "Vin Les Vins Black Fogo ou Greystone rouge, blanc ou rosé",
-      "comparable_name": "vin rouge"
-    },
-    {
-      "name": "Vin blanc",
-      "retailer": "maxi",
-      "date": "20251225",
-      "page": 4,
-      "quantity": "750 mL",
-      "price": 12.5,
-      "normalized_name": "Vin blanc",
-      "category": "Boissons",
-      "_split_from": "Vin Les Vins Black Fogo ou Greystone rouge, blanc ou rosé",
-      "comparable_name": "vin blanc"
+      "comparable_name": "vin blanc",
+      "unit_price": 11.0,
+      "unit_type": "$/L"
     },
     {
       "name": "Vin rosé",
@@ -1283,29 +1354,20 @@
       "normalized_name": "Vin rosé",
       "category": "Boissons",
       "_split_from": "Vin Les Vins Black Fogo ou Greystone rouge, blanc ou rosé",
-      "comparable_name": "vin rose"
+      "comparable_name": "vin rose",
+      "unit_price": 16.67,
+      "unit_type": "$/L"
     },
     {
-      "name": "Lait Québon, Sealtest ou Natrel",
+      "name": "Lait",
       "retailer": "maxi",
       "date": "20251225",
       "page": 4,
       "quantity": "4 L",
-      "category": "Produits laitiers et oeufs",
       "normalized_name": "Lait",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Lait Québon, Sealtest ou Natrel",
       "comparable_name": "lait"
-    },
-    {
-      "name": "Croustille",
-      "retailer": "maxi",
-      "date": "20251225",
-      "page": 5,
-      "quantity": "90-199 g",
-      "price": 2.5,
-      "normalized_name": "Croustille",
-      "category": "Collations et confiseries",
-      "_split_from": "Croustilles ou galettes de riz Crispy minis Quaker",
-      "comparable_name": "croustille"
     },
     {
       "name": "Galette de riz",
@@ -1317,7 +1379,9 @@
       "normalized_name": "Galette de riz",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles ou galettes de riz Crispy minis Quaker",
-      "comparable_name": "galette de riz"
+      "comparable_name": "galette de riz",
+      "unit_price": 12.56,
+      "unit_type": "$/kg"
     },
     {
       "name": "Friandises glacées Yukon Chapman’s",
@@ -1328,18 +1392,9 @@
       "price": 4.5,
       "category": "Surgelés",
       "normalized_name": "Friandise glacée",
-      "comparable_name": "friandise glacee"
-    },
-    {
-      "name": "Crispy minis Quaker",
-      "retailer": "maxi",
-      "date": "20251225",
-      "page": 5,
-      "quantity": "90-169 g",
-      "price": 3.0,
-      "category": "Collations et confiseries",
-      "normalized_name": "Galette de riz",
-      "comparable_name": "galette de riz"
+      "comparable_name": "friandise glacee",
+      "unit_price": 4.5,
+      "unit_type": "$/unit"
     },
     {
       "name": "Yogourt grec Liberté",
@@ -1350,18 +1405,23 @@
       "price": 3.0,
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Yogourt grec",
-      "comparable_name": "yogourt grec"
+      "comparable_name": "yogourt grec",
+      "unit_price": 7.5,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Mélange à soupe Lipton ou Knorr",
+      "name": "Mélange à soupe",
       "retailer": "maxi",
       "date": "20251225",
       "page": 5,
       "quantity": "13-33 g",
       "price": 2.5,
-      "category": "Conserves et prêt-à-manger",
       "normalized_name": "Mélange à soupe",
-      "comparable_name": "melange a soupe"
+      "category": "Conserves et prêt-à-manger",
+      "_split_from": "Mélange à soupe Lipton ou Knorr",
+      "comparable_name": "melange a soupe",
+      "unit_price": 75.76,
+      "unit_type": "$/kg"
     },
     {
       "name": "Ensemble de repas Old El Paso",
@@ -1372,7 +1432,9 @@
       "price": 3.77,
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Ensemble de repas",
-      "comparable_name": "ensemble de repas"
+      "comparable_name": "ensemble de repas",
+      "unit_price": 7.39,
+      "unit_type": "$/kg"
     },
     {
       "name": "Produit de fromage fondu Singles Kraft",
@@ -1381,9 +1443,11 @@
       "page": 5,
       "quantity": "825 g",
       "price": 7.0,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Fromage fondu en tranche",
-      "comparable_name": "fromage fondu tranche"
+      "category": "Produits laitiers et oeufs",
+      "normalized_name": "Fromage fondu",
+      "comparable_name": "fromage fondu",
+      "unit_price": 8.48,
+      "unit_type": "$/kg"
     },
     {
       "name": "Plats cuisinés Michelina's",
@@ -1394,7 +1458,9 @@
       "price": 1.5,
       "category": "Surgelés",
       "normalized_name": "Plat cuisiné surgelé",
-      "comparable_name": "plat cuisine surgele"
+      "comparable_name": "plat cuisine surgele",
+      "unit_price": 5.28,
+      "unit_type": "$/kg"
     },
     {
       "name": "Sauce à cuisson",
@@ -1406,19 +1472,9 @@
       "normalized_name": "Sauce à cuisson",
       "category": "Condiments et sauces",
       "_split_from": "Sauce à cuisson ou trempette VH",
-      "comparable_name": "sauce a cuisson"
-    },
-    {
-      "name": "Trempette",
-      "retailer": "maxi",
-      "date": "20251225",
-      "page": 5,
-      "quantity": "341-380ml",
-      "price": 3.0,
-      "normalized_name": "Trempette",
-      "category": "Condiments et sauces",
-      "_split_from": "Sauce à cuisson ou trempette VH",
-      "comparable_name": "trempette"
+      "comparable_name": "sauce a cuisson",
+      "unit_price": 7.89,
+      "unit_type": "$/L"
     },
     {
       "name": "Frites Les Fermes Cavendish",
@@ -1429,8 +1485,10 @@
       "quantity": "400-750g",
       "price": 3.5,
       "category": "Surgelés",
-      "normalized_name": "Frite",
-      "comparable_name": "frite"
+      "normalized_name": "Frite surgelée",
+      "comparable_name": "frite surgelee",
+      "unit_price": 4.67,
+      "unit_type": "$/kg"
     },
     {
       "name": "Gomme en emballage multiple Excel",
@@ -1441,7 +1499,9 @@
       "price": 3.5,
       "category": "Collations et confiseries",
       "normalized_name": "Gomme",
-      "comparable_name": "gomme"
+      "comparable_name": "gomme",
+      "unit_price": 3.5,
+      "unit_type": "$/unit"
     },
     {
       "name": "Flocons Maple Leaf",
@@ -1451,8 +1511,10 @@
       "quantity": "156g",
       "price": 1.75,
       "category": "Viandes et volailles",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon"
+      "normalized_name": "Flocon de bacon",
+      "comparable_name": "flocon de bacon",
+      "unit_price": 11.22,
+      "unit_type": "$/kg"
     },
     {
       "name": "Café infusé à froid PC",
@@ -1464,7 +1526,9 @@
       "price": 4.0,
       "category": "Boissons",
       "normalized_name": "Café infusé à froid",
-      "comparable_name": "cafe infuse a froid"
+      "comparable_name": "cafe infuse a froid",
+      "unit_price": 4.44,
+      "unit_type": "$/L"
     },
     {
       "name": "Pâtes PC",
@@ -1474,8 +1538,10 @@
       "quantity": "454 g",
       "price": 1.75,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Pâte alimentaire",
-      "comparable_name": "pate alimentaire"
+      "normalized_name": "Pâtes",
+      "comparable_name": "pates",
+      "unit_price": 3.85,
+      "unit_type": "$/kg"
     },
     {
       "name": "Légumes surgelés PC Biologique",
@@ -1486,7 +1552,9 @@
       "price": 4.0,
       "category": "Surgelés",
       "normalized_name": "Légume surgelé",
-      "comparable_name": "legume surgele"
+      "comparable_name": "legume surgele",
+      "unit_price": 8.0,
+      "unit_type": "$/kg"
     },
     {
       "name": "Café moulu biologique Kicking Horse",
@@ -1497,7 +1565,9 @@
       "price": 10.0,
       "category": "Boissons",
       "normalized_name": "Café moulu",
-      "comparable_name": "cafe moulu"
+      "comparable_name": "cafe moulu",
+      "unit_price": 35.21,
+      "unit_type": "$/kg"
     },
     {
       "name": "Barres Magnum",
@@ -1506,9 +1576,11 @@
       "page": 5,
       "quantity": "3x90 mL",
       "price": 5.0,
-      "category": "Surgelés",
-      "normalized_name": "Barre de crème glacée",
-      "comparable_name": "barre de creme glacee"
+      "category": "Collations et confiseries",
+      "normalized_name": "Barre Magnum",
+      "comparable_name": "barre magnum",
+      "unit_price": 18.52,
+      "unit_type": "$/L"
     },
     {
       "name": "Crème glacée Ben & Jerry's",
@@ -1517,9 +1589,11 @@
       "page": 5,
       "quantity": "473 mL",
       "price": 5.0,
-      "category": "Surgelés",
+      "category": "Collations et confiseries",
       "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee"
+      "comparable_name": "creme glacee",
+      "unit_price": 10.57,
+      "unit_type": "$/L"
     },
     {
       "name": "Dessert glacé classique Breyers",
@@ -1528,42 +1602,11 @@
       "page": 5,
       "quantity": "1.4 L",
       "price": 3.5,
-      "category": "Surgelés",
-      "normalized_name": "Dessert glacé",
-      "comparable_name": "dessert glace"
-    },
-    {
-      "name": "Boissons gazeuses Coca-Cola",
-      "retailer": "maxi",
-      "date": "20251225",
-      "page": 6,
-      "quantity": "6x222 mL",
-      "price": 4.0,
-      "category": "Boissons",
-      "normalized_name": "Coca-Cola",
-      "comparable_name": "coca-cola"
-    },
-    {
-      "name": "Biscuits Christie",
-      "retailer": "maxi",
-      "date": "20251225",
-      "page": 6,
-      "quantity": "240-303 g",
-      "price": 1.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Biscuit",
-      "comparable_name": "biscuit"
-    },
-    {
-      "name": "Coca-Cola mini",
-      "retailer": "maxi",
-      "date": "20251225",
-      "page": 6,
-      "quantity": "6x222 ml",
-      "price": 8.0,
-      "category": "Boissons",
-      "normalized_name": "Coca-Cola",
-      "comparable_name": "coca-cola"
+      "normalized_name": "Dessert glacé",
+      "comparable_name": "dessert glace",
+      "unit_price": 2.5,
+      "unit_type": "$/L"
     },
     {
       "name": "Biscuits Chips Ahoy! Original",
@@ -1573,8 +1616,10 @@
       "quantity": "251 g",
       "price": 8.0,
       "category": "Collations et confiseries",
-      "normalized_name": "Biscuit Chips Ahoy!",
-      "comparable_name": "biscuit chips ahoy!"
+      "normalized_name": "Biscuit Chips Ahoy",
+      "comparable_name": "biscuit chips ahoy",
+      "unit_price": 31.87,
+      "unit_type": "$/kg"
     },
     {
       "name": "Papier hygiénique Cashmere",
@@ -1585,42 +1630,51 @@
       "price": 8.0,
       "category": "Produits ménagers",
       "normalized_name": "Papier hygiénique",
-      "comparable_name": "papier hygienique"
+      "comparable_name": "papier hygienique",
+      "unit_price": 8.0,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Céréales Corn Flakes",
+      "name": "Céréale Corn Flake",
       "retailer": "maxi",
       "date": "20251225",
       "page": 6,
       "quantity": "269-355 g",
       "price": 3.5,
-      "normalized_name": "Céréales Corn Flakes",
+      "normalized_name": "Céréale Corn Flake",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Kellogg's Corn Flakes ou Rice Krispies",
-      "comparable_name": "cereale corn flakes"
+      "comparable_name": "cereale corn flake",
+      "unit_price": 9.86,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Céréales Rice Krispies",
+      "name": "Céréale Rice Krispie",
       "retailer": "maxi",
       "date": "20251225",
       "page": 6,
       "quantity": "269-355 g",
       "price": 3.5,
-      "normalized_name": "Céréales Rice Krispies",
+      "normalized_name": "Céréale Rice Krispie",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Kellogg's Corn Flakes ou Rice Krispies",
-      "comparable_name": "cereales rice krispies"
+      "comparable_name": "cereale rice krispie",
+      "unit_price": 9.86,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Disques Tassimo Maxwell House ou Nabob",
+      "name": "Disque de café Tassimo",
       "retailer": "maxi",
       "date": "20251225",
       "page": 6,
       "quantity": "8-16 un.",
       "price": 7.97,
-      "category": "Boissons",
       "normalized_name": "Disque de café Tassimo",
-      "comparable_name": "disque de cafe tassimo"
+      "category": "Boissons",
+      "_split_from": "Disques Tassimo Maxwell House ou Nabob",
+      "comparable_name": "disque de cafe tassimo",
+      "unit_price": 7.97,
+      "unit_type": "$/unit"
     },
     {
       "name": "Soupe condensée Campbell's",
@@ -1631,7 +1685,9 @@
       "price": 1.0,
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Soupe condensée",
-      "comparable_name": "soupe condensee"
+      "comparable_name": "soupe condensee",
+      "unit_price": 3.52,
+      "unit_type": "$/L"
     },
     {
       "name": "Essuie-tout SpongeTowels Ultra",
@@ -1642,7 +1698,9 @@
       "price": 8.0,
       "category": "Produits ménagers",
       "normalized_name": "Essuie-tout",
-      "comparable_name": "essuie-tout"
+      "comparable_name": "essuie-tout",
+      "unit_price": 8.0,
+      "unit_type": "$/unit"
     },
     {
       "name": "Thé glacé Nestea (canettes variétés)",
@@ -1652,8 +1710,10 @@
       "quantity": "12x341ml",
       "price": 7.5,
       "category": "Boissons",
-      "normalized_name": "Thé glacé Nestea",
-      "comparable_name": "the glace nestea"
+      "normalized_name": "Thé glacé",
+      "comparable_name": "the glace",
+      "unit_price": 1.83,
+      "unit_type": "$/L"
     },
     {
       "name": "sans nom mobile",
@@ -1662,8 +1722,8 @@
       "page": 7,
       "quantity": "unité",
       "category": "Autre",
-      "normalized_name": "Service mobile sans nom",
-      "comparable_name": "service mobile"
+      "normalized_name": "Téléphone mobile",
+      "comparable_name": "telephone mobile"
     },
     {
       "name": "Carte SIM sans nom",
@@ -1674,8 +1734,10 @@
       "price": 2.5,
       "regular_price": 5.0,
       "category": "Autre",
-      "normalized_name": "Carte SIM sans nom",
-      "comparable_name": "carte sim"
+      "normalized_name": "Carte SIM",
+      "comparable_name": "carte sim",
+      "unit_price": 2.5,
+      "unit_type": "$/unit"
     }
   ],
   "_normalization_completed": true

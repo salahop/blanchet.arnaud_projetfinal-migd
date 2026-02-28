@@ -14,7 +14,9 @@
       "regular_price": 5.99,
       "category": "Fruits et légumes",
       "normalized_name": "Fraise",
-      "comparable_name": "fraise"
+      "comparable_name": "fraise",
+      "unit_price": 4.39,
+      "unit_type": "$/kg"
     },
     {
       "name": "Poulets entiers frais Exceldor",
@@ -27,7 +29,9 @@
       "origin": "Canada",
       "category": "Viandes et volailles",
       "normalized_name": "Poulet entier",
-      "comparable_name": "poulet"
+      "comparable_name": "poulet entier",
+      "unit_price": 6.11,
+      "unit_type": "$/kg"
     },
     {
       "name": "Côtes de dos de porc frais Baton Rouge",
@@ -39,8 +43,10 @@
       "regular_price": 17.99,
       "origin": "Canada",
       "category": "Viandes et volailles",
-      "normalized_name": "Cote de dos de porc",
-      "comparable_name": "cote de dos de porc"
+      "normalized_name": "Côte de dos de porc",
+      "comparable_name": "cote de dos de porc",
+      "unit_price": 15.37,
+      "unit_type": "$/kg"
     },
     {
       "name": "Poivrons assortis",
@@ -53,7 +59,9 @@
       "regular_price": 7.99,
       "category": "Fruits et légumes",
       "normalized_name": "Poivron",
-      "comparable_name": "poivron"
+      "comparable_name": "poivron",
+      "unit_price": 2.97,
+      "unit_type": "$/unit"
     },
     {
       "name": "Boeuf haché mi-maigre d'épaule Sterling Silver",
@@ -65,8 +73,10 @@
       "regular_price": 11.99,
       "origin": "Canada",
       "category": "Viandes et volailles",
-      "normalized_name": "Boeuf hache mi-maigre",
-      "comparable_name": "boeuf maigre"
+      "normalized_name": "Boeuf haché mi-maigre",
+      "comparable_name": "boeuf hache maigre",
+      "unit_price": 10.99,
+      "unit_type": "$/kg"
     },
     {
       "name": "Crevettes sauvages crues d'Argentine surgelées",
@@ -78,8 +88,10 @@
       "price": 12.99,
       "regular_price": 22.99,
       "category": "Poissons et fruits de mer",
-      "normalized_name": "Crevette sauvage surgelee",
-      "comparable_name": "crevette sauvage"
+      "normalized_name": "Crevette sauvage surgelée",
+      "comparable_name": "crevette sauvage surgelee",
+      "unit_price": 43.3,
+      "unit_type": "$/kg"
     },
     {
       "name": "Avocats Hass",
@@ -92,19 +104,23 @@
       "regular_price": 4.99,
       "category": "Fruits et légumes",
       "normalized_name": "Avocat Hass",
-      "comparable_name": "avocat hass"
+      "comparable_name": "avocat hass",
+      "unit_price": 2.88,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Jambon fumé Olymel",
+      "name": "Jambon fumé Gaspésien",
       "retailer": "iga",
       "date": "20260115",
-      "page": 1,
-      "quantity": "1kg",
-      "price": 9.99,
-      "regular_price": 16.99,
+      "page": 7,
+      "quantity": "100g",
+      "price": 2.89,
+      "regular_price": 3.59,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Jambon fume",
-      "comparable_name": "jambon"
+      "normalized_name": "Jambon fumé",
+      "comparable_name": "jambon fume",
+      "unit_price": 28.9,
+      "unit_type": "$/kg"
     },
     {
       "name": "Bâtonnet de fromage",
@@ -114,10 +130,12 @@
       "quantity": "unité",
       "price": 5.97,
       "regular_price": 9.75,
-      "normalized_name": "Batonnet de fromage",
+      "normalized_name": "Bâtonnet de fromage",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Bâtonnets de fromage Black Diamond Ficello ou fromage râpé Cracker Barrel",
-      "comparable_name": "batonnet de fromage"
+      "comparable_name": "batonnet de fromage",
+      "unit_price": 5.97,
+      "unit_type": "$/unit"
     },
     {
       "name": "Fromage râpé",
@@ -127,48 +145,56 @@
       "quantity": "unité",
       "price": 5.97,
       "regular_price": 9.75,
-      "normalized_name": "Fromage rape",
+      "normalized_name": "Fromage râpé",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Bâtonnets de fromage Black Diamond Ficello ou fromage râpé Cracker Barrel",
-      "comparable_name": "fromage rape"
+      "comparable_name": "fromage rape",
+      "unit_price": 5.97,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Gâteau Vachon",
+      "name": "Gâteau",
       "retailer": "iga",
       "date": "20260115",
       "page": 1,
       "quantity": "unité",
       "price": 2.77,
       "regular_price": 4.99,
-      "normalized_name": "Gateau Vachon",
+      "normalized_name": "Gâteau",
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Gâteaux ou tartelettes Vachon",
-      "comparable_name": "gateau vachon"
+      "comparable_name": "gateau",
+      "unit_price": 2.77,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Tartelette Vachon",
+      "name": "Tartelette",
       "retailer": "iga",
       "date": "20260115",
       "page": 1,
       "quantity": "unité",
       "price": 2.77,
       "regular_price": 4.99,
-      "normalized_name": "Tartelette Vachon",
+      "normalized_name": "Tartelette",
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Gâteaux ou tartelettes Vachon",
-      "comparable_name": "tartelette vachon"
+      "comparable_name": "tartelette",
+      "unit_price": 2.77,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Soupe Campbell's Sans OGM",
+      "name": "Soupe Campbell's (sélection variée) avec carte Scène+",
       "retailer": "iga",
       "date": "20260115",
       "page": 1,
       "quantity": "284ml",
-      "price": 0.99,
+      "price": 0.77,
       "regular_price": 1.69,
       "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Soupe",
-      "comparable_name": "soupe"
+      "normalized_name": "Soupe (sélection variée) avec carte Scè",
+      "comparable_name": "soupeavec carte sce",
+      "unit_price": 2.71,
+      "unit_type": "$/L"
     },
     {
       "name": "Essuie-tout",
@@ -181,7 +207,9 @@
       "normalized_name": "Essuie-tout",
       "category": "Produits ménagers",
       "_split_from": "Essuie-tout Sponge Towels Ultra ou mouchoirs de papier Sponge Towels ou papier hygiénique Sponge Towels",
-      "comparable_name": "essuie-tout"
+      "comparable_name": "essuie-tout",
+      "unit_price": 5.77,
+      "unit_type": "$/unit"
     },
     {
       "name": "Mouchoir",
@@ -194,7 +222,9 @@
       "normalized_name": "Mouchoir",
       "category": "Produits ménagers",
       "_split_from": "Essuie-tout Sponge Towels Ultra ou mouchoirs de papier Sponge Towels ou papier hygiénique Sponge Towels",
-      "comparable_name": "mouchoir"
+      "comparable_name": "mouchoir",
+      "unit_price": 5.77,
+      "unit_type": "$/unit"
     },
     {
       "name": "Papier hygiénique",
@@ -204,22 +234,42 @@
       "quantity": "unité",
       "price": 5.77,
       "regular_price": 9.29,
-      "normalized_name": "Papier hygienique",
+      "normalized_name": "Papier hygiénique",
       "category": "Produits ménagers",
       "_split_from": "Essuie-tout Sponge Towels Ultra ou mouchoirs de papier Sponge Towels ou papier hygiénique Sponge Towels",
-      "comparable_name": "papier hygienique"
+      "comparable_name": "papier hygienique",
+      "unit_price": 5.77,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Yogourt probiotique Activia ou yogourt probiotique et prébiotique Activia",
+      "name": "Yogourt probiotique",
       "retailer": "iga",
       "date": "20260115",
       "page": 1,
       "quantity": "650g",
       "price": 3.33,
       "regular_price": 6.29,
+      "normalized_name": "Yogourt probiotique",
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Yogourt",
-      "comparable_name": "yogourt"
+      "_split_from": "Yogourt probiotique Activia ou yogourt probiotique et prébiotique Activia",
+      "comparable_name": "yogourt probiotique",
+      "unit_price": 5.12,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Yogourt probiotique et prébiotique",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 1,
+      "quantity": "650g",
+      "price": 3.33,
+      "regular_price": 6.29,
+      "normalized_name": "Yogourt probiotique et prébiotique",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Yogourt probiotique Activia ou yogourt probiotique et prébiotique Activia",
+      "comparable_name": "yogourt probiotique et prebiotique",
+      "unit_price": 5.12,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pizza surgelée Resto Méz",
@@ -230,20 +280,10 @@
       "price": 5.99,
       "regular_price": 10.99,
       "category": "Surgelés",
-      "normalized_name": "Pizza surgelee",
-      "comparable_name": "pizza"
-    },
-    {
-      "name": "Soupe Campbell's (sélection variée) avec carte Scène+",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 1,
-      "quantity": "284ml",
-      "price": 0.77,
-      "regular_price": 1.69,
-      "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Soupe",
-      "comparable_name": "soupe"
+      "normalized_name": "Pizza surgelée",
+      "comparable_name": "pizza surgelee",
+      "unit_price": 7.05,
+      "unit_type": "$/kg"
     },
     {
       "name": "Filet de porc frais",
@@ -255,10 +295,12 @@
       "regular_price": 5.99,
       "category": "Viandes et volailles",
       "normalized_name": "Filet de porc",
-      "comparable_name": "filet de porc"
+      "comparable_name": "filet de porc",
+      "unit_price": 11.0,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Laitue Boston, croquant ou Salanova verte et rouge de serre",
+      "name": "Laitue Boston",
       "retailer": "iga",
       "date": "20260115",
       "page": 2,
@@ -266,9 +308,44 @@
       "quantity": "unité",
       "price": 2.97,
       "regular_price": 4.99,
+      "normalized_name": "Laitue Boston",
       "category": "Fruits et légumes",
-      "normalized_name": "Laitue",
-      "comparable_name": "laitue"
+      "_split_from": "Laitue Boston, croquant ou Salanova verte et rouge de serre",
+      "comparable_name": "laitue boston",
+      "unit_price": 2.97,
+      "unit_type": "$/unit"
+    },
+    {
+      "name": "Laitue croquante",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 2,
+      "origin": "Québec",
+      "quantity": "unité",
+      "price": 2.97,
+      "regular_price": 4.99,
+      "normalized_name": "Laitue croquante",
+      "category": "Fruits et légumes",
+      "_split_from": "Laitue Boston, croquant ou Salanova verte et rouge de serre",
+      "comparable_name": "laitue croquante",
+      "unit_price": 2.97,
+      "unit_type": "$/unit"
+    },
+    {
+      "name": "Laitue Salanova",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 2,
+      "origin": "Québec",
+      "quantity": "unité",
+      "price": 2.97,
+      "regular_price": 4.99,
+      "normalized_name": "Laitue Salanova",
+      "category": "Fruits et légumes",
+      "_split_from": "Laitue Boston, croquant ou Salanova verte et rouge de serre",
+      "comparable_name": "laitue salanova",
+      "unit_price": 2.97,
+      "unit_type": "$/unit"
     },
     {
       "name": "Lait 2%",
@@ -281,7 +358,9 @@
       "normalized_name": "Lait 2%",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Lait Natrel finement filtré 2% ou lait au chocolat Québon ou rehausseur de café International Delight",
-      "comparable_name": "lait 2%"
+      "comparable_name": "lait 2%",
+      "unit_price": 2.25,
+      "unit_type": "$/L"
     },
     {
       "name": "Lait au chocolat",
@@ -294,32 +373,37 @@
       "normalized_name": "Lait au chocolat",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Lait Natrel finement filtré 2% ou lait au chocolat Québon ou rehausseur de café International Delight",
-      "comparable_name": "lait au chocolat"
+      "comparable_name": "lait au chocolat",
+      "unit_price": 2.25,
+      "unit_type": "$/L"
     },
     {
-      "name": "Rehausseur de café",
+      "name": "Crème à café",
       "retailer": "iga",
       "date": "20260115",
       "page": 2,
       "quantity": "2L",
       "price": 4.49,
       "regular_price": 7.99,
-      "normalized_name": "Rehausseur de cafe",
+      "normalized_name": "Crème à café",
       "category": "Boissons",
       "_split_from": "Lait Natrel finement filtré 2% ou lait au chocolat Québon ou rehausseur de café International Delight",
-      "comparable_name": "rehausseur de cafe"
+      "comparable_name": "creme a cafe",
+      "unit_price": 2.25,
+      "unit_type": "$/L"
     },
     {
-      "name": "Pain tranché",
+      "name": "Pain tranché Villaggio",
       "retailer": "iga",
       "date": "20260115",
-      "page": 2,
-      "quantity": "500g à 675g",
-      "price": 2.5,
-      "regular_price": 5.0,
+      "page": 8,
+      "quantity": "550 à 675 g",
+      "price": 2.0,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Pain tranche",
-      "comparable_name": "pain tranche"
+      "normalized_name": "Pain tranché",
+      "comparable_name": "pain tranche",
+      "unit_price": 2.96,
+      "unit_type": "$/kg"
     },
     {
       "name": "Tomates Aylmer",
@@ -329,9 +413,11 @@
       "quantity": "796 ml",
       "price": 1.99,
       "regular_price": 3.19,
-      "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Tomate en conserve",
-      "comparable_name": "tomate"
+      "category": "Fruits et légumes",
+      "normalized_name": "Tomate",
+      "comparable_name": "tomate",
+      "unit_price": 2.5,
+      "unit_type": "$/L"
     },
     {
       "name": "Pepsi",
@@ -344,7 +430,9 @@
       "normalized_name": "Pepsi",
       "category": "Boissons",
       "_split_from": "Pepsi ou Coca-Cola",
-      "comparable_name": "pepsi"
+      "comparable_name": "pepsi",
+      "unit_price": 0.99,
+      "unit_type": "$/L"
     },
     {
       "name": "Coca-Cola",
@@ -357,19 +445,23 @@
       "normalized_name": "Coca-Cola",
       "category": "Boissons",
       "_split_from": "Pepsi ou Coca-Cola",
-      "comparable_name": "coca-cola"
+      "comparable_name": "coca-cola",
+      "unit_price": 0.99,
+      "unit_type": "$/L"
     },
     {
-      "name": "Café moulu Maxwell House",
+      "name": "Café moulu biologique et équitable Café William",
       "retailer": "iga",
       "date": "20260115",
-      "page": 2,
-      "quantity": "631 g",
-      "price": 17.97,
-      "regular_price": 23.99,
+      "page": 8,
+      "quantity": "300 g",
+      "price": 13.99,
+      "regular_price": 17.49,
       "category": "Boissons",
-      "normalized_name": "Cafe moulu",
-      "comparable_name": "cafe"
+      "normalized_name": "Café moulu",
+      "comparable_name": "cafe moulu",
+      "unit_price": 46.63,
+      "unit_type": "$/kg"
     },
     {
       "name": "Jus d'orange réfrigéré Tropicana",
@@ -381,46 +473,54 @@
       "regular_price": 7.49,
       "category": "Boissons",
       "normalized_name": "Jus d'orange",
-      "comparable_name": "jus d'orange"
+      "comparable_name": "jus d'orange",
+      "unit_price": 4.04,
+      "unit_type": "$/L"
     },
     {
-      "name": "Gaufre surgelée Eggo",
+      "name": "Gaufre surgelée",
       "retailer": "iga",
       "date": "20260115",
       "page": 2,
       "quantity": "270 à 330 g",
       "price": 2.99,
       "regular_price": 5.29,
-      "normalized_name": "Gaufre surgelee Eggo",
+      "normalized_name": "Gaufre surgelée",
       "category": "Surgelés",
       "_split_from": "Gaufres, crêpes ou bâtonnets de pain doré surgelés Eggo",
-      "comparable_name": "gaufre eggo"
+      "comparable_name": "gaufre surgelee",
+      "unit_price": 9.06,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Crêpe surgelée Eggo",
+      "name": "Crêpe surgelée",
       "retailer": "iga",
       "date": "20260115",
       "page": 2,
       "quantity": "270 à 330 g",
       "price": 2.99,
       "regular_price": 5.29,
-      "normalized_name": "Crepe surgelee Eggo",
+      "normalized_name": "Crêpe surgelée",
       "category": "Surgelés",
       "_split_from": "Gaufres, crêpes ou bâtonnets de pain doré surgelés Eggo",
-      "comparable_name": "crepe eggo"
+      "comparable_name": "crepe surgelee",
+      "unit_price": 9.06,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Bâtonnet de pain doré surgelé Eggo",
+      "name": "Bâtonnet de pain doré surgelé",
       "retailer": "iga",
       "date": "20260115",
       "page": 2,
       "quantity": "270 à 330 g",
       "price": 2.99,
       "regular_price": 5.29,
-      "normalized_name": "Batonnet de pain dore surgele Eggo",
+      "normalized_name": "Bâtonnet de pain doré surgelé",
       "category": "Surgelés",
       "_split_from": "Gaufres, crêpes ou bâtonnets de pain doré surgelés Eggo",
-      "comparable_name": "batonnet de pain dore eggo"
+      "comparable_name": "batonnet de pain dore surgele",
+      "unit_price": 9.06,
+      "unit_type": "$/kg"
     },
     {
       "name": "Friandise glacée",
@@ -430,10 +530,12 @@
       "quantity": "12 x 50 ml ou 6 x 75 ml ou 1,4 L ou 1,75 ou 1,89 L",
       "price": 3.99,
       "regular_price": 7.49,
-      "normalized_name": "Friandise glacee",
+      "normalized_name": "Friandise glacée",
       "category": "Surgelés",
       "_split_from": "Friandises glacées Compliments ou dessert glacé Breyers ou boisson à base de plantes Silk",
-      "comparable_name": "friandise glacee"
+      "comparable_name": "friandise glacee",
+      "unit_price": 0.24,
+      "unit_type": "$/L"
     },
     {
       "name": "Dessert glacé",
@@ -443,23 +545,27 @@
       "quantity": "12 x 50 ml ou 6 x 75 ml ou 1,4 L ou 1,75 ou 1,89 L",
       "price": 3.99,
       "regular_price": 7.49,
-      "normalized_name": "Dessert glace",
+      "normalized_name": "Dessert glacé",
       "category": "Surgelés",
       "_split_from": "Friandises glacées Compliments ou dessert glacé Breyers ou boisson à base de plantes Silk",
-      "comparable_name": "dessert glace"
+      "comparable_name": "dessert glace",
+      "unit_price": 0.24,
+      "unit_type": "$/L"
     },
     {
-      "name": "Boisson à base de plantes Silk",
+      "name": "Boisson à base de plantes",
       "retailer": "iga",
       "date": "20260115",
       "page": 2,
       "quantity": "12 x 50 ml ou 6 x 75 ml ou 1,4 L ou 1,75 ou 1,89 L",
       "price": 3.99,
       "regular_price": 7.49,
-      "normalized_name": "Boisson a base de plantes Silk",
+      "normalized_name": "Boisson à base de plante",
       "category": "Boissons",
       "_split_from": "Friandises glacées Compliments ou dessert glacé Breyers ou boisson à base de plantes Silk",
-      "comparable_name": "boisson a base de plantes silk"
+      "comparable_name": "boisson a base de plante",
+      "unit_price": 0.24,
+      "unit_type": "$/L"
     },
     {
       "name": "Craquelin Cheez-It",
@@ -472,7 +578,9 @@
       "normalized_name": "Craquelin Cheez-It",
       "category": "Collations et confiseries",
       "_split_from": "Craquelins Kellogg's Cheez-It ou Christie Melba Toast Crisps ou biscuits Leclerc Tradition 1905 ou craquelins Triscuit",
-      "comparable_name": "craquelin cheez-it"
+      "comparable_name": "craquelin cheez-it",
+      "unit_price": 12.45,
+      "unit_type": "$/kg"
     },
     {
       "name": "Craquelin Melba Toast",
@@ -485,20 +593,24 @@
       "normalized_name": "Craquelin Melba Toast",
       "category": "Collations et confiseries",
       "_split_from": "Craquelins Kellogg's Cheez-It ou Christie Melba Toast Crisps ou biscuits Leclerc Tradition 1905 ou craquelins Triscuit",
-      "comparable_name": "craquelin melba toast"
+      "comparable_name": "craquelin melba toast",
+      "unit_price": 12.45,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Biscuit Leclerc Tradition 1905",
+      "name": "Biscuit Leclerc",
       "retailer": "iga",
       "date": "20260115",
       "page": 2,
       "quantity": "191 ou 200 g ou 145 à 200 g ou 146 g ou 134 à 350 g",
       "price": 2.49,
       "regular_price": 5.29,
-      "normalized_name": "Biscuit Leclerc Tradition 1905",
+      "normalized_name": "Biscuit Leclerc",
       "category": "Collations et confiseries",
       "_split_from": "Craquelins Kellogg's Cheez-It ou Christie Melba Toast Crisps ou biscuits Leclerc Tradition 1905 ou craquelins Triscuit",
-      "comparable_name": "biscuit leclerc tradition"
+      "comparable_name": "biscuit leclerc",
+      "unit_price": 12.45,
+      "unit_type": "$/kg"
     },
     {
       "name": "Craquelin Triscuit",
@@ -511,7 +623,9 @@
       "normalized_name": "Craquelin Triscuit",
       "category": "Collations et confiseries",
       "_split_from": "Craquelins Kellogg's Cheez-It ou Christie Melba Toast Crisps ou biscuits Leclerc Tradition 1905 ou craquelins Triscuit",
-      "comparable_name": "craquelin triscuit"
+      "comparable_name": "craquelin triscuit",
+      "unit_price": 12.45,
+      "unit_type": "$/kg"
     },
     {
       "name": "Salade de saumon",
@@ -522,48 +636,56 @@
       "price": 1.25,
       "regular_price": 2.59,
       "normalized_name": "Salade de saumon",
-      "category": "Conserves et prêt-à-manger",
+      "category": "Poissons et fruits de mer",
       "_split_from": "Salade de saumon, thon pâle aromatisé, entier ou listao Clover Leaf",
-      "comparable_name": "salade de saumon"
+      "comparable_name": "salade de saumon",
+      "unit_price": 7.35,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Salade de thon pâle aromatisé",
+      "name": "Thon pâle aromatisé",
       "retailer": "iga",
       "date": "20260115",
       "page": 2,
       "quantity": "78 à 170 g",
       "price": 1.25,
       "regular_price": 2.59,
-      "normalized_name": "Salade de thon pale aromatise",
-      "category": "Conserves et prêt-à-manger",
+      "normalized_name": "Thon pâle aromatisé",
+      "category": "Poissons et fruits de mer",
       "_split_from": "Salade de saumon, thon pâle aromatisé, entier ou listao Clover Leaf",
-      "comparable_name": "salade de thon pale aromatise"
+      "comparable_name": "thon pale aromatise",
+      "unit_price": 7.35,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Salade de thon entier",
+      "name": "Thon entier",
       "retailer": "iga",
       "date": "20260115",
       "page": 2,
       "quantity": "78 à 170 g",
       "price": 1.25,
       "regular_price": 2.59,
-      "normalized_name": "Salade de thon entier",
-      "category": "Conserves et prêt-à-manger",
+      "normalized_name": "Thon entier",
+      "category": "Poissons et fruits de mer",
       "_split_from": "Salade de saumon, thon pâle aromatisé, entier ou listao Clover Leaf",
-      "comparable_name": "salade de thon"
+      "comparable_name": "thon entier",
+      "unit_price": 7.35,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Salade de thon listao",
+      "name": "Thon listao",
       "retailer": "iga",
       "date": "20260115",
       "page": 2,
       "quantity": "78 à 170 g",
       "price": 1.25,
       "regular_price": 2.59,
-      "normalized_name": "Salade de thon listao",
-      "category": "Conserves et prêt-à-manger",
+      "normalized_name": "Thon listao",
+      "category": "Poissons et fruits de mer",
       "_split_from": "Salade de saumon, thon pâle aromatisé, entier ou listao Clover Leaf",
-      "comparable_name": "salade de thon listao"
+      "comparable_name": "thon listao",
+      "unit_price": 7.35,
+      "unit_type": "$/kg"
     },
     {
       "name": "Coors Light",
@@ -576,7 +698,9 @@
       "normalized_name": "Coors Light",
       "category": "Boissons",
       "_split_from": "Bière Coors Light, Budweiser ou Michelob Ultra",
-      "comparable_name": "coors light"
+      "comparable_name": "coors light",
+      "unit_price": 4.63,
+      "unit_type": "$/L"
     },
     {
       "name": "Budweiser",
@@ -589,7 +713,9 @@
       "normalized_name": "Budweiser",
       "category": "Boissons",
       "_split_from": "Bière Coors Light, Budweiser ou Michelob Ultra",
-      "comparable_name": "budweiser"
+      "comparable_name": "budweiser",
+      "unit_price": 4.63,
+      "unit_type": "$/L"
     },
     {
       "name": "Michelob Ultra",
@@ -602,72 +728,39 @@
       "normalized_name": "Michelob Ultra",
       "category": "Boissons",
       "_split_from": "Bière Coors Light, Budweiser ou Michelob Ultra",
-      "comparable_name": "michelob ultra"
+      "comparable_name": "michelob ultra",
+      "unit_price": 4.63,
+      "unit_type": "$/L"
     },
     {
-      "name": "Vin blanc Wallaroo Trail",
+      "name": "Vin blanc",
       "retailer": "iga",
       "date": "20260115",
-      "page": 2,
-      "quantity": "4 L",
-      "price": 39.49,
-      "regular_price": 52.49,
-      "normalized_name": "Vin blanc Wallaroo Trail",
+      "page": 10,
+      "quantity": "750 ml",
+      "price": 12.49,
+      "regular_price": 15.49,
+      "normalized_name": "Vin blanc",
       "category": "Boissons",
-      "_split_from": "Vin blanc ou rouge Wallaroo Trail, Mionetto, Cloudy Sleeman ou Revolution",
-      "comparable_name": "vin blanc wallaroo trail"
+      "_split_from": "Vin blanc ou rouge Veraci ou Stefano Faita ou Ouurq Blason Rouge",
+      "comparable_name": "vin blanc",
+      "unit_price": 16.65,
+      "unit_type": "$/L"
     },
     {
-      "name": "Vin rouge Wallaroo Trail",
+      "name": "Vin rouge",
       "retailer": "iga",
       "date": "20260115",
-      "page": 2,
-      "quantity": "4 L",
-      "price": 39.49,
-      "regular_price": 52.49,
-      "normalized_name": "Vin rouge Wallaroo Trail",
+      "page": 10,
+      "quantity": "750 ml",
+      "price": 12.49,
+      "regular_price": 15.49,
+      "normalized_name": "Vin rouge",
       "category": "Boissons",
-      "_split_from": "Vin blanc ou rouge Wallaroo Trail, Mionetto, Cloudy Sleeman ou Revolution",
-      "comparable_name": "vin rouge wallaroo trail"
-    },
-    {
-      "name": "Vin Mionetto",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 2,
-      "quantity": "4 L",
-      "price": 39.49,
-      "regular_price": 52.49,
-      "normalized_name": "Vin Mionetto",
-      "category": "Boissons",
-      "_split_from": "Vin blanc ou rouge Wallaroo Trail, Mionetto, Cloudy Sleeman ou Revolution",
-      "comparable_name": "vin mionetto"
-    },
-    {
-      "name": "Vin Cloudy Sleeman",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 2,
-      "quantity": "4 L",
-      "price": 39.49,
-      "regular_price": 52.49,
-      "normalized_name": "Vin Cloudy Sleeman",
-      "category": "Boissons",
-      "_split_from": "Vin blanc ou rouge Wallaroo Trail, Mionetto, Cloudy Sleeman ou Revolution",
-      "comparable_name": "vin cloudy sleeman"
-    },
-    {
-      "name": "Vin Revolution",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 2,
-      "quantity": "4 L",
-      "price": 39.49,
-      "regular_price": 52.49,
-      "normalized_name": "Vin Revolution",
-      "category": "Boissons",
-      "_split_from": "Vin blanc ou rouge Wallaroo Trail, Mionetto, Cloudy Sleeman ou Revolution",
-      "comparable_name": "vin revolution"
+      "_split_from": "Vin blanc ou rouge Veraci ou Stefano Faita ou Ouurq Blason Rouge",
+      "comparable_name": "vin rouge",
+      "unit_price": 16.65,
+      "unit_type": "$/L"
     },
     {
       "name": "Poire Anjou",
@@ -681,7 +774,9 @@
       "normalized_name": "Poire Anjou",
       "category": "Fruits et légumes",
       "_split_from": "Poires Anjou, Bartlett, Bosc ou rouges",
-      "comparable_name": "poire anjou"
+      "comparable_name": "poire anjou",
+      "unit_price": 13.21,
+      "unit_type": "$/kg"
     },
     {
       "name": "Poire Bartlett",
@@ -695,7 +790,9 @@
       "normalized_name": "Poire Bartlett",
       "category": "Fruits et légumes",
       "_split_from": "Poires Anjou, Bartlett, Bosc ou rouges",
-      "comparable_name": "poire bartlett"
+      "comparable_name": "poire bartlett",
+      "unit_price": 13.21,
+      "unit_type": "$/kg"
     },
     {
       "name": "Poire Bosc",
@@ -709,7 +806,9 @@
       "normalized_name": "Poire Bosc",
       "category": "Fruits et légumes",
       "_split_from": "Poires Anjou, Bartlett, Bosc ou rouges",
-      "comparable_name": "poire bosc"
+      "comparable_name": "poire bosc",
+      "unit_price": 13.21,
+      "unit_type": "$/kg"
     },
     {
       "name": "Poire rouge",
@@ -723,7 +822,9 @@
       "normalized_name": "Poire rouge",
       "category": "Fruits et légumes",
       "_split_from": "Poires Anjou, Bartlett, Bosc ou rouges",
-      "comparable_name": "poire rouge"
+      "comparable_name": "poire rouge",
+      "unit_price": 13.21,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pommes Red Prince",
@@ -736,7 +837,9 @@
       "regular_price": 7.99,
       "category": "Fruits et légumes",
       "normalized_name": "Pomme Red Prince",
-      "comparable_name": "pomme red prince"
+      "comparable_name": "pomme red prince",
+      "unit_price": 3.3,
+      "unit_type": "$/kg"
     },
     {
       "name": "Saucisses fumées Lafleur wieners",
@@ -746,9 +849,11 @@
       "quantity": "375g ou 450g",
       "price": 3.99,
       "regular_price": 5.99,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Saucisse fumee wieners",
-      "comparable_name": "saucisse wieners"
+      "category": "Viandes et volailles",
+      "normalized_name": "Saucisse fumée wiener",
+      "comparable_name": "saucisse fumee wiener",
+      "unit_price": 10.64,
+      "unit_type": "$/kg"
     },
     {
       "name": "Céréales Kellogg's Corn Flakes",
@@ -759,8 +864,10 @@
       "price": 5.99,
       "regular_price": 7.99,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Cereale Corn Flakes",
-      "comparable_name": "cereale corn flakes"
+      "normalized_name": "Céréale Corn Flake",
+      "comparable_name": "cereale corn flake",
+      "unit_price": 7.4,
+      "unit_type": "$/kg"
     },
     {
       "name": "Boisson Rise",
@@ -771,7 +878,9 @@
       "price": 3.29,
       "category": "Boissons",
       "normalized_name": "Rise",
-      "comparable_name": "rise"
+      "comparable_name": "rise",
+      "unit_price": 7.95,
+      "unit_type": "$/L"
     },
     {
       "name": "Dessert à base de plantes Belsoy",
@@ -781,10 +890,12 @@
       "quantity": "125g ou 414ml",
       "price": 3.79,
       "regular_price": 5.49,
-      "normalized_name": "Dessert a base de plantes Belsoy",
+      "normalized_name": "Dessert à base de plantes Belsoy",
       "category": "Boissons",
       "_split_from": "Dessert à base de plantes Belsoy ou kombucha biologique Rise",
-      "comparable_name": "dessert a base de plantes belsoy"
+      "comparable_name": "dessert a base de plantes belsoy",
+      "unit_price": 30.32,
+      "unit_type": "$/kg"
     },
     {
       "name": "Kombucha",
@@ -797,7 +908,9 @@
       "normalized_name": "Kombucha",
       "category": "Boissons",
       "_split_from": "Dessert à base de plantes Belsoy ou kombucha biologique Rise",
-      "comparable_name": "kombucha"
+      "comparable_name": "kombucha",
+      "unit_price": 30.32,
+      "unit_type": "$/kg"
     },
     {
       "name": "Barres Dipp's",
@@ -808,8 +921,10 @@
       "price": 1.97,
       "regular_price": 2.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Barre Dipp's",
-      "comparable_name": "barre dipp's"
+      "normalized_name": "Barre Dipp'",
+      "comparable_name": "barre dipp'",
+      "unit_price": 16.42,
+      "unit_type": "$/kg"
     },
     {
       "name": "Barre Quaker",
@@ -822,10 +937,12 @@
       "normalized_name": "Barre",
       "category": "Collations et confiseries",
       "_split_from": "Barres ou brownies Quaker",
-      "comparable_name": "barre"
+      "comparable_name": "barre",
+      "unit_price": 19.42,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Brownie",
+      "name": "Brownie Quaker",
       "retailer": "iga",
       "date": "20260115",
       "page": 2,
@@ -833,9 +950,11 @@
       "price": 2.33,
       "regular_price": 4.99,
       "normalized_name": "Brownie",
-      "category": "Boulangerie et pâtisserie",
+      "category": "Collations et confiseries",
       "_split_from": "Barres ou brownies Quaker",
-      "comparable_name": "brownie"
+      "comparable_name": "brownie",
+      "unit_price": 19.42,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pain de savon Dove",
@@ -848,10 +967,12 @@
       "normalized_name": "Pain de savon",
       "category": "Soins personnels et santé",
       "_split_from": "Pains de savon Dove ou antisudorifique Dove ou gel douche revitalisant Dove ou shampooing sec Dove ou fixatif Dove ou lotion nettoyante pour bébé Dove",
-      "comparable_name": "pain de savon"
+      "comparable_name": "pain de savon",
+      "unit_price": 4.85,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Antisudorifique",
+      "name": "Antisudorifique Dove",
       "retailer": "iga",
       "date": "20260115",
       "page": 2,
@@ -861,23 +982,27 @@
       "normalized_name": "Antisudorifique",
       "category": "Soins personnels et santé",
       "_split_from": "Pains de savon Dove ou antisudorifique Dove ou gel douche revitalisant Dove ou shampooing sec Dove ou fixatif Dove ou lotion nettoyante pour bébé Dove",
-      "comparable_name": "antisudorifique"
+      "comparable_name": "antisudorifique",
+      "unit_price": 4.85,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Gel douche",
+      "name": "Gel douche revitalisant Dove",
       "retailer": "iga",
       "date": "20260115",
       "page": 2,
       "quantity": "unité",
       "price": 4.85,
       "regular_price": 9.49,
-      "normalized_name": "Gel douche",
+      "normalized_name": "Gel douche revitalisant",
       "category": "Soins personnels et santé",
       "_split_from": "Pains de savon Dove ou antisudorifique Dove ou gel douche revitalisant Dove ou shampooing sec Dove ou fixatif Dove ou lotion nettoyante pour bébé Dove",
-      "comparable_name": "gel douche"
+      "comparable_name": "gel douche revitalisant",
+      "unit_price": 4.85,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Shampooing sec",
+      "name": "Shampooing sec Dove",
       "retailer": "iga",
       "date": "20260115",
       "page": 2,
@@ -887,10 +1012,12 @@
       "normalized_name": "Shampooing sec",
       "category": "Soins personnels et santé",
       "_split_from": "Pains de savon Dove ou antisudorifique Dove ou gel douche revitalisant Dove ou shampooing sec Dove ou fixatif Dove ou lotion nettoyante pour bébé Dove",
-      "comparable_name": "shampooing sec"
+      "comparable_name": "shampooing sec",
+      "unit_price": 4.85,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Fixatif",
+      "name": "Fixatif Dove",
       "retailer": "iga",
       "date": "20260115",
       "page": 2,
@@ -900,20 +1027,24 @@
       "normalized_name": "Fixatif",
       "category": "Soins personnels et santé",
       "_split_from": "Pains de savon Dove ou antisudorifique Dove ou gel douche revitalisant Dove ou shampooing sec Dove ou fixatif Dove ou lotion nettoyante pour bébé Dove",
-      "comparable_name": "fixatif"
+      "comparable_name": "fixatif",
+      "unit_price": 4.85,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Lotion nettoyante pour bébé",
+      "name": "Lotion nettoyante pour bébé Dove",
       "retailer": "iga",
       "date": "20260115",
       "page": 2,
       "quantity": "unité",
       "price": 4.85,
       "regular_price": 9.49,
-      "normalized_name": "Lotion nettoyante pour bebe",
+      "normalized_name": "Lotion nettoyante pour bébé",
       "category": "Soins personnels et santé",
       "_split_from": "Pains de savon Dove ou antisudorifique Dove ou gel douche revitalisant Dove ou shampooing sec Dove ou fixatif Dove ou lotion nettoyante pour bébé Dove",
-      "comparable_name": "lotion nettoyante pour bebe"
+      "comparable_name": "lotion nettoyante pour bebe",
+      "unit_price": 4.85,
+      "unit_type": "$/unit"
     },
     {
       "name": "Oranges Navel",
@@ -925,7 +1056,9 @@
       "price": 8.0,
       "category": "Fruits et légumes",
       "normalized_name": "Orange Navel",
-      "comparable_name": "orange navel"
+      "comparable_name": "orange navel",
+      "unit_price": 2.2,
+      "unit_type": "$/kg"
     },
     {
       "name": "Clémentines avec feuilles",
@@ -937,8 +1070,10 @@
       "price": 2.49,
       "regular_price": 2.99,
       "category": "Fruits et légumes",
-      "normalized_name": "Clementine",
-      "comparable_name": "clementine"
+      "normalized_name": "Clémentine",
+      "comparable_name": "clementine",
+      "unit_price": 5.49,
+      "unit_type": "$/kg"
     },
     {
       "name": "Oranges Cara Cara",
@@ -951,7 +1086,9 @@
       "regular_price": 6.99,
       "category": "Fruits et légumes",
       "normalized_name": "Orange Cara Cara",
-      "comparable_name": "orange cara cara"
+      "comparable_name": "orange cara cara",
+      "unit_price": 5.5,
+      "unit_type": "$/kg"
     },
     {
       "name": "Orange",
@@ -965,7 +1102,9 @@
       "normalized_name": "Orange",
       "category": "Fruits et légumes",
       "_split_from": "Oranges d’Afrique du Sud ou pamplemousses",
-      "comparable_name": "orange"
+      "comparable_name": "orange",
+      "unit_price": 3.67,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pamplemousse",
@@ -979,7 +1118,9 @@
       "normalized_name": "Pamplemousse",
       "category": "Fruits et légumes",
       "_split_from": "Oranges d’Afrique du Sud ou pamplemousses",
-      "comparable_name": "pamplemousse"
+      "comparable_name": "pamplemousse",
+      "unit_price": 3.67,
+      "unit_type": "$/kg"
     },
     {
       "name": "Mandarines Sumo",
@@ -992,7 +1133,9 @@
       "regular_price": 7.99,
       "category": "Fruits et légumes",
       "normalized_name": "Mandarine Sumo",
-      "comparable_name": "mandarine sumo"
+      "comparable_name": "mandarine sumo",
+      "unit_price": 13.21,
+      "unit_type": "$/kg"
     },
     {
       "name": "Oranges sanguines",
@@ -1005,10 +1148,12 @@
       "regular_price": 6.99,
       "category": "Fruits et légumes",
       "normalized_name": "Orange sanguine",
-      "comparable_name": "orange sanguine"
+      "comparable_name": "orange sanguine",
+      "unit_price": 6.6,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Raisin rouge",
+      "name": "Raisin rouge sans pépins",
       "retailer": "iga",
       "date": "20260115",
       "page": 3,
@@ -1016,13 +1161,15 @@
       "quantity": "1lb",
       "price": 3.99,
       "regular_price": 4.99,
-      "normalized_name": "Raisin rouge",
+      "normalized_name": "Raisin rouge sans pépin",
       "category": "Fruits et légumes",
       "_split_from": "Raisins rouges ou verts sans pépins",
-      "comparable_name": "raisin rouge"
+      "comparable_name": "raisin rouge",
+      "unit_price": 8.8,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Raisin vert",
+      "name": "Raisin vert sans pépins",
       "retailer": "iga",
       "date": "20260115",
       "page": 3,
@@ -1030,10 +1177,12 @@
       "quantity": "1lb",
       "price": 3.99,
       "regular_price": 4.99,
-      "normalized_name": "Raisin vert",
+      "normalized_name": "Raisin vert sans pépin",
       "category": "Fruits et légumes",
       "_split_from": "Raisins rouges ou verts sans pépins",
-      "comparable_name": "raisin vert"
+      "comparable_name": "raisin vert",
+      "unit_price": 8.8,
+      "unit_type": "$/kg"
     },
     {
       "name": "Melon canari",
@@ -1047,7 +1196,9 @@
       "normalized_name": "Melon canari",
       "category": "Fruits et légumes",
       "_split_from": "Melon canari ou Santa Claus",
-      "comparable_name": "melon canari"
+      "comparable_name": "melon canari",
+      "unit_price": 3.73,
+      "unit_type": "$/kg"
     },
     {
       "name": "Melon Santa Claus",
@@ -1061,7 +1212,9 @@
       "normalized_name": "Melon Santa Claus",
       "category": "Fruits et légumes",
       "_split_from": "Melon canari ou Santa Claus",
-      "comparable_name": "melon santa claus"
+      "comparable_name": "melon santa claus",
+      "unit_price": 3.73,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pomme Ambrosia",
@@ -1075,7 +1228,9 @@
       "normalized_name": "Pomme Ambrosia",
       "category": "Fruits et légumes",
       "_split_from": "Pommes Ambrosia ou Royal Gala",
-      "comparable_name": "pomme ambrosia"
+      "comparable_name": "pomme ambrosia",
+      "unit_price": 4.39,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pomme Royal Gala",
@@ -1089,7 +1244,9 @@
       "normalized_name": "Pomme Royal Gala",
       "category": "Fruits et légumes",
       "_split_from": "Pommes Ambrosia ou Royal Gala",
-      "comparable_name": "pomme royal gala"
+      "comparable_name": "pomme royal gala",
+      "unit_price": 4.39,
+      "unit_type": "$/kg"
     },
     {
       "name": "Fruit de la passion",
@@ -1103,7 +1260,9 @@
       "normalized_name": "Fruit de la passion",
       "category": "Fruits et légumes",
       "_split_from": "Fruit de la passion ou kiwis verts",
-      "comparable_name": "fruit de la passion"
+      "comparable_name": "fruit de la passion",
+      "unit_price": 0.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Kiwi vert",
@@ -1117,7 +1276,9 @@
       "normalized_name": "Kiwi vert",
       "category": "Fruits et légumes",
       "_split_from": "Fruit de la passion ou kiwis verts",
-      "comparable_name": "kiwi vert"
+      "comparable_name": "kiwi vert",
+      "unit_price": 0.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Pitahaya (fruit du dragon)",
@@ -1130,33 +1291,41 @@
       "regular_price": 4.99,
       "category": "Fruits et légumes",
       "normalized_name": "Pitahaya",
-      "comparable_name": "pitahaya"
+      "comparable_name": "pitahaya",
+      "unit_price": 2.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Carambole",
       "retailer": "iga",
       "date": "20260115",
       "page": 3,
-      "origin": "Brésil, Colombie",
+      "origin": "Colombie, Brésil",
       "quantity": "unité",
       "price": 2.0,
+      "regular_price": 2.49,
       "normalized_name": "Carambole",
       "category": "Fruits et légumes",
-      "_split_from": "Carambole ou grenadilles (starfruit ou granadillas)",
-      "comparable_name": "carambole"
+      "_split_from": "Carambole ou grenadilles",
+      "comparable_name": "carambole",
+      "unit_price": 2.0,
+      "unit_type": "$/unit"
     },
     {
       "name": "Grenadille",
       "retailer": "iga",
       "date": "20260115",
       "page": 3,
-      "origin": "Brésil, Colombie",
+      "origin": "Colombie, Brésil",
       "quantity": "unité",
       "price": 2.0,
+      "regular_price": 2.49,
       "normalized_name": "Grenadille",
       "category": "Fruits et légumes",
-      "_split_from": "Carambole ou grenadilles (starfruit ou granadillas)",
-      "comparable_name": "grenadille"
+      "_split_from": "Carambole ou grenadilles",
+      "comparable_name": "grenadille",
+      "unit_price": 2.0,
+      "unit_type": "$/unit"
     },
     {
       "name": "Pomme de terre fingerling",
@@ -1170,7 +1339,9 @@
       "normalized_name": "Pomme de terre fingerling",
       "category": "Fruits et légumes",
       "_split_from": "Pommes de terre fingerling La Gabrielle ou oignons roses Les Pinkies",
-      "comparable_name": "pomme de terre fingerling"
+      "comparable_name": "pomme de terre fingerling",
+      "unit_price": 8.8,
+      "unit_type": "$/kg"
     },
     {
       "name": "Oignon rose",
@@ -1184,7 +1355,9 @@
       "normalized_name": "Oignon rose",
       "category": "Fruits et légumes",
       "_split_from": "Pommes de terre fingerling La Gabrielle ou oignons roses Les Pinkies",
-      "comparable_name": "oignon rouge"
+      "comparable_name": "oignon rose",
+      "unit_price": 8.8,
+      "unit_type": "$/kg"
     },
     {
       "name": "Poireaux tranchés",
@@ -1196,8 +1369,10 @@
       "price": 2.99,
       "regular_price": 3.49,
       "category": "Fruits et légumes",
-      "normalized_name": "Poireau",
-      "comparable_name": "poireau"
+      "normalized_name": "Poireau tranché",
+      "comparable_name": "poireau tranche",
+      "unit_price": 11.96,
+      "unit_type": "$/kg"
     },
     {
       "name": "Légume d'automne à griller",
@@ -1208,10 +1383,12 @@
       "quantity": "624g",
       "price": 4.99,
       "regular_price": 5.99,
-      "normalized_name": "Legume d'automne a griller",
+      "normalized_name": "Légume d'automne à griller",
       "category": "Fruits et légumes",
       "_split_from": "Légumes d’automne à griller, ou pour sauce à spaghetti, pour soupe ou patates douces",
-      "comparable_name": "legume d'automne a griller"
+      "comparable_name": "legume d'automne a griller",
+      "unit_price": 8.0,
+      "unit_type": "$/kg"
     },
     {
       "name": "Légume pour sauce à spaghetti",
@@ -1222,10 +1399,12 @@
       "quantity": "624g",
       "price": 4.99,
       "regular_price": 5.99,
-      "normalized_name": "Legume pour sauce a spaghetti",
+      "normalized_name": "Légume pour sauce à spaghetti",
       "category": "Fruits et légumes",
       "_split_from": "Légumes d’automne à griller, ou pour sauce à spaghetti, pour soupe ou patates douces",
-      "comparable_name": "legume pour sauce a spaghetti"
+      "comparable_name": "legume pour sauce a spaghetti",
+      "unit_price": 8.0,
+      "unit_type": "$/kg"
     },
     {
       "name": "Légume pour soupe",
@@ -1236,10 +1415,12 @@
       "quantity": "624g",
       "price": 4.99,
       "regular_price": 5.99,
-      "normalized_name": "Legume pour soupe",
+      "normalized_name": "Légume pour soupe",
       "category": "Fruits et légumes",
       "_split_from": "Légumes d’automne à griller, ou pour sauce à spaghetti, pour soupe ou patates douces",
-      "comparable_name": "legume pour soupe"
+      "comparable_name": "legume pour soupe",
+      "unit_price": 8.0,
+      "unit_type": "$/kg"
     },
     {
       "name": "Patate douce",
@@ -1253,35 +1434,9 @@
       "normalized_name": "Patate douce",
       "category": "Fruits et légumes",
       "_split_from": "Légumes d’automne à griller, ou pour sauce à spaghetti, pour soupe ou patates douces",
-      "comparable_name": "patate douce"
-    },
-    {
-      "name": "Carambole",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 3,
-      "origin": "Colombie, Brésil",
-      "quantity": "unité",
-      "price": 2.0,
-      "regular_price": 2.49,
-      "normalized_name": "Carambole",
-      "category": "Fruits et légumes",
-      "_split_from": "Carambole ou grenadilles",
-      "comparable_name": "carambole"
-    },
-    {
-      "name": "Grenadille",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 3,
-      "origin": "Colombie, Brésil",
-      "quantity": "unité",
-      "price": 2.0,
-      "regular_price": 2.49,
-      "normalized_name": "Grenadille",
-      "category": "Fruits et légumes",
-      "_split_from": "Carambole ou grenadilles",
-      "comparable_name": "grenadille"
+      "comparable_name": "patate douce",
+      "unit_price": 8.0,
+      "unit_type": "$/kg"
     },
     {
       "name": "Concombre sans pépins",
@@ -1293,8 +1448,10 @@
       "price": 2.0,
       "regular_price": 2.49,
       "category": "Fruits et légumes",
-      "normalized_name": "Concombre",
-      "comparable_name": "concombre"
+      "normalized_name": "Concombre sans pépin",
+      "comparable_name": "concombre",
+      "unit_price": 2.0,
+      "unit_type": "$/unit"
     },
     {
       "name": "Vinaigrette Renée’s Gourmet",
@@ -1306,7 +1463,9 @@
       "regular_price": 6.49,
       "category": "Condiments et sauces",
       "normalized_name": "Vinaigrette",
-      "comparable_name": "vinaigrette"
+      "comparable_name": "vinaigrette",
+      "unit_price": 11.24,
+      "unit_type": "$/L"
     },
     {
       "name": "Jus Tradition Plus",
@@ -1317,8 +1476,10 @@
       "price": 3.99,
       "regular_price": 5.99,
       "category": "Boissons",
-      "normalized_name": "Jus",
-      "comparable_name": "jus"
+      "normalized_name": "Jus Tradition Plus",
+      "comparable_name": "jus tradition plus",
+      "unit_price": 4.2,
+      "unit_type": "$/L"
     },
     {
       "name": "Champignon crinière de lion",
@@ -1329,10 +1490,12 @@
       "quantity": "200 g",
       "price": 2.99,
       "regular_price": 5.99,
-      "normalized_name": "Champignon criniere de lion",
+      "normalized_name": "Champignon crinière de lion",
       "category": "Fruits et légumes",
       "_split_from": "Champignons crinière de lion, pleurotes gris ou pleurotes royal",
-      "comparable_name": "champignon criniere de lion"
+      "comparable_name": "champignon criniere de lion",
+      "unit_price": 14.95,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pleurote gris",
@@ -1346,7 +1509,9 @@
       "normalized_name": "Pleurote gris",
       "category": "Fruits et légumes",
       "_split_from": "Champignons crinière de lion, pleurotes gris ou pleurotes royal",
-      "comparable_name": "pleurote gris"
+      "comparable_name": "pleurote gris",
+      "unit_price": 14.95,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pleurote royal",
@@ -1360,34 +1525,12 @@
       "normalized_name": "Pleurote royal",
       "category": "Fruits et légumes",
       "_split_from": "Champignons crinière de lion, pleurotes gris ou pleurotes royal",
-      "comparable_name": "pleurote royal"
+      "comparable_name": "pleurote royal",
+      "unit_price": 14.95,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Vinaigrette Renée’s Gourmet Dressing",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 3,
-      "quantity": "350ml ou 355ml",
-      "price": 5.99,
-      "regular_price": 6.49,
-      "category": "Condiments et sauces",
-      "normalized_name": "Vinaigrette",
-      "comparable_name": "vinaigrette"
-    },
-    {
-      "name": "Jus Tradition Plus Vuce",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 3,
-      "quantity": "1,5L",
-      "price": 4.99,
-      "regular_price": 5.99,
-      "category": "Boissons",
-      "normalized_name": "Jus",
-      "comparable_name": "jus"
-    },
-    {
-      "name": "Pleurote gris",
+      "name": "Champignon Lion's Mane",
       "retailer": "iga",
       "date": "20260115",
       "page": 3,
@@ -1395,38 +1538,12 @@
       "quantity": "200g",
       "price": 5.99,
       "regular_price": 7.99,
-      "normalized_name": "Pleurote gris",
+      "normalized_name": "Champignon Lion's Mane",
       "category": "Fruits et légumes",
       "_split_from": "Pleurotes gris ou pleurotes royal (King Oyster) ou Lion’s Mane",
-      "comparable_name": "pleurote gris"
-    },
-    {
-      "name": "Pleurote royal",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 3,
-      "origin": "Québec",
-      "quantity": "200g",
-      "price": 5.99,
-      "regular_price": 7.99,
-      "normalized_name": "Pleurote royal",
-      "category": "Fruits et légumes",
-      "_split_from": "Pleurotes gris ou pleurotes royal (King Oyster) ou Lion’s Mane",
-      "comparable_name": "pleurote royal"
-    },
-    {
-      "name": "Champignon Lion’s Mane",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 3,
-      "origin": "Québec",
-      "quantity": "200g",
-      "price": 5.99,
-      "regular_price": 7.99,
-      "normalized_name": "Champignon Lion’s Mane",
-      "category": "Fruits et légumes",
-      "_split_from": "Pleurotes gris ou pleurotes royal (King Oyster) ou Lion’s Mane",
-      "comparable_name": "champignon lion’s mane"
+      "comparable_name": "champignon lion's mane",
+      "unit_price": 29.95,
+      "unit_type": "$/kg"
     },
     {
       "name": "Plante suspendue",
@@ -1438,7 +1555,9 @@
       "regular_price": 13.99,
       "category": "Autre",
       "normalized_name": "Plante suspendue",
-      "comparable_name": "plante suspendue"
+      "comparable_name": "plante suspendue",
+      "unit_price": 12.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Plante Bromélia",
@@ -1448,10 +1567,12 @@
       "quantity": "unité",
       "price": 19.99,
       "regular_price": 27.99,
-      "normalized_name": "Plante Bromelia",
+      "normalized_name": "Plante Bromélia",
       "category": "Autre",
       "_split_from": "Bromélia, Calathea, Schefflera ou Pachera",
-      "comparable_name": "plante bromelia"
+      "comparable_name": "plante bromelia",
+      "unit_price": 19.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Plante Calathea",
@@ -1464,7 +1585,9 @@
       "normalized_name": "Plante Calathea",
       "category": "Autre",
       "_split_from": "Bromélia, Calathea, Schefflera ou Pachera",
-      "comparable_name": "plante calathea"
+      "comparable_name": "plante calathea",
+      "unit_price": 19.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Plante Schefflera",
@@ -1477,7 +1600,9 @@
       "normalized_name": "Plante Schefflera",
       "category": "Autre",
       "_split_from": "Bromélia, Calathea, Schefflera ou Pachera",
-      "comparable_name": "plante schefflera"
+      "comparable_name": "plante schefflera",
+      "unit_price": 19.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Plante Pachira",
@@ -1490,7 +1615,9 @@
       "normalized_name": "Plante Pachira",
       "category": "Autre",
       "_split_from": "Bromélia, Calathea, Schefflera ou Pachera",
-      "comparable_name": "plante pachira"
+      "comparable_name": "plante pachira",
+      "unit_price": 19.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Bouquet Journée mondiale des câlins",
@@ -1502,8 +1629,10 @@
       "origin": "Chine",
       "regular_price": 27.99,
       "category": "Autre",
-      "normalized_name": "Bouquet",
-      "comparable_name": "bouquet"
+      "normalized_name": "Bouquet Journée mondiale des câlin",
+      "comparable_name": "bouquet journee mondiale des calin",
+      "unit_price": 24.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Rôti français",
@@ -1515,8 +1644,10 @@
       "regular_price": 30.19,
       "origin": "Canada",
       "category": "Viandes et volailles",
-      "normalized_name": "Roti francais",
-      "comparable_name": "roti francais"
+      "normalized_name": "Rôti français",
+      "comparable_name": "roti francais",
+      "unit_price": 25.33,
+      "unit_type": "$/kg"
     },
     {
       "name": "Bifteck de contre-filet",
@@ -1529,7 +1660,9 @@
       "origin": "Canada",
       "category": "Viandes et volailles",
       "normalized_name": "Bifteck de contre-filet",
-      "comparable_name": "bifteck de contre-filet"
+      "comparable_name": "bifteck de contre-filet",
+      "unit_price": 44.07,
+      "unit_type": "$/kg"
     },
     {
       "name": "Rôti d’épaule de porc frais désossé",
@@ -1540,8 +1673,10 @@
       "price": 4.99,
       "regular_price": 5.99,
       "category": "Viandes et volailles",
-      "normalized_name": "Roti d’epaule de porc",
-      "comparable_name": "roti d'epaule de porc"
+      "normalized_name": "Rôti d’épaule de porc",
+      "comparable_name": "roti d'epaule de porc",
+      "unit_price": 11.0,
+      "unit_type": "$/kg"
     },
     {
       "name": "Escalope de poitrine de poulet",
@@ -1554,7 +1689,9 @@
       "normalized_name": "Escalope de poitrine de poulet",
       "category": "Viandes et volailles",
       "_split_from": "Escalopes ou lanières de poitrine de poulet frais",
-      "comparable_name": "escalopette de poitrine de poulet"
+      "comparable_name": "escalope de poitrine de poulet",
+      "unit_price": 22.02,
+      "unit_type": "$/kg"
     },
     {
       "name": "Lanière de poitrine de poulet",
@@ -1564,10 +1701,12 @@
       "quantity": "1lb",
       "price": 9.99,
       "regular_price": 12.45,
-      "normalized_name": "Laniere de poitrine de poulet",
+      "normalized_name": "Lanière de poitrine de poulet",
       "category": "Viandes et volailles",
       "_split_from": "Escalopes ou lanières de poitrine de poulet frais",
-      "comparable_name": "laniere de poitrine de poulet"
+      "comparable_name": "laniere de poitrine de poulet",
+      "unit_price": 22.02,
+      "unit_type": "$/kg"
     },
     {
       "name": "Cuisses de poulet frais",
@@ -1579,7 +1718,9 @@
       "regular_price": 4.59,
       "category": "Viandes et volailles",
       "normalized_name": "Cuisse de poulet",
-      "comparable_name": "cuisse de poulet"
+      "comparable_name": "cuisse de poulet",
+      "unit_price": 6.59,
+      "unit_type": "$/kg"
     },
     {
       "name": "Bavette de porc",
@@ -1591,7 +1732,9 @@
       "regular_price": 12.99,
       "category": "Viandes et volailles",
       "normalized_name": "Bavette de porc",
-      "comparable_name": "bavette de porc"
+      "comparable_name": "bavette de porc",
+      "unit_price": 24.23,
+      "unit_type": "$/kg"
     },
     {
       "name": "Côtes de flanc de porc",
@@ -1603,8 +1746,10 @@
       "regular_price": 6.79,
       "origin": "France",
       "category": "Viandes et volailles",
-      "normalized_name": "Cote de flanc de porc",
-      "comparable_name": "cote de flanc de porc"
+      "normalized_name": "Côte de flanc de porc",
+      "comparable_name": "cote de flanc de porc",
+      "unit_price": 13.21,
+      "unit_type": "$/kg"
     },
     {
       "name": "Dinde hachée extra maigre",
@@ -1614,10 +1759,12 @@
       "quantity": "454g",
       "price": 8.49,
       "regular_price": 9.99,
-      "normalized_name": "Dinde hachee extra maigre",
+      "normalized_name": "Dinde hachée extra maigre",
       "category": "Viandes et volailles",
       "_split_from": "Dinde ou poulet hachés extra maigres",
-      "comparable_name": "dinde extra maigre"
+      "comparable_name": "dinde hachee extra maigre",
+      "unit_price": 18.7,
+      "unit_type": "$/kg"
     },
     {
       "name": "Poulet haché extra maigre",
@@ -1627,10 +1774,12 @@
       "quantity": "454g",
       "price": 8.49,
       "regular_price": 9.99,
-      "normalized_name": "Poulet hache extra maigre",
+      "normalized_name": "Poulet haché extra maigre",
       "category": "Viandes et volailles",
       "_split_from": "Dinde ou poulet hachés extra maigres",
-      "comparable_name": "poulet extra maigre"
+      "comparable_name": "poulet hache extra maigre",
+      "unit_price": 18.7,
+      "unit_type": "$/kg"
     },
     {
       "name": "Keftas de porc marinées frais",
@@ -1641,8 +1790,10 @@
       "price": 7.99,
       "regular_price": 8.99,
       "category": "Viandes et volailles",
-      "normalized_name": "Kefta de porc",
-      "comparable_name": "kefta de porc"
+      "normalized_name": "Kefta de porc mariné",
+      "comparable_name": "kefta de porc",
+      "unit_price": 17.61,
+      "unit_type": "$/kg"
     },
     {
       "name": "Bifteck français assaisonné",
@@ -1653,20 +1804,40 @@
       "price": 12.99,
       "regular_price": 14.59,
       "category": "Viandes et volailles",
-      "normalized_name": "Bifteck francais",
-      "comparable_name": "bifteck francais"
+      "normalized_name": "Bifteck français assaisonné",
+      "comparable_name": "bifteck francais assaisonne",
+      "unit_price": 28.64,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Tournedos de poitrine de poulet frais assaisonnés ou marinés",
+      "name": "Tournedos de poitrine de poulet assaisonné",
       "retailer": "iga",
       "date": "20260115",
       "page": 4,
       "quantity": "1lb",
       "price": 11.99,
       "regular_price": 14.15,
+      "normalized_name": "Tournedos de poitrine de poulet assaisonné",
       "category": "Viandes et volailles",
-      "normalized_name": "Tournedos de poitrine de poulet",
-      "comparable_name": "tournedos de poitrine de poulet"
+      "_split_from": "Tournedos de poitrine de poulet frais assaisonnés ou marinés",
+      "comparable_name": "tournedos de poitrine de poulet assaisonne",
+      "unit_price": 26.43,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Tournedos de poitrine de poulet mariné",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 4,
+      "quantity": "1lb",
+      "price": 11.99,
+      "regular_price": 14.15,
+      "normalized_name": "Tournedos de poitrine de poulet mariné",
+      "category": "Viandes et volailles",
+      "_split_from": "Tournedos de poitrine de poulet frais assaisonnés ou marinés",
+      "comparable_name": "tournedos de poitrine de poulet",
+      "unit_price": 26.43,
+      "unit_type": "$/kg"
     },
     {
       "name": "Macreuse de boeuf Sterling Silver",
@@ -1678,19 +1849,9 @@
       "regular_price": 10.99,
       "category": "Viandes et volailles",
       "normalized_name": "Macreuse de boeuf",
-      "comparable_name": "macreuse de boeuf"
-    },
-    {
-      "name": "Macreuse de boeuf",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 4,
-      "quantity": "1lb",
-      "price": 14.99,
-      "regular_price": 16.49,
-      "category": "Viandes et volailles",
-      "normalized_name": "Macreuse de boeuf",
-      "comparable_name": "macreuse de boeuf"
+      "comparable_name": "macreuse de boeuf",
+      "unit_price": 22.02,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pilons de poulet frais",
@@ -1701,7 +1862,9 @@
       "price": 18.0,
       "category": "Viandes et volailles",
       "normalized_name": "Pilon de poulet",
-      "comparable_name": "pilon de poulet"
+      "comparable_name": "pilon de poulet",
+      "unit_price": 18.0,
+      "unit_type": "$/kg"
     },
     {
       "name": "Hauts de cuisse de poulet frais désossées",
@@ -1711,8 +1874,10 @@
       "quantity": "1.15kg",
       "price": 25.0,
       "category": "Viandes et volailles",
-      "normalized_name": "Haut de cuisse de poulet",
-      "comparable_name": "haut de cuisse de poulet"
+      "normalized_name": "Haut de cuisse de poulet désossé",
+      "comparable_name": "haut de cuisse de poulet",
+      "unit_price": 21.74,
+      "unit_type": "$/kg"
     },
     {
       "name": "Poitrines de poulet frais désossées",
@@ -1722,8 +1887,10 @@
       "quantity": "1.66kg",
       "price": 35.0,
       "category": "Viandes et volailles",
-      "normalized_name": "Poitrine de poulet",
-      "comparable_name": "poitrine de poulet"
+      "normalized_name": "Poitrine de poulet désossée",
+      "comparable_name": "poitrine de poulet",
+      "unit_price": 21.08,
+      "unit_type": "$/kg"
     },
     {
       "name": "Trempette chaude surgelée Ricardo",
@@ -1734,8 +1901,10 @@
       "price": 13.99,
       "regular_price": 16.99,
       "category": "Surgelés",
-      "normalized_name": "Trempette chaude",
-      "comparable_name": "trempette chaude"
+      "normalized_name": "Trempette chaude surgelée",
+      "comparable_name": "trempette chaude surgelee",
+      "unit_price": 27.98,
+      "unit_type": "$/kg"
     },
     {
       "name": "Gratin de pommes de terre surgelé Ricardo",
@@ -1746,8 +1915,10 @@
       "price": 11.99,
       "regular_price": 12.99,
       "category": "Surgelés",
-      "normalized_name": "Gratin de pomme de terre",
-      "comparable_name": "galette de pomme de terre"
+      "normalized_name": "Gratin de pomme de terre surgelé",
+      "comparable_name": "gratin de pomme de terre surgele",
+      "unit_price": 26.64,
+      "unit_type": "$/kg"
     },
     {
       "name": "Viande fumée Gosselin",
@@ -1758,8 +1929,10 @@
       "price": 14.99,
       "regular_price": 16.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Viande fumee",
-      "comparable_name": "viande"
+      "normalized_name": "Viande fumée",
+      "comparable_name": "viande fumee",
+      "unit_price": 29.98,
+      "unit_type": "$/kg"
     },
     {
       "name": "Soupe à l'oignon Bâton Rouge",
@@ -1769,8 +1942,10 @@
       "quantity": "2 unité",
       "price": 2.0,
       "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Soupe a l'oignon",
-      "comparable_name": "soupe a l'oignon"
+      "normalized_name": "Soupe à l'oignon",
+      "comparable_name": "soupe a l'oignon",
+      "unit_price": 2.0,
+      "unit_type": "$/unit"
     },
     {
       "name": "Pilons de poulet surgelés La Cage",
@@ -1779,34 +1954,38 @@
       "page": 5,
       "quantity": "550g",
       "category": "Surgelés",
-      "normalized_name": "Pilon de poulet",
-      "comparable_name": "portion de poulet"
+      "normalized_name": "Pilon de poulet surgelé",
+      "comparable_name": "pilon de poulet surgele"
     },
     {
-      "name": "Soupe à l'oignon",
+      "name": "Soupe à l'oignon surgelée",
       "retailer": "iga",
       "date": "20260115",
       "page": 5,
       "quantity": "580g (2 x 290g)",
       "price": 10.49,
       "regular_price": 13.99,
-      "normalized_name": "Soupe a l'oignon",
+      "normalized_name": "Soupe à l'oignon surgelée",
       "category": "Surgelés",
       "_split_from": "Soupes à l’oignon ou potages Parmentier surgelés Selection",
-      "comparable_name": "soupe a l'oignon"
+      "comparable_name": "soupe a l'oignon surgelee",
+      "unit_price": 18.09,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Potage Parmentier",
+      "name": "Potage Parmentier surgelé",
       "retailer": "iga",
       "date": "20260115",
       "page": 5,
       "quantity": "580g (2 x 290g)",
       "price": 10.49,
       "regular_price": 13.99,
-      "normalized_name": "Potage Parmentier",
+      "normalized_name": "Potage Parmentier surgelé",
       "category": "Surgelés",
       "_split_from": "Soupes à l’oignon ou potages Parmentier surgelés Selection",
-      "comparable_name": "potage parmentier"
+      "comparable_name": "potage parmentier surgele",
+      "unit_price": 18.09,
+      "unit_type": "$/kg"
     },
     {
       "name": "Ailes de poulet surgelées La Cage",
@@ -1817,8 +1996,10 @@
       "price": 13.99,
       "regular_price": 16.99,
       "category": "Surgelés",
-      "normalized_name": "Aile de poulet",
-      "comparable_name": "aile de poulet"
+      "normalized_name": "Aile de poulet surgelée",
+      "comparable_name": "aile de poulet surgelee",
+      "unit_price": 25.44,
+      "unit_type": "$/kg"
     },
     {
       "name": "Bouchées à base de plantes surgelées État Végétal",
@@ -1829,73 +2010,85 @@
       "price": 9.99,
       "regular_price": 10.99,
       "category": "Surgelés",
-      "normalized_name": "Bouchee a base de plantes",
-      "comparable_name": "bouchee a base de plantes"
+      "normalized_name": "Bouchée à base de plantes surgelée",
+      "comparable_name": "bouchee a base de plantes surgelee",
+      "unit_price": 33.3,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Pépite de poulet panée",
+      "name": "Pépite de poulet pané surgelé",
       "retailer": "iga",
       "date": "20260115",
       "page": 5,
       "quantity": "700g",
       "price": 8.99,
       "regular_price": 10.99,
-      "normalized_name": "Pepite de poulet panee",
+      "normalized_name": "Pépite de poulet pané surgelé",
       "category": "Surgelés",
       "_split_from": "Pépites, burgers ou lanières de poulet panés surgelés Compliments",
-      "comparable_name": "pepite de poulet"
+      "comparable_name": "pepite de poulet panee surgelee",
+      "unit_price": 12.84,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Burger de poulet pané",
+      "name": "Burger de poulet pané surgelé",
       "retailer": "iga",
       "date": "20260115",
       "page": 5,
       "quantity": "700g",
       "price": 8.99,
       "regular_price": 10.99,
-      "normalized_name": "Burger de poulet pane",
+      "normalized_name": "Burger de poulet pané surgelé",
       "category": "Surgelés",
       "_split_from": "Pépites, burgers ou lanières de poulet panés surgelés Compliments",
-      "comparable_name": "burger de poulet"
+      "comparable_name": "burger de poulet surgele",
+      "unit_price": 12.84,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Lanière de poulet panée",
+      "name": "Lanière de poulet pané surgelé",
       "retailer": "iga",
       "date": "20260115",
       "page": 5,
       "quantity": "700g",
       "price": 8.99,
       "regular_price": 10.99,
-      "normalized_name": "Laniere de poulet panee",
+      "normalized_name": "Lanière de poulet pané surgelé",
       "category": "Surgelés",
       "_split_from": "Pépites, burgers ou lanières de poulet panés surgelés Compliments",
-      "comparable_name": "laniere de poulet"
+      "comparable_name": "laniere de poulet panee surgelee",
+      "unit_price": 12.84,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Poulet effiloché",
+      "name": "Poulet cuit effiloché",
       "retailer": "iga",
       "date": "20260115",
       "page": 5,
       "quantity": "250g",
       "price": 9.99,
       "regular_price": 11.49,
-      "normalized_name": "Poulet effiloche",
+      "normalized_name": "Poulet cuit effiloché",
       "category": "Surgelés",
       "_split_from": "Poulet cuit effiloché ou en lanières Compliments",
-      "comparable_name": "poulet effiloche"
+      "comparable_name": "poulet cuit effiloche",
+      "unit_price": 39.96,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Lanière de poulet cuit",
+      "name": "Poulet cuit en lanière",
       "retailer": "iga",
       "date": "20260115",
       "page": 5,
       "quantity": "250g",
       "price": 9.99,
       "regular_price": 11.49,
-      "normalized_name": "Laniere de poulet cuit",
+      "normalized_name": "Poulet cuit en lanière",
       "category": "Surgelés",
       "_split_from": "Poulet cuit effiloché ou en lanières Compliments",
-      "comparable_name": "laniere de poulet"
+      "comparable_name": "poulet cuit en laniere",
+      "unit_price": 39.96,
+      "unit_type": "$/kg"
     },
     {
       "name": "Lasagne au bœuf surgelée Compliments",
@@ -1906,8 +2099,10 @@
       "price": 21.99,
       "regular_price": 22.99,
       "category": "Surgelés",
-      "normalized_name": "Lasagne au bœuf",
-      "comparable_name": "lasagne au bœuf"
+      "normalized_name": "Lasagne au boeuf surgelée",
+      "comparable_name": "lasagne au boeuf surgelee",
+      "unit_price": 9.69,
+      "unit_type": "$/kg"
     },
     {
       "name": "Bacon tranché Olymel",
@@ -1919,30 +2114,54 @@
       "regular_price": 8.49,
       "category": "Viandes et volailles",
       "normalized_name": "Bacon",
-      "comparable_name": "bacon"
+      "comparable_name": "bacon",
+      "unit_price": 18.64,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Saucisses fraîches La Fernandière ou saucisses LaFleur",
+      "name": "Saucisse fraîche",
       "retailer": "iga",
       "date": "20260115",
       "page": 5,
       "quantity": "375g",
       "price": 5.49,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "regular_price": 6.99,
+      "normalized_name": "Saucisse fraîche",
+      "category": "Viandes et volailles",
+      "_split_from": "Saucisses fraîches La Farandole ou saucisses fraîches à déjeuner La Farandole",
+      "comparable_name": "saucisse fraiche",
+      "unit_price": 14.64,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Bologne LaFleur ou Olymel",
+      "name": "Saucisse à déjeuner",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 5,
+      "quantity": "375g",
+      "price": 5.49,
+      "regular_price": 6.99,
+      "normalized_name": "Saucisse à déjeuner",
+      "category": "Viandes et volailles",
+      "_split_from": "Saucisses fraîches La Farandole ou saucisses fraîches à déjeuner La Farandole",
+      "comparable_name": "saucisse a dejeuner",
+      "unit_price": 14.64,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Bologne",
       "retailer": "iga",
       "date": "20260115",
       "page": 5,
       "quantity": "675g",
       "price": 6.49,
       "regular_price": 7.99,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Bologne",
+      "category": "Charcuterie et fromages",
+      "_split_from": "Bologne LaFleur ou Olymel",
+      "comparable_name": "bologne",
+      "unit_price": 9.61,
+      "unit_type": "$/kg"
     },
     {
       "name": "Charcuteries tranchées Olymel",
@@ -1953,20 +2172,10 @@
       "price": 6.99,
       "regular_price": 8.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Charcuterie tranchee",
-      "comparable_name": "charcuterie tranchee"
-    },
-    {
-      "name": "Trio de charcuteries tranchées Olymel",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 5,
-      "quantity": "300g",
-      "price": 6.99,
-      "regular_price": 7.49,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Charcuterie tranchee",
-      "comparable_name": "charcuterie tranchee"
+      "normalized_name": "Charcuterie tranchée",
+      "comparable_name": "charcuterie tranchee",
+      "unit_price": 19.97,
+      "unit_type": "$/kg"
     },
     {
       "name": "Jambon cuit extra maigre Compliments",
@@ -1978,31 +2187,9 @@
       "price": 9.99,
       "category": "Charcuterie et fromages",
       "normalized_name": "Jambon cuit extra maigre",
-      "comparable_name": "jambon extra maigre"
-    },
-    {
-      "name": "Saucisses fraîches La Farandole ou saucisses fraîches à déjeuner La Farandole",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 5,
-      "quantity": "375g",
-      "price": 5.49,
-      "regular_price": 6.99,
-      "category": "Viandes et volailles",
-      "normalized_name": "Saucisse fraiche",
-      "comparable_name": "saucisse"
-    },
-    {
-      "name": "Jambon cuit extra maigre tranché Compliments",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 5,
-      "quantity": "3 x 204g",
-      "price": 14.99,
-      "regular_price": 19.99,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Jambon cuit extra maigre",
-      "comparable_name": "jambon extra maigre"
+      "comparable_name": "jambon cuit extra maigre",
+      "unit_price": 9.99,
+      "unit_type": "$/kg"
     },
     {
       "name": "Repas de poulet frit C'est prêt!",
@@ -2013,20 +2200,40 @@
       "price": 9.49,
       "regular_price": 11.49,
       "category": "Surgelés",
-      "normalized_name": "Repas de poulet frit",
-      "comparable_name": "repas de poulet"
+      "normalized_name": "Repas de poulet frit surgelé",
+      "comparable_name": "repas de poulet frit surgele",
+      "unit_price": 9.49,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Repas cuisse ou poitrine de poulet C'est prêt!",
+      "name": "Repas de cuisse de poulet surgelé",
       "retailer": "iga",
       "date": "20260115",
       "page": 5,
       "quantity": "unité",
       "price": 6.99,
       "regular_price": 7.49,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Repas de cuisse de poulet surgelé",
+      "category": "Surgelés",
+      "_split_from": "Repas cuisse ou poitrine de poulet C'est prêt!",
+      "comparable_name": "repas de cuisse de poulet surgele",
+      "unit_price": 6.99,
+      "unit_type": "$/unit"
+    },
+    {
+      "name": "Repas de poitrine de poulet surgelé",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 5,
+      "quantity": "unité",
+      "price": 6.99,
+      "regular_price": 7.49,
+      "normalized_name": "Repas de poitrine de poulet surgelé",
+      "category": "Surgelés",
+      "_split_from": "Repas cuisse ou poitrine de poulet C'est prêt!",
+      "comparable_name": "repas de poitrine de poulet surgele",
+      "unit_price": 6.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Poutine C'est prêt!",
@@ -2037,20 +2244,40 @@
       "price": 3.99,
       "regular_price": 5.99,
       "category": "Surgelés",
-      "normalized_name": "Poutine",
-      "comparable_name": "poutine"
+      "normalized_name": "Poutine surgelée",
+      "comparable_name": "poutine surgelee",
+      "unit_price": 3.99,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Roulade ou tournedos de saumon Atlantique farcis frais",
+      "name": "Roulade de saumon farcie",
       "retailer": "iga",
       "date": "20260115",
       "page": 6,
       "quantity": "1lb",
       "price": 15.99,
       "regular_price": 17.99,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Roulade de saumon farcie",
+      "category": "Poissons et fruits de mer",
+      "_split_from": "Roulade ou tournedos de saumon Atlantique farcis frais",
+      "comparable_name": "roulade de saumon farcie",
+      "unit_price": 35.25,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Tournedos de saumon farci",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 6,
+      "quantity": "1lb",
+      "price": 15.99,
+      "regular_price": 17.99,
+      "normalized_name": "Tournedos de saumon farci",
+      "category": "Poissons et fruits de mer",
+      "_split_from": "Roulade ou tournedos de saumon Atlantique farcis frais",
+      "comparable_name": "tournedos de saumon farci",
+      "unit_price": 35.25,
+      "unit_type": "$/kg"
     },
     {
       "name": "Filets de saumon coho frais",
@@ -2062,7 +2289,9 @@
       "regular_price": 19.99,
       "category": "Poissons et fruits de mer",
       "normalized_name": "Filet de saumon coho",
-      "comparable_name": "filet de saumon"
+      "comparable_name": "filet de saumon coho",
+      "unit_price": 28.64,
+      "unit_type": "$/kg"
     },
     {
       "name": "Saumon coho fumé surgelé",
@@ -2073,19 +2302,10 @@
       "price": 14.99,
       "regular_price": 19.99,
       "category": "Poissons et fruits de mer",
-      "normalized_name": "Saumon coho fume",
-      "comparable_name": "saumon coho"
-    },
-    {
-      "name": "Mélange de crevettes et pétoncles surgelés Green Ocean",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 6,
-      "quantity": "400g",
-      "price": 9.99,
-      "category": "Poissons et fruits de mer",
-      "normalized_name": "Melange de crevettes et petoncles",
-      "comparable_name": "de crevettes et petoncles"
+      "normalized_name": "Saumon coho fumé",
+      "comparable_name": "saumon coho fume",
+      "unit_price": 49.97,
+      "unit_type": "$/kg"
     },
     {
       "name": "Mélange de crevettes et pétoncles surgelés",
@@ -2096,8 +2316,10 @@
       "price": 9.99,
       "regular_price": 10.99,
       "category": "Poissons et fruits de mer",
-      "normalized_name": "Melange de crevettes et petoncles",
-      "comparable_name": "de crevettes et petoncles"
+      "normalized_name": "Mélange de crevettes et pétoncles surgelé",
+      "comparable_name": "melange de crevettes et petoncles surgele",
+      "unit_price": 29.38,
+      "unit_type": "$/kg"
     },
     {
       "name": "Salade de crevettes et goberge fraîche",
@@ -2109,7 +2331,9 @@
       "regular_price": 7.99,
       "category": "Poissons et fruits de mer",
       "normalized_name": "Salade de crevettes et goberge",
-      "comparable_name": "salade de crevettes et goberge"
+      "comparable_name": "salade de crevettes et goberge",
+      "unit_price": 17.6,
+      "unit_type": "$/kg"
     },
     {
       "name": "Coquille du pêcheur surgelée La Fisherie",
@@ -2120,20 +2344,55 @@
       "price": 6.99,
       "regular_price": 7.49,
       "category": "Poissons et fruits de mer",
-      "normalized_name": "Coquille du pecheur",
-      "comparable_name": "coquille du pecheur"
+      "normalized_name": "Coquille du pêcheur surgelée",
+      "comparable_name": "coquille du pecheur surgelee",
+      "unit_price": 27.96,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Chaudrée de palourdes, bisque de homard ou sauce aux fruits de mer surgelées",
+      "name": "Chaudrée de palourdes surgelée",
       "retailer": "iga",
       "date": "20260115",
       "page": 6,
       "quantity": "500 ml",
       "price": 9.99,
       "regular_price": 10.99,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Chaudrée de palourdes surgelée",
+      "category": "Surgelés",
+      "_split_from": "Chaudrée de palourdes, bisque de homard ou sauce aux fruits de mer surgelées",
+      "comparable_name": "chaudree de palourdes surgelee",
+      "unit_price": 19.98,
+      "unit_type": "$/L"
+    },
+    {
+      "name": "Bisque de homard surgelée",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 6,
+      "quantity": "500 ml",
+      "price": 9.99,
+      "regular_price": 10.99,
+      "normalized_name": "Bisque de homard surgelée",
+      "category": "Surgelés",
+      "_split_from": "Chaudrée de palourdes, bisque de homard ou sauce aux fruits de mer surgelées",
+      "comparable_name": "bisque de homard surgelee",
+      "unit_price": 19.98,
+      "unit_type": "$/L"
+    },
+    {
+      "name": "Sauce aux fruits de mer surgelée",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 6,
+      "quantity": "500 ml",
+      "price": 9.99,
+      "regular_price": 10.99,
+      "normalized_name": "Sauce aux fruits de mer surgelée",
+      "category": "Surgelés",
+      "_split_from": "Chaudrée de palourdes, bisque de homard ou sauce aux fruits de mer surgelées",
+      "comparable_name": "lasagne aux fruits de mer surgelee",
+      "unit_price": 19.98,
+      "unit_type": "$/L"
     },
     {
       "name": "Filets de poisson panés surgelés BlueWater",
@@ -2144,23 +2403,43 @@
       "price": 13.99,
       "regular_price": 15.99,
       "category": "Poissons et fruits de mer",
-      "normalized_name": "Filet de poisson pane",
-      "comparable_name": "filet de poisson"
+      "normalized_name": "Filet de poisson pané surgelé",
+      "comparable_name": "filet de poisson pane surgele",
+      "unit_price": 26.65,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Hummus ou baba gannouj Fontaine Santé",
+      "name": "Hummus",
       "retailer": "iga",
       "date": "20260115",
       "page": 6,
       "quantity": "227g à 260g",
       "price": 4.99,
       "regular_price": 5.49,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Hummus",
+      "category": "Conserves et prêt-à-manger",
+      "_split_from": "Hummus ou baba gannouj Fontaine Santé",
+      "comparable_name": "hummus",
+      "unit_price": 21.98,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Pâtes fraîches ou pâtes farcies Compliments",
+      "name": "Baba gannouj",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 6,
+      "quantity": "227g à 260g",
+      "price": 4.99,
+      "regular_price": 5.49,
+      "normalized_name": "Baba gannouj",
+      "category": "Conserves et prêt-à-manger",
+      "_split_from": "Hummus ou baba gannouj Fontaine Santé",
+      "comparable_name": "baba gannouj",
+      "unit_price": 21.98,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Pâte fraîche",
       "retailer": "iga",
       "date": "20260115",
       "page": 6,
@@ -2168,9 +2447,28 @@
       "price": 3.99,
       "regular_price": 4.99,
       "origin": "Canada",
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Pâte fraîche",
+      "category": "Pâtes, riz et céréales",
+      "_split_from": "Pâtes fraîches ou pâtes farcies Compliments",
+      "comparable_name": "pate fraiche",
+      "unit_price": 11.4,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Pâte farcie",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 6,
+      "quantity": "350g",
+      "price": 3.99,
+      "regular_price": 4.99,
+      "origin": "Canada",
+      "normalized_name": "Pâte farcie",
+      "category": "Pâtes, riz et céréales",
+      "_split_from": "Pâtes fraîches ou pâtes farcies Compliments",
+      "comparable_name": "pate farcie",
+      "unit_price": 11.4,
+      "unit_type": "$/kg"
     },
     {
       "name": "Sauce à la viande Ricardo",
@@ -2181,8 +2479,10 @@
       "price": 13.49,
       "regular_price": 13.99,
       "category": "Condiments et sauces",
-      "normalized_name": "Sauce a la viande",
-      "comparable_name": "sauce a la viande"
+      "normalized_name": "Sauce à la viande",
+      "comparable_name": "sauce a la viande",
+      "unit_price": 21.08,
+      "unit_type": "$/L"
     },
     {
       "name": "Gâteau quatre quarts C'est prêt!",
@@ -2193,8 +2493,10 @@
       "price": 2.49,
       "regular_price": 2.99,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Gateau quatre-quarts",
-      "comparable_name": "gateau quatre-quarts"
+      "normalized_name": "Gâteau quatre-quart",
+      "comparable_name": "gateau quatre-quart",
+      "unit_price": 31.13,
+      "unit_type": "$/kg"
     },
     {
       "name": "Collations protéinées C’est prêt! (Protein snack)",
@@ -2205,8 +2507,10 @@
       "price": 3.49,
       "regular_price": 3.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Collation proteinee",
-      "comparable_name": "collation proteinee"
+      "normalized_name": "Collation protéinée",
+      "comparable_name": "collation proteinee",
+      "unit_price": 3.49,
+      "unit_type": "$/unit"
     },
     {
       "name": "Boîte à lunch C’est prêt!",
@@ -2217,8 +2521,10 @@
       "price": 4.99,
       "regular_price": 6.99,
       "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Boite a lunch",
-      "comparable_name": "boite a lunch"
+      "normalized_name": "Boîte à lunch",
+      "comparable_name": "boite a lunch",
+      "unit_price": 4.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Salade C’est prêt!",
@@ -2229,8 +2535,10 @@
       "price": 2.99,
       "regular_price": 3.99,
       "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Salade",
-      "comparable_name": "salade"
+      "normalized_name": "Salade prête-à-manger",
+      "comparable_name": "salade prete-a-manger",
+      "unit_price": 6.59,
+      "unit_type": "$/kg"
     },
     {
       "name": "Quatre-quarts aux bananes C’est prêt!",
@@ -2241,8 +2549,10 @@
       "price": 2.49,
       "regular_price": 3.99,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Gateau quatre-quarts aux bananes",
-      "comparable_name": "gateau quatre-quarts aux bananes"
+      "normalized_name": "Gâteau quatre-quarts à la banane",
+      "comparable_name": "gateau quatre-quarts a la banane",
+      "unit_price": 7.32,
+      "unit_type": "$/kg"
     },
     {
       "name": "Quatre-quarts aux carottes C’est prêt!",
@@ -2253,8 +2563,10 @@
       "price": 2.49,
       "regular_price": 3.99,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Gateau quatre-quarts aux carottes",
-      "comparable_name": "gateau quatre-quarts aux bananes"
+      "normalized_name": "Gâteau quatre-quarts à la carotte",
+      "comparable_name": "gateau quatre-quarts a la carotte",
+      "unit_price": 7.32,
+      "unit_type": "$/kg"
     },
     {
       "name": "Tartelette sucre et pacanes C’est prêt!",
@@ -2265,56 +2577,85 @@
       "price": 4.99,
       "regular_price": 5.99,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Tartelette sucre et pacanes",
-      "comparable_name": "tartelette sucre et pacanes"
+      "normalized_name": "Tartelette sucre et pacane",
+      "comparable_name": "tartelette sucre et pacane",
+      "unit_price": 49.9,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Fromage cheddar ou suisse Perron ou fondue au fromage Perron",
+      "name": "Fromage cheddar",
       "retailer": "iga",
       "date": "20260115",
       "page": 7,
       "quantity": "170g ou 300g",
       "price": 7.49,
       "regular_price": 8.49,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
-    },
-    {
-      "name": "Fromage tranché biologique L’Ancêtre",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 7,
-      "quantity": "180g ou 200g",
-      "price": 9.99,
-      "regular_price": 11.28,
-      "category": "Produits laitiers et oeufs",
       "normalized_name": "Fromage cheddar",
-      "comparable_name": "fromage cheddar"
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Fromage cheddar ou suisse Perron ou fondue au fromage Perron",
+      "comparable_name": "fromage cheddar",
+      "unit_price": 44.06,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Fromage fumé ou classique Bergeron",
+      "name": "Fromage suisse",
       "retailer": "iga",
       "date": "20260115",
       "page": 7,
-      "quantity": "400g et plus",
-      "price": 3.49,
-      "regular_price": 4.35,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "quantity": "170g ou 300g",
+      "price": 7.49,
+      "regular_price": 8.49,
+      "normalized_name": "Fromage suisse",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Fromage cheddar ou suisse Perron ou fondue au fromage Perron",
+      "comparable_name": "fromage suisse",
+      "unit_price": 44.06,
+      "unit_type": "$/kg"
     },
     {
       "name": "Fondue au fromage",
       "retailer": "iga",
       "date": "20260115",
       "page": 7,
-      "quantity": "400g",
-      "price": 27.79,
-      "regular_price": 37.99,
-      "category": "Produits laitiers et oeufs",
+      "quantity": "170g ou 300g",
+      "price": 7.49,
+      "regular_price": 8.49,
       "normalized_name": "Fondue au fromage",
-      "comparable_name": "fondue au fromage"
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Fromage cheddar ou suisse Perron ou fondue au fromage Perron",
+      "comparable_name": "fondue au fromage",
+      "unit_price": 44.06,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Fromage fumé",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 7,
+      "quantity": "400g et plus",
+      "price": 3.49,
+      "regular_price": 4.35,
+      "normalized_name": "Fromage fumé",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Fromage fumé ou classique Bergeron",
+      "comparable_name": "fromage fume",
+      "unit_price": 8.72,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Fromage classique",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 7,
+      "quantity": "400g et plus",
+      "price": 3.49,
+      "regular_price": 4.35,
+      "normalized_name": "Fromage classique",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Fromage fumé ou classique Bergeron",
+      "comparable_name": "fromage",
+      "unit_price": 8.72,
+      "unit_type": "$/kg"
     },
     {
       "name": "Fondue parmesan La Pyramide",
@@ -2325,44 +2666,55 @@
       "price": 5.49,
       "regular_price": 5.99,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Fondue au fromage",
-      "comparable_name": "fondue au fromage"
+      "normalized_name": "Fondue parmesan",
+      "comparable_name": "fondue parmesan",
+      "unit_price": 30.5,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Fromage brie double crème ou camembert L’Extra",
+      "name": "Fromage brie double crème",
       "retailer": "iga",
       "date": "20260115",
       "page": 7,
       "quantity": "170g à 350g",
       "price": 8.49,
       "regular_price": 9.29,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Fromage brie double crème",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Fromage brie double crème ou camembert L’Extra",
+      "comparable_name": "fromage brie double creme",
+      "unit_price": 49.94,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Jambon fumé Gaspésien",
+      "name": "Fromage camembert",
       "retailer": "iga",
       "date": "20260115",
       "page": 7,
-      "quantity": "100g",
-      "price": 2.89,
-      "regular_price": 3.59,
-      "category": "Charcuterie et fromages",
-      "normalized_name": "Jambon fume",
-      "comparable_name": "jambon"
+      "quantity": "170g à 350g",
+      "price": 8.49,
+      "regular_price": 9.29,
+      "normalized_name": "Fromage camembert",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Fromage brie double crème ou camembert L’Extra",
+      "comparable_name": "fromage camembert",
+      "unit_price": 49.94,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Rôti de poitrine de dinde cuit ou fumé Compliments",
+      "name": "Rôti de poitrine de dinde cuit",
       "retailer": "iga",
       "date": "20260115",
       "page": 7,
       "quantity": "100g",
       "price": 2.99,
       "regular_price": 3.69,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Rôti de poitrine de dinde cuit",
+      "category": "Viandes et volailles",
+      "_split_from": "Rôti de poitrine de dinde cuit ou fumé Compliments",
+      "comparable_name": "roti de poitrine de dinde",
+      "unit_price": 29.9,
+      "unit_type": "$/kg"
     },
     {
       "name": "Charcuteries émincées Compliments",
@@ -2373,8 +2725,10 @@
       "price": 4.99,
       "regular_price": 5.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Charcuterie emincee",
-      "comparable_name": "charcuterie emincee"
+      "normalized_name": "Charcuterie émincée",
+      "comparable_name": "charcuterie emincee",
+      "unit_price": 28.51,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pepperoni tranché Roma",
@@ -2386,7 +2740,9 @@
       "regular_price": 4.99,
       "category": "Charcuterie et fromages",
       "normalized_name": "Pepperoni",
-      "comparable_name": "pepperoni"
+      "comparable_name": "pepperoni",
+      "unit_price": 15.96,
+      "unit_type": "$/kg"
     },
     {
       "name": "Cretons Norel",
@@ -2397,32 +2753,70 @@
       "price": 5.99,
       "regular_price": 6.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Cretons",
-      "comparable_name": "cretons"
+      "normalized_name": "Creton",
+      "comparable_name": "creton",
+      "unit_price": 19.97,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Pâté de campagne ou de foie Canabec",
+      "name": "Pâté de campagne",
       "retailer": "iga",
       "date": "20260115",
       "page": 7,
       "quantity": "125g",
       "price": 2.99,
       "regular_price": 3.99,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Pâté de campagne",
+      "category": "Charcuterie et fromages",
+      "_split_from": "Pâté de campagne ou de foie Canabec",
+      "comparable_name": "pate de campagne",
+      "unit_price": 23.92,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Jambon émincé ou haché Paysan",
+      "name": "Pâté de foie",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 7,
+      "quantity": "125g",
+      "price": 2.99,
+      "regular_price": 3.99,
+      "normalized_name": "Pâté de foie",
+      "category": "Charcuterie et fromages",
+      "_split_from": "Pâté de campagne ou de foie Canabec",
+      "comparable_name": "pate de foie",
+      "unit_price": 23.92,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Jambon émincé",
       "retailer": "iga",
       "date": "20260115",
       "page": 7,
       "quantity": "400g",
       "price": 10.99,
       "regular_price": 13.99,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Jambon émincé",
+      "category": "Charcuterie et fromages",
+      "_split_from": "Jambon émincé ou haché Paysan",
+      "comparable_name": "jambon emince",
+      "unit_price": 27.47,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Jambon haché",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 7,
+      "quantity": "400g",
+      "price": 10.99,
+      "regular_price": 13.99,
+      "normalized_name": "Jambon haché",
+      "category": "Charcuterie et fromages",
+      "_split_from": "Jambon émincé ou haché Paysan",
+      "comparable_name": "jambon hache",
+      "unit_price": 27.47,
+      "unit_type": "$/kg"
     },
     {
       "name": "Viennoiseries au pain doré",
@@ -2434,8 +2828,10 @@
       "regular_price": 6.99,
       "origin": "Canada",
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Viennoiserie au pain dore",
-      "comparable_name": "viennoiserie au pain dore"
+      "normalized_name": "Viennoiserie pain doré",
+      "comparable_name": "viennoiserie pain dore",
+      "unit_price": 4.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Galettes à l’avoine Saveurs du four",
@@ -2446,20 +2842,40 @@
       "price": 8.49,
       "regular_price": 8.99,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Galette a l'avoine",
-      "comparable_name": "galette a l'avoine"
+      "normalized_name": "Galette à l'avoine",
+      "comparable_name": "galette a l'avoine",
+      "unit_price": 8.49,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Pains Kaiser ou petits panini",
+      "name": "Pain kaiser",
       "retailer": "iga",
       "date": "20260115",
       "page": 7,
       "quantity": "6 unité",
       "price": 3.99,
       "regular_price": 4.99,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Pain kaiser",
+      "category": "Boulangerie et pâtisserie",
+      "_split_from": "Pains Kaiser ou petits panini",
+      "comparable_name": "pain kaiser",
+      "unit_price": 3.99,
+      "unit_type": "$/unit"
+    },
+    {
+      "name": "Petit panini",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 7,
+      "quantity": "6 unité",
+      "price": 3.99,
+      "regular_price": 4.99,
+      "normalized_name": "Petit panini",
+      "category": "Boulangerie et pâtisserie",
+      "_split_from": "Pains Kaiser ou petits panini",
+      "comparable_name": "panini",
+      "unit_price": 3.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Pain belge au fromage saveurs du four",
@@ -2471,7 +2887,9 @@
       "regular_price": 7.99,
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Pain belge au fromage",
-      "comparable_name": "pain belge au fromage"
+      "comparable_name": "pain belge au fromage",
+      "unit_price": 18.72,
+      "unit_type": "$/kg"
     },
     {
       "name": "Scones surgelés Withenshaw",
@@ -2482,76 +2900,112 @@
       "price": 6.99,
       "category": "Surgelés",
       "normalized_name": "Scone",
-      "comparable_name": "scone"
+      "comparable_name": "scone",
+      "unit_price": 23.3,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Pain tranché Villaggio",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 8,
-      "quantity": "550 à 675 g",
-      "price": 2.0,
-      "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Pain tranche",
-      "comparable_name": "pain tranche"
-    },
-    {
-      "name": "Oeufs blancs ou Omega-3 Compliments",
+      "name": "Oeuf blanc",
       "retailer": "iga",
       "date": "20260115",
       "page": 8,
       "quantity": "12 unité",
       "price": 4.99,
       "regular_price": 7.49,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Oeuf blanc",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Oeufs blancs ou Omega-3 Compliments",
+      "comparable_name": "oeuf blanc",
+      "unit_price": 4.99,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Thé ou tisane en sachets Twinings",
+      "name": "Oeuf Omega-3",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 8,
+      "quantity": "12 unité",
+      "price": 4.99,
+      "regular_price": 7.49,
+      "normalized_name": "Oeuf Omega-3",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Oeufs blancs ou Omega-3 Compliments",
+      "comparable_name": "oeuf omega",
+      "unit_price": 4.99,
+      "unit_type": "$/unit"
+    },
+    {
+      "name": "Thé",
       "retailer": "iga",
       "date": "20260115",
       "page": 8,
       "quantity": "20",
       "price": 3.99,
       "regular_price": 5.79,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Thé",
+      "category": "Boissons",
+      "_split_from": "Thé ou tisane en sachets Twinings",
+      "comparable_name": "the",
+      "unit_price": 3.99,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Yogourt Skotidakis grec 500 g",
+      "name": "Tisane",
       "retailer": "iga",
       "date": "20260115",
       "page": 8,
-      "quantity": "500 g",
-      "price": 6.99,
-      "regular_price": 8.79,
+      "quantity": "20",
+      "price": 3.99,
+      "regular_price": 5.79,
+      "normalized_name": "Tisane",
+      "category": "Boissons",
+      "_split_from": "Thé ou tisane en sachets Twinings",
+      "comparable_name": "tisane",
+      "unit_price": 3.99,
+      "unit_type": "$/unit"
+    },
+    {
+      "name": "Yogourt grec biologique",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 8,
+      "quantity": "650g",
+      "price": 5.49,
+      "regular_price": 7.99,
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Yogourt grec",
-      "comparable_name": "yogourt grec"
+      "comparable_name": "yogourt grec",
+      "unit_price": 8.45,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Gaufres ou crêpes surgelées Kellogg's Eggo",
+      "name": "Fromage frais",
       "retailer": "iga",
       "date": "20260115",
       "page": 8,
-      "quantity": "280 à 560 g",
-      "price": 5.49,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "quantity": "16 x 50 g",
+      "price": 2.49,
+      "regular_price": 3.99,
+      "normalized_name": "Fromage frais",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Fromage frais ou yogourt Minigo",
+      "comparable_name": "fromage frais",
+      "unit_price": 3.11,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Fromage frais Liberté ou yogourt tubes",
+      "name": "Yogourt tube",
       "retailer": "iga",
       "date": "20260115",
       "page": 8,
       "quantity": "8 x 56 g",
       "price": 2.49,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Yogourt tube",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Fromage frais Liberté ou yogourt tubes",
+      "comparable_name": "yogourt tube",
+      "unit_price": 5.56,
+      "unit_type": "$/kg"
     },
     {
       "name": "Galettes de pommes de terre surgelées Les Fermes Cavendish",
@@ -2562,7 +3016,9 @@
       "price": 2.99,
       "category": "Surgelés",
       "normalized_name": "Galette de pomme de terre",
-      "comparable_name": "galette de pomme de terre"
+      "comparable_name": "galette de pomme de terre",
+      "unit_price": 2.49,
+      "unit_type": "$/kg"
     },
     {
       "name": "Yogourt Maison Riviera petit pot",
@@ -2573,20 +3029,25 @@
       "price": 3.49,
       "regular_price": 6.79,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Yogourt",
-      "comparable_name": "yogourt"
+      "normalized_name": "Yogourt nature",
+      "comparable_name": "yogourt nature",
+      "unit_price": 7.27,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Fromage frais ou yogourt Minigo",
+      "name": "Yogourt",
       "retailer": "iga",
       "date": "20260115",
       "page": 8,
       "quantity": "16 x 50 g",
       "price": 2.49,
       "regular_price": 3.99,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Yogourt",
+      "category": "Produits laitiers et oeufs",
+      "_split_from": "Fromage frais ou yogourt Minigo",
+      "comparable_name": "yogourt",
+      "unit_price": 3.11,
+      "unit_type": "$/kg"
     },
     {
       "name": "Yogourt à boire Oikos Pro",
@@ -2597,95 +3058,40 @@
       "price": 2.99,
       "regular_price": 3.99,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Yogourt a boire",
-      "comparable_name": "yogourt a boire"
+      "normalized_name": "Yogourt à boire",
+      "comparable_name": "yogourt a boire",
+      "unit_price": 29.9,
+      "unit_type": "$/L"
     },
     {
-      "name": "Céréales Swissli ou miel ou tartinade Stefano Faita",
+      "name": "Céréale Swissli",
       "retailer": "iga",
       "date": "20260115",
       "page": 8,
       "quantity": "1 kg / 725 g",
       "price": 11.99,
       "regular_price": 16.29,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
-    },
-    {
-      "name": "Barre Special K",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 8,
-      "quantity": "580 g / 660 g",
-      "price": 8.99,
-      "regular_price": 10.49,
-      "normalized_name": "Barre Special K",
-      "category": "Collations et confiseries",
-      "_split_from": "Barres, carrés au riz ou tartelettes Kellogg’s Special K",
-      "comparable_name": "barre special k"
-    },
-    {
-      "name": "Tartelette",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 8,
-      "quantity": "580 g / 660 g",
-      "price": 8.99,
-      "regular_price": 10.49,
-      "normalized_name": "Tartelette",
-      "category": "Collations et confiseries",
-      "_split_from": "Barres, carrés au riz ou tartelettes Kellogg’s Special K",
-      "comparable_name": "tartelette"
-    },
-    {
-      "name": "Céréales Kellogg’s Special K",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 8,
-      "quantity": "311 g ou 318 g",
-      "price": 4.99,
-      "regular_price": 6.99,
+      "normalized_name": "Céréale Swissli",
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale Kellogg's Special K",
-      "comparable_name": "cereale kellogg's special k"
+      "_split_from": "Céréales Swissli ou miel ou tartinade Stefano Faita",
+      "comparable_name": "cereale swissli",
+      "unit_price": 11.99,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Café Lavazza K-Cup",
+      "name": "Miel",
       "retailer": "iga",
       "date": "20260115",
       "page": 8,
-      "quantity": "30",
-      "price": 26.99,
-      "regular_price": 32.99,
-      "category": "Boissons",
-      "normalized_name": "Capsule de café K-Cup",
-      "comparable_name": "capsule de cafe k-cup"
-    },
-    {
-      "name": "Café moulu biologique et équitable Café William",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 8,
-      "quantity": "300 g",
-      "price": 13.99,
-      "regular_price": 17.49,
-      "category": "Boissons",
-      "normalized_name": "Cafe moulu",
-      "comparable_name": "cafe"
-    },
-    {
-      "name": "Gruau instantané",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 8,
-      "quantity": "360 g ou 366 g / 880 ml",
-      "price": 4.99,
-      "regular_price": 5.99,
-      "normalized_name": "Gruau instantane",
+      "quantity": "1 kg / 725 g",
+      "price": 11.99,
+      "regular_price": 16.29,
+      "normalized_name": "Miel",
       "category": "Pâtes, riz et céréales",
-      "_split_from": "Gruau instantané Quaker Protéines ou tartinade",
-      "comparable_name": "gruau instantane"
+      "_split_from": "Céréales Swissli ou miel ou tartinade Stefano Faita",
+      "comparable_name": "miel",
+      "unit_price": 11.99,
+      "unit_type": "$/kg"
     },
     {
       "name": "Tartinade",
@@ -2698,7 +3104,68 @@
       "normalized_name": "Tartinade",
       "category": "Condiments et sauces",
       "_split_from": "Gruau instantané Quaker Protéines ou tartinade",
-      "comparable_name": "tartinade"
+      "comparable_name": "tartinade",
+      "unit_price": 13.86,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Barre de céréale Special K",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 8,
+      "quantity": "580 g / 660 g",
+      "price": 8.99,
+      "regular_price": 10.49,
+      "normalized_name": "Barre de céréale Special K",
+      "category": "Collations et confiseries",
+      "_split_from": "Barres, carrés au riz ou tartelettes Kellogg’s Special K",
+      "comparable_name": "barre de cereale special k",
+      "unit_price": 15.5,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Céréales Kellogg’s Special K",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 8,
+      "quantity": "311 g ou 318 g",
+      "price": 4.99,
+      "regular_price": 6.99,
+      "category": "Pâtes, riz et céréales",
+      "normalized_name": "Céréale Special K",
+      "comparable_name": "cereale special k",
+      "unit_price": 16.05,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Capsule de café K-Cup",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 8,
+      "quantity": "30 unité",
+      "price": 25.99,
+      "regular_price": 32.49,
+      "normalized_name": "Capsule de café K-Cup",
+      "category": "Boissons",
+      "_split_from": "Café McCafé ou Van Houtte K-Cup",
+      "comparable_name": "capsule de cafe k-cup",
+      "unit_price": 25.99,
+      "unit_type": "$/unit"
+    },
+    {
+      "name": "Gruau instantané protéiné",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 8,
+      "quantity": "360 g ou 366 g / 880 ml",
+      "price": 4.99,
+      "regular_price": 5.99,
+      "normalized_name": "Gruau instantané protéiné",
+      "category": "Pâtes, riz et céréales",
+      "_split_from": "Gruau instantané Quaker Protéines ou tartinade",
+      "comparable_name": "gruau instantane proteine",
+      "unit_price": 13.86,
+      "unit_type": "$/kg"
     },
     {
       "name": "Granola Kashi",
@@ -2709,8 +3176,10 @@
       "price": 4.99,
       "regular_price": 7.29,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Granola Kashi",
-      "comparable_name": "granola kashi"
+      "normalized_name": "Granola",
+      "comparable_name": "granola",
+      "unit_price": 14.68,
+      "unit_type": "$/kg"
     },
     {
       "name": "Bouillon biologique Pacific",
@@ -2721,8 +3190,10 @@
       "price": 4.99,
       "regular_price": 6.29,
       "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Bouillon",
-      "comparable_name": "bouillon"
+      "normalized_name": "Bouillon biologique Pacific",
+      "comparable_name": "bouillon pacific",
+      "unit_price": 4.99,
+      "unit_type": "$/L"
     },
     {
       "name": "Barres Henri",
@@ -2734,7 +3205,9 @@
       "regular_price": 5.79,
       "category": "Collations et confiseries",
       "normalized_name": "Barre Henri",
-      "comparable_name": "barre henri"
+      "comparable_name": "barre henri",
+      "unit_price": 49.88,
+      "unit_type": "$/kg"
     },
     {
       "name": "Chia biologique Prana",
@@ -2746,7 +3219,9 @@
       "regular_price": 8.49,
       "category": "Pâtes, riz et céréales",
       "normalized_name": "Graines de chia",
-      "comparable_name": "graines de chia"
+      "comparable_name": "graines de chia",
+      "unit_price": 34.95,
+      "unit_type": "$/kg"
     },
     {
       "name": "Céréales La Fourmi Grand Granola",
@@ -2757,8 +3232,10 @@
       "price": 10.99,
       "regular_price": 14.79,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Granola La Fourmi",
-      "comparable_name": "granola la fourmi"
+      "normalized_name": "Céréale Grand Granola",
+      "comparable_name": "cereale grand granola",
+      "unit_price": 24.21,
+      "unit_type": "$/kg"
     },
     {
       "name": "Beurre",
@@ -2771,7 +3248,9 @@
       "normalized_name": "Beurre",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Beurre biologique ou lait biologique Natrel",
-      "comparable_name": "beurre"
+      "comparable_name": "beurre",
+      "unit_price": 27.16,
+      "unit_type": "$/kg"
     },
     {
       "name": "Lait",
@@ -2784,7 +3263,9 @@
       "normalized_name": "Lait",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Beurre biologique ou lait biologique Natrel",
-      "comparable_name": "lait"
+      "comparable_name": "lait",
+      "unit_price": 27.16,
+      "unit_type": "$/kg"
     },
     {
       "name": "Croustilles Kettle Brand",
@@ -2795,8 +3276,10 @@
       "price": 3.5,
       "regular_price": 4.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustilles Kettle",
-      "comparable_name": "croustille kettle"
+      "normalized_name": "Croustille Kettle",
+      "comparable_name": "croustille kettle",
+      "unit_price": 22.44,
+      "unit_type": "$/kg"
     },
     {
       "name": "Légumes biologiques surgelés Compliments Biologique",
@@ -2807,8 +3290,10 @@
       "price": 4.49,
       "regular_price": 5.79,
       "category": "Surgelés",
-      "normalized_name": "Legumes surgeles",
-      "comparable_name": "legume"
+      "normalized_name": "Légumes surgelé",
+      "comparable_name": "legume surgele",
+      "unit_price": 8.98,
+      "unit_type": "$/kg"
     },
     {
       "name": "Boisson d’avoine Oatbox",
@@ -2820,7 +3305,9 @@
       "regular_price": 6.29,
       "category": "Boissons",
       "normalized_name": "Boisson d'avoine",
-      "comparable_name": "boisson a l'avoine"
+      "comparable_name": "boisson d'avoine",
+      "unit_price": 4.53,
+      "unit_type": "$/L"
     },
     {
       "name": "Préparation crémeuse biologique Belsoy",
@@ -2831,20 +3318,10 @@
       "price": 2.79,
       "regular_price": 3.79,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Preparation a base de soya",
-      "comparable_name": "preparation a base de soya"
-    },
-    {
-      "name": "Yogourt grec biologique",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 8,
-      "quantity": "650g",
-      "price": 5.49,
-      "regular_price": 7.99,
-      "category": "Produits laitiers et oeufs",
-      "normalized_name": "Yogourt grec",
-      "comparable_name": "yogourt grec"
+      "normalized_name": "Préparation à base de soya",
+      "comparable_name": "preparation a base de soya",
+      "unit_price": 11.16,
+      "unit_type": "$/L"
     },
     {
       "name": "Gâteaux Christie Oreo",
@@ -2854,9 +3331,11 @@
       "quantity": "285 g",
       "price": 5.99,
       "regular_price": 6.99,
-      "category": "Collations et confiseries",
+      "category": "Boulangerie et pâtisserie",
       "normalized_name": "Gâteau Oreo",
-      "comparable_name": "gateau oreo"
+      "comparable_name": "gateau oreo",
+      "unit_price": 21.02,
+      "unit_type": "$/kg"
     },
     {
       "name": "Craquelins Christie Ritz",
@@ -2868,7 +3347,9 @@
       "regular_price": 4.49,
       "category": "Collations et confiseries",
       "normalized_name": "Craquelin Ritz",
-      "comparable_name": "craquelin ritz"
+      "comparable_name": "craquelin ritz",
+      "unit_price": 19.94,
+      "unit_type": "$/kg"
     },
     {
       "name": "Biscuit Oreo",
@@ -2881,20 +3362,24 @@
       "normalized_name": "Biscuit Oreo",
       "category": "Collations et confiseries",
       "_split_from": "Biscuits Christie Oreo ou Chips Ahoy!",
-      "comparable_name": "biscuit oreo"
+      "comparable_name": "biscuit oreo",
+      "unit_price": 18.84,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Biscuit Chips Ahoy!",
+      "name": "Biscuit Chips Ahoy",
       "retailer": "iga",
       "date": "20260115",
       "page": 8,
       "quantity": "318 g à 553 g",
       "price": 5.99,
       "regular_price": 6.99,
-      "normalized_name": "Biscuit Chips Ahoy!",
+      "normalized_name": "Biscuit Chips Ahoy",
       "category": "Collations et confiseries",
       "_split_from": "Biscuits Christie Oreo ou Chips Ahoy!",
-      "comparable_name": "biscuit chips ahoy!"
+      "comparable_name": "biscuit chips ahoy",
+      "unit_price": 18.84,
+      "unit_type": "$/kg"
     },
     {
       "name": "Friandise Maynards",
@@ -2904,10 +3389,12 @@
       "quantity": "135 g à 154 g",
       "price": 3.19,
       "regular_price": 3.79,
-      "normalized_name": "Friandise Maynards",
+      "normalized_name": "Friandise Maynard",
       "category": "Collations et confiseries",
       "_split_from": "Friandises Maynards ou Sour Patch Kids",
-      "comparable_name": "friandise maynards"
+      "comparable_name": "friandise maynard",
+      "unit_price": 23.63,
+      "unit_type": "$/kg"
     },
     {
       "name": "Friandise Sour Patch Kids",
@@ -2917,10 +3404,12 @@
       "quantity": "135 g à 154 g",
       "price": 3.19,
       "regular_price": 3.79,
-      "normalized_name": "Friandise Sour Patch Kids",
+      "normalized_name": "Friandise Sour Patch Kid",
       "category": "Collations et confiseries",
       "_split_from": "Friandises Maynards ou Sour Patch Kids",
-      "comparable_name": "friandise sour patch kids"
+      "comparable_name": "friandise sour patch kid",
+      "unit_price": 23.63,
+      "unit_type": "$/kg"
     },
     {
       "name": "Friandises Cadbury",
@@ -2932,33 +3421,9 @@
       "regular_price": 4.99,
       "category": "Collations et confiseries",
       "normalized_name": "Friandise Cadbury",
-      "comparable_name": "friandise cadbury"
-    },
-    {
-      "name": "Capsule de café McCafé",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 8,
-      "quantity": "30 unité",
-      "price": 25.99,
-      "regular_price": 32.49,
-      "normalized_name": "Capsule de cafe",
-      "category": "Boissons",
-      "_split_from": "Café McCafé ou Van Houtte K-Cup",
-      "comparable_name": "capsule de cafe"
-    },
-    {
-      "name": "Capsule de café Van Houtte",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 8,
-      "quantity": "30 unité",
-      "price": 25.99,
-      "regular_price": 32.49,
-      "normalized_name": "Capsule de cafe Van Houtte",
-      "category": "Boissons",
-      "_split_from": "Café McCafé ou Van Houtte K-Cup",
-      "comparable_name": "capsule de cafe van houtte"
+      "comparable_name": "friandise cadbury",
+      "unit_price": 33.23,
+      "unit_type": "$/kg"
     },
     {
       "name": "Chaudrée",
@@ -2968,10 +3433,12 @@
       "quantity": "540 ml",
       "price": 3.49,
       "regular_price": 3.99,
-      "normalized_name": "Chaudree",
+      "normalized_name": "Chaudrée",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Chaudrée, potage ou soupe St-Hubert",
-      "comparable_name": "chaudree"
+      "comparable_name": "chaudree",
+      "unit_price": 6.46,
+      "unit_type": "$/L"
     },
     {
       "name": "Potage",
@@ -2984,20 +3451,9 @@
       "normalized_name": "Potage",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Chaudrée, potage ou soupe St-Hubert",
-      "comparable_name": "potage"
-    },
-    {
-      "name": "Soupe",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 9,
-      "quantity": "540 ml",
-      "price": 3.49,
-      "regular_price": 3.99,
-      "normalized_name": "Soupe",
-      "category": "Conserves et prêt-à-manger",
-      "_split_from": "Chaudrée, potage ou soupe St-Hubert",
-      "comparable_name": "soupe"
+      "comparable_name": "potage",
+      "unit_price": 6.46,
+      "unit_type": "$/L"
     },
     {
       "name": "Mayonnaise Hellmann's",
@@ -3009,7 +3465,9 @@
       "regular_price": 7.49,
       "category": "Condiments et sauces",
       "normalized_name": "Mayonnaise",
-      "comparable_name": "mayonnaise"
+      "comparable_name": "mayonnaise",
+      "unit_price": 7.85,
+      "unit_type": "$/L"
     },
     {
       "name": "Riz d’accompagnement Ben’s Original",
@@ -3021,7 +3479,9 @@
       "regular_price": 4.19,
       "category": "Pâtes, riz et céréales",
       "normalized_name": "Riz d'accompagnement",
-      "comparable_name": "riz d'accompagnement"
+      "comparable_name": "riz d'accompagnement",
+      "unit_price": 13.88,
+      "unit_type": "$/kg"
     },
     {
       "name": "Sauce",
@@ -3034,7 +3494,9 @@
       "normalized_name": "Sauce",
       "category": "Condiments et sauces",
       "_split_from": "Sauce ou mélange à sauce St-Hubert",
-      "comparable_name": "sauce"
+      "comparable_name": "sauce",
+      "unit_price": 29.12,
+      "unit_type": "$/kg"
     },
     {
       "name": "Mélange à sauce",
@@ -3044,10 +3506,12 @@
       "quantity": "398 ml ou 20 à 57 g",
       "price": 1.66,
       "regular_price": 2.69,
-      "normalized_name": "Melange a sauce",
+      "normalized_name": "Mélange à sauce",
       "category": "Condiments et sauces",
       "_split_from": "Sauce ou mélange à sauce St-Hubert",
-      "comparable_name": "a sauce"
+      "comparable_name": "melange a sauce",
+      "unit_price": 29.12,
+      "unit_type": "$/kg"
     },
     {
       "name": "Crème",
@@ -3057,49 +3521,12 @@
       "quantity": "473 ml ou 237 ml",
       "price": 3.79,
       "regular_price": 4.79,
-      "normalized_name": "Creme",
+      "normalized_name": "Crème",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Crème Québon ou Sealtest",
-      "comparable_name": "creme"
-    },
-    {
-      "name": "Crème",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 9,
-      "quantity": "473 ml ou 237 ml",
-      "price": 3.79,
-      "regular_price": 4.79,
-      "normalized_name": "Creme",
-      "category": "Produits laitiers et oeufs",
-      "_split_from": "Crème Québon ou Sealtest",
-      "comparable_name": "creme"
-    },
-    {
-      "name": "Pizza surgelée Mikes",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 9,
-      "quantity": "730 g ou 375 g",
-      "price": 8.99,
-      "regular_price": 11.79,
-      "normalized_name": "Pizza surgelee Mikes",
-      "category": "Surgelés",
-      "_split_from": "Pizza surgelée Mikes ou Ricardo",
-      "comparable_name": "pizza mike's"
-    },
-    {
-      "name": "Pizza surgelée Ricardo",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 9,
-      "quantity": "730 g ou 375 g",
-      "price": 8.99,
-      "regular_price": 11.79,
-      "normalized_name": "Pizza surgelee",
-      "category": "Surgelés",
-      "_split_from": "Pizza surgelée Mikes ou Ricardo",
-      "comparable_name": "pizza"
+      "comparable_name": "creme",
+      "unit_price": 8.01,
+      "unit_type": "$/L"
     },
     {
       "name": "Margarine",
@@ -3112,20 +3539,9 @@
       "normalized_name": "Margarine",
       "category": "Condiments et sauces",
       "_split_from": "Margarine ou tartinade Becel",
-      "comparable_name": "margarine"
-    },
-    {
-      "name": "Tartinade",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 9,
-      "quantity": "427 g ou 454 g",
-      "price": 4.99,
-      "regular_price": 7.79,
-      "normalized_name": "Tartinade",
-      "category": "Condiments et sauces",
-      "_split_from": "Margarine ou tartinade Becel",
-      "comparable_name": "tartinade"
+      "comparable_name": "margarine",
+      "unit_price": 11.69,
+      "unit_type": "$/kg"
     },
     {
       "name": "Cocktail aux fruits",
@@ -3135,10 +3551,12 @@
       "quantity": "1,75 L ou 2 x 200 ml",
       "price": 4.99,
       "regular_price": 7.79,
-      "normalized_name": "Cocktail aux fruits",
+      "normalized_name": "Cocktail aux fruit",
       "category": "Boissons",
       "_split_from": "Cocktail aux fruits Ocean Spray ou thé glacé Nestea",
-      "comparable_name": "cocktail de fruits"
+      "comparable_name": "cocktail aux fruit",
+      "unit_price": 2.85,
+      "unit_type": "$/L"
     },
     {
       "name": "Thé glacé",
@@ -3148,36 +3566,27 @@
       "quantity": "1,75 L ou 2 x 200 ml",
       "price": 4.99,
       "regular_price": 7.79,
-      "normalized_name": "The glace",
+      "normalized_name": "Thé glacé",
       "category": "Boissons",
       "_split_from": "Cocktail aux fruits Ocean Spray ou thé glacé Nestea",
-      "comparable_name": "the glace"
+      "comparable_name": "the glace",
+      "unit_price": 2.85,
+      "unit_type": "$/L"
     },
     {
       "name": "Pâte sans gluten",
       "retailer": "iga",
       "date": "20260115",
       "page": 9,
-      "quantity": "340 g ou 450 g",
-      "price": 3.49,
-      "regular_price": 4.69,
-      "normalized_name": "Pate sans gluten",
+      "quantity": "340g",
+      "price": 2.99,
+      "regular_price": 4.19,
+      "normalized_name": "Pâte sans gluten",
       "category": "Pâtes, riz et céréales",
-      "_split_from": "Pâtes alimentaires Barilla sans gluten ou pâtes Delverde",
-      "comparable_name": "pate"
-    },
-    {
-      "name": "Pâte",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 9,
-      "quantity": "340 g ou 450 g",
-      "price": 3.49,
-      "regular_price": 4.69,
-      "normalized_name": "Pate",
-      "category": "Pâtes, riz et céréales",
-      "_split_from": "Pâtes alimentaires Barilla sans gluten ou pâtes Delverde",
-      "comparable_name": "pate"
+      "_split_from": "Pâtes alimentaires Catelli sans gluten ou nouilles aux œufs No Yolks",
+      "comparable_name": "pate",
+      "unit_price": 8.79,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pâte Pillsbury",
@@ -3188,8 +3597,10 @@
       "price": 4.29,
       "regular_price": 5.49,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Pate a tarte",
-      "comparable_name": "pate a tarte"
+      "normalized_name": "Pâte à tarte",
+      "comparable_name": "pate a tarte",
+      "unit_price": 9.45,
+      "unit_type": "$/kg"
     },
     {
       "name": "Crème sure Sealtest",
@@ -3200,8 +3611,10 @@
       "price": 3.99,
       "regular_price": 4.49,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Creme sure",
-      "comparable_name": "creme sure"
+      "normalized_name": "Crème sure",
+      "comparable_name": "creme sure",
+      "unit_price": 7.98,
+      "unit_type": "$/L"
     },
     {
       "name": "Pommes de terre surgelées Bâton Rouge",
@@ -3212,8 +3625,10 @@
       "price": 4.99,
       "regular_price": 5.99,
       "category": "Surgelés",
-      "normalized_name": "Pomme de terre surgelee",
-      "comparable_name": "pomme de terre"
+      "normalized_name": "Pomme de terre surgelée",
+      "comparable_name": "pomme de terre surgelee",
+      "unit_price": 10.99,
+      "unit_type": "$/kg"
     },
     {
       "name": "Produit de fromage fondu tranché Compliments",
@@ -3224,8 +3639,10 @@
       "price": 4.49,
       "regular_price": 4.99,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Fromage fondu tranche",
-      "comparable_name": "fromage en tranches"
+      "normalized_name": "Fromage fondu tranché",
+      "comparable_name": "fromage fondu en tranche",
+      "unit_price": 11.22,
+      "unit_type": "$/kg"
     },
     {
       "name": "Cocktail aux légumes V8",
@@ -3236,21 +3653,10 @@
       "price": 3.69,
       "regular_price": 4.29,
       "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Cocktail aux legumes",
-      "comparable_name": "cocktail de legumes"
-    },
-    {
-      "name": "Pâte sans gluten",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 9,
-      "quantity": "340g",
-      "price": 2.99,
-      "regular_price": 4.19,
-      "normalized_name": "Pate sans gluten",
-      "category": "Pâtes, riz et céréales",
-      "_split_from": "Pâtes alimentaires Catelli sans gluten ou nouilles aux œufs No Yolks",
-      "comparable_name": "pate"
+      "normalized_name": "Cocktail aux légume",
+      "comparable_name": "cocktail aux legume",
+      "unit_price": 3.94,
+      "unit_type": "$/L"
     },
     {
       "name": "Nouille aux oeufs",
@@ -3260,10 +3666,12 @@
       "quantity": "340g",
       "price": 2.99,
       "regular_price": 4.19,
-      "normalized_name": "Nouille aux oeufs",
+      "normalized_name": "Nouille aux oeuf",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Pâtes alimentaires Catelli sans gluten ou nouilles aux œufs No Yolks",
-      "comparable_name": "nouille aux oeufs"
+      "comparable_name": "nouille aux oeuf",
+      "unit_price": 8.79,
+      "unit_type": "$/kg"
     },
     {
       "name": "Assaisonnement",
@@ -3276,7 +3684,9 @@
       "normalized_name": "Assaisonnement",
       "category": "Condiments et sauces",
       "_split_from": "Assaisonnement ou épices Club House",
-      "comparable_name": "assaisonnement"
+      "comparable_name": "assaisonnement",
+      "unit_price": 3.15,
+      "unit_type": "$/kg"
     },
     {
       "name": "Épice",
@@ -3286,10 +3696,12 @@
       "quantity": "13 à 270g",
       "price": 0.85,
       "regular_price": 9.99,
-      "normalized_name": "Epice",
+      "normalized_name": "Épice",
       "category": "Condiments et sauces",
       "_split_from": "Assaisonnement ou épices Club House",
-      "comparable_name": "epice"
+      "comparable_name": "epice",
+      "unit_price": 3.15,
+      "unit_type": "$/kg"
     },
     {
       "name": "Compote de fruits GoGo squeeZ",
@@ -3300,8 +3712,10 @@
       "price": 3.99,
       "regular_price": 5.29,
       "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Compote de fruits",
-      "comparable_name": "compote de fruits"
+      "normalized_name": "Compote de fruit",
+      "comparable_name": "compote de fruit",
+      "unit_price": 11.08,
+      "unit_type": "$/kg"
     },
     {
       "name": "Dîner surgelé Michelina's",
@@ -3312,8 +3726,10 @@
       "price": 1.99,
       "regular_price": 3.49,
       "category": "Surgelés",
-      "normalized_name": "Diner surgele",
-      "comparable_name": "diner"
+      "normalized_name": "Dîner surgelé",
+      "comparable_name": "diner surgele",
+      "unit_price": 7.01,
+      "unit_type": "$/kg"
     },
     {
       "name": "Riz basmati",
@@ -3326,7 +3742,9 @@
       "normalized_name": "Riz basmati",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Riz basmati Tilda ou riz précuit Minute Rice",
-      "comparable_name": "riz basmati"
+      "comparable_name": "riz basmati",
+      "unit_price": 7.71,
+      "unit_type": "$/kg"
     },
     {
       "name": "Riz précuit",
@@ -3336,22 +3754,12 @@
       "quantity": "907g",
       "price": 6.99,
       "regular_price": 8.49,
-      "normalized_name": "Riz precuit",
+      "normalized_name": "Riz précuit",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Riz basmati Tilda ou riz précuit Minute Rice",
-      "comparable_name": "riz precuit"
-    },
-    {
-      "name": "Soupe Campbell's",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 9,
-      "quantity": "284ml",
-      "price": 2.5,
-      "regular_price": 2.85,
-      "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Soupe",
-      "comparable_name": "soupe"
+      "comparable_name": "riz precuit",
+      "unit_price": 7.71,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pizza surgelée Dr. Oetker Giuseppe croûte farcie Suprema",
@@ -3362,8 +3770,10 @@
       "price": 7.99,
       "regular_price": 9.99,
       "category": "Surgelés",
-      "normalized_name": "Pizza surgelee",
-      "comparable_name": "pizza"
+      "normalized_name": "Pizza garnie surgelée",
+      "comparable_name": "pizza garnie surgelee",
+      "unit_price": 11.25,
+      "unit_type": "$/kg"
     },
     {
       "name": "Sauce à fondue et à raclette Canton",
@@ -3374,8 +3784,10 @@
       "price": 3.29,
       "regular_price": 4.19,
       "category": "Condiments et sauces",
-      "normalized_name": "Sauce a fondue",
-      "comparable_name": "sauce a fondue"
+      "normalized_name": "Sauce à fondue",
+      "comparable_name": "sauce a fondue",
+      "unit_price": 18.28,
+      "unit_type": "$/L"
     },
     {
       "name": "Bande de tortilla wonton",
@@ -3386,9 +3798,11 @@
       "price": 2.99,
       "regular_price": 3.79,
       "normalized_name": "Bande de tortilla wonton",
-      "category": "Collations et confiseries",
+      "category": "Conserves et prêt-à-manger",
       "_split_from": "Bandes de tortilla de wonton ou croûtons croustillants ou oignons croustillants",
-      "comparable_name": "bande de tortilla wonton"
+      "comparable_name": "bande de tortilla wonton",
+      "unit_price": 21.06,
+      "unit_type": "$/kg"
     },
     {
       "name": "Croûton",
@@ -3398,10 +3812,12 @@
       "quantity": "142 g",
       "price": 2.99,
       "regular_price": 3.79,
-      "normalized_name": "Crouton",
-      "category": "Collations et confiseries",
+      "normalized_name": "Croûton",
+      "category": "Boulangerie et pâtisserie",
       "_split_from": "Bandes de tortilla de wonton ou croûtons croustillants ou oignons croustillants",
-      "comparable_name": "crouton"
+      "comparable_name": "crouton",
+      "unit_price": 21.06,
+      "unit_type": "$/kg"
     },
     {
       "name": "Oignon croustillant",
@@ -3412,9 +3828,11 @@
       "price": 2.99,
       "regular_price": 3.79,
       "normalized_name": "Oignon croustillant",
-      "category": "Collations et confiseries",
+      "category": "Conserves et prêt-à-manger",
       "_split_from": "Bandes de tortilla de wonton ou croûtons croustillants ou oignons croustillants",
-      "comparable_name": "oignon croustillant"
+      "comparable_name": "oignon croustillant",
+      "unit_price": 21.06,
+      "unit_type": "$/kg"
     },
     {
       "name": "Ketchup aux tomates Compliments",
@@ -3426,7 +3844,9 @@
       "regular_price": 5.29,
       "category": "Condiments et sauces",
       "normalized_name": "Ketchup",
-      "comparable_name": "ketchup"
+      "comparable_name": "ketchup",
+      "unit_price": 3.99,
+      "unit_type": "$/L"
     },
     {
       "name": "Vinaigrette Le Grec",
@@ -3438,7 +3858,9 @@
       "regular_price": 7.49,
       "category": "Condiments et sauces",
       "normalized_name": "Vinaigrette grecque",
-      "comparable_name": "vinaigrette grecque"
+      "comparable_name": "vinaigrette grecque",
+      "unit_price": 10.89,
+      "unit_type": "$/L"
     },
     {
       "name": "Pizza Pochettes surgelées McCain",
@@ -3449,8 +3871,10 @@
       "price": 3.99,
       "regular_price": 5.49,
       "category": "Surgelés",
-      "normalized_name": "Pizza poche surgelee",
-      "comparable_name": "pizza pochette"
+      "normalized_name": "Pizza pochette surgelée",
+      "comparable_name": "pizza pochette surgelee",
+      "unit_price": 13.3,
+      "unit_type": "$/kg"
     },
     {
       "name": "Corona",
@@ -3463,7 +3887,9 @@
       "normalized_name": "Corona",
       "category": "Boissons",
       "_split_from": "Bière Corona Extra ou Heineken ou Sapporo",
-      "comparable_name": "corona"
+      "comparable_name": "corona",
+      "unit_price": 5.81,
+      "unit_type": "$/L"
     },
     {
       "name": "Heineken",
@@ -3476,7 +3902,9 @@
       "normalized_name": "Heineken",
       "category": "Boissons",
       "_split_from": "Bière Corona Extra ou Heineken ou Sapporo",
-      "comparable_name": "heineken"
+      "comparable_name": "heineken",
+      "unit_price": 5.81,
+      "unit_type": "$/L"
     },
     {
       "name": "Sapporo",
@@ -3489,7 +3917,9 @@
       "normalized_name": "Sapporo",
       "category": "Boissons",
       "_split_from": "Bière Corona Extra ou Heineken ou Sapporo",
-      "comparable_name": "sapporo"
+      "comparable_name": "sapporo",
+      "unit_price": 5.81,
+      "unit_type": "$/L"
     },
     {
       "name": "Coors Seltzer",
@@ -3502,7 +3932,9 @@
       "normalized_name": "Coors Seltzer",
       "category": "Boissons",
       "_split_from": "Boisson de malt alcoolisée Coors Seltzer ou White Claw ou Mike's ou Bud Light ou Corona Beach Day ou Truly Daypack",
-      "comparable_name": "coors seltzer"
+      "comparable_name": "coors seltzer",
+      "unit_price": 5.4,
+      "unit_type": "$/L"
     },
     {
       "name": "White Claw",
@@ -3515,7 +3947,9 @@
       "normalized_name": "White Claw",
       "category": "Boissons",
       "_split_from": "Boisson de malt alcoolisée Coors Seltzer ou White Claw ou Mike's ou Bud Light ou Corona Beach Day ou Truly Daypack",
-      "comparable_name": "white claw"
+      "comparable_name": "white claw",
+      "unit_price": 5.4,
+      "unit_type": "$/L"
     },
     {
       "name": "Mike's",
@@ -3525,10 +3959,12 @@
       "quantity": "12 x 355 ml",
       "price": 22.99,
       "regular_price": 26.99,
-      "normalized_name": "Mike's",
+      "normalized_name": "Mike'",
       "category": "Boissons",
       "_split_from": "Boisson de malt alcoolisée Coors Seltzer ou White Claw ou Mike's ou Bud Light ou Corona Beach Day ou Truly Daypack",
-      "comparable_name": "mike's"
+      "comparable_name": "mike'",
+      "unit_price": 5.4,
+      "unit_type": "$/L"
     },
     {
       "name": "Bud Light Seltzer",
@@ -3541,7 +3977,9 @@
       "normalized_name": "Bud Light Seltzer",
       "category": "Boissons",
       "_split_from": "Boisson de malt alcoolisée Coors Seltzer ou White Claw ou Mike's ou Bud Light ou Corona Beach Day ou Truly Daypack",
-      "comparable_name": "bud light seltzer"
+      "comparable_name": "bud light seltzer",
+      "unit_price": 5.4,
+      "unit_type": "$/L"
     },
     {
       "name": "Corona Beach Day",
@@ -3554,7 +3992,9 @@
       "normalized_name": "Corona Beach Day",
       "category": "Boissons",
       "_split_from": "Boisson de malt alcoolisée Coors Seltzer ou White Claw ou Mike's ou Bud Light ou Corona Beach Day ou Truly Daypack",
-      "comparable_name": "corona beach day"
+      "comparable_name": "corona beach day",
+      "unit_price": 5.4,
+      "unit_type": "$/L"
     },
     {
       "name": "Truly",
@@ -3567,59 +4007,9 @@
       "normalized_name": "Truly",
       "category": "Boissons",
       "_split_from": "Boisson de malt alcoolisée Coors Seltzer ou White Claw ou Mike's ou Bud Light ou Corona Beach Day ou Truly Daypack",
-      "comparable_name": "truly"
-    },
-    {
-      "name": "Vin blanc",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 10,
-      "quantity": "750 ml",
-      "price": 12.49,
-      "regular_price": 15.49,
-      "normalized_name": "Vin blanc",
-      "category": "Boissons",
-      "_split_from": "Vin blanc ou rouge Veraci ou Stefano Faita ou Ouurq Blason Rouge",
-      "comparable_name": "vin blanc"
-    },
-    {
-      "name": "Vin rouge",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 10,
-      "quantity": "750 ml",
-      "price": 12.49,
-      "regular_price": 15.49,
-      "normalized_name": "Vin rouge",
-      "category": "Boissons",
-      "_split_from": "Vin blanc ou rouge Veraci ou Stefano Faita ou Ouurq Blason Rouge",
-      "comparable_name": "vin rouge"
-    },
-    {
-      "name": "Pepsi",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 10,
-      "quantity": "6 x 710 ml",
-      "price": 6.0,
-      "regular_price": 7.49,
-      "normalized_name": "Pepsi",
-      "category": "Boissons",
-      "_split_from": "Pepsi ou Coca-Cola",
-      "comparable_name": "pepsi"
-    },
-    {
-      "name": "Coca-Cola",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 10,
-      "quantity": "6 x 710 ml",
-      "price": 6.0,
-      "regular_price": 7.49,
-      "normalized_name": "Coca-Cola",
-      "category": "Boissons",
-      "_split_from": "Pepsi ou Coca-Cola",
-      "comparable_name": "coca-cola"
+      "comparable_name": "truly",
+      "unit_price": 5.4,
+      "unit_type": "$/L"
     },
     {
       "name": "Eau de source naturelle gazéifiée Montellier",
@@ -3630,8 +4020,10 @@
       "price": 1.0,
       "regular_price": 1.79,
       "category": "Boissons",
-      "normalized_name": "Eau petillante",
-      "comparable_name": "eau petillante"
+      "normalized_name": "Eau pétillante",
+      "comparable_name": "eau petillante",
+      "unit_price": 1.0,
+      "unit_type": "$/L"
     },
     {
       "name": "Barre de crème glacée Magnum",
@@ -3641,73 +4033,27 @@
       "quantity": "4 x 73 ml",
       "price": 5.5,
       "regular_price": 9.49,
-      "normalized_name": "Barre de creme glacee Magnum",
+      "normalized_name": "Barre de crème glacée Magnum",
       "category": "Surgelés",
       "_split_from": "Barres de crème glacée Magnum ou crème glacée Ben & Jerry's",
-      "comparable_name": "barre de creme glacee magnum"
+      "comparable_name": "barre de creme glacee magnum",
+      "unit_price": 18.84,
+      "unit_type": "$/L"
     },
     {
-      "name": "Crème glacée Ben & Jerry's",
+      "name": "Crème glacée",
       "retailer": "iga",
       "date": "20260115",
       "page": 10,
       "quantity": "4 x 73 ml",
       "price": 5.5,
       "regular_price": 9.49,
-      "normalized_name": "Creme glacee Ben & Jerry's",
+      "normalized_name": "Crème glacée",
       "category": "Surgelés",
       "_split_from": "Barres de crème glacée Magnum ou crème glacée Ben & Jerry's",
-      "comparable_name": "creme glacee ben & jerry's"
-    },
-    {
-      "name": "Craquelins Pepperidge Farm Goldfish",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 10,
-      "quantity": "156 g",
-      "price": 3.99,
-      "regular_price": 4.19,
-      "category": "Collations et confiseries",
-      "normalized_name": "Craquelin Goldfish",
-      "comparable_name": "craquelin goldfish"
-    },
-    {
-      "name": "Coca-Cola",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 10,
-      "quantity": "6x710ml",
-      "price": 6.0,
-      "regular_price": 7.99,
-      "normalized_name": "Coca-Cola",
-      "category": "Boissons",
-      "_split_from": "Boissons gazeuses Coca-Cola ou Pepsi",
-      "comparable_name": "coca-cola"
-    },
-    {
-      "name": "Pepsi",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 10,
-      "quantity": "6x710ml",
-      "price": 6.0,
-      "regular_price": 7.99,
-      "normalized_name": "Pepsi",
-      "category": "Boissons",
-      "_split_from": "Boissons gazeuses Coca-Cola ou Pepsi",
-      "comparable_name": "pepsi"
-    },
-    {
-      "name": "Barres de crème glacée Magnum",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 10,
-      "quantity": "3x75ml",
-      "price": 5.5,
-      "regular_price": 9.49,
-      "category": "Surgelés",
-      "normalized_name": "Barre de creme glacee Magnum",
-      "comparable_name": "barre de creme glacee magnum"
+      "comparable_name": "creme glacee",
+      "unit_price": 18.84,
+      "unit_type": "$/L"
     },
     {
       "name": "Craquelins Goldfish",
@@ -3719,7 +4065,9 @@
       "regular_price": 4.19,
       "category": "Collations et confiseries",
       "normalized_name": "Craquelin Goldfish",
-      "comparable_name": "craquelin goldfish"
+      "comparable_name": "craquelin goldfish",
+      "unit_price": 14.95,
+      "unit_type": "$/kg"
     },
     {
       "name": "Croustille de maïs",
@@ -3729,23 +4077,26 @@
       "quantity": "340g ou 250g",
       "price": 3.99,
       "regular_price": 4.99,
-      "normalized_name": "Croustille de mais",
+      "normalized_name": "Croustille de maïs",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles de maïs Fritos ou grignotines Munchies",
-      "comparable_name": "croustille de riz"
+      "comparable_name": "croustille de mais",
+      "unit_price": 11.74,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Grignotine",
+      "name": "Grignotines Humpty Dumpty",
       "retailer": "iga",
       "date": "20260115",
-      "page": 10,
-      "quantity": "340g ou 250g",
-      "price": 3.99,
+      "page": 12,
+      "quantity": "150 à 300g",
+      "price": 2.29,
       "regular_price": 4.99,
-      "normalized_name": "Grignotine",
       "category": "Collations et confiseries",
-      "_split_from": "Croustilles de maïs Fritos ou grignotines Munchies",
-      "comparable_name": "grignotine"
+      "normalized_name": "Grignotine",
+      "comparable_name": "grignotine",
+      "unit_price": 7.63,
+      "unit_type": "$/kg"
     },
     {
       "name": "Friandises Cadbury Mini Eggs",
@@ -3756,8 +4107,10 @@
       "price": 5.49,
       "regular_price": 7.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Friandise Cadbury Mini Eggs",
-      "comparable_name": "friandise cadbury mini eggs"
+      "normalized_name": "Friandise Mini Egg",
+      "comparable_name": "friandise mini egg",
+      "unit_price": 27.45,
+      "unit_type": "$/kg"
     },
     {
       "name": "Biscuits Dare",
@@ -3768,8 +4121,10 @@
       "price": 4.99,
       "regular_price": 6.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Biscuit",
-      "comparable_name": "biscuit"
+      "normalized_name": "Biscuit Dare",
+      "comparable_name": "biscuit dare",
+      "unit_price": 14.06,
+      "unit_type": "$/kg"
     },
     {
       "name": "Croustilles Covered Bridge Sea Salt",
@@ -3780,30 +4135,38 @@
       "price": 2.99,
       "regular_price": 4.69,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille",
-      "comparable_name": "croustille"
+      "normalized_name": "Croustille sel de mer",
+      "comparable_name": "croustille sel de mer",
+      "unit_price": 17.59,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Bâtonnets Yum Yum ou soufflé Yum Yum",
+      "name": "Bâtonnet de maïs soufflé",
       "retailer": "iga",
       "date": "20260115",
       "page": 10,
       "quantity": "unité",
       "price": 2.99,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Bâtonnet de maïs soufflé",
+      "category": "Collations et confiseries",
+      "_split_from": "Bâtonnets Yum Yum ou soufflé Yum Yum",
+      "comparable_name": "batonnet de mais souffle",
+      "unit_price": 2.99,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Crème glacée Häagen-Dazs",
+      "name": "Soufflé de maïs",
       "retailer": "iga",
       "date": "20260115",
       "page": 10,
       "quantity": "unité",
-      "price": 5.99,
-      "category": "Surgelés",
-      "normalized_name": "Creme glacee",
-      "comparable_name": "creme glacee"
+      "price": 2.99,
+      "normalized_name": "Soufflé de maïs",
+      "category": "Collations et confiseries",
+      "_split_from": "Bâtonnets Yum Yum ou soufflé Yum Yum",
+      "comparable_name": "souffle de mais",
+      "unit_price": 2.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Cornets Drumstick",
@@ -3813,8 +4176,10 @@
       "quantity": "8 unité",
       "price": 5.99,
       "category": "Surgelés",
-      "normalized_name": "Cornet de creme glacee",
-      "comparable_name": "cornet de creme glacee"
+      "normalized_name": "Cône de crème glacée",
+      "comparable_name": "cornet de creme glacee",
+      "unit_price": 5.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Gâteau surgelé McCain Deep'n Delicious",
@@ -3825,56 +4190,70 @@
       "price": 6.79,
       "regular_price": 7.99,
       "category": "Surgelés",
-      "normalized_name": "Gateau",
-      "comparable_name": "gateau"
+      "normalized_name": "Gâteau surgelé",
+      "comparable_name": "gateau surgele",
+      "unit_price": 13.31,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Grignotises Yum Yum ou croustilles Yum Yum",
+      "name": "Croustille",
       "retailer": "iga",
       "date": "20260115",
       "page": 10,
       "quantity": "200-300g",
       "price": 4.0,
       "regular_price": 4.99,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Croustille",
+      "category": "Collations et confiseries",
+      "_split_from": "Grignotises Yum Yum ou croustilles Yum Yum",
+      "comparable_name": "croustille",
+      "unit_price": 13.33,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Crème glacée, friandises glacées ou sorbet Le Glacier",
+      "name": "Sorbet",
       "retailer": "iga",
       "date": "20260115",
       "page": 10,
       "quantity": "3x88ml ou 500ml",
       "price": 5.99,
       "regular_price": 7.99,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Sorbet",
+      "category": "Surgelés",
+      "_split_from": "Crème glacée, friandises glacées ou sorbet Le Glacier",
+      "comparable_name": "sorbet",
+      "unit_price": 22.69,
+      "unit_type": "$/L"
     },
     {
-      "name": "Crème glacée Häagen-Dazs ou friandises glacées",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 10,
-      "quantity": "946ml",
-      "price": 10.99,
-      "regular_price": 14.99,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
-    },
-    {
-      "name": "Détergent à lessive liquide La Parisienne ou assouplissant textile La Parisienne",
+      "name": "Détergent à lessive",
       "retailer": "iga",
       "date": "20260115",
       "page": 10,
       "quantity": "125 brassées ou 40 brassées",
       "price": 13.99,
       "regular_price": 19.99,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Détergent à lessive",
+      "category": "Produits ménagers",
+      "_split_from": "Détergent à lessive liquide La Parisienne ou assouplissant textile La Parisienne",
+      "comparable_name": "detergent a lessive",
+      "unit_price": 13.99,
+      "unit_type": "$/unit"
+    },
+    {
+      "name": "Assouplissant textile",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 10,
+      "quantity": "125 brassées ou 40 brassées",
+      "price": 13.99,
+      "regular_price": 19.99,
+      "normalized_name": "Assouplissant textile",
+      "category": "Produits ménagers",
+      "_split_from": "Détergent à lessive liquide La Parisienne ou assouplissant textile La Parisienne",
+      "comparable_name": "assouplissant textile",
+      "unit_price": 13.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Nettoyant Windex",
@@ -3885,32 +4264,40 @@
       "price": 9.49,
       "regular_price": 10.99,
       "category": "Produits ménagers",
-      "normalized_name": "Nettoyant pour vitres",
-      "comparable_name": "nettoyant a vitres"
+      "normalized_name": "Nettoyant pour vitre",
+      "comparable_name": "nettoyant pour vitre",
+      "unit_price": 4.75,
+      "unit_type": "$/L"
     },
     {
-      "name": "Nettoyant Pine-Sol ou Clorox Clean-Up",
+      "name": "Nettoyant désinfectant",
       "retailer": "iga",
       "date": "20260115",
       "page": 10,
       "quantity": "1.41L",
       "price": 4.99,
       "regular_price": 6.29,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Nettoyant désinfectant",
+      "category": "Produits ménagers",
+      "_split_from": "Nettoyant Pine-Sol ou Clorox Clean-Up",
+      "comparable_name": "nettoyant desinfectant",
+      "unit_price": 3.54,
+      "unit_type": "$/L"
     },
     {
-      "name": "Nettoyant Clorox Clean-Up ou Green Works",
+      "name": "Nettoyant écologique",
       "retailer": "iga",
       "date": "20260115",
       "page": 10,
       "quantity": "946ml",
       "price": 4.99,
       "regular_price": 6.29,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Nettoyant écologique",
+      "category": "Produits ménagers",
+      "_split_from": "Nettoyant Clorox Clean-Up ou Green Works",
+      "comparable_name": "nettoyant ecologique",
+      "unit_price": 5.27,
+      "unit_type": "$/L"
     },
     {
       "name": "Nourriture pour chat Sheba",
@@ -3920,9 +4307,11 @@
       "quantity": "75g",
       "price": 1.49,
       "regular_price": 1.79,
-      "category": "Autre",
+      "category": "Animaux",
       "normalized_name": "Nourriture pour chat",
-      "comparable_name": "nourriture pour chat"
+      "comparable_name": "nourriture pour chat",
+      "unit_price": 19.87,
+      "unit_type": "$/kg"
     },
     {
       "name": "Boisson hydratante BodyArmor",
@@ -3934,7 +4323,9 @@
       "regular_price": 2.99,
       "category": "Boissons",
       "normalized_name": "Boisson hydratante",
-      "comparable_name": "boisson hydratante"
+      "comparable_name": "boisson hydratante",
+      "unit_price": 5.29,
+      "unit_type": "$/L"
     },
     {
       "name": "Boisson pour sportifs Powerade",
@@ -3945,112 +4336,174 @@
       "price": 1.5,
       "regular_price": 1.99,
       "category": "Boissons",
-      "normalized_name": "Boisson pour sportifs",
-      "comparable_name": "boisson pour sportifs"
+      "normalized_name": "Boisson pour sportif",
+      "comparable_name": "boisson pour sportif",
+      "unit_price": 2.11,
+      "unit_type": "$/L"
     },
     {
-      "name": "Thé glacé Fuze",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 10,
-      "quantity": "12 x 341 mL",
-      "price": 7.99,
-      "regular_price": 10.79,
-      "category": "Boissons",
-      "normalized_name": "The glace",
-      "comparable_name": "the glace"
-    },
-    {
-      "name": "Coca-Cola (canettes)",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 10,
-      "quantity": "6 x 222 mL",
-      "price": 5.0,
-      "regular_price": 6.49,
-      "category": "Boissons",
-      "normalized_name": "Coca-Cola",
-      "comparable_name": "coca-cola"
-    },
-    {
-      "name": "Nettoyant pour le corps ou savon liquide pour les mains Live Clean",
+      "name": "Nettoyant pour le corps",
       "retailer": "iga",
       "date": "20260115",
       "page": 10,
       "quantity": "400 ou 500 mL",
       "price": 5.99,
       "regular_price": 6.99,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Nettoyant pour le corp",
+      "category": "Soins personnels et santé",
+      "_split_from": "Nettoyant pour le corps ou savon liquide pour les mains Live Clean",
+      "comparable_name": "nettoyant pour le corp",
+      "unit_price": 11.98,
+      "unit_type": "$/L"
     },
     {
-      "name": "Détergent pour lave-vaisselle Finish Powerball ou agent de rinçage Finish Quantum",
+      "name": "Savon liquide pour les mains Softsoap",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 12,
+      "quantity": "221mL",
+      "price": 1.99,
+      "regular_price": 3.19,
+      "category": "Soins personnels et santé",
+      "normalized_name": "Savon liquide pour les main",
+      "comparable_name": "savon liquide pour les main",
+      "unit_price": 9.0,
+      "unit_type": "$/L"
+    },
+    {
+      "name": "Détergent pour lave-vaisselle",
       "retailer": "iga",
       "date": "20260115",
       "page": 10,
       "quantity": "30 à 55",
       "price": 14.99,
       "regular_price": 16.99,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Détergent pour lave-vaisselle",
+      "category": "Produits ménagers",
+      "_split_from": "Détergent pour lave-vaisselle Finish Powerball ou agent de rinçage Finish Quantum",
+      "comparable_name": "detergent pour la vaisselle",
+      "unit_price": 14.99,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Dentifrice Crest ou rince-bouche Crest ou brosses à dents Oral-B ou dentifrice Toothpaste",
+      "name": "Agent de rinçage pour lave-vaisselle",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 10,
+      "quantity": "30 à 55",
+      "price": 14.99,
+      "regular_price": 16.99,
+      "normalized_name": "Agent de rinçage pour lave-vaisselle",
+      "category": "Produits ménagers",
+      "_split_from": "Détergent pour lave-vaisselle Finish Powerball ou agent de rinçage Finish Quantum",
+      "comparable_name": "agent de rincage pour lave-vaisselle",
+      "unit_price": 14.99,
+      "unit_type": "$/unit"
+    },
+    {
+      "name": "Dentifrice",
       "retailer": "iga",
       "date": "20260115",
       "page": 10,
       "quantity": "75 g ou 85 mL / 500 mL ou 1 L / 1 (2 ou 4)",
       "price": 4.99,
       "regular_price": 5.99,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Dentifrice",
+      "category": "Soins personnels et santé",
+      "_split_from": "Dentifrice Crest ou rince-bouche Crest ou brosses à dents Oral-B ou dentifrice Toothpaste",
+      "comparable_name": "dentifrice",
+      "unit_price": 66.53,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Essuie-tout Bounty",
+      "name": "Rince-bouche",
       "retailer": "iga",
       "date": "20260115",
       "page": 10,
-      "quantity": "2 ou 3 rouleaux",
-      "price": 9.99,
-      "regular_price": 12.99,
-      "category": "Produits ménagers",
-      "normalized_name": "Essuie-tout",
-      "comparable_name": "essuie-tout"
+      "quantity": "75 g ou 85 mL / 500 mL ou 1 L / 1 (2 ou 4)",
+      "price": 4.99,
+      "regular_price": 5.99,
+      "normalized_name": "Rince-bouche",
+      "category": "Soins personnels et santé",
+      "_split_from": "Dentifrice Crest ou rince-bouche Crest ou brosses à dents Oral-B ou dentifrice Toothpaste",
+      "comparable_name": "rince-bouche",
+      "unit_price": 66.53,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Serviettes hygiéniques, tampons ou protège-dessous U by Kotex",
+      "name": "Brosse à dents",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 10,
+      "quantity": "75 g ou 85 mL / 500 mL ou 1 L / 1 (2 ou 4)",
+      "price": 4.99,
+      "regular_price": 5.99,
+      "normalized_name": "Brosse à dent",
+      "category": "Soins personnels et santé",
+      "_split_from": "Dentifrice Crest ou rince-bouche Crest ou brosses à dents Oral-B ou dentifrice Toothpaste",
+      "comparable_name": "brosse a dent",
+      "unit_price": 66.53,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Serviette hygiénique",
       "retailer": "iga",
       "date": "20260115",
       "page": 10,
       "quantity": "13 à 50",
       "price": 5.49,
       "regular_price": 5.79,
-      "category": "Autre",
-      "normalized_name": "",
-      "comparable_name": ""
+      "normalized_name": "Serviette hygiénique",
+      "category": "Soins personnels et santé",
+      "_split_from": "Serviettes hygiéniques, tampons ou protège-dessous U by Kotex",
+      "comparable_name": "serviette hygienique",
+      "unit_price": 5.49,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Kiwis",
+      "name": "Tampon",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 10,
+      "quantity": "13 à 50",
+      "price": 5.49,
+      "regular_price": 5.79,
+      "normalized_name": "Tampon",
+      "category": "Soins personnels et santé",
+      "_split_from": "Serviettes hygiéniques, tampons ou protège-dessous U by Kotex",
+      "comparable_name": "tampon",
+      "unit_price": 5.49,
+      "unit_type": "$/unit"
+    },
+    {
+      "name": "Protège-dessous",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 10,
+      "quantity": "13 à 50",
+      "price": 5.49,
+      "regular_price": 5.79,
+      "normalized_name": "Protège-dessous",
+      "category": "Soins personnels et santé",
+      "_split_from": "Serviettes hygiéniques, tampons ou protège-dessous U by Kotex",
+      "comparable_name": "protege-dessous",
+      "unit_price": 5.49,
+      "unit_type": "$/unit"
+    },
+    {
+      "name": "Kiwis verts",
       "retailer": "iga",
       "date": "20260115",
       "page": 11,
-      "quantity": "unité",
+      "origin": "Grèce",
+      "quantity": "600g",
+      "price": 4.99,
+      "regular_price": 6.99,
       "category": "Fruits et légumes",
       "normalized_name": "Kiwi",
-      "comparable_name": "kiwi"
-    },
-    {
-      "name": "Mandarines Sumo Citrus",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 11,
-      "quantity": "unité",
-      "category": "Fruits et légumes",
-      "normalized_name": "Mandarine Sumo",
-      "comparable_name": "mandarine sumo"
+      "comparable_name": "kiwi",
+      "unit_price": 8.32,
+      "unit_type": "$/kg"
     },
     {
       "name": "Bleuets Driscoll's",
@@ -4063,7 +4516,9 @@
       "regular_price": 11.99,
       "category": "Fruits et légumes",
       "normalized_name": "Bleuet",
-      "comparable_name": "bleuet"
+      "comparable_name": "bleuet",
+      "unit_price": 9.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Figues noires fraîches",
@@ -4078,45 +4533,6 @@
       "comparable_name": "figue noire"
     },
     {
-      "name": "Kiwis verts",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 11,
-      "origin": "Grèce",
-      "quantity": "600g",
-      "price": 4.99,
-      "regular_price": 6.99,
-      "category": "Fruits et légumes",
-      "normalized_name": "Kiwi vert",
-      "comparable_name": "kiwi vert"
-    },
-    {
-      "name": "Mandarines Sumo",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 11,
-      "origin": "États-Unis",
-      "quantity": "907g",
-      "price": 7.99,
-      "regular_price": 9.99,
-      "category": "Fruits et légumes",
-      "normalized_name": "Mandarine Sumo",
-      "comparable_name": "mandarine sumo"
-    },
-    {
-      "name": "Bleuets",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 11,
-      "origin": "Mexique",
-      "quantity": "312g",
-      "price": 9.99,
-      "regular_price": 11.99,
-      "category": "Fruits et légumes",
-      "normalized_name": "Bleuet",
-      "comparable_name": "bleuet"
-    },
-    {
       "name": "Épinard",
       "retailer": "iga",
       "date": "20260115",
@@ -4125,10 +4541,12 @@
       "quantity": "312g",
       "price": 5.99,
       "regular_price": 6.99,
-      "normalized_name": "Epinard",
+      "normalized_name": "Épinard",
       "category": "Fruits et légumes",
       "_split_from": "Jeunes épinards, roquette, mélange San Marino ou printanier Attitude fraîche",
-      "comparable_name": "epinard"
+      "comparable_name": "epinard",
+      "unit_price": 19.2,
+      "unit_type": "$/kg"
     },
     {
       "name": "Roquette",
@@ -4142,7 +4560,9 @@
       "normalized_name": "Roquette",
       "category": "Fruits et légumes",
       "_split_from": "Jeunes épinards, roquette, mélange San Marino ou printanier Attitude fraîche",
-      "comparable_name": "roquette"
+      "comparable_name": "roquette",
+      "unit_price": 19.2,
+      "unit_type": "$/kg"
     },
     {
       "name": "Mélange de mesclun",
@@ -4153,13 +4573,15 @@
       "quantity": "312g",
       "price": 5.99,
       "regular_price": 6.99,
-      "normalized_name": "Melange de mesclun",
+      "normalized_name": "Mélange de mesclun",
       "category": "Fruits et légumes",
       "_split_from": "Jeunes épinards, roquette, mélange San Marino ou printanier Attitude fraîche",
-      "comparable_name": "de mesclun"
+      "comparable_name": "melange de mesclun",
+      "unit_price": 19.2,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Mélange printanier",
+      "name": "Mélange de mesclun printanier",
       "retailer": "iga",
       "date": "20260115",
       "page": 11,
@@ -4167,10 +4589,12 @@
       "quantity": "312g",
       "price": 5.99,
       "regular_price": 6.99,
-      "normalized_name": "Melange printanier",
+      "normalized_name": "Mélange de mesclun printanier",
       "category": "Fruits et légumes",
       "_split_from": "Jeunes épinards, roquette, mélange San Marino ou printanier Attitude fraîche",
-      "comparable_name": "printanier"
+      "comparable_name": "melange de mesclun printanier",
+      "unit_price": 19.2,
+      "unit_type": "$/kg"
     },
     {
       "name": "Champignons blancs entiers Highline",
@@ -4183,7 +4607,9 @@
       "regular_price": 6.99,
       "category": "Fruits et légumes",
       "normalized_name": "Champignon blanc",
-      "comparable_name": "champignon blanc"
+      "comparable_name": "champignon blanc",
+      "unit_price": 12.09,
+      "unit_type": "$/kg"
     },
     {
       "name": "Mini-concombres sans pépins",
@@ -4196,7 +4622,9 @@
       "regular_price": 6.0,
       "category": "Fruits et légumes",
       "normalized_name": "Concombre mini",
-      "comparable_name": "concombre mini"
+      "comparable_name": "concombre mini",
+      "unit_price": 5.51,
+      "unit_type": "$/kg"
     },
     {
       "name": "Tomates raisins",
@@ -4209,7 +4637,9 @@
       "regular_price": 9.99,
       "category": "Fruits et légumes",
       "normalized_name": "Tomate raisin",
-      "comparable_name": "tomate raisin"
+      "comparable_name": "tomate raisin",
+      "unit_price": 11.75,
+      "unit_type": "$/kg"
     },
     {
       "name": "Crevettes blanches cuites d’Équateur surgelées Compliments",
@@ -4221,8 +4651,10 @@
       "price": 11.99,
       "regular_price": 12.99,
       "category": "Poissons et fruits de mer",
-      "normalized_name": "Crevette blanche cuite",
-      "comparable_name": "crevette blanche"
+      "normalized_name": "Crevette blanche cuite surgelée",
+      "comparable_name": "crevette blanche cuite surgelee",
+      "unit_price": 35.26,
+      "unit_type": "$/kg"
     },
     {
       "name": "Boulettes de viande surgelées Valeur Plus",
@@ -4232,8 +4664,10 @@
       "quantity": "1kg",
       "price": 10.0,
       "category": "Viandes et volailles",
-      "normalized_name": "Boulette de viande",
-      "comparable_name": "boulette de viande"
+      "normalized_name": "Boulette de viande surgelée",
+      "comparable_name": "boulette de viande surgelee",
+      "unit_price": 10.0,
+      "unit_type": "$/kg"
     },
     {
       "name": "Salami tour bœuf Lester’s",
@@ -4244,8 +4678,10 @@
       "price": 2.39,
       "regular_price": 2.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Salami",
-      "comparable_name": "salami"
+      "normalized_name": "Salami tour de bœuf",
+      "comparable_name": "salami tour de boeuf",
+      "unit_price": 2.39,
+      "unit_type": "$/unit"
     },
     {
       "name": "Jambon blanc",
@@ -4257,20 +4693,24 @@
       "regular_price": 3.99,
       "category": "Charcuterie et fromages",
       "normalized_name": "Jambon blanc",
-      "comparable_name": "jambon blanc"
+      "comparable_name": "jambon blanc",
+      "unit_price": 3.49,
+      "unit_type": "$/unit"
     },
     {
-      "name": "Salami",
+      "name": "Salami tranché",
       "retailer": "iga",
       "date": "20260115",
       "page": 11,
       "quantity": "125g ou 150g",
       "price": 5.99,
       "regular_price": 6.99,
-      "normalized_name": "Salami",
+      "normalized_name": "Salami tranché",
       "category": "Charcuterie et fromages",
       "_split_from": "Salami tranché Compliments ou capicollo épicé à l’ancienne Panache",
-      "comparable_name": "salami"
+      "comparable_name": "salami tranche",
+      "unit_price": 47.92,
+      "unit_type": "$/kg"
     },
     {
       "name": "Capicollo épicé",
@@ -4280,10 +4720,12 @@
       "quantity": "125g ou 150g",
       "price": 5.99,
       "regular_price": 6.99,
-      "normalized_name": "Capicollo epice",
+      "normalized_name": "Capicollo épicé",
       "category": "Charcuterie et fromages",
       "_split_from": "Salami tranché Compliments ou capicollo épicé à l’ancienne Panache",
-      "comparable_name": "capicollo epice"
+      "comparable_name": "capicollo epice",
+      "unit_price": 47.92,
+      "unit_type": "$/kg"
     },
     {
       "name": "Fromage feta Compliments",
@@ -4295,7 +4737,9 @@
       "regular_price": 12.99,
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Fromage feta",
-      "comparable_name": "fromage feta"
+      "comparable_name": "fromage feta",
+      "unit_price": 29.97,
+      "unit_type": "$/kg"
     },
     {
       "name": "Mini-brownies Compliments",
@@ -4307,7 +4751,9 @@
       "origin": "Canada",
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Mini-brownie",
-      "comparable_name": "mini-brownie"
+      "comparable_name": "mini-brownie",
+      "unit_price": 16.43,
+      "unit_type": "$/kg"
     },
     {
       "name": "Fèves à table!",
@@ -4319,40 +4765,10 @@
       "regular_price": 4.99,
       "origin": "Canada",
       "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Feve a table",
-      "comparable_name": "feve a table"
-    },
-    {
-      "name": "Coca-Cola",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 12,
-      "quantity": "12x355ml",
-      "normalized_name": "Coca-Cola",
-      "category": "Boissons",
-      "_split_from": "Boissons gazeuses Coca-Cola ou Pepsi",
-      "comparable_name": "coca-cola"
-    },
-    {
-      "name": "Pepsi",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 12,
-      "quantity": "12x355ml",
-      "normalized_name": "Pepsi",
-      "category": "Boissons",
-      "_split_from": "Boissons gazeuses Coca-Cola ou Pepsi",
-      "comparable_name": "pepsi"
-    },
-    {
-      "name": "Café Van Houtte",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 12,
-      "quantity": "908g",
-      "category": "Boissons",
-      "normalized_name": "Cafe",
-      "comparable_name": "cafe"
+      "normalized_name": "Fève à table",
+      "comparable_name": "feve a table",
+      "unit_price": 8.87,
+      "unit_type": "$/L"
     },
     {
       "name": "Céréale Quaker Gruau rapide",
@@ -4360,18 +4776,18 @@
       "date": "20260115",
       "page": 12,
       "quantity": "350g à 510g",
-      "normalized_name": "Cereale Gruau rapide",
+      "normalized_name": "Céréale Gruau rapide",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Quaker Gruau rapide ou Croque Nature",
       "comparable_name": "cereale gruau rapide"
     },
     {
-      "name": "Céréale Quaker Croque Nature",
+      "name": "Céréale Croque Nature",
       "retailer": "iga",
       "date": "20260115",
       "page": 12,
       "quantity": "350g à 510g",
-      "normalized_name": "Cereale Croque Nature",
+      "normalized_name": "Céréale Croque Nature",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Quaker Gruau rapide ou Croque Nature",
       "comparable_name": "cereale croque nature"
@@ -4381,60 +4797,30 @@
       "retailer": "iga",
       "date": "20260115",
       "page": 12,
-      "quantity": "750g à 900g",
-      "normalized_name": "Melange a muffin",
+      "quantity": "650 ou 900g",
+      "price": 5.99,
+      "regular_price": 7.99,
+      "normalized_name": "Mélange à muffin",
       "category": "Pâtes, riz et céréales",
-      "_split_from": "Mélange à muffins ou à biscuits Quaker",
-      "comparable_name": "a muffins"
+      "_split_from": "Mélange à muffins Quaker ou à biscuits Quaker ou mélange à crêpes Quaker",
+      "comparable_name": "melange a muffin",
+      "unit_price": 6.66,
+      "unit_type": "$/kg"
     },
     {
       "name": "Mélange à biscuit",
       "retailer": "iga",
       "date": "20260115",
       "page": 12,
-      "quantity": "750g à 900g",
-      "normalized_name": "Melange a biscuit",
+      "quantity": "650 ou 900g",
+      "price": 5.99,
+      "regular_price": 7.99,
+      "normalized_name": "Mélange à biscuit",
       "category": "Pâtes, riz et céréales",
-      "_split_from": "Mélange à muffins ou à biscuits Quaker",
-      "comparable_name": "a biscuits"
-    },
-    {
-      "name": "Pepsi",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 12,
-      "quantity": "12x355ml",
-      "price": 8.49,
-      "regular_price": 9.99,
-      "normalized_name": "Pepsi",
-      "category": "Boissons",
-      "_split_from": "Pepsi ou Coca-Cola",
-      "comparable_name": "pepsi"
-    },
-    {
-      "name": "Coca-Cola",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 12,
-      "quantity": "12x355ml",
-      "price": 8.49,
-      "regular_price": 9.99,
-      "normalized_name": "Coca-Cola",
-      "category": "Boissons",
-      "_split_from": "Pepsi ou Coca-Cola",
-      "comparable_name": "coca-cola"
-    },
-    {
-      "name": "Café moulu Van Houtte",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 12,
-      "quantity": "454g",
-      "price": 30.99,
-      "regular_price": 34.99,
-      "category": "Boissons",
-      "normalized_name": "Cafe moulu",
-      "comparable_name": "cafe"
+      "_split_from": "Mélange à muffins Quaker ou à biscuits Quaker ou mélange à crêpes Quaker",
+      "comparable_name": "melange a biscuit",
+      "unit_price": 6.66,
+      "unit_type": "$/kg"
     },
     {
       "name": "Céréale Quaker",
@@ -4444,10 +4830,12 @@
       "quantity": "350 à 510g ou 1kg ou 216 à 344g",
       "price": 3.99,
       "regular_price": 5.99,
-      "normalized_name": "Cereale",
+      "normalized_name": "Céréale gruau",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Quaker ou gruau instantané Quaker",
-      "comparable_name": "cereale"
+      "comparable_name": "cereale gruau",
+      "unit_price": 3.99,
+      "unit_type": "$/kg"
     },
     {
       "name": "Gruau instantané",
@@ -4457,36 +4845,12 @@
       "quantity": "350 à 510g ou 1kg ou 216 à 344g",
       "price": 3.99,
       "regular_price": 5.99,
-      "normalized_name": "Gruau instantane",
+      "normalized_name": "Gruau instantané",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Quaker ou gruau instantané Quaker",
-      "comparable_name": "gruau instantane"
-    },
-    {
-      "name": "Mélange à muffin",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 12,
-      "quantity": "650 ou 900g",
-      "price": 5.99,
-      "regular_price": 7.99,
-      "normalized_name": "Melange a muffin",
-      "category": "Pâtes, riz et céréales",
-      "_split_from": "Mélange à muffins Quaker ou à biscuits Quaker ou mélange à crêpes Quaker",
-      "comparable_name": "a muffins"
-    },
-    {
-      "name": "Mélange à biscuit",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 12,
-      "quantity": "650 ou 900g",
-      "price": 5.99,
-      "regular_price": 7.99,
-      "normalized_name": "Melange a biscuit",
-      "category": "Pâtes, riz et céréales",
-      "_split_from": "Mélange à muffins Quaker ou à biscuits Quaker ou mélange à crêpes Quaker",
-      "comparable_name": "a biscuits"
+      "comparable_name": "gruau instantane",
+      "unit_price": 3.99,
+      "unit_type": "$/kg"
     },
     {
       "name": "Mélange à crêpe",
@@ -4496,60 +4860,12 @@
       "quantity": "650 ou 900g",
       "price": 5.99,
       "regular_price": 7.99,
-      "normalized_name": "Melange a crepe",
+      "normalized_name": "Mélange à crêpe",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Mélange à muffins Quaker ou à biscuits Quaker ou mélange à crêpes Quaker",
-      "comparable_name": "a crepes"
-    },
-    {
-      "name": "Grignotines Humpty Dumpty",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 12,
-      "quantity": "150 à 300g",
-      "price": 2.29,
-      "regular_price": 4.99,
-      "category": "Collations et confiseries",
-      "normalized_name": "Grignotine Humpty Dumpty",
-      "comparable_name": "grignotine humpty dumpty"
-    },
-    {
-      "name": "Thé",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 12,
-      "quantity": "70 ou 120 ou 200",
-      "price": 5.0,
-      "regular_price": 7.49,
-      "normalized_name": "The",
-      "category": "Boissons",
-      "_split_from": "Thé ou tisane en sachets Red Rose",
-      "comparable_name": "the"
-    },
-    {
-      "name": "Tisane",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 12,
-      "quantity": "70 ou 120 ou 200",
-      "price": 5.0,
-      "regular_price": 7.49,
-      "normalized_name": "Tisane",
-      "category": "Boissons",
-      "_split_from": "Thé ou tisane en sachets Red Rose",
-      "comparable_name": "tisane"
-    },
-    {
-      "name": "Assaisonnement El Ma Mia",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 12,
-      "quantity": "63 ou 135g",
-      "price": 4.49,
-      "regular_price": 5.49,
-      "category": "Condiments et sauces",
-      "normalized_name": "Assaisonnement",
-      "comparable_name": "assaisonnement"
+      "comparable_name": "melange a crepe",
+      "unit_price": 6.66,
+      "unit_type": "$/kg"
     },
     {
       "name": "Aromatisant d’eau liquide Mio",
@@ -4560,8 +4876,10 @@
       "price": 4.49,
       "regular_price": 5.29,
       "category": "Boissons",
-      "normalized_name": "Aromatisant d’eau liquide Mio",
-      "comparable_name": "aromatisant d’eau liquide mio"
+      "normalized_name": "Aromatisant d’eau liquide",
+      "comparable_name": "aromatisant d'eau liquide mio",
+      "unit_price": 93.54,
+      "unit_type": "$/L"
     },
     {
       "name": "Mélange à gâteau Betty Crocker",
@@ -4572,8 +4890,10 @@
       "price": 1.99,
       "regular_price": 3.19,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Melange a gateau",
-      "comparable_name": "a gateau"
+      "normalized_name": "Mélange à gâteau",
+      "comparable_name": "melange a gateau",
+      "unit_price": 4.61,
+      "unit_type": "$/kg"
     },
     {
       "name": "Glaçage Betty Crocker",
@@ -4584,8 +4904,10 @@
       "price": 2.49,
       "regular_price": 3.69,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Glacage",
-      "comparable_name": "glacage"
+      "normalized_name": "Glaçage",
+      "comparable_name": "glacage",
+      "unit_price": 7.32,
+      "unit_type": "$/kg"
     },
     {
       "name": "Farine",
@@ -4598,20 +4920,9 @@
       "normalized_name": "Farine",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Farine Five Roses ou Robin Hood",
-      "comparable_name": "farine"
-    },
-    {
-      "name": "Farine",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 12,
-      "quantity": "5kg",
-      "price": 10.99,
-      "regular_price": 14.29,
-      "normalized_name": "Farine",
-      "category": "Pâtes, riz et céréales",
-      "_split_from": "Farine Five Roses ou Robin Hood",
-      "comparable_name": "farine"
+      "comparable_name": "farine",
+      "unit_price": 2.2,
+      "unit_type": "$/kg"
     },
     {
       "name": "Toast Melba Grissol",
@@ -4623,7 +4934,9 @@
       "regular_price": 6.29,
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Toast Melba",
-      "comparable_name": "toast melba"
+      "comparable_name": "toast melba",
+      "unit_price": 12.83,
+      "unit_type": "$/kg"
     },
     {
       "name": "Cœur d’artichaut",
@@ -4636,7 +4949,9 @@
       "normalized_name": "Cœur d’artichaut",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Cœurs d’artichauts ou de palmier ou asperges blanches pelées Kim Phat",
-      "comparable_name": "cœur d'artichaut"
+      "comparable_name": "coeur d'artichaut",
+      "unit_price": 13.58,
+      "unit_type": "$/kg"
     },
     {
       "name": "Cœur de palmier",
@@ -4649,20 +4964,24 @@
       "normalized_name": "Cœur de palmier",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Cœurs d’artichauts ou de palmier ou asperges blanches pelées Kim Phat",
-      "comparable_name": "cœur de palmier"
+      "comparable_name": "coeur de palmier",
+      "unit_price": 13.58,
+      "unit_type": "$/kg"
     },
     {
-      "name": "Asperge blanche",
+      "name": "Asperge blanche pelée",
       "retailer": "iga",
       "date": "20260115",
       "page": 12,
       "quantity": "398ml ou 330g",
       "price": 4.48,
       "regular_price": 5.79,
-      "normalized_name": "Asperge blanche",
+      "normalized_name": "Asperge blanche pelée",
       "category": "Fruits et légumes",
       "_split_from": "Cœurs d’artichauts ou de palmier ou asperges blanches pelées Kim Phat",
-      "comparable_name": "asperge blanche"
+      "comparable_name": "asperge blanche pelee",
+      "unit_price": 13.58,
+      "unit_type": "$/kg"
     },
     {
       "name": "Mélange à crêpes et à gaufres Flourish",
@@ -4673,20 +4992,10 @@
       "price": 9.49,
       "regular_price": 12.99,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Melange a crepe et a gaufre",
-      "comparable_name": "a crepe et a gaufre"
-    },
-    {
-      "name": "Savon liquide pour les mains Softsoap",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 12,
-      "quantity": "221mL",
-      "price": 1.99,
-      "regular_price": 3.19,
-      "category": "Soins personnels et santé",
-      "normalized_name": "Savon liquide pour les mains",
-      "comparable_name": "savon liquide pour les mains"
+      "normalized_name": "Mélange à crêpe et à gaufre",
+      "comparable_name": "melange a crepe et a gaufre",
+      "unit_price": 22.07,
+      "unit_type": "$/kg"
     },
     {
       "name": "Déodorant",
@@ -4696,10 +5005,12 @@
       "quantity": "50mL",
       "price": 4.49,
       "regular_price": 8.49,
-      "normalized_name": "Deodorant",
+      "normalized_name": "Déodorant",
       "category": "Soins personnels et santé",
       "_split_from": "Déodorant Nivea Men ou gel douche Nivea",
-      "comparable_name": "deodorant"
+      "comparable_name": "deodorant",
+      "unit_price": 89.8,
+      "unit_type": "$/L"
     },
     {
       "name": "Gel douche",
@@ -4712,7 +5023,9 @@
       "normalized_name": "Gel douche",
       "category": "Soins personnels et santé",
       "_split_from": "Déodorant Nivea Men ou gel douche Nivea",
-      "comparable_name": "gel douche"
+      "comparable_name": "gel douche",
+      "unit_price": 89.8,
+      "unit_type": "$/L"
     },
     {
       "name": "Barres collations biologiques Kashi",
@@ -4723,8 +5036,10 @@
       "price": 5.99,
       "regular_price": 10.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Barre collation",
-      "comparable_name": "barre collation"
+      "normalized_name": "Barre collation biologique",
+      "comparable_name": "barre collation",
+      "unit_price": 50.76,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pain au poulet Kim Phat",
@@ -4735,29 +5050,7 @@
       "origin": "Canada",
       "category": "Charcuterie et fromages",
       "normalized_name": "Pain au poulet",
-      "comparable_name": "pate au poulet"
-    },
-    {
-      "name": "Pomelo San Palmieri",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 13,
-      "quantity": "unité",
-      "category": "Fruits et légumes",
-      "normalized_name": "Pomelo",
-      "comparable_name": "pomelo"
-    },
-    {
-      "name": "Pains surgelés Kim Phat",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 13,
-      "quantity": "454g",
-      "price": 7.49,
-      "regular_price": 7.99,
-      "category": "Surgelés",
-      "normalized_name": "Pain surgele",
-      "comparable_name": "pain"
+      "comparable_name": "pain au poulet"
     },
     {
       "name": "Pomelos",
@@ -4770,7 +5063,23 @@
       "regular_price": 11.99,
       "category": "Fruits et légumes",
       "normalized_name": "Pomelo",
-      "comparable_name": "pomelo"
+      "comparable_name": "pomelo",
+      "unit_price": 2.47,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Pains surgelés Kim Phat",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 13,
+      "quantity": "454g",
+      "price": 7.49,
+      "regular_price": 7.99,
+      "category": "Surgelés",
+      "normalized_name": "Pain surgelé",
+      "comparable_name": "pain surgele",
+      "unit_price": 16.5,
+      "unit_type": "$/kg"
     },
     {
       "name": "Fruits du dragon blancs",
@@ -4783,7 +5092,9 @@
       "regular_price": 15.99,
       "category": "Fruits et légumes",
       "normalized_name": "Fruit du dragon blanc",
-      "comparable_name": "fruit du dragon blanc"
+      "comparable_name": "fruit du dragon blanc",
+      "unit_price": 4.94,
+      "unit_type": "$/kg"
     },
     {
       "name": "Mandarines Ponkan",
@@ -4796,7 +5107,9 @@
       "regular_price": 19.95,
       "category": "Fruits et légumes",
       "normalized_name": "Mandarine Ponkan",
-      "comparable_name": "mandarine ponkan"
+      "comparable_name": "mandarine ponkan",
+      "unit_price": 4.94,
+      "unit_type": "$/kg"
     },
     {
       "name": "Poires Qiyue",
@@ -4809,7 +5122,9 @@
       "regular_price": 19.99,
       "category": "Fruits et légumes",
       "normalized_name": "Poire Qiyue",
-      "comparable_name": "poire qiyue"
+      "comparable_name": "poire qiyue",
+      "unit_price": 4.25,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pommes Fuji",
@@ -4822,7 +5137,9 @@
       "regular_price": 19.99,
       "category": "Fruits et légumes",
       "normalized_name": "Pomme Fuji",
-      "comparable_name": "pomme fuji"
+      "comparable_name": "pomme fuji",
+      "unit_price": 7.55,
+      "unit_type": "$/kg"
     },
     {
       "name": "Café glacé Mr. Brown",
@@ -4833,8 +5150,10 @@
       "price": 1.39,
       "regular_price": 1.79,
       "category": "Boissons",
-      "normalized_name": "Cafe glace",
-      "comparable_name": "cafe glace"
+      "normalized_name": "Café glacé",
+      "comparable_name": "cafe glace",
+      "unit_price": 5.79,
+      "unit_type": "$/L"
     },
     {
       "name": "Lait de noix de coco Aroy-D",
@@ -4845,7 +5164,9 @@
       "price": 2.99,
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Lait de noix de coco",
-      "comparable_name": "lait de noix de coco"
+      "comparable_name": "lait de noix de coco",
+      "unit_price": 7.48,
+      "unit_type": "$/L"
     },
     {
       "name": "Wasabi S&B",
@@ -4857,7 +5178,9 @@
       "regular_price": 3.99,
       "category": "Condiments et sauces",
       "normalized_name": "Wasabi",
-      "comparable_name": "wasabi"
+      "comparable_name": "wasabi",
+      "unit_price": 76.51,
+      "unit_type": "$/kg"
     },
     {
       "name": "Nouilles instantanées Nissin",
@@ -4868,8 +5191,10 @@
       "price": 5.79,
       "regular_price": 6.79,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Nouilles instantanees",
-      "comparable_name": "nouilles instantanees"
+      "normalized_name": "Nouilles instantanée",
+      "comparable_name": "nouille instantanee",
+      "unit_price": 11.58,
+      "unit_type": "$/kg"
     },
     {
       "name": "Ensemble repas Pad Thai Mama",
@@ -4880,8 +5205,10 @@
       "price": 4.49,
       "regular_price": 5.49,
       "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Ensemble repas Pad Thai",
-      "comparable_name": "ensemble repas pad thai"
+      "normalized_name": "Repas Pad Thaï",
+      "comparable_name": "repas pad thai",
+      "unit_price": 18.71,
+      "unit_type": "$/kg"
     },
     {
       "name": "Bâtons de biscuits Glico Pocky",
@@ -4892,8 +5219,10 @@
       "price": 2.99,
       "regular_price": 3.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Baton de biscuit Pocky",
-      "comparable_name": "baton de biscuit pocky"
+      "normalized_name": "Bâton de biscuit Pocky",
+      "comparable_name": "baton de biscuit pocky",
+      "unit_price": 42.71,
+      "unit_type": "$/kg"
     },
     {
       "name": "Echinaforce Extra A. Vogel",
@@ -4905,42 +5234,9 @@
       "regular_price": 20.99,
       "category": "Soins personnels et santé",
       "normalized_name": "Echinaforce Extra",
-      "comparable_name": "echinaforce extra"
-    },
-    {
-      "name": "ENER-D",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 14,
-      "quantity": "unité",
-      "price": 0.69,
-      "category": "Soins personnels et santé",
-      "normalized_name": "ENER-D",
-      "comparable_name": "ener-d"
-    },
-    {
-      "name": "Echinaforce Extra A. Vogel (rhume et grippe)",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 14,
-      "quantity": "30 comprimés",
-      "price": 19.99,
-      "regular_price": 23.49,
-      "category": "Soins personnels et santé",
-      "normalized_name": "Echinaforce Extra",
-      "comparable_name": "echinaforce extra"
-    },
-    {
-      "name": "Collagène marin Vital Proteins",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 14,
-      "quantity": "221 g",
-      "price": 49.99,
-      "regular_price": 58.99,
-      "category": "Soins personnels et santé",
-      "normalized_name": "Collagene marin",
-      "comparable_name": "collagene marin"
+      "comparable_name": "echinaforce extra",
+      "unit_price": 18.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Vitamine D Ener-D (Vitamin D3+)",
@@ -4951,8 +5247,24 @@
       "price": 0.69,
       "regular_price": 0.89,
       "category": "Soins personnels et santé",
-      "normalized_name": "Vitamine D",
-      "comparable_name": "vitamine"
+      "normalized_name": "Vitamine D3",
+      "comparable_name": "vitamine d3",
+      "unit_price": 106.15,
+      "unit_type": "$/kg"
+    },
+    {
+      "name": "Collagène marin Vital Proteins",
+      "retailer": "iga",
+      "date": "20260115",
+      "page": 14,
+      "quantity": "221 g",
+      "price": 49.99,
+      "regular_price": 58.99,
+      "category": "Soins personnels et santé",
+      "normalized_name": "Collagène marin",
+      "comparable_name": "collagene marin",
+      "unit_price": 226.2,
+      "unit_type": "$/kg"
     },
     {
       "name": "blume (produit en poudre)",
@@ -4963,7 +5275,9 @@
       "price": 12.99,
       "category": "Soins personnels et santé",
       "normalized_name": "Poudre Blume",
-      "comparable_name": "poudre blume"
+      "comparable_name": "poudre blume",
+      "unit_price": 12.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "NOW (supplément, produit non lisible)",
@@ -4973,8 +5287,10 @@
       "quantity": "unité",
       "price": 17.99,
       "category": "Soins personnels et santé",
-      "normalized_name": "Supplement NOW",
-      "comparable_name": "supplement now"
+      "normalized_name": "Supplément",
+      "comparable_name": "supplement",
+      "unit_price": 17.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Protéines (produit non lisible)",
@@ -4984,8 +5300,10 @@
       "quantity": "unité",
       "price": 49.99,
       "category": "Soins personnels et santé",
-      "normalized_name": "Proteine",
-      "comparable_name": "proteine"
+      "normalized_name": "Protéine",
+      "comparable_name": "proteine",
+      "unit_price": 49.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Poudre digestive hydratante Blume SuperBelly",
@@ -4996,8 +5314,10 @@
       "price": 12.99,
       "regular_price": 14.99,
       "category": "Soins personnels et santé",
-      "normalized_name": "Poudre digestive hydratante Blume",
-      "comparable_name": "poudre digestive hydratante blume"
+      "normalized_name": "Poudre digestive hydratante",
+      "comparable_name": "poudre digestive hydratante",
+      "unit_price": 463.93,
+      "unit_type": "$/kg"
     },
     {
       "name": "Citrate de magnésium NOW",
@@ -5008,8 +5328,10 @@
       "price": 17.99,
       "regular_price": 21.49,
       "category": "Soins personnels et santé",
-      "normalized_name": "Citrate de magnesium",
-      "comparable_name": "citrate de magnesium"
+      "normalized_name": "Citrate de magnésium",
+      "comparable_name": "citrate de magnesium",
+      "unit_price": 17.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Protéines végétaliennes fermentées Genuine Health",
@@ -5020,8 +5342,10 @@
       "price": 49.99,
       "regular_price": 54.99,
       "category": "Soins personnels et santé",
-      "normalized_name": "Proteine vegetalienne fermentee",
-      "comparable_name": "proteine vegetalienne fermentee"
+      "normalized_name": "Protéine végétalienne fermentée",
+      "comparable_name": "proteine vegetalienne fermentee",
+      "unit_price": 83.32,
+      "unit_type": "$/kg"
     },
     {
       "name": "Protéines de performance à base de plantes Vega Sport",
@@ -5032,8 +5356,10 @@
       "price": 58.99,
       "regular_price": 65.99,
       "category": "Soins personnels et santé",
-      "normalized_name": "Proteine vegetalienne",
-      "comparable_name": "proteine vegetalienne"
+      "normalized_name": "Protéine végétale de performance",
+      "comparable_name": "proteine vegetale de performance",
+      "unit_price": 70.48,
+      "unit_type": "$/kg"
     },
     {
       "name": "Sili-Mer Alterra",
@@ -5045,7 +5371,9 @@
       "regular_price": 44.99,
       "category": "Soins personnels et santé",
       "normalized_name": "Sili-Mer",
-      "comparable_name": "sili-mer"
+      "comparable_name": "sili-mer",
+      "unit_price": 77.98,
+      "unit_type": "$/L"
     },
     {
       "name": "Euphoryl Holizen",
@@ -5057,19 +5385,9 @@
       "regular_price": 28.99,
       "category": "Soins personnels et santé",
       "normalized_name": "Euphoryl",
-      "comparable_name": "euphoryl"
-    },
-    {
-      "name": "Déodorant Tanit",
-      "retailer": "iga",
-      "date": "20260115",
-      "page": 14,
-      "quantity": "60g",
-      "price": 12.99,
-      "regular_price": 15.99,
-      "category": "Soins personnels et santé",
-      "normalized_name": "Deodorant",
-      "comparable_name": "deodorant"
+      "comparable_name": "euphoryl",
+      "unit_price": 24.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Sirop de sureau biologique Suro",
@@ -5081,7 +5399,9 @@
       "regular_price": 24.99,
       "category": "Boissons",
       "normalized_name": "Sirop de sureau",
-      "comparable_name": "sirop de sureau"
+      "comparable_name": "sirop de sureau",
+      "unit_price": 84.7,
+      "unit_type": "$/L"
     },
     {
       "name": "Poudre de moringa Organic Traditions",
@@ -5093,7 +5413,9 @@
       "regular_price": 21.99,
       "category": "Autre",
       "normalized_name": "Poudre de moringa",
-      "comparable_name": "poudre de moringa"
+      "comparable_name": "poudre de moringa",
+      "unit_price": 94.95,
+      "unit_type": "$/kg"
     }
   ],
   "_normalization_completed": true

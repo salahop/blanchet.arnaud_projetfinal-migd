@@ -51,6 +51,7 @@ CATEGORIES = [
     "Boissons",
     "Produits ménagers",
     "Soins personnels et santé",
+    "Animaux",
     "Autre",
 ]
 
@@ -206,19 +207,13 @@ Réponds en JSON. Si un produit est SÉPARÉ, retourne plusieurs entrées avec l
 
 # Descriptors to strip for coarser comparison
 STRIP_PATTERNS = [
-    # Preparation / cut modifiers
+    # Preparation / cut modifiers (non-product-defining)
     r'\bd[ée]soss[ée]e?s?\b',
     r'\bsans (peau|os|p[ée]pins?|gluten|sucre|sel|lactose)\b',
     r'\bavec (dos|os|peau)\b',
     r'\br[ée]guli[eè]re?s?\b',
     r'\bmarin[ée]e?s?\b',
-    r'\bfum[ée]e?s?\b',
-    r'\bsurgel[ée]e?s?\b',
-    r'\bfra[iî]che?s?\b',
     r'\bbiologique\b', r'\bbio\b',
-    r'\bentie?r(?:e|s|es)?\b',
-    r'\btranchée?s?\b',
-    r'\bhach[ée]e?s?\b',
     # Size / quality
     r'\bgros(?:se)?s?\b',
     r'\bpetite?s?\b',
@@ -231,21 +226,9 @@ STRIP_PATTERNS = [
     r'\bdu (qu[ée]bec|canada|mexique|chili|p[ée]rou|br[ée]sil)\b',
     r"\bde l'atlantique\b",
     r'\bdu (march[ée]|jardin|jour)\b',
-    # Additional cooking / preparation
-    r'\bp[aâ]n[ée]e?s?\b',            # pané/panée (breaded)
-    r'\bmoul(?:u|ue?s?)\b',           # moulu (ground)
-    r'(?<=\w\s)r[oô]ti(?:e|s|es)?\b',  # rôti as modifier only (poulet rôti), NOT as main product (Rôti de boeuf)
-    r'\bgrill[ée]e?s?\b',             # grillé (grilled)
-    r'\bcuit(?:e|s|es)?\b',           # cuit (cooked)
-    r'\bcru(?:e|s|es)?\b',            # cru (raw)
-    r'\bfrit(?:e|s|es)?\b',           # frit (fried)
-    r'\bfarci(?:e|s|es)?\b',          # farci (stuffed)
-    r'\bm[ée]lang[ée]e?s?\b',         # mélangé (mixed)
     # Quality / style modifiers
     r'\b(original|classique|traditionnel|premium|deluxe)\b',
     r'\b(enrichi|fortifi[ée])e?s?\b',
-    # Container / format (not product-defining)
-    r'\ben\s+(sachet|pot|bo[iî]te|conserve|enveloppe|tube)\b',
     # Filler words
     r'\bstyle\b',
     r'\btype\b',
@@ -270,7 +253,21 @@ CONFUSABLE_BLACKLIST = {
     frozenset(("veau", "agneau")),
     frozenset(("bavette de boeuf", "boulette de boeuf")),
     frozenset(("cuisse de dinde", "saucisse de dinde")),
-    frozenset(("porc", "porc")),  # placeholder — won't match, just for structure
+    # New pairs from normalization critique
+    frozenset(("nourriture pour chien", "nourriture pour chat")),
+    frozenset(("pomme de terre rouge", "pomme de terre russet")),
+    frozenset(("pomme de terre grelot", "pomme de terre russet")),
+    frozenset(("concombre libanais", "concombre anglais")),
+    frozenset(("filet de poulet", "aile de poulet")),
+    frozenset(("boeuf mi-maigre", "boeuf maigre")),
+    frozenset(("pomme delicieuse jaune", "pomme delicieuse rouge")),
+    frozenset(("pamplemousse rose", "pamplemousse rouge")),
+    frozenset(("salade de chou", "salade de thon")),
+    frozenset(("radis rouge", "raisin rouge")),
+    frozenset(("cote levee de porc", "cotelette de porc")),
+    frozenset(("roti de palette de veau", "roti de palette de boeuf")),
+    frozenset(("croustille tostitos", "croustille doritos")),
+    frozenset(("fromage fondu", "fromage a fondue")),
 }
 
 
@@ -285,6 +282,9 @@ def make_comparable(name):
     original = name.lower().strip()
     # Strip accents
     original = strip_accents(original)
+    # Normalize ligatures (œ→oe, æ→ae) and fancy quotes
+    original = original.replace('œ', 'oe').replace('Œ', 'Oe').replace('æ', 'ae').replace('Æ', 'Ae')
+    original = original.replace('\u2019', "'").replace('\u2018', "'").replace('\u201c', '"').replace('\u201d', '"')
     # Apply descriptor stripping
     result = original
     for pattern in STRIP_RE:
@@ -327,7 +327,7 @@ def build_fuzzy_groups(products):
             for other in unique_names:
                 if other in group_of:
                     continue
-                if SequenceMatcher(None, name, other).ratio() >= 0.85:
+                if SequenceMatcher(None, name, other).ratio() >= 0.90:
                     # Check confusable blacklist before merging
                     if frozenset((name, other)) in CONFUSABLE_BLACKLIST:
                         continue

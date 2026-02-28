@@ -94,7 +94,7 @@ def validate_extraction(image: Image.Image, data: Dict, debug: bool = False, pro
 
     # Initialize VLM
     if provider == "anthropic":
-        vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-5-20250929")
+        vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-6")
     else:
         vlm = LLMOCRExtractor(provider="openai", model="gpt-5.2")
 
@@ -500,7 +500,7 @@ Retourne {len(section_products)} entrées."""
     if still_missing:
         print(f"   🔄 2ème tentative avec Anthropic pour {len(still_missing)} produit(s)")
         try:
-            alt_vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-5-20250929")
+            alt_vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-6")
             alt_sections = defaultdict(list)
             for idx, product in still_missing:
                 bounds = product.get('_section_bounds', {})
@@ -705,7 +705,7 @@ def _verify_regular_prices_ensemble(image: Image.Image, products: List[Dict], de
     print(f"   Vérification de {len(products_with_reg)} prix régulier(s) avec Anthropic (extraction indépendante)")
 
     try:
-        verification_vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-5-20250929")
+        verification_vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-6")
     except Exception as e:
         print(f"   ⚠️  Anthropic non disponible: {e}")
         return products

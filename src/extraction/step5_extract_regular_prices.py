@@ -43,7 +43,7 @@ def extract_regular_prices(image: Image.Image, data: Dict, debug: bool = False, 
 
     # Initialize VLM for two-pass self-correction
     if provider == "anthropic":
-        vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-5-20250929")
+        vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-6")
     else:
         vlm = LLMOCRExtractor(provider="openai", model="gpt-5.2")
 
@@ -583,7 +583,7 @@ Retourne {len(section_products)} entrées, une par produit."""
             print(f"      → Utilisation d'Anthropic Claude pour vérification croisée")
 
         # Initialize Anthropic VLM for ensemble verification (different from OpenAI used in pass 1)
-        verification_vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-5-20250929")
+        verification_vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-6")
 
         # Group suspicious products by section for efficiency
         suspicious_by_section = defaultdict(list)

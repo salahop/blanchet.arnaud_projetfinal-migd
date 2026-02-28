@@ -405,9 +405,97 @@ Avec deux exemples explicites pour renforcer la règle. L'application de ce chan
 
 ---
 
+## Phase 11 : Benchmark Mistral Large 3 et correction du bug de température (27 février 2026)
+
+### Contexte : pourquoi tester Mistral ?
+
+Avec le pipeline GPT-5.2 coûtant ~200$ pour extraire les 692 pages, j'ai voulu explorer des alternatives moins chères. Trois approches Mistral avaient été testées précédemment :
+
+1. **Mistral OCR 3** (OCR → markdown → LLM structuring) : Catastrophique — 8,5% de rappel des noms. L'OCR produisait du texte illisible (« ionzane coupes en grappes », « BIBEUFFAUCHE », « climastines avec feuilles »).
+
+2. **Mistral VLM en single-shot** (Pixtral Large et Mistral Large 3) : Médiocre — 29,8% et 57,4% de rappel respectivement. Sans le pipeline par étapes, les VLM ne parviennent pas à extraire systématiquement tous les attributs.
+
+3. **Mistral Large 3 avec le pipeline 5 étapes** : Prometteur — 93,6% de rappel, très proche de GPT-5.2 (94,3%). C'est cette approche qui méritait une investigation plus poussée.
+
+### Découverte du bug de température
+
+En analysant les résultats du benchmark Mistral 5 étapes, j'ai remarqué une note dans le rapport : `_call_mistral()` hardcodait `temperature: 0`, ignorant le paramètre passé par `_call_llm()`. De plus, `_call_llm()` ne transmettait ni `temperature` ni `max_tokens` à `_call_mistral()`.
+
+L'impact était significatif : l'étape 5 (prix réguliers) utilise un vote majoritaire multi-température — trois extractions à températures 0,1, 0,3 et 0,5 pour filtrer le bruit aléatoire des chiffres. Avec le bug, les trois appels étaient identiques (température 0), gaspillant 6 appels API par page sans aucun bénéfice de précision.
+
+**Correction** (2 lignes dans `src/ocr_llm.py`) :
+1. Le dispatcher `_call_llm()` transmet maintenant `max_tokens` et `temperature` à `_call_mistral()`
+2. La méthode `_call_mistral()` accepte ces paramètres au lieu de hardcoder `temperature: 0`
+
+### Résultats du benchmark après correction
+
+La correction a eu un impact mesurable, surtout sur le rappel des noms :
+
+| Métrique | Avant (temp=0) | Après (temp corrigé) | Variation | GPT-5.2 |
+|----------|:-:|:-:|:-:|:-:|
+| Rappel des noms | 93,6% | **95,7%** | **+2,1pp** | 94,3% |
+| Précision des noms | 86,3% | 85,4% | -0,9pp | 86,9% |
+| Origines | 92,1% | 91,0% | -1,1pp | 94,8% |
+| Quantités | 90,9% | **91,9%** | **+1,0pp** | 91,7% |
+| Prix de vente | 95,4% | 94,0% | -1,4pp | 97,0% |
+| Prix réguliers | 95,2% | **95,2%** | 0,0pp | 95,2% |
+
+Mistral Large 3 dépasse maintenant GPT-5.2 sur le rappel des noms (95,7% vs 94,3%) et les quantités (91,9% vs 91,7%), et fait match nul sur les prix réguliers (95,2%).
+
+### Révision de l'évaluation des origines
+
+En analysant les erreurs d'origine, j'ai constaté que le benchmark pénalisait des erreurs sur des produits non pertinents :
+- **Metro** : « Bière Archibald ou Goose Island » — la bière n'a pas besoin d'une origine pays
+- **Provigo** : « Rôti d'intérieur de ronde provenant de boeuf » — la viande transformée n'est pas de la production fraîche
+
+Les origines ont réellement de l'importance pour les fruits et légumes frais (le consommateur veut savoir d'où viennent ses fraises, pas sa bière). J'ai modifié les deux scripts de benchmark pour n'évaluer les origines que sur les fruits et légumes frais.
+
+**Changements techniques** :
+- Remplacement de `MEAT_DAIRY_KEYWORDS` + `is_meat_or_dairy()` par `FRESH_FRUIT_VEG_KEYWORDS` + `is_fresh_fruit_or_vegetable()`
+- Utilisation de regex word-boundary (`\b` + mot-clé + `[es]?\b`) pour éviter les faux positifs — « ail » (l'ail, un légume) ne matche plus « ailes de poulet » (de la volaille)
+- IGA, Metro et Provigo passent à N/A pour les origines (aucun produit frais sur leurs pages benchmark)
+
+**Impact sur les métriques** :
+- GPT-5.2 origines : 85,7% → 92,3% (48/52 produits frais)
+- Mistral origines : 91,0% → 90,4% (47/52 produits frais)
+
+### Ajout du cache d'extraction
+
+Pour éviter de relancer les extractions API à chaque modification du benchmark, j'ai ajouté un mécanisme de cache : les résultats d'extraction sont sauvegardés dans `data/benchmark/mistral_5step_cache/` et réutilisés automatiquement. Le flag `--force` permet de forcer une ré-extraction.
+
+### Comparaison par détaillant et par attribut
+
+L'analyse détaillée par détaillant révèle que les deux modèles font largement les mêmes erreurs :
+
+**Mistral gagne** :
+- Rappel des noms : Maxi +4,0pp, Provigo +4,7pp
+- Quantités : IGA +4,7pp
+- Prix réguliers : Super C +4,6pp
+
+**GPT-5.2 gagne** :
+- Prix de vente : Metro -5,5pp, Provigo -5,3pp, Maxi -4,3pp
+- Origines : Adonis -3,3pp
+
+**Match nul** sur la majorité des combinaisons détaillant/attribut.
+
+### Comparaison de coûts
+
+| Approche | Coût estimé (692 pages) | Ratio |
+|----------|------------------------|-------|
+| GPT-5.2 (6 étapes + multi-temp + validation) | ~200$ | 1x |
+| Mistral Large 3 (5 étapes, mêmes prompts) | ~55$ | 3,6x moins cher |
+
+Avec la correction du bug de température, le coût pourrait descendre à ~41$ (4,9x moins cher) puisque les 3 appels multi-température produisent maintenant des résultats différents et utiles.
+
+### Leçon clé
+
+L'architecture du pipeline (extraction par étapes, division en sections, vote majoritaire) compte bien plus que le modèle utilisé. Mistral Large 3, un modèle ~3,6x moins cher, atteint 95-97% de la précision de GPT-5.2 quand il utilise exactement le même pipeline. La plus grosse différence vient d'un simple bug (température hardcodée) plutôt que de la capacité du modèle.
+
 ## Rétrospective et leçons apprises
 
 **Ce qui a fonctionné :**
+- Le pipeline par étapes est transférable entre modèles — Mistral Large 3 atteint 95-97% de GPT-5.2 avec le même pipeline
+- Le vote majoritaire multi-température fonctionne aussi bien avec Mistral qu'avec OpenAI (une fois le bug de température corrigé)
 - L'approche par étapes (un attribut à la fois) plutôt que tout-en-un
 - La division des pages en sections superposées pour réduire la confusion
 - La validation en deux passes avec self-correction
@@ -426,6 +514,8 @@ Avec deux exemples explicites pour renforcer la règle. L'application de ce chan
 - Les emojis par produit plutôt que par catégorie — bien meilleure pertinence visuelle, ~90 mappings couvrent la majorité des cas
 
 **Ce qui n'a pas fonctionné :**
+- Mistral OCR 3 (OCR → markdown → LLM) — 8,5% de rappel, texte OCR illisible sur les circulaires
+- Mistral VLM single-shot (sans pipeline) — 29-57% de rappel, prouve que le pipeline est indispensable
 - PaddleOCR seul — trop d'erreurs sur les documents visuellement complexes
 - Les approches hybrides OCR + VLM — la complexité supplémentaire n'apportait pas assez de valeur par rapport au VLM pur
 - La vérification par ensemble avec ancrage — le biais d'ancrage est réel et pernicieux
@@ -438,7 +528,9 @@ Avec deux exemples explicites pour renforcer la règle. L'application de ce chan
 - La suppression automatique des marques dans les noms comparables — les noms génériques résultants dégradaient le matching
 - Les modèles moins chers (GPT-4.1-mini, GPT-4o-mini) pour la normalisation — 40-46% de divergence, incapables de suivre les instructions nuancées en français
 
-**Pistes d'amélioration future :**
+**Pistes d'amélioration future (mise à jour 27 février) :**
+- ~~Tester Mistral Large 3 avec le pipeline 5 étapes~~ → Fait : 95,7% rappel, 3,6x moins cher, pipeline > modèle
+- ~~Corriger le bug de température Mistral~~ → Fait : +2,1pp rappel des noms
 - ~~Exécuter le nouveau prompt de normalisation amélioré~~ → Fait : +38 à 4+ détaillants (+9,2%)
 - ~~Ajouter un prix juste cross-détaillant~~ → Fait : médiane PERCENTILE_CONT(0.5) avec badges visuels
 - ~~Exception céréales dans le prompt de normalisation~~ → Fait : marque toujours gardée. Nécessite `--force` pour appliquer

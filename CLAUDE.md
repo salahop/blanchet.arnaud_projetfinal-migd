@@ -23,7 +23,7 @@ This file documents the project context, architecture decisions, and development
 3. **Normalization** (`normalize_outputs.py`) - LLM + local post-processing for cross-retailer product matching
 4. **Database Loader** (`src/load_db.py`) - Loads normalized data into PostgreSQL star schema
 5. **Visualization Service** (`src/viz_service.py`) - Flask web dashboard with 5 consumer pages
-6. **Benchmarking** (`benchmark_accuracy_gpt52.py`) - Accuracy comparison against ground truth
+6. **Benchmarking** (`benchmark_accuracy_gpt52.py`, `benchmark_mistral_5step.py`) - Accuracy comparison against ground truth
 7. **PostgreSQL** - Star schema (dim_product, dim_retailer, dim_date, fact_price)
 
 ### VLM Extraction Pipeline (6 Steps)
@@ -59,7 +59,9 @@ projetfinal-migd/
 ├── run_batch_extraction.py        # Batch extraction for all flyers (page-level concurrency)
 ├── normalize_outputs.py           # Product normalization (category + normalized_name + splitting)
 ├── benchmark_accuracy_gpt52.py    # Accuracy benchmark script (fuzzy matching)
-├── ACCURACY_REPORT_GPT52.md       # Latest benchmark results
+├── benchmark_mistral_5step.py     # Mistral Large 3 benchmark (same 5-step pipeline)
+├── ACCURACY_REPORT_GPT52.md       # Latest GPT-5.2 benchmark results
+├── ACCURACY_REPORT_MISTRAL_5STEP.md # Mistral Large 3 5-step benchmark results
 ├── JOURNAL.md                     # Full development journal
 ├── config/
 │   └── docker-compose.yml         # Docker: PostgreSQL + viz-service
@@ -72,7 +74,7 @@ projetfinal-migd/
 │   │   ├── step4_extract_prices.py
 │   │   ├── step5_extract_regular_prices.py
 │   │   └── step6_validate.py
-│   ├── ocr_llm.py                 # VLM interface (OpenAI, Anthropic) with 429 retry
+│   ├── ocr_llm.py                 # VLM interface (OpenAI, Anthropic, Mistral) with 429 retry
 │   ├── download_flyers.py         # Flyer downloader
 │   ├── load_db.py                 # PostgreSQL star schema loader
 │   ├── viz_service.py             # Flask web dashboard (5 pages + API)
@@ -241,13 +243,21 @@ python3 normalize_outputs.py --model gpt-4.1-mini --force
 ## Running the Benchmark
 
 ```bash
+# GPT-5.2 benchmark (reads from pre-extracted files, instant)
 python3 benchmark_accuracy_gpt52.py
 # Outputs: ACCURACY_REPORT_GPT52.md + console summary
+
+# Mistral Large 3 5-step benchmark (uses cached results if available)
+python3 benchmark_mistral_5step.py
+# Outputs: ACCURACY_REPORT_MISTRAL_5STEP.md + console summary
+
+# Force re-extraction for Mistral (API calls, ~10 min)
+python3 benchmark_mistral_5step.py --force
 ```
 
 The benchmark compares 20260212 extraction results against manually verified ground truth files (6 retailers, 1 random page each). It uses fuzzy matching:
 - **Names**: SequenceMatcher with 0.6 threshold, accent/ligature normalization (œ→oe)
-- **Origins**: Set-based comparison (order-independent, "ou" ≡ ","), accent-stripped. Meat/dairy products with GT origin but null extraction are accepted
+- **Origins**: Evaluated only for fresh fruits & vegetables (word-boundary keyword matching). Set-based comparison (order-independent, "ou" ≡ ","), accent-stripped
 - **Quantities**: Normalized spaces, commas→dots, unit synonyms (unités=unité=un), x≡/≡- separators. GT "unité" matches any specific measurement. EXT with "ou" variants accepted when GT has none
 - **Prices**: Tolerance of $0.02
 
@@ -310,40 +320,32 @@ Note: `_section_bounds` is stripped. `_split_from` only present on split product
 
 ## Accuracy Metrics
 
-### GPT-5.2 Benchmark (20260212 flyers, 6 pages, 141 GT products)
+### GPT-5.2 vs Mistral Large 3 (20260212 flyers, 6 pages, 141 GT products)
 
-| Attribute | Correct | Total | Accuracy |
-|-----------|---------|-------|----------|
-| Name Recall | 133 | 141 | **94.3%** |
-| Name Precision | 133 | 154 | **86.4%** |
-| Origins | 66 | 77 | **85.7%** |
-| Quantities | 121 | 133 | **91.0%** |
-| Sale Prices | 127 | 132 | **96.2%** |
-| Regular Prices | 72 | 84 | **85.7%** |
+Origins are evaluated only for fresh fruits & vegetables (not meat, dairy, beer, etc.).
 
-### Comparison with Previous Benchmark (GPT-4o, 20260205)
+| Attribute | GPT-5.2 (6-step) | Mistral L3 (5-step) | Delta |
+|-----------|:----------------:|:-------------------:|:-----:|
+| Name Recall | 94.3% | **95.7%** | **+1.4pp** |
+| Name Precision | **86.9%** | 85.4% | -1.5pp |
+| Origins (produce) | **92.3%** | 90.4% | -1.9pp |
+| Quantities | 91.7% | **91.9%** | **+0.2pp** |
+| Sale Prices | **97.0%** | 94.0% | -3.0pp |
+| Regular Prices | **95.2%** | **95.2%** | 0.0pp |
 
-| Attribute | GPT-4o | GPT-5.2 | Change |
-|-----------|--------|---------|--------|
-| Name Recall | 97.2% | 94.3% | -2.9pp |
-| Name Precision | 90.9% | 86.4% | -4.5pp |
-| Origins | 92.1% | 85.7% | -6.4pp |
-| Quantities | 85.1% | 91.0% | **+5.9pp** |
-| Sale Prices | 94.2% | 96.2% | **+2.0pp** |
-| Regular Prices | 71.7% | 85.7% | **+14.0pp** |
+Mistral Large 3 is **~3.6x cheaper** (~$55 vs ~$200 for 692 pages).
 
-Note: The GPT-4o benchmark was on fruit/vegetable pages only (simpler). The GPT-5.2 benchmark includes meat, dairy, beverages, and household products (harder pages with more variety).
+### Accuracy by Retailer — GPT-5.2 vs Mistral L3
 
-### Accuracy by Retailer (GPT-5.2)
-
-| Retailer | Name Recall | Origins | Quantities | Sale Prices | Reg Prices |
-|----------|-------------|---------|------------|-------------|------------|
-| Adonis | 100.0% | 87.1% | 90.3% | 96.8% | 96.8% |
-| IGA | 95.5% | 100.0% | 85.7% | 95.2% | 92.9% |
-| Maxi | 88.0% | 66.7% | 95.5% | 100.0% | N/A |
-| Metro | 94.7% | 75.0% | 77.8% | 94.4% | 64.7% |
-| Provigo | 90.5% | 83.3% | 100.0% | 100.0% | N/A |
-| Super C | 95.7% | 85.0% | 95.5% | 90.9% | 81.8% |
+| Retailer | Attribute | GPT-5.2 | Mistral L3 | Delta |
+|----------|-----------|:-------:|:----------:|:-----:|
+| Maxi | Name Recall | 88.0% | **92.0%** | +4.0pp |
+| Provigo | Name Recall | 90.5% | **95.2%** | +4.7pp |
+| IGA | Quantities | 81.0% | **85.7%** | +4.7pp |
+| Super C | Reg Prices | 90.9% | **95.5%** | +4.6pp |
+| Metro | Sale Prices | **94.4%** | 88.9% | -5.5pp |
+| Provigo | Sale Prices | **100.0%** | 94.7% | -5.3pp |
+| Adonis | Origins | **96.8%** | 93.5% | -3.3pp |
 
 ### Key Strategies for Accuracy
 
@@ -371,6 +373,15 @@ All 60 flyers (6 retailers x 10 weeks) extracted successfully:
 Extraction time: ~2.4 hours total (692 pages, 8 concurrent pages, ~3.5 pages/min)
 
 ## Development History
+
+### 2026-02-27 - Mistral Large 3 Benchmark & Temperature Bug Fix
+
+- **Mistral temperature bug fix** (`src/ocr_llm.py`): `_call_mistral()` was hardcoding `temperature: 0` and ignoring the parameter passed from `_call_llm()`. Also `_call_llm()` wasn't forwarding `max_tokens` and `temperature` to `_call_mistral()`. This meant Step 5's multi-temperature majority vote (0.1, 0.3, 0.5) was running 3 identical calls at temperature 0, wasting API calls with no accuracy benefit
+- **Re-ran Mistral Large 3 5-step benchmark** with the fix: Name Recall improved +2.1pp (93.6% → 95.7%, now beats GPT-5.2), Quantities +1.0pp (90.9% → 91.9%, now beats GPT-5.2), Regular Prices tied at 95.2%
+- **Origin evaluation changed to produce-only**: Both `benchmark_accuracy_gpt52.py` and `benchmark_mistral_5step.py` now only evaluate origins for fresh fruits & vegetables (not meat, dairy, beer, etc.). Replaced `MEAT_DAIRY_KEYWORDS` + `is_meat_or_dairy()` with `FRESH_FRUIT_VEG_KEYWORDS` + `is_fresh_fruit_or_vegetable()` using word-boundary regex matching to prevent false positives (e.g., "ail" no longer matches "ailes de poulet")
+- **Extraction caching** added to `benchmark_mistral_5step.py`: saves extraction results to `data/benchmark/mistral_5step_cache/` to avoid re-running expensive API calls. Use `--force` to re-extract
+- **Updated accuracy reports**: `ACCURACY_REPORT_MISTRAL_5STEP.md` now includes per-retailer per-attribute side-by-side comparison with GPT-5.2
+- **Key finding**: Mistral Large 3 with the same 5-step pipeline achieves 95-97% of GPT-5.2 accuracy at ~3.6x lower cost. The pipeline architecture matters more than the model choice
 
 ### 2026-02-23 - Web Dashboard, Fair Price & Normalization Fix
 
@@ -460,7 +471,8 @@ Extraction time: ~2.4 hours total (692 pages, 8 concurrent pages, ~3.5 pages/min
 ## Environment
 
 - Python 3.12
-- OpenAI GPT-5.2 for VLM extraction
+- OpenAI GPT-5.2 for VLM extraction (primary)
+- Mistral Large 3 (mistral-large-2512) as cheaper alternative (~3.6x cheaper, near-equivalent accuracy)
 - Anthropic Claude Sonnet for ensemble verification / fallback
 - PIL/Pillow for image processing
 - pdf2image for PDF conversion
@@ -488,3 +500,6 @@ Extraction time: ~2.4 hours total (692 pages, 8 concurrent pages, ~3.5 pages/min
 - **vs_market_pct**: Positive = below market (good deal), negative = above market (false rebate). Formula: `ROUND((1 - price / median_price) * 100)`
 - **dashboard.html and analysis.html**: These two pages have standalone layouts (not using base.html) with their own sidebar. All other pages use `base.html`
 - **Product emoji matching**: `getProductVisual()` in deals.html uses 3-tier matching: exact comparable_name → substring (longer keys first for specificity) → category fallback emoji
+- **Mistral provider**: `ocr_llm.py` supports `provider="mistral"` with monkey-patching in `benchmark_mistral_5step.py` to override the default model to `mistral-large-2512`. The Mistral API endpoint is `https://api.mistral.ai/v1/chat/completions` with `response_format: {"type": "json_object"}`
+- **Mistral benchmark caching**: `benchmark_mistral_5step.py` caches extraction results in `data/benchmark/mistral_5step_cache/`. Use `--force` to re-extract. Without cache, each run costs ~$1 in API calls
+- **Origin evaluation**: Both benchmarks evaluate origins only for fresh fruits & vegetables using word-boundary regex (`\b` + keyword + `[es]?\b`). This prevents false matches like "ail" (garlic) matching "ailes de poulet" (chicken wings). Non-produce products (meat, dairy, beer, yogourt, etc.) are excluded from origin accuracy metrics

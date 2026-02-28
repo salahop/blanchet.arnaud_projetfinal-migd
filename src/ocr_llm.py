@@ -309,7 +309,7 @@ Réponds UNIQUEMENT en JSON. Si un champ est introuvable, mets null.
         if self.provider == "openai":
             return self._call_openai(base64_image, system_prompt, max_tokens=max_tokens, temperature=temperature)
         elif self.provider == "mistral":
-            return self._call_mistral(base64_image, system_prompt)
+            return self._call_mistral(base64_image, system_prompt, max_tokens=max_tokens, temperature=temperature)
         elif self.provider == "anthropic":
             return self._call_anthropic(base64_image, system_prompt, temperature=temperature)
         else:
@@ -387,7 +387,7 @@ Réponds UNIQUEMENT en JSON. Si un champ est introuvable, mets null.
                 print(f"❌ Erreur Anthropic: {e}")
                 return {}
 
-    def _call_mistral(self, base64_image, system_prompt):
+    def _call_mistral(self, base64_image, system_prompt, max_tokens=1000, temperature=0.1):
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json"
@@ -410,7 +410,8 @@ Réponds UNIQUEMENT en JSON. Si un champ est introuvable, mets null.
                     ]
                 }
             ],
-            "temperature": 0,
+            "temperature": temperature,
+            "max_tokens": max_tokens,
             "response_format": {"type": "json_object"}
         }
 

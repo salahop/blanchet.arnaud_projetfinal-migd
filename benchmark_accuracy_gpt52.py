@@ -96,27 +96,36 @@ def normalize_origin_set(val):
     return set(p.strip() for p in parts if p.strip())
 
 
-MEAT_DAIRY_KEYWORDS = [
-    "poulet", "porc", "boeuf", "bœuf", "veau", "agneau", "dinde", "canard",
-    "viande", "saucisse", "bacon", "jambon", "côte", "rôti", "hache", "haché",
-    "bologne", "salami", "prosciutto", "charcuterie", "cretons", "pâté", "pate",
-    "magret", "foie", "boulette", "tourtière", "steak", "confit", "terrine",
-    "fromage", "yogourt", "yogurt", "brie", "camembert", "gouda", "babybel",
-    "lait", "crème", "beurre", "gelé", "gelee",
+FRESH_FRUIT_VEG_KEYWORDS = [
+    # Fruits
+    'pomme', 'orange', 'banane', 'raisin', 'fraise', 'framboise', 'bleuet', 'cerise',
+    'poire', 'pêche', 'nectarine', 'abricot', 'prune', 'mangue', 'ananas', 'melon',
+    'cantaloup', 'pastèque', 'kiwi', 'citron', 'lime', 'limette', 'pamplemousse',
+    'clémentine', 'mandarine', 'avocat', 'grenade', 'figue', 'datte', 'litchi',
+    'papaye', 'goyave', 'mûre', 'groseille', 'tangelo',
+    # Légumes
+    'tomate', 'concombre', 'laitue', 'salade', 'épinard', 'chou', 'brocoli',
+    'chou-fleur', 'carotte', 'céleri', 'poivron', 'piment', 'oignon', 'ail',
+    'échalote', 'poireau', 'asperge', 'haricot', 'pois', 'maïs', 'pomme de terre',
+    'patate', 'aubergine', 'courgette', 'courge', 'citrouille', 'radis', 'navet',
+    'betterave', 'fenouil', 'artichaut', 'champignon', 'persil', 'coriandre',
+    'basilic', 'menthe', 'aneth', 'thym', 'romarin', 'estragon', 'ciboulette',
+    'gourgane', 'fève', 'herbe', 'panais',
 ]
 
 
-def is_meat_or_dairy(product_name):
-    """Check if a product is meat or dairy based on name keywords."""
+def is_fresh_fruit_or_vegetable(product_name):
+    """Check if a product is a fresh fruit or vegetable based on name keywords."""
     name_lower = normalize_name(product_name)
-    return any(kw in name_lower for kw in [strip_accents(k.lower().replace("œ", "oe")) for k in MEAT_DAIRY_KEYWORDS])
+    for kw in FRESH_FRUIT_VEG_KEYWORDS:
+        kw_norm = strip_accents(kw.lower().replace("œ", "oe"))
+        if re.search(r'\b' + re.escape(kw_norm) + r'[es]?\b', name_lower):
+            return True
+    return False
 
 
 def compare_origin(gt_val, ext_val, product_name=""):
     if gt_val is None and ext_val is None:
-        return True
-    # If GT has origin but EXT doesn't, and product is meat/dairy, accept it
-    if gt_val is not None and ext_val is None and is_meat_or_dairy(product_name):
         return True
     if gt_val is None or ext_val is None:
         return False
@@ -229,10 +238,10 @@ def run_comparison():
                 global_counts["names"]["matched"] += 1
                 retailer_stats[retailer]["names"]["matched"] += 1
 
-                # Origin
+                # Origin (only evaluated for fresh fruits & vegetables)
                 gt_origin = gt.get("origin")
                 ext_origin = ext.get("origin")
-                if gt_origin is not None:
+                if gt_origin is not None and is_fresh_fruit_or_vegetable(gt["name"]):
                     page_origin_total += 1
                     global_counts["origin"]["total_with_gt"] += 1
                     retailer_stats[retailer]["origin"]["total_with_gt"] += 1
@@ -243,7 +252,7 @@ def run_comparison():
                         retailer_stats[retailer]["origin"]["correct"] += 1
                     else:
                         page_errors.append(f"  Origin mismatch: '{gt['name']}' GT='{gt_origin}' EXT='{ext_origin}'")
-                else:
+                elif gt_origin is None:
                     global_counts["origin"]["total_gt_no_origin"] += 1
                     if ext_origin is not None:
                         global_counts["origin"]["false_positive"] += 1

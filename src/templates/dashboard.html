@@ -213,41 +213,72 @@
       }
 
       /* Table */
+      .table {
+        table-layout: fixed;
+        width: 100%;
+      }
+
       .table thead th {
         background: #f8fafc;
-        font-size: 0.75rem;
+        font-size: 0.7rem;
         font-weight: 600;
         text-transform: uppercase;
         color: var(--secondary);
-        padding: 0.75rem 1.5rem;
+        padding: 0.5rem 0.5rem;
         border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       .table tbody td {
-        padding: 0.875rem 1.5rem;
-        font-size: 0.875rem;
+        padding: 0.5rem 0.5rem;
+        font-size: 0.8rem;
         color: var(--dark);
         border-bottom: 1px solid var(--border);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
+      /* Column widths */
+      .col-retailer { width: 11%; }
+      .col-date { width: 10%; }
+      .col-product { width: 28%; }
+      .col-category { width: 13%; }
+      .col-price { width: 10%; }
+      .col-regprice { width: 10%; }
+      .col-discount { width: 9%; }
+      .col-discountpct { width: 9%; }
+
       .retailer-badge {
-        padding: 0.25rem 0.6rem;
+        padding: 0.15rem 0.4rem;
         border-radius: 4px;
-        font-size: 0.7rem;
+        font-size: 0.65rem;
         font-weight: 600;
         background: #eff6ff;
         color: var(--primary);
         border: 1px solid #dbeafe;
+        display: inline-block;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
       .category-badge {
-        padding: 0.25rem 0.6rem;
+        padding: 0.15rem 0.4rem;
         border-radius: 4px;
-        font-size: 0.7rem;
+        font-size: 0.65rem;
         font-weight: 500;
         background: #f1f5f9;
         color: var(--secondary);
         border: 1px solid var(--border);
+        display: inline-block;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
       /* Forms */
@@ -353,15 +384,42 @@
         <nav class="sidebar-nav">
           <ul class="list-unstyled">
             <li class="nav-item">
+              <a href="/deals" class="nav-link">
+                <i class="fas fa-fire"></i>
+                <span>Aubaines</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="/compare" class="nav-link">
+                <i class="fas fa-scale-balanced"></i>
+                <span>Comparateur</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="/basket" class="nav-link">
+                <i class="fas fa-cart-shopping"></i>
+                <span>Mon Panier</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="/trends" class="nav-link">
+                <i class="fas fa-chart-line"></i>
+                <span>Tendances</span>
+              </a>
+            </li>
+          </ul>
+          <hr style="border-color: rgba(255,255,255,0.1); margin: 0.5rem 0;">
+          <ul class="list-unstyled">
+            <li class="nav-item">
               <a href="/" class="nav-link active">
                 <i class="fas fa-home"></i>
                 <span>Tableau de Bord</span>
               </a>
             </li>
             <li class="nav-item">
-              <a href="/analysis" class="nav-link">
-                <i class="fas fa-chart-pie"></i>
-                <span>Analyse Économique</span>
+              <a href="/admin" class="nav-link">
+                <i class="fas fa-database"></i>
+                <span>Admin BD</span>
               </a>
             </li>
           </ul>
@@ -579,11 +637,14 @@
                       <table class="table table-hover align-middle mb-0">
                         <thead>
                           <tr>
-                            <th style="width: 20%">Détaillant</th>
-                            <th style="width: 15%">Date</th>
-                            <th style="width: 35%">Produit</th>
-                            <th style="width: 15%">Catégorie</th>
-                            <th style="width: 15%; text-align: right">Prix</th>
+                            <th class="col-retailer">Détaillant</th>
+                            <th class="col-date">Date</th>
+                            <th class="col-product">Produit</th>
+                            <th class="col-category">Catégorie</th>
+                            <th class="col-price text-end">Prix solde</th>
+                            <th class="col-regprice text-end">Prix rég.</th>
+                            <th class="col-discount text-end">Rabais ($)</th>
+                            <th class="col-discountpct text-end">Rabais (%)</th>
                           </tr>
                         </thead>
                         <tbody id="productsBody">
@@ -849,7 +910,7 @@
           }
         } catch (error) {
           console.error("Error loading products:", error);
-          content.innerHTML = `<tr><td colspan="5" class="text-center text-danger py-5">
+          content.innerHTML = `<tr><td colspan="8" class="text-center text-danger py-5">
                     <div class="d-flex flex-column align-items-center">
                         <i class="fas fa-exclamation-circle fs-1 mb-3"></i>
                         <h5 class="fw-bold">Erreur de chargement</h5>
@@ -868,20 +929,28 @@
 
         if (!products || products.length === 0) {
           tbody.innerHTML =
-            '<tr><td colspan="5" class="text-center py-5 text-muted"><i class="fas fa-search fs-1 mb-3 d-block opacity-25"></i>Aucun produit trouvé</td></tr>';
+            '<tr><td colspan="8" class="text-center py-5 text-muted"><i class="fas fa-search fs-1 mb-3 d-block opacity-25"></i>Aucun produit trouvé</td></tr>';
           return;
         }
 
         products.forEach((product) => {
           const row = document.createElement("tr");
 
+          // Discount calculation
+          let discountDollarHtml = "-";
+          let discountPctHtml = "-";
+          if (product.price != null && product.regular_price != null && product.regular_price > product.price) {
+            const discountDollars = (product.regular_price - product.price).toFixed(2);
+            const discountPct = ((1 - product.price / product.regular_price) * 100).toFixed(0);
+            discountDollarHtml = `<span class="text-success fw-bold">-$${discountDollars}</span>`;
+            discountPctHtml = `<span class="text-success fw-bold">-${discountPct}%</span>`;
+          }
+
           row.innerHTML = `
                     <td>
-                        <div class="d-flex align-items-center gap-2">
-                            <div class="retailer-badge">
-                                <i class="fas fa-store me-1"></i>
-                                ${product.retailer}
-                            </div>
+                        <div class="retailer-badge">
+                            <i class="fas fa-store me-1"></i>
+                            ${product.retailer}
                         </div>
                     </td>
                     <td>
@@ -891,7 +960,7 @@
                     </td>
                     <td>
                         <span class="fw-bold text-dark">
-                            ${product.name || product.raw_text || "Inconnu"}
+                            ${product.name || "Inconnu"}
                         </span>
                     </td>
                     <td>
@@ -900,13 +969,20 @@
                         </span>
                     </td>
                     <td class="text-end">
-                        <span class="fw-bold text-dark">
-                            ${
-                              product.price
-                                ? "$" + product.price.toFixed(2)
-                                : "N/A"
-                            }
+                        <span class="fw-bold" style="color: var(--danger)">
+                            ${product.price != null ? "$" + product.price.toFixed(2) : "N/A"}
                         </span>
+                    </td>
+                    <td class="text-end">
+                        ${product.regular_price != null
+                          ? '<span class="text-muted">$' + product.regular_price.toFixed(2) + '</span>'
+                          : '-'}
+                    </td>
+                    <td class="text-end">
+                        ${discountDollarHtml}
+                    </td>
+                    <td class="text-end">
+                        ${discountPctHtml}
                     </td>
                 `;
           tbody.appendChild(row);

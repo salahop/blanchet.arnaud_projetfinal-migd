@@ -94,7 +94,7 @@ def validate_extraction(image: Image.Image, data: Dict, debug: bool = False, pro
 
     # Initialize VLM
     if provider == "anthropic":
-        vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-5-20250929")
+        vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-6")
     else:
         vlm = LLMOCRExtractor(provider="openai", model="gpt-5.2")
 
@@ -148,6 +148,17 @@ def validate_extraction(image: Image.Image, data: Dict, debug: bool = False, pro
     print()
 
     products = _verify_regular_prices_ensemble(image, products, debug=debug)
+    print()
+
+    # =========================================================================
+    # TÂCHE 5: Vérification universelle des rabais (attrape les erreurs 10x)
+    # =========================================================================
+    print("=" * 60)
+    print("TÂCHE 5: Vérification universelle des rabais")
+    print("=" * 60)
+    print()
+
+    products = _sanity_check_discounts(products, debug=debug)
     print()
 
     # Update data
@@ -489,7 +500,7 @@ Retourne {len(section_products)} entrées."""
     if still_missing:
         print(f"   🔄 2ème tentative avec Anthropic pour {len(still_missing)} produit(s)")
         try:
-            alt_vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-5-20250929")
+            alt_vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-6")
             alt_sections = defaultdict(list)
             for idx, product in still_missing:
                 bounds = product.get('_section_bounds', {})
@@ -694,7 +705,7 @@ def _verify_regular_prices_ensemble(image: Image.Image, products: List[Dict], de
     print(f"   Vérification de {len(products_with_reg)} prix régulier(s) avec Anthropic (extraction indépendante)")
 
     try:
-        verification_vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-5-20250929")
+        verification_vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-6")
     except Exception as e:
         print(f"   ⚠️  Anthropic non disponible: {e}")
         return products
@@ -851,6 +862,75 @@ Retourne {len(section_products)} entrées. Si aucun prix régulier visible → n
 
     print(f"   {corrections} correction(s) appliquée(s) (médian rabais: {median_discount:.0f}%)")
 
+    return products
+
+
+def _sanity_check_discounts(products: List[Dict], debug: bool = False) -> List[Dict]:
+    """
+    TÂCHE 5: Universal discount sanity check.
+
+    Applied to ALL products with regular_price. Two phases:
+    A) lb/kg unit mismatch detection — quantity says "lb" but regular price is /kg (ratio ~2.2x)
+    B) 10x digit-shift detection — regular price has an extra digit (e.g., $19.99 instead of $1.99)
+    """
+    MAX_DISCOUNT_PCT = 75
+    MAX_PRICE_RATIO = 5.0
+    KG_PER_LB = 2.20462
+    LBKG_RATIO_LOW = 1.8
+    LBKG_RATIO_HIGH = 3.5
+
+    lbkg_corrections = 0
+    digit_corrections = 0
+    removals = 0
+
+    for product in products:
+        regular_price = product.get('regular_price')
+        sale_price = product.get('price', 0)
+
+        if regular_price is None or regular_price <= 0 or sale_price <= 0:
+            continue
+
+        discount = (1 - sale_price / regular_price) * 100
+        ratio = regular_price / sale_price
+        quantity = (product.get('quantity') or '').lower()
+
+        # Phase A: lb/kg unit mismatch detection
+        # If quantity mentions "lb", sale price is >= $5, and ratio is ~2.2x,
+        # the regular price is likely /kg. Small prices (< $5) are excluded
+        # because high ratios are natural for cheap items (e.g., cabbage, garlic).
+        if 'lb' in quantity and sale_price >= 5.0 and LBKG_RATIO_LOW < ratio < LBKG_RATIO_HIGH:
+            corrected = round(regular_price / KG_PER_LB, 2)
+            if corrected > sale_price:
+                corrected_discount = (1 - sale_price / corrected) * 100
+                if 5 < corrected_discount <= 60:
+                    product['regular_price'] = corrected
+                    lbkg_corrections += 1
+                    if debug:
+                        print(f"      🔧 lb/kg corrigé: {product['name'][:35]}: ${regular_price:.2f}/kg → ${corrected:.2f}/lb ({discount:.0f}% → {corrected_discount:.0f}%)")
+                    continue  # Fixed — skip to next product
+
+        # Phase B: 10x digit-shift detection (existing logic)
+        if discount > MAX_DISCOUNT_PCT or ratio > MAX_PRICE_RATIO:
+            corrected = round(regular_price / 10, 2)
+            if corrected > sale_price:
+                corrected_discount = (1 - sale_price / corrected) * 100
+                if 5 < corrected_discount <= MAX_DISCOUNT_PCT:
+                    product['regular_price'] = corrected
+                    digit_corrections += 1
+                    if debug:
+                        print(f"      🔧 10x corrigé: {product['name'][:35]}: ${regular_price:.2f} → ${corrected:.2f} ({discount:.0f}% → {corrected_discount:.0f}%)")
+                else:
+                    product['regular_price'] = None
+                    removals += 1
+                    if debug:
+                        print(f"      ❌ Supprimé: {product['name'][:35]}: ${regular_price:.2f} (rabais {discount:.0f}%, non corrigeable)")
+            else:
+                product['regular_price'] = None
+                removals += 1
+                if debug:
+                    print(f"      ❌ Supprimé: {product['name'][:35]}: ${regular_price:.2f} (rabais {discount:.0f}%, non corrigeable)")
+
+    print(f"   {lbkg_corrections} correction(s) lb/kg, {digit_corrections} correction(s) 10x, {removals} prix supprimé(s)")
     return products
 
 

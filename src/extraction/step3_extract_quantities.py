@@ -45,7 +45,7 @@ def extract_quantities(image: Image.Image, data: Dict, debug: bool = False, prov
 
     # Initialize VLM
     if provider == "anthropic":
-        vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-5-20250929")
+        vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-6")
     else:
         vlm = LLMOCRExtractor(provider="openai", model="gpt-5.2")
 

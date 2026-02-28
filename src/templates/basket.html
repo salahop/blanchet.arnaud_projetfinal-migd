@@ -1,0 +1,524 @@
+{% extends "base.html" %}
+
+{% block title %}Mon Panier{% endblock %}
+{% block page_title %}Ma liste d'epicerie{% endblock %}
+
+{% block extra_styles %}
+  /* ===== BASKET HERO ===== */
+  .basket-hero {
+    text-align: center;
+    padding: 1.75rem 1rem 0.5rem;
+  }
+  .basket-hero h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--dark);
+    letter-spacing: -0.03em;
+    margin-bottom: 0.3rem;
+  }
+  .basket-hero h2 i { color: var(--primary); }
+  .basket-hero p {
+    color: var(--secondary);
+    font-size: 0.85rem;
+    margin-bottom: 0;
+  }
+
+  /* ===== CONTAINER ===== */
+  .basket-container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding-top: 1rem;
+  }
+
+  /* ===== INPUT ROW ===== */
+  .basket-input-row {
+    display: flex;
+    gap: 0.5rem;
+    align-items: stretch;
+  }
+  .basket-input-row .search-hero { flex: 1; margin: 0; }
+  .btn-add {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 0 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 200ms var(--ease-in-out);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .btn-add:hover {
+    background: var(--primary-hover);
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+    transform: translateY(-1px);
+  }
+  .btn-add:active { transform: translateY(0); }
+
+  /* ===== CONTROLS ===== */
+  .basket-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1.1rem 0 0.25rem;
+    font-size: 0.8rem;
+  }
+  .sort-toggle {
+    display: flex;
+    gap: 2px;
+    background: var(--surface-dim);
+    border-radius: var(--radius-md);
+    padding: 3px;
+    border: 1px solid var(--border);
+  }
+  .sort-toggle button {
+    border: none;
+    background: none;
+    padding: 0.32rem 0.7rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--secondary);
+    cursor: pointer;
+    transition: all 200ms var(--ease-in-out);
+  }
+  .sort-toggle button.active {
+    background: var(--surface);
+    color: var(--dark);
+    font-weight: 600;
+    box-shadow: var(--shadow-xs);
+  }
+  .btn-clear {
+    border: none;
+    background: none;
+    color: var(--tertiary);
+    font-size: 0.72rem;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+    transition: all 150ms;
+  }
+  .btn-clear:hover {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+
+  /* ===== RETAILER GROUP HEADER ===== */
+  .retailer-group-header {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.65rem 0.85rem 0.3rem;
+    margin-top: 0.25rem;
+    border-bottom: 2px solid var(--primary-light);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .retailer-group-header .group-subtotal {
+    margin-left: auto;
+    font-size: 0.72rem;
+    color: var(--secondary);
+    font-weight: 500;
+  }
+
+  /* ===== BASKET ITEM ===== */
+  .basket-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 0.85rem;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 0.85rem;
+    animation: fadeInUp 300ms var(--ease-out);
+    transition: all 250ms var(--ease-out);
+  }
+  .basket-item:last-child { border-bottom: none; }
+  .basket-item:hover { background: var(--surface-dim); }
+  .basket-item.checked { opacity: 0.4; }
+  .basket-item.checked .item-name { text-decoration: line-through; }
+  .basket-item .item-check {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .basket-item .item-name {
+    flex: 1;
+    font-weight: 500;
+    color: var(--dark);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .basket-item .item-price {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    color: var(--dark);
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+  .basket-item .item-detail {
+    font-size: 0.68rem;
+    color: var(--tertiary);
+    white-space: nowrap;
+  }
+  .basket-item .remove-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 0.75rem;
+    cursor: pointer;
+    padding: 0.25rem 0.4rem;
+    border-radius: var(--radius-sm);
+    transition: all 150ms;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: all 200ms;
+  }
+  .basket-item:hover .remove-btn { opacity: 1; }
+  .basket-item .remove-btn:hover {
+    background: var(--danger-soft);
+    color: var(--danger);
+    opacity: 1;
+  }
+
+  /* ===== SUMMARY ===== */
+  .basket-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.1rem 1.5rem;
+    background: linear-gradient(135deg, var(--primary-soft) 0%, rgba(204, 251, 241, 0.5) 100%);
+    border-radius: var(--radius-lg);
+    margin-top: 1rem;
+    border: 1.5px solid rgba(13, 148, 136, 0.15);
+  }
+  .basket-summary .summary-total {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    letter-spacing: -0.03em;
+  }
+  .basket-summary .summary-label {
+    font-size: 0.75rem;
+    color: var(--secondary);
+    font-weight: 500;
+  }
+  .basket-summary .summary-stores {
+    font-size: 0.72rem;
+    color: var(--primary);
+    font-weight: 600;
+    margin-top: 0.1rem;
+  }
+  .progress-basket {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 0.5rem;
+    width: 120px;
+  }
+  .progress-basket .fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    border-radius: 2px;
+    transition: width 400ms var(--ease-out);
+  }
+
+  /* ===== EMPTY STATE ===== */
+  .empty-basket-msg {
+    text-align: center;
+    padding: 3.5rem 1rem;
+    color: var(--tertiary);
+  }
+  .empty-basket-msg i {
+    font-size: 3rem;
+    opacity: 0.12;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+  .empty-basket-msg p {
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+{% endblock %}
+
+{% block content %}
+  <div class="basket-hero">
+    <h2><i class="fas fa-cart-shopping me-2"></i>Ma liste d'epicerie</h2>
+    <p>Ajoutez des produits — le meilleur prix de la semaine est trouve automatiquement</p>
+  </div>
+
+  <div class="basket-container">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-3">
+        <!-- Search + Add button -->
+        <div class="basket-input-row">
+          <div class="search-hero">
+            <i class="fas fa-plus search-icon" style="color: var(--primary); font-size: 0.88rem;"></i>
+            <input type="text" class="form-control" id="basketSearch"
+                   placeholder="Ajouter un produit..." list="basketSuggestions" autocomplete="off"
+                   style="font-size: 0.88rem; padding-left: 2.8rem;" />
+            <datalist id="basketSuggestions"></datalist>
+          </div>
+          <button class="btn-add" onclick="addCurrentInput()">
+            <i class="fas fa-plus"></i>Ajouter
+          </button>
+        </div>
+
+        <!-- Controls -->
+        <div class="basket-controls" id="basketControls" style="display: none;">
+          <span class="text-muted" id="itemCount" style="font-weight: 500;">0 produit</span>
+          <div class="d-flex gap-2 align-items-center">
+            <div class="sort-toggle">
+              <button class="active" data-sort="order" onclick="setSortMode('order', this)">Ordre d'ajout</button>
+              <button data-sort="retailer" onclick="setSortMode('retailer', this)">Par magasin</button>
+            </div>
+            <button class="btn-clear" onclick="clearBasket()">
+              <i class="fas fa-trash-alt me-1"></i>Vider
+            </button>
+          </div>
+        </div>
+
+        <!-- Items list -->
+        <div id="basketItems">
+          <div class="empty-basket-msg" id="emptyMsg">
+            <i class="fas fa-basket-shopping"></i>
+            <p>Votre panier est vide.<br>Recherchez des produits pour commencer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="basket-summary" id="basketSummary" style="display: none;">
+      <div>
+        <div class="summary-label">Total estime (meilleurs prix)</div>
+        <div class="summary-total" id="summaryTotal">0,00$</div>
+        <div class="summary-stores" id="summaryStores"></div>
+      </div>
+      <div class="text-end">
+        <div class="summary-label" id="summaryProgress">0/0 achetes</div>
+        <div class="progress-basket">
+          <div class="fill" id="progressFill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  let basketItems = [];
+  let sortMode = 'order';
+  let debounce;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const input = document.getElementById('basketSearch');
+
+    input.addEventListener('input', () => {
+      const q = input.value;
+      if (q.length >= 2) {
+        clearTimeout(debounce);
+        debounce = setTimeout(() => loadSuggestions(q), 200);
+      }
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && input.value.length >= 2) {
+        e.preventDefault();
+        addCurrentInput();
+      }
+    });
+  });
+
+  function addCurrentInput() {
+    const input = document.getElementById('basketSearch');
+    if (input.value.trim().length >= 2) {
+      addItem(input.value);
+      input.value = '';
+      document.getElementById('basketSuggestions').innerHTML = '';
+      input.focus();
+    }
+  }
+
+  async function loadSuggestions(q) {
+    try {
+      const res = await fetch(`/api/suggestions?q=${encodeURIComponent(q)}`);
+      const data = await res.json();
+      const dl = document.getElementById('basketSuggestions');
+      dl.innerHTML = '';
+      data.suggestions.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s;
+        dl.appendChild(opt);
+      });
+    } catch (e) { console.error(e); }
+  }
+
+  function addItem(name) {
+    name = name.toLowerCase().trim();
+    if (!name || basketItems.some(i => i.name === name)) return;
+
+    const item = { name, bestPrice: null, retailer: null, unitLabel: null, checked: false, loading: true };
+    basketItems.push(item);
+    renderBasket();
+    fetchBestPrice(item);
+  }
+
+  async function fetchBestPrice(item) {
+    try {
+      const res = await fetch(`/api/compare/${encodeURIComponent(item.name)}`);
+      const data = await res.json();
+
+      if (data.current_prices && data.current_prices.length > 0) {
+        const prices = data.current_prices.filter(p => p.price != null && !p.unit_mismatch);
+        if (prices.length > 0) {
+          prices.sort((a, b) => (a.unit_price || a.price) - (b.unit_price || b.price));
+          const best = prices[0];
+          item.bestPrice = best.unit_price || best.price;
+          item.retailer = best.retailer;
+          item.unitLabel = best.unit_label || null;
+        }
+      }
+    } catch (e) {
+      console.error(`Error fetching price for ${item.name}:`, e);
+    }
+
+    item.loading = false;
+    renderBasket();
+  }
+
+  function removeItem(name) {
+    basketItems = basketItems.filter(i => i.name !== name);
+    renderBasket();
+  }
+
+  function toggleCheck(name) {
+    const item = basketItems.find(i => i.name === name);
+    if (item) {
+      item.checked = !item.checked;
+      renderBasket();
+    }
+  }
+
+  function clearBasket() {
+    basketItems = [];
+    sortMode = 'order';
+    document.querySelectorAll('.sort-toggle button').forEach(b => {
+      b.classList.toggle('active', b.dataset.sort === 'order');
+    });
+    renderBasket();
+  }
+
+  function setSortMode(mode, btn) {
+    sortMode = mode;
+    document.querySelectorAll('.sort-toggle button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderBasket();
+  }
+
+  function renderBasket() {
+    const el = document.getElementById('basketItems');
+    const controls = document.getElementById('basketControls');
+    const summary = document.getElementById('basketSummary');
+    const count = document.getElementById('itemCount');
+
+    if (basketItems.length === 0) {
+      el.innerHTML = '<div class="empty-basket-msg"><i class="fas fa-basket-shopping"></i><p>Votre panier est vide.<br>Recherchez des produits pour commencer.</p></div>';
+      controls.style.display = 'none';
+      summary.style.display = 'none';
+      return;
+    }
+
+    controls.style.display = 'flex';
+    summary.style.display = 'flex';
+    count.textContent = `${basketItems.length} produit${basketItems.length > 1 ? 's' : ''}`;
+
+    let html = '';
+
+    if (sortMode === 'retailer') {
+      const groups = {};
+      const pending = [];
+      basketItems.forEach(item => {
+        if (item.loading) { pending.push(item); return; }
+        const key = item.retailer || '__notfound__';
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(item);
+      });
+
+      Object.keys(groups).sort((a, b) => {
+        if (a === '__notfound__') return 1;
+        if (b === '__notfound__') return -1;
+        return a.localeCompare(b);
+      }).forEach(ret => {
+        if (ret === '__notfound__') {
+          html += `<div class="retailer-group-header" style="color: var(--secondary); border-color: var(--border);"><i class="fas fa-question-circle me-1"></i>Non trouve</div>`;
+        } else {
+          const retClass = getRetailerClass(ret);
+          const subtotal = groups[ret].reduce((s, i) => s + (i.bestPrice || 0), 0);
+          html += `<div class="retailer-group-header"><span class="badge-retailer ${retClass}"><i class="fas fa-store"></i> ${ret}</span><span class="group-subtotal">${formatPrice(subtotal)}</span></div>`;
+        }
+        groups[ret].forEach(item => { html += renderItemRow(item, false); });
+      });
+
+      if (pending.length > 0) {
+        html += `<div class="retailer-group-header" style="color: var(--secondary); border-color: var(--border);"><i class="fas fa-spinner fa-spin me-1"></i>Recherche en cours...</div>`;
+        pending.forEach(item => { html += renderItemRow(item, false); });
+      }
+    } else {
+      basketItems.forEach(item => { html += renderItemRow(item, true); });
+    }
+
+    el.innerHTML = html;
+
+    const total = basketItems.reduce((s, i) => s + (i.bestPrice || 0), 0);
+    const retailers = new Set(basketItems.filter(i => i.retailer).map(i => i.retailer));
+    const checkedCount = basketItems.filter(i => i.checked).length;
+
+    document.getElementById('summaryTotal').textContent = formatPrice(total);
+    document.getElementById('summaryStores').textContent =
+      retailers.size > 0 ? `${retailers.size} magasin${retailers.size > 1 ? 's' : ''} a visiter` : '';
+    document.getElementById('summaryProgress').textContent =
+      `${checkedCount}/${basketItems.length} achete${checkedCount !== 1 ? 's' : ''}`;
+    document.getElementById('progressFill').style.width =
+      `${basketItems.length > 0 ? Math.round(checkedCount / basketItems.length * 100) : 0}%`;
+  }
+
+  function renderItemRow(item, showRetailer) {
+    const esc = item.name.replace(/'/g, "\\'");
+    const checkedClass = item.checked ? ' checked' : '';
+    const checkedAttr = item.checked ? ' checked' : '';
+
+    let rightHtml;
+    if (item.loading) {
+      rightHtml = '<span class="item-detail"><i class="fas fa-spinner fa-spin me-1"></i>Recherche...</span>';
+    } else if (item.bestPrice != null) {
+      const retBadge = showRetailer && item.retailer
+        ? `<span class="badge-retailer ${getRetailerClass(item.retailer)}" style="font-size: 0.62rem; padding: 0.08rem 0.3rem;"><i class="fas fa-store"></i> ${item.retailer}</span>`
+        : '';
+      const labelHtml = item.unitLabel ? `<span class="item-detail">/ ${item.unitLabel}</span>` : '';
+      rightHtml = `${retBadge} <span class="item-price">${formatPrice(item.bestPrice)}</span> ${labelHtml}`;
+    } else {
+      rightHtml = '<span class="item-detail" style="color: var(--warning);">Non trouve</span>';
+    }
+
+    return `
+      <div class="basket-item${checkedClass}">
+        <input type="checkbox" class="item-check"${checkedAttr} onchange="toggleCheck('${esc}')">
+        <span class="item-name">${item.name}</span>
+        ${rightHtml}
+        <button class="remove-btn" onclick="removeItem('${esc}')"><i class="fas fa-xmark"></i></button>
+      </div>
+    `;
+  }
+</script>
+{% endblock %}

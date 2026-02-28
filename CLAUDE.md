@@ -20,9 +20,12 @@ This file documents the project context, architecture decisions, and development
 
 1. **Flyer Downloader** (`src/download_flyers.py`) - Downloads PDF flyers from retailer websites
 2. **VLM Extraction Pipeline** (`src/extraction/orchestrator.py`) - 6-step extraction using Vision Language Models
-3. **Visualization Service** (`src/viz_service.py`) - Flask web dashboard
-4. **Benchmarking** (`benchmark_accuracy_gpt52.py`) - Accuracy comparison against ground truth
-5. **MongoDB** - Data storage
+3. **Normalization** (`normalize_outputs.py`) - Mistral Large 3 LLM + extensive local post-processing for cross-retailer product matching
+3b. **Normalization Evaluation** (`evaluate_normalization.py`, `evaluate_advanced.py`, `test_normalization.py`) - Gold standard evaluation, ablation study, baselines, bootstrap CIs, unit tests
+4. **Database Loader** (`src/load_db.py`) - Loads normalized data into PostgreSQL star schema
+5. **Visualization Service** (`src/viz_service.py`) - Flask web dashboard with 5 consumer pages
+6. **Benchmarking** (`benchmark_accuracy_gpt52.py`, `benchmark_mistral_5step.py`) - Accuracy comparison against ground truth
+7. **PostgreSQL** - Star schema (dim_product, dim_retailer, dim_date, fact_price)
 
 ### VLM Extraction Pipeline (6 Steps)
 
@@ -55,9 +58,18 @@ The validation step performs 3 tasks:
 ```
 projetfinal-migd/
 ├── run_batch_extraction.py        # Batch extraction for all flyers (page-level concurrency)
+├── normalize_outputs.py           # Product normalization (Mistral LLM + local post-processing)
+├── evaluate_normalization.py      # Gold standard evaluation (price ratio heuristics, PR curves)
+├── evaluate_advanced.py           # Advanced evaluation (ablation, baselines, bootstrap CIs)
+├── test_normalization.py          # Unit tests (54 tests, 10 classes)
 ├── benchmark_accuracy_gpt52.py    # Accuracy benchmark script (fuzzy matching)
-├── ACCURACY_REPORT_GPT52.md       # Latest benchmark results
+├── benchmark_mistral_5step.py     # Mistral Large 3 benchmark (same 5-step pipeline)
+├── ACCURACY_REPORT_GPT52.md       # Latest GPT-5.2 benchmark results
+├── ACCURACY_REPORT_MISTRAL_5STEP.md # Mistral Large 3 5-step benchmark results
+├── NORMALIZATION_CRITIQUE.md      # Academic critique of normalization (800+ lines, 4 parts)
 ├── JOURNAL.md                     # Full development journal
+├── config/
+│   └── docker-compose.yml         # Docker: PostgreSQL + viz-service
 ├── src/
 │   ├── extraction/                # VLM extraction pipeline
 │   │   ├── orchestrator.py        # Main extraction orchestrator (6 steps)
@@ -67,17 +79,90 @@ projetfinal-migd/
 │   │   ├── step4_extract_prices.py
 │   │   ├── step5_extract_regular_prices.py
 │   │   └── step6_validate.py
-│   ├── ocr_llm.py                 # VLM interface (OpenAI, Anthropic) with 429 retry
+│   ├── ocr_llm.py                 # VLM interface (OpenAI, Anthropic, Mistral) with 429 retry
 │   ├── download_flyers.py         # Flyer downloader
-│   ├── viz_service.py             # Flask web dashboard
+│   ├── load_db.py                 # PostgreSQL star schema loader
+│   ├── viz_service.py             # Flask web dashboard (5 pages + API)
+│   ├── templates/                 # Jinja2 templates
+│   │   ├── base.html              # Base layout with sidebar navigation
+│   │   ├── deals.html             # Aubaines — deal cards with market badges
+│   │   ├── compare.html           # Comparateur — cross-retailer price comparison
+│   │   ├── basket.html            # Mon Panier — shopping list optimizer
+│   │   ├── trends.html            # Tendances — heatmap, ranking, insights
+│   │   ├── admin.html             # Admin BD — product browser
+│   │   ├── dashboard.html         # Tableau de bord (standalone layout)
+│   │   └── analysis.html          # Legacy analysis (standalone layout)
 │   └── download_economic_indicators.py  # Economic data
 ├── data/
 │   ├── flyers/                    # PDF flyers (e.g., adonis_20260205.pdf)
 │   ├── output/                    # Extracted JSON files (one merged file per flyer)
+│   ├── normalized_output/         # Normalized products (category, normalized_name, unit_price, splits)
 │   └── benchmark/
 │       ├── ground_truth/          # Manually verified GT files (*_gt.json)
 │       └── Results/               # Extraction results for benchmark pages
 └── CLAUDE.md                      # This file
+```
+
+## Web Dashboard
+
+### Pages
+
+| Page | URL | Description |
+|------|-----|-------------|
+| Aubaines | `/deals` | Deal cards with emoji headers, discount badges, market comparison badges, sorting (discount/market/faux rabais), category & retailer filters |
+| Comparateur | `/compare` | Search a product, see prices at all 6 retailers, price history chart, related products |
+| Mon Panier | `/basket` | Build a shopping list, compare total cost across retailers, smart split optimization |
+| Tendances | `/trends` | Category x retailer heatmap, retailer ranking (overall & by category), auto-generated insights |
+| Admin BD | `/admin` | Browse all products with search, category/retailer/date filters, pagination |
+| Tableau de Bord | `/` | Economic indicators (CPI, food inflation) from Statistics Canada |
+
+### Key API Endpoints
+
+| Endpoint | Description |
+|----------|-------------|
+| `/api/deals?page=&limit=&category=&retailer=&sort=` | Paginated deals with fair_price & vs_market_pct |
+| `/api/deals/stats` | Hero stats, category & retailer breakdowns |
+| `/api/compare/<product_name>` | Cross-retailer prices, history, related products |
+| `/api/suggestions?q=` | Autocomplete suggestions for product search |
+| `/api/basket/compare` (POST) | Compare basket cost, smart split |
+| `/api/trends/heatmap` | Category x retailer avg prices |
+| `/api/trends/ranking?category=` | Retailer ranking |
+| `/api/trends/insights` | Auto-generated text insights |
+| `/api/admin/products?page=&limit=&search=&category=&retailer=&date=` | Product browser |
+
+### Cross-Retailer Fair Price (Layer 1)
+
+The deals page computes a "fair price" for each product using the cross-retailer median:
+
+```sql
+PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY fp.price) -- median across 3+ retailers
+```
+
+Each deal shows:
+- `fair_price`: median price across retailers carrying the product (null if <3 retailers)
+- `vs_market_pct`: `ROUND((1 - price / median_price) * 100)` — positive = below market, negative = above
+- Market badge: green (15%+ below), teal (0-14% below), red (above market)
+
+Three sort modes:
+- **Plus gros rabais**: by `discount_pct DESC` (advertised discount)
+- **Meilleur vs marche**: by `vs_market_pct DESC` (genuinely cheapest vs market)
+- **Faux rabais**: by `vs_market_pct ASC` (above-market despite "on sale")
+
+### Unit Price Normalization
+
+`parse_quantity()` in `viz_service.py` parses quantity strings into `(count, unit_type)` for fair cross-retailer comparison. `enrich_with_unit_prices()` determines the dominant unit type and flags mismatches.
+
+### Docker
+
+```bash
+# Start services (PostgreSQL + viz-service)
+docker compose -f config/docker-compose.yml up -d
+
+# Restart viz-service after code changes
+docker compose -f config/docker-compose.yml restart viz-service
+
+# Load/reload data into PostgreSQL
+docker compose -f config/docker-compose.yml exec viz-service python3 src/load_db.py
 ```
 
 ## Running the Extraction
@@ -101,16 +186,102 @@ python3 run_batch_extraction.py --retailer metro
 python3 run_batch_extraction.py --clean
 ```
 
+## Running the Normalization
+
+After extraction, normalize products for cross-retailer comparison. Two phases: LLM-based (Mistral Large 3 for category + normalized_name + splitting) then extensive local post-processing (singularization, de-generalization, brand stripping, fuzzy grouping, unit prices).
+
+```bash
+# Dry run - show what would be normalized
+python3 normalize_outputs.py --dry-run
+
+# Normalize all missing files
+python3 normalize_outputs.py
+
+# Force re-normalize a specific retailer
+python3 normalize_outputs.py --retailer metro --force
+
+# Re-run ONLY local post-processing (no API calls, free, ~5 seconds)
+python3 normalize_outputs.py --reprocess
+```
+
+### Normalization Pipeline Details
+
+**Phase 1 — LLM normalization** (Mistral Large 3 text-only, batches of 30):
+- **16 French supermarket categories** assigned to each product (including "Animaux")
+- **Normalized names**: Generic product names with preserved subtypes (cheese types, yogourt varieties, meat cuts, fat percentages)
+- **Product splitting**: Multi-product "ou" entries split when truly different products; variants kept together
+- **Empty name recovery**: Fallback to brand-stripped original name when LLM returns empty strings
+
+**Phase 2 — Local post-processing** (free, deterministic, ~5 seconds):
+- **Singularization**: Deterministic French singularization rules (regular -s, -eaux→-eau, -aux→-al, -es→-e, invariable words)
+- **De-generalization**: Rule-based enrichment of over-generic names (17 categories: yogourt→grec/à boire/skyr, fromage→cheddar/feta/mozzarella, etc.)
+- **Brand stripping**: Remove manufacturer brands while keeping product-defining brands (Pepsi, Nutella, K-Cup)
+- **Unit prices**: `parse_weight_kg()`, `parse_volume_litre()`, `compute_unit_price()` → $/kg, $/L, or $/unit
+- **comparable_name**: Coarser name for cross-retailer matching
+  1. Lowercase + accent stripping + ligature normalization (œ→oe)
+  2. Strip non-essential descriptors (désossé, bio, marinée — but NOT product-defining ones like haché, surgelé)
+  3. Fuzzy grouping within category (SequenceMatcher ≥ 0.90 → same canonical name)
+  4. Cross-category matching at higher threshold (0.95)
+- **Confusable blacklist**: 20 product pairs blocked from fuzzy merging despite high similarity
+- Use `--reprocess` to re-run this phase without LLM calls
+
+### Product Name Hierarchy
+
+| Field | Purpose | Example |
+|-------|---------|---------|
+| `name` | Original extracted name | "Filet de saumon de l'Atlantique régulier ou mariné" |
+| `normalized_name` | LLM-cleaned generic name | "Filet de saumon de l'Atlantique" |
+| `comparable_name` | Local-processed for matching | "filet de saumon" |
+| `unit_price` | Normalized price ($/kg, $/L, or raw) | 13.18 |
+| `unit_type` | Unit type for price comparison | "$/kg" |
+
+### Normalization Results (2026-02-28)
+
+| Metric | Value |
+|--------|-------|
+| Input products | 13,336 |
+| Normalized products | ~17,000 (from splits) |
+| Unique comparable_names | 4,978 |
+| Cross-retailer matches (4+ retailers) | 436 products |
+| Cross-retailer matches (6 retailers) | 123 products |
+| Products with unit prices | 16,346 (~95%) |
+| Empty normalized names | 0 (100% recovered) |
+
+### Normalization Evaluation
+
+```bash
+# Gold standard evaluation (price ratio heuristics)
+python3 evaluate_normalization.py
+
+# Advanced evaluation suite
+python3 evaluate_advanced.py --ablation     # Ablation study (8 configs)
+python3 evaluate_advanced.py --baselines    # Baseline comparisons (exact, Jaccard, TF-IDF)
+python3 evaluate_advanced.py --temporal     # 10-week price trends
+python3 evaluate_advanced.py --bootstrap    # Bootstrap confidence intervals
+python3 evaluate_advanced.py --all          # Everything
+
+# Unit tests
+python3 -m pytest test_normalization.py -v
+```
+
 ## Running the Benchmark
 
 ```bash
+# GPT-5.2 benchmark (reads from pre-extracted files, instant)
 python3 benchmark_accuracy_gpt52.py
 # Outputs: ACCURACY_REPORT_GPT52.md + console summary
+
+# Mistral Large 3 5-step benchmark (uses cached results if available)
+python3 benchmark_mistral_5step.py
+# Outputs: ACCURACY_REPORT_MISTRAL_5STEP.md + console summary
+
+# Force re-extraction for Mistral (API calls, ~10 min)
+python3 benchmark_mistral_5step.py --force
 ```
 
 The benchmark compares 20260212 extraction results against manually verified ground truth files (6 retailers, 1 random page each). It uses fuzzy matching:
 - **Names**: SequenceMatcher with 0.6 threshold, accent/ligature normalization (œ→oe)
-- **Origins**: Set-based comparison (order-independent, "ou" ≡ ","), accent-stripped. Meat/dairy products with GT origin but null extraction are accepted
+- **Origins**: Evaluated only for fresh fruits & vegetables (word-boundary keyword matching). Set-based comparison (order-independent, "ou" ≡ ","), accent-stripped
 - **Quantities**: Normalized spaces, commas→dots, unit synonyms (unités=unité=un), x≡/≡- separators. GT "unité" matches any specific measurement. EXT with "ou" variants accepted when GT has none
 - **Prices**: Tolerance of $0.02
 
@@ -140,42 +311,67 @@ Per-page files (`{retailer}_{date}_page{N}.json`) are created during extraction,
 }
 ```
 
+### Normalized Output Format
+
+`data/normalized_output/{retailer}_{date}_normalized.json`:
+
+```json
+{
+  "retailer": "adonis",
+  "date": "20260212",
+  "total_pages": 10,
+  "products": [
+    {
+      "name": "Avocat",
+      "normalized_name": "Avocat",
+      "comparable_name": "avocat",
+      "category": "Fruits et légumes",
+      "origin": "Mexique",
+      "quantity": "unité",
+      "price": 2.99,
+      "regular_price": 5.99,
+      "unit_price": 2.99,
+      "unit_type": "$/unit",
+      "retailer": "adonis",
+      "date": "20260212",
+      "page": 1,
+      "_split_from": "Avocats ou oranges"
+    }
+  ],
+  "_normalization_completed": true
+}
+```
+
+Note: `_section_bounds` is stripped. `_split_from` only present on split products. `unit_price`/`unit_type` added for fair cross-retailer price comparison. Use `comparable_name` for cross-retailer matching, `normalized_name` for display.
+
 ## Accuracy Metrics
 
-### GPT-5.2 Benchmark (20260212 flyers, 6 pages, 141 GT products)
+### GPT-5.2 vs Mistral Large 3 (20260212 flyers, 6 pages, 141 GT products)
 
-| Attribute | Correct | Total | Accuracy |
-|-----------|---------|-------|----------|
-| Name Recall | 133 | 141 | **94.3%** |
-| Name Precision | 133 | 154 | **86.4%** |
-| Origins | 66 | 77 | **85.7%** |
-| Quantities | 121 | 133 | **91.0%** |
-| Sale Prices | 127 | 132 | **96.2%** |
-| Regular Prices | 72 | 84 | **85.7%** |
+Origins are evaluated only for fresh fruits & vegetables (not meat, dairy, beer, etc.).
 
-### Comparison with Previous Benchmark (GPT-4o, 20260205)
+| Attribute | GPT-5.2 (6-step) | Mistral L3 (5-step) | Delta |
+|-----------|:----------------:|:-------------------:|:-----:|
+| Name Recall | 94.3% | **95.7%** | **+1.4pp** |
+| Name Precision | **86.9%** | 85.4% | -1.5pp |
+| Origins (produce) | **92.3%** | 90.4% | -1.9pp |
+| Quantities | 91.7% | **91.9%** | **+0.2pp** |
+| Sale Prices | **97.0%** | 94.0% | -3.0pp |
+| Regular Prices | **95.2%** | **95.2%** | 0.0pp |
 
-| Attribute | GPT-4o | GPT-5.2 | Change |
-|-----------|--------|---------|--------|
-| Name Recall | 97.2% | 94.3% | -2.9pp |
-| Name Precision | 90.9% | 86.4% | -4.5pp |
-| Origins | 92.1% | 85.7% | -6.4pp |
-| Quantities | 85.1% | 91.0% | **+5.9pp** |
-| Sale Prices | 94.2% | 96.2% | **+2.0pp** |
-| Regular Prices | 71.7% | 85.7% | **+14.0pp** |
+Mistral Large 3 is **~3.6x cheaper** (~$55 vs ~$200 for 692 pages).
 
-Note: The GPT-4o benchmark was on fruit/vegetable pages only (simpler). The GPT-5.2 benchmark includes meat, dairy, beverages, and household products (harder pages with more variety).
+### Accuracy by Retailer — GPT-5.2 vs Mistral L3
 
-### Accuracy by Retailer (GPT-5.2)
-
-| Retailer | Name Recall | Origins | Quantities | Sale Prices | Reg Prices |
-|----------|-------------|---------|------------|-------------|------------|
-| Adonis | 100.0% | 87.1% | 90.3% | 96.8% | 96.8% |
-| IGA | 95.5% | 100.0% | 85.7% | 95.2% | 92.9% |
-| Maxi | 88.0% | 66.7% | 95.5% | 100.0% | N/A |
-| Metro | 94.7% | 75.0% | 77.8% | 94.4% | 64.7% |
-| Provigo | 90.5% | 83.3% | 100.0% | 100.0% | N/A |
-| Super C | 95.7% | 85.0% | 95.5% | 90.9% | 81.8% |
+| Retailer | Attribute | GPT-5.2 | Mistral L3 | Delta |
+|----------|-----------|:-------:|:----------:|:-----:|
+| Maxi | Name Recall | 88.0% | **92.0%** | +4.0pp |
+| Provigo | Name Recall | 90.5% | **95.2%** | +4.7pp |
+| IGA | Quantities | 81.0% | **85.7%** | +4.7pp |
+| Super C | Reg Prices | 90.9% | **95.5%** | +4.6pp |
+| Metro | Sale Prices | **94.4%** | 88.9% | -5.5pp |
+| Provigo | Sale Prices | **100.0%** | 94.7% | -5.3pp |
+| Adonis | Origins | **96.8%** | 93.5% | -3.3pp |
 
 ### Key Strategies for Accuracy
 
@@ -203,6 +399,63 @@ All 60 flyers (6 retailers x 10 weeks) extracted successfully:
 Extraction time: ~2.4 hours total (692 pages, 8 concurrent pages, ~3.5 pages/min)
 
 ## Development History
+
+### 2026-02-28 - Normalization Migration to Mistral & Academic Critique
+
+- **Deals UI improvements** (Feb 26): Major visual overhaul of `/deals` page — improved product cards, better responsive design
+- **NORMALIZATION_CRITIQUE.md**: 800+ line academic critique identifying 7 critical issues: semantically destructive descriptor stripping, catastrophic fuzzy merges (0.85 threshold), taxonomy inconsistency, incoherent singularization, GPT/Mistral divergence, circular evaluation methodology, two-phase pipeline destroying semantic information
+- **Normalization migrated from GPT-5.2 to Mistral Large 3** (`mistral-large-2512`): ~4x cheaper, comparable quality with improved local post-processing
+- **normalize_mistral.py created then consolidated into normalize_outputs.py**: Single pipeline file now uses Mistral for LLM phase
+- **Fuzzy threshold raised 0.85→0.90**: Eliminates most false merges (chat/chien, radis/raisin, pamplemousse rose/rouge) at cost of ~10 cross-retailer matches
+- **14 new confusable blacklist pairs** (20 total): pomme de terre variants, concombre types, boeuf mi-maigre/maigre, croustille brands, fromage fondu/à fondue
+- **Conservative descriptor stripping**: Removed patterns for product-defining words (haché, surgelé, fumé, cru, cuit, pané, frit, entier, tranché, mélangé, farci, grillé, rôti, en sachet/pot/boîte)
+- **French singularization**: Deterministic rules for -s, -eaux→-eau, -aux→-al, -es→-e with invariable word list
+- **De-generalization rules**: 17 categories of rule-based subtype enrichment (yogourt 1→15+ subtypes, fromage 1→15+, pizza -91% in generic bucket)
+- **Unit prices**: `parse_weight_kg()`, `parse_volume_litre()`, `compute_unit_price()` — 95% of products get unit prices
+- **Empty name recovery**: Fallback for complex "ou" entries where Mistral returns empty strings
+- **New "Animaux" category** added (16 total)
+- **evaluate_normalization.py**: Gold standard evaluation via price ratio heuristics, PR curve sweep, CSV export
+- **evaluate_advanced.py**: Ablation study (8 configs), baseline comparisons (exact/Jaccard/TF-IDF), temporal analysis (10 weeks), bootstrap CIs (2000 resamples)
+- **test_normalization.py**: 54 unit tests across 10 test classes
+- **Cleanup**: Deleted `benchmark_mistral_ocr3.py`, `benchmark_mistral_vlm.py`, `ACCURACY_REPORT_MISTRAL_OCR3.md`, `ACCURACY_REPORT_MISTRAL_VLM.md`, `NORMALIZATION_ANALYSIS.md`, `analyze_normalized.py`, `analyze_retailer_overlap.py`, `data/normalized_output_mistral/`
+- **Results**: 4,978 unique comparable_names (+19.2%), 436 at 4+ retailers, 123 at 6 retailers, 0 empty names, 16,346 unit prices computed
+
+### 2026-02-27 - Mistral Large 3 Benchmark & Temperature Bug Fix
+
+- **Mistral temperature bug fix** (`src/ocr_llm.py`): `_call_mistral()` was hardcoding `temperature: 0` and ignoring the parameter passed from `_call_llm()`. Also `_call_llm()` wasn't forwarding `max_tokens` and `temperature` to `_call_mistral()`. This meant Step 5's multi-temperature majority vote (0.1, 0.3, 0.5) was running 3 identical calls at temperature 0, wasting API calls with no accuracy benefit
+- **Re-ran Mistral Large 3 5-step benchmark** with the fix: Name Recall improved +2.1pp (93.6% → 95.7%, now beats GPT-5.2), Quantities +1.0pp (90.9% → 91.9%, now beats GPT-5.2), Regular Prices tied at 95.2%
+- **Origin evaluation changed to produce-only**: Both `benchmark_accuracy_gpt52.py` and `benchmark_mistral_5step.py` now only evaluate origins for fresh fruits & vegetables (not meat, dairy, beer, etc.). Replaced `MEAT_DAIRY_KEYWORDS` + `is_meat_or_dairy()` with `FRESH_FRUIT_VEG_KEYWORDS` + `is_fresh_fruit_or_vegetable()` using word-boundary regex matching to prevent false positives (e.g., "ail" no longer matches "ailes de poulet")
+- **Extraction caching** added to `benchmark_mistral_5step.py`: saves extraction results to `data/benchmark/mistral_5step_cache/` to avoid re-running expensive API calls. Use `--force` to re-extract
+- **Updated accuracy reports**: `ACCURACY_REPORT_MISTRAL_5STEP.md` now includes per-retailer per-attribute side-by-side comparison with GPT-5.2
+- **Key finding**: Mistral Large 3 with the same 5-step pipeline achieves 95-97% of GPT-5.2 accuracy at ~3.6x lower cost. The pipeline architecture matters more than the model choice
+
+### 2026-02-23 - Web Dashboard, Fair Price & Normalization Fix
+
+- **PostgreSQL star schema**: Created `src/load_db.py` with dim_product, dim_retailer, dim_date, fact_price tables. Docker compose with PostgreSQL + viz-service
+- **Dashboard redesign**: Material Design 3 inspired, base.html with sidebar navigation, 5 consumer pages
+- **Deals page** (`/deals`): Hero stats, deal cards with product emoji headers (~90 product mappings), category-colored gradient backgrounds, discount badges, category/retailer dropdown filters, pagination
+- **Compare page** (`/compare`): Product search with autocomplete, cross-retailer price cards with unit price normalization, price history Chart.js line chart, related products
+- **Basket page** (`/basket`): Shopping list builder, cross-retailer cost comparison, "smart split" optimization (cheapest item per retailer)
+- **Trends page** (`/trends`): Category x retailer heatmap (Chart.js matrix), retailer ranking bar chart (overall & by category filter), auto-generated text insights (cheapest retailer, per-category leaders, inflation trends)
+- **Admin page** (`/admin`): Refactored product browser with search, multi-filter (category/retailer/date), fixed-column table, pagination
+- **parse_quantity()**: Unit price normalization — parses quantity strings (lb, kg, g, ml, L, unité, multi-packs), determines dominant unit type, flags mismatches for fair cross-retailer comparison
+- **Cross-retailer fair price (Layer 1)**: `PERCENTILE_CONT(0.5)` median across 3+ retailers, `vs_market_pct` computation, market badges on deal cards (great/good/above thresholds)
+- **Sort options**: "Plus gros rabais" (discount %), "Meilleur vs marche" (below market), "Faux rabais" (above market despite "on sale")
+- **Category filter**: Changed from horizontal pills to dropdown select
+- **Cereal brand exception**: Modified normalization prompt to always keep brand names for cereals (prevents "Céréales Kellogg's" → "Céréale")
+- Finding: ~40% of deals with market comparison data are priced ABOVE the market median despite being advertised as "on sale"
+
+### 2026-02-22 - Product Normalization Pipeline (later migrated to Mistral on 2026-02-28)
+
+- Created `normalize_outputs.py` for cross-retailer product comparison
+- **Phase 1 (LLM)**: GPT-5.2 text-only calls — category assignment, name normalization, product splitting
+- **Phase 2 (Local)**: `comparable_name` via lowercase + accent stripping + descriptor removal + fuzzy grouping
+- 15 French supermarket categories, multi-product "ou" splitting
+- `--reprocess` flag for local-only re-processing (no API calls, ~5 seconds)
+- Improved LLM prompt: better brand handling, attribute preservation (milk %, K-Cup/Nespresso, fruit varieties), consistency examples → +38 at 4+ retailers (+9.2%), +11 at 6 retailers (+8.9%)
+- Local post-processing fixes: confusable pair blacklist (cuisse/saucisse de poulet), context-aware rôti stripping, empty-string fallback in `make_comparable`
+- **Cheaper model comparison**: GPT-4.1-mini (40.9% name divergence) and GPT-4o-mini (45.7%) both failed — poor French singularization, brand handling, and instruction following
+- Original results: 13,336 → 17,349 products, 4,177 unique comparable names, 444 at 4+ retailers, 127 at all 6
 
 ### 2026-02-22 - Batch Extraction + Page-Level Concurrency
 
@@ -260,7 +513,8 @@ Extraction time: ~2.4 hours total (692 pages, 8 concurrent pages, ~3.5 pages/min
 ## Environment
 
 - Python 3.12
-- OpenAI GPT-5.2 for VLM extraction
+- OpenAI GPT-5.2 for VLM extraction (primary)
+- Mistral Large 3 (mistral-large-2512) for normalization and as cheaper extraction alternative (~3.6x cheaper)
 - Anthropic Claude Sonnet for ensemble verification / fallback
 - PIL/Pillow for image processing
 - pdf2image for PDF conversion
@@ -279,3 +533,20 @@ Extraction time: ~2.4 hours total (692 pages, 8 concurrent pages, ~3.5 pages/min
 - **429 rate limits**: `ocr_llm.py` retries 429s infinitely with exponential backoff (5s, 10s, 20s... capped at 120s). Running 2+ retailers concurrently can trigger heavy rate limiting; page-level concurrency within one batch run at concurrency 8 is safe
 - **Batch extraction**: `run_batch_extraction.py` uses page-level parallelism (not flyer-level). Each page is an independent thread pool task. Flyers merge automatically when all their pages complete
 - **Quota vs rate limit**: A 429 "quota exceeded" error won't resolve with retries — requires adding OpenAI credits. The infinite retry loop will detect this but won't distinguish it from temporary rate limits
+- **Normalization model**: Now uses Mistral Large 3 (`mistral-large-2512`) — cheaper than GPT-5.2 with comparable quality thanks to improved local post-processing. GPT-4.1-mini and GPT-4o-mini produce 40-46% name divergence and are not viable
+- **Confusable blacklist**: `normalize_outputs.py` has 20 product pairs blocked from fuzzy merging despite high similarity (>0.90). Add new pairs to `CONFUSABLE_BLACKLIST`
+- **Empty-string safety**: `make_comparable()` has a fallback — if regex stripping removes the entire name, the original is kept. Additionally, LLM empty name recovery falls back to brand-stripped original
+- **Fuzzy threshold**: Now 0.90 (was 0.85). Cross-category matching uses 0.95. Lower thresholds create false merges (chat/chien, radis/raisin)
+- **De-generalization**: 17 rule-based categories in `normalize_outputs.py` enrich over-generic LLM names. Add new rules to the degeneralization maps when new generic bucket issues are found
+- **Unit prices**: `unit_price` and `unit_type` fields on each normalized product. `parse_weight_kg()` and `parse_volume_litre()` handle kg/g/lb/oz and L/ml respectively
+- **Normalization evaluation**: Use `evaluate_normalization.py` for quick precision estimates, `evaluate_advanced.py --all` for full academic evaluation suite
+- **NORMALIZATION_CRITIQUE.md**: Comprehensive academic critique document — reference for understanding design decisions and known limitations
+- **Docker compose**: Use `docker compose -f config/docker-compose.yml` — the compose file is in `config/`, not the project root
+- **Cereal brand exception**: The normalization prompt has a cereal-specific rule to always keep brand names
+- **Fair price threshold**: Only products at 3+ retailers get a fair_price (below that, median is unreliable). The `fair_prices` CTE uses `HAVING COUNT(DISTINCT r.name) >= 3`
+- **vs_market_pct**: Positive = below market (good deal), negative = above market (false rebate). Formula: `ROUND((1 - price / median_price) * 100)`
+- **dashboard.html and analysis.html**: These two pages have standalone layouts (not using base.html) with their own sidebar. All other pages use `base.html`
+- **Product emoji matching**: `getProductVisual()` in deals.html uses 3-tier matching: exact comparable_name → substring (longer keys first for specificity) → category fallback emoji
+- **Mistral provider**: `ocr_llm.py` supports `provider="mistral"` with monkey-patching in `benchmark_mistral_5step.py` to override the default model to `mistral-large-2512`. The Mistral API endpoint is `https://api.mistral.ai/v1/chat/completions` with `response_format: {"type": "json_object"}`
+- **Mistral benchmark caching**: `benchmark_mistral_5step.py` caches extraction results in `data/benchmark/mistral_5step_cache/`. Use `--force` to re-extract. Without cache, each run costs ~$1 in API calls
+- **Origin evaluation**: Both benchmarks evaluate origins only for fresh fruits & vegetables using word-boundary regex (`\b` + keyword + `[es]?\b`). This prevents false matches like "ail" (garlic) matching "ailes de poulet" (chicken wings). Non-produce products (meat, dairy, beer, yogourt, etc.) are excluded from origin accuracy metrics

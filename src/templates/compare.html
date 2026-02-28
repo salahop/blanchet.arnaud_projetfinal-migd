@@ -1,0 +1,439 @@
+{% extends "base.html" %}
+
+{% block title %}Comparateur{% endblock %}
+{% block page_title %}Comparateur de prix{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block extra_styles %}
+  /* ===== SEARCH SECTION ===== */
+  .compare-search-section {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+  }
+  .compare-search-section h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--dark);
+    letter-spacing: -0.03em;
+    margin-bottom: 0.4rem;
+  }
+  .compare-search-section h2 i { color: var(--primary); }
+  .compare-search-section p {
+    color: var(--secondary);
+    font-size: 0.88rem;
+    margin-bottom: 1.75rem;
+  }
+  .search-wrapper {
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  /* ===== RESULTS HEADER ===== */
+  .results-header {
+    margin-bottom: 1.25rem;
+  }
+  .results-header h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--dark);
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .results-header .results-subtitle {
+    font-size: 0.8rem;
+    color: var(--secondary);
+    font-weight: 400;
+  }
+
+  /* ===== COMPARISON CARDS ===== */
+  .retailer-compare-card {
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--border);
+    padding: 1.35rem 1rem;
+    text-align: center;
+    transition: all 250ms var(--ease-out);
+    position: relative;
+    background: var(--surface);
+    height: 100%;
+  }
+  .retailer-compare-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  .retailer-compare-card.best-price {
+    border-color: var(--success);
+    background: var(--success-soft);
+  }
+  .retailer-compare-card.best-price::after {
+    content: 'Meilleur prix';
+    position: absolute;
+    top: -0.6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #059669, #10B981);
+    color: white;
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 0.15rem 0.65rem;
+    border-radius: var(--radius-full);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(5, 150, 105, 0.25);
+  }
+  .retailer-compare-card .retailer-name {
+    font-weight: 700;
+    font-size: 0.88rem;
+    margin-bottom: 0.85rem;
+    color: var(--dark);
+  }
+  .retailer-compare-card .compare-price {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--dark);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .retailer-compare-card .compare-regular {
+    font-size: 0.8rem;
+    color: var(--tertiary);
+    text-decoration: line-through;
+    margin-top: 0.25rem;
+  }
+  .retailer-compare-card .compare-discount {
+    margin-top: 0.45rem;
+  }
+  .retailer-compare-card .compare-meta {
+    font-size: 0.72rem;
+    color: var(--tertiary);
+    margin-top: 0.5rem;
+  }
+  .retailer-compare-card .compare-unit-label {
+    font-size: 0.72rem;
+    color: var(--secondary);
+    font-weight: 500;
+    margin-top: 0.1rem;
+  }
+  .retailer-compare-card .compare-context {
+    font-size: 0.7rem;
+    color: var(--primary-dark);
+    font-weight: 500;
+    margin-top: 0.35rem;
+    background: var(--primary-soft);
+    padding: 0.15rem 0.55rem;
+    border-radius: var(--radius-full);
+    display: inline-block;
+    border: 1px solid rgba(13, 148, 136, 0.1);
+  }
+
+  /* ===== RELATED PRODUCTS ===== */
+  .related-section h6 {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--secondary);
+  }
+  .related-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.32rem 0.7rem;
+    border-radius: var(--radius-full);
+    border: 1.5px solid var(--border);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--secondary);
+    cursor: pointer;
+    transition: all 200ms var(--ease-in-out);
+    text-decoration: none;
+    background: var(--surface);
+  }
+  .related-item:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  #compareResults { display: none; }
+
+  /* ===== LOADING ===== */
+  .compare-loading {
+    text-align: center;
+    padding: 3rem 0;
+    display: none;
+  }
+  .compare-loading .loading-spinner {
+    width: 2rem;
+    height: 2rem;
+    border: 3px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+{% endblock %}
+
+{% block content %}
+  <!-- Search Section -->
+  <div class="compare-search-section">
+    <h2><i class="fas fa-scale-balanced me-2"></i>Trouvez le meilleur prix</h2>
+    <p>Comparez les prix d'un produit dans les 6 grandes chaines d'epicerie du Quebec</p>
+    <div class="search-wrapper">
+      <div class="search-hero">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" class="form-control" id="compareSearch"
+               placeholder="Rechercher un produit (ex: avocat, lait, poulet...)"
+               list="compareSuggestions" autocomplete="off" />
+        <datalist id="compareSuggestions"></datalist>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div id="compareLoading" class="compare-loading">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <!-- Results -->
+  <div id="compareResults">
+    <div class="results-header">
+      <h4>
+        <span id="resultProductName"></span>
+        <span class="results-subtitle" id="resultRetailerCount"></span>
+      </h4>
+    </div>
+
+    <!-- Retailer comparison cards -->
+    <div class="row g-3 mb-4" id="retailerCards"></div>
+
+    <!-- Price History Chart -->
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h6 class="card-title mb-0"><i class="fas fa-chart-line me-2" style="color: var(--primary);"></i>Historique des prix</h6>
+      </div>
+      <div class="card-body">
+        <div class="chart-container" style="height: 320px;">
+          <canvas id="priceHistoryChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    <div class="related-section mb-4">
+      <h6 class="mb-2"><i class="fas fa-lightbulb me-1"></i> Produits similaires</h6>
+      <div class="d-flex flex-wrap gap-2" id="relatedProducts"></div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  let historyChart = null;
+  const chartColors = ['#0D9488', '#6366F1', '#F59E0B', '#DC2626', '#8B5CF6', '#EC4899'];
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const input = document.getElementById('compareSearch');
+    let debounce;
+
+    input.addEventListener('input', (e) => {
+      const q = e.target.value;
+      if (q.length >= 2) {
+        clearTimeout(debounce);
+        debounce = setTimeout(() => loadSuggestions(q), 200);
+      }
+    });
+
+    input.addEventListener('change', () => {
+      if (input.value.length >= 2) doCompare(input.value);
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && input.value.length >= 2) doCompare(input.value);
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('q')) {
+      input.value = params.get('q');
+      doCompare(params.get('q'));
+    }
+  });
+
+  async function loadSuggestions(q) {
+    try {
+      const res = await fetch(`/api/suggestions?q=${encodeURIComponent(q)}`);
+      const data = await res.json();
+      const dl = document.getElementById('compareSuggestions');
+      dl.innerHTML = '';
+      data.suggestions.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s;
+        dl.appendChild(opt);
+      });
+    } catch (e) { console.error(e); }
+  }
+
+  async function doCompare(productName) {
+    const loading = document.getElementById('compareLoading');
+    const results = document.getElementById('compareResults');
+    loading.style.display = 'block';
+    results.style.display = 'none';
+
+    try {
+      const res = await fetch(`/api/compare/${encodeURIComponent(productName)}`);
+      const data = await res.json();
+
+      if (!data.current_prices || data.current_prices.length === 0) {
+        loading.style.display = 'none';
+        results.style.display = 'block';
+        document.getElementById('resultProductName').textContent = productName;
+        document.getElementById('resultRetailerCount').textContent = '- Aucun resultat';
+        document.getElementById('retailerCards').innerHTML = '<div class="col-12 text-center text-muted py-4"><i class="fas fa-search-minus fs-2 d-block mb-2 opacity-25"></i>Produit non trouve. Essayez un autre terme.</div>';
+        document.getElementById('relatedProducts').innerHTML = '';
+        return;
+      }
+
+      const prices = data.current_prices.filter(p => p.price != null && !p.unit_mismatch);
+      const mismatchPrices = data.current_prices.filter(p => p.price != null && p.unit_mismatch);
+
+      prices.sort((a, b) => (a.unit_price || a.price) - (b.unit_price || b.price));
+      const bestUnitPrice = prices.length > 0 ? (prices[0].unit_price || prices[0].price) : 0;
+
+      document.getElementById('resultProductName').textContent =
+        (prices[0] || mismatchPrices[0] || {}).name || productName;
+      const totalCount = prices.length + mismatchPrices.length;
+      document.getElementById('resultRetailerCount').textContent =
+        `- Disponible chez ${totalCount} detaillant${totalCount > 1 ? 's' : ''}`;
+
+      const cardsEl = document.getElementById('retailerCards');
+      cardsEl.innerHTML = '';
+      prices.forEach((p, idx) => {
+        const up = p.unit_price || p.price;
+        const isBest = up === bestUnitPrice;
+        const retClass = getRetailerClass(p.retailer);
+        const showContext = p.unit_count && p.unit_count > 1;
+        cardsEl.innerHTML += `
+          <div class="col-lg-2 col-md-4 col-6">
+            <div class="retailer-compare-card ${isBest ? 'best-price' : ''}">
+              <div class="retailer-name">
+                <span class="badge-retailer ${retClass}"><i class="fas fa-store"></i> ${p.retailer}</span>
+              </div>
+              <div class="compare-price">${formatPrice(up)}</div>
+              ${p.unit_label ? `<div class="compare-unit-label">${p.unit_label}</div>` : ''}
+              ${showContext ? `<div class="compare-context">${formatPrice(p.price)} / ${p.quantity}</div>` : ''}
+              ${p.regular_price ? `<div class="compare-regular">${formatPrice(p.regular_price)}</div>` : ''}
+              ${p.discount_pct ? `<div class="compare-discount"><span class="badge-discount">-${p.discount_pct}%</span></div>` : ''}
+              ${!showContext ? `<div class="compare-meta">${p.quantity || ''}</div>` : ''}
+            </div>
+          </div>
+        `;
+      });
+      mismatchPrices.forEach(p => {
+        const retClass = getRetailerClass(p.retailer);
+        cardsEl.innerHTML += `
+          <div class="col-lg-2 col-md-4 col-6">
+            <div class="retailer-compare-card" style="opacity: 0.65;">
+              <div class="retailer-name">
+                <span class="badge-retailer ${retClass}"><i class="fas fa-store"></i> ${p.retailer}</span>
+              </div>
+              <div class="compare-price">${formatPrice(p.price)}</div>
+              <div class="compare-meta">${p.quantity || ''}</div>
+              <div class="compare-meta" style="color: var(--warning-dark); font-style: italic;">unite differente</div>
+            </div>
+          </div>
+        `;
+      });
+
+      renderHistoryChart(data.price_history);
+
+      const relEl = document.getElementById('relatedProducts');
+      relEl.innerHTML = '';
+      data.related.forEach(r => {
+        relEl.innerHTML += `<a class="related-item" href="/compare?q=${encodeURIComponent(r.comparable_name)}" onclick="event.preventDefault(); document.getElementById('compareSearch').value='${r.comparable_name}'; doCompare('${r.comparable_name}');">
+          ${r.comparable_name} <span style="opacity:0.4">(${r.retailer_count})</span>
+        </a>`;
+      });
+
+      loading.style.display = 'none';
+      results.style.display = 'block';
+
+    } catch (e) {
+      console.error('Error comparing:', e);
+      loading.style.display = 'none';
+    }
+  }
+
+  function renderHistoryChart(history) {
+    const ctx = document.getElementById('priceHistoryChart').getContext('2d');
+    if (historyChart) historyChart.destroy();
+
+    const retailers = {};
+    const allDates = new Set();
+    history.forEach(h => {
+      if (!retailers[h.retailer]) retailers[h.retailer] = {};
+      retailers[h.retailer][h.date] = h.avg_price;
+      allDates.add(h.date);
+    });
+    const sortedDates = Array.from(allDates).sort();
+
+    const datasets = Object.keys(retailers).map((ret, idx) => ({
+      label: ret,
+      data: sortedDates.map(d => retailers[ret][d] || null),
+      borderColor: chartColors[idx % chartColors.length],
+      backgroundColor: chartColors[idx % chartColors.length] + '12',
+      borderWidth: 2.5,
+      tension: 0.35,
+      fill: true,
+      pointRadius: 4,
+      pointHoverRadius: 6,
+      pointBackgroundColor: '#fff',
+      pointBorderWidth: 2,
+      pointBorderColor: chartColors[idx % chartColors.length],
+      spanGaps: true
+    }));
+
+    historyChart = new Chart(ctx, {
+      type: 'line',
+      data: { labels: sortedDates, datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: { usePointStyle: true, pointStyle: 'circle', padding: 16, font: { size: 11, weight: 500, family: 'Inter' } }
+          },
+          tooltip: {
+            backgroundColor: 'rgba(15, 23, 42, 0.92)',
+            titleFont: { size: 12, weight: 600, family: 'Inter' },
+            bodyFont: { size: 11, family: 'Inter' },
+            padding: 12,
+            cornerRadius: 10,
+            callbacks: {
+              label: ctx => `${ctx.dataset.label}: ${formatPrice(ctx.parsed.y)}`
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: false,
+            title: { display: true, text: 'Prix ($)', font: { size: 11, weight: 500, family: 'Inter' } },
+            grid: { color: 'rgba(0,0,0,0.04)' },
+            ticks: { font: { size: 10, family: 'Inter' } }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 10, family: 'Inter' } }
+          }
+        }
+      }
+    });
+  }
+</script>
+{% endblock %}

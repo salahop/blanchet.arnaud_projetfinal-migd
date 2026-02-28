@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NutriPrix - Admin BD</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --sidebar-width: 260px;
+        --primary: #3b82f6;
+        --primary-dark: #2563eb;
+        --secondary: #64748b;
+        --success: #10b981;
+        --info: #0ea5e9;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --light: #f8fafc;
+        --dark: #0f172a;
+        --sidebar-bg: #0f172a;
+        --sidebar-text: #94a3b8;
+        --border: #e2e8f0;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f1f5f9;
+        color: var(--dark);
+        overflow-x: hidden;
+      }
+
+      .app-container {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        width: var(--sidebar-width);
+        background-color: var(--sidebar-bg);
+        color: var(--sidebar-text);
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s ease;
+      }
+
+      .sidebar-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .brand-logo {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+      }
+
+      .sidebar-nav {
+        padding: 1.5rem 1rem;
+        flex-grow: 1;
+      }
+
+      .nav-item {
+        margin-bottom: 0.5rem;
+      }
+
+      .nav-link {
+        display: flex;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        color: var(--sidebar-text);
+        border-radius: 6px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+      }
+
+      .nav-link:hover {
+        color: white;
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+
+      .nav-link.active {
+        color: white;
+        background-color: var(--primary);
+      }
+
+      .nav-link i {
+        width: 20px;
+        margin-right: 0.75rem;
+        text-align: center;
+      }
+
+      .sidebar-footer {
+        padding: 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .main-content {
+        flex-grow: 1;
+        margin-left: var(--sidebar-width);
+        background-color: #f8fafc;
+        min-height: 100vh;
+      }
+
+      .top-header {
+        background: white;
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 900;
+      }
+
+      .page-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--dark);
+        margin: 0;
+      }
+
+      .card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+      }
+
+      .table thead th {
+        background: #f8fafc;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--secondary);
+        padding: 0.6rem 0.75rem;
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+      }
+
+      .table tbody td {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8rem;
+        color: var(--dark);
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+      }
+
+      .retailer-badge {
+        padding: 0.15rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.65rem;
+        font-weight: 600;
+        background: #eff6ff;
+        color: var(--primary);
+        border: 1px solid #dbeafe;
+        white-space: nowrap;
+      }
+
+      .category-badge {
+        padding: 0.15rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.65rem;
+        font-weight: 500;
+        background: #f1f5f9;
+        color: var(--secondary);
+        border: 1px solid var(--border);
+        white-space: nowrap;
+      }
+
+      .origin-badge {
+        padding: 0.15rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.65rem;
+        font-weight: 500;
+        background: #ecfdf5;
+        color: var(--success);
+        border: 1px solid #d1fae5;
+        white-space: nowrap;
+      }
+
+      .price-sale {
+        color: var(--danger);
+        font-weight: 700;
+      }
+
+      .price-regular {
+        color: var(--secondary);
+        text-decoration: line-through;
+        font-size: 0.75rem;
+      }
+
+      .form-control,
+      .form-select {
+        border-radius: 6px;
+        border-color: var(--border);
+        font-size: 0.8rem;
+        padding: 0.4rem 0.6rem;
+      }
+
+      .form-control:focus,
+      .form-select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+      }
+
+      .stat-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        background: white;
+        border: 1px solid var(--border);
+      }
+
+      .sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(15, 23, 42, 0.5);
+        z-index: 999;
+        display: none;
+      }
+
+      .sidebar-overlay.show {
+        display: block;
+      }
+
+      .mobile-toggle {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.25rem;
+        color: var(--secondary);
+      }
+
+      @media (max-width: 992px) {
+        .sidebar {
+          transform: translateX(-100%);
+        }
+        .sidebar.show {
+          transform: translateX(0);
+        }
+        .main-content {
+          margin-left: 0;
+        }
+        .mobile-toggle {
+          display: block !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-container">
+      <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+        onclick="toggleSidebar()"
+      ></div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <a href="/" class="brand-logo">
+            <div
+              class="bg-primary rounded-2 d-flex align-items-center justify-content-center"
+              style="width: 32px; height: 32px"
+            >
+              <i class="fas fa-shopping-basket" style="font-size: 0.9rem"></i>
+            </div>
+            <span>NutriPrix</span>
+          </a>
+        </div>
+
+        <nav class="sidebar-nav">
+          <ul class="list-unstyled">
+            <li class="nav-item">
+              <a href="/deals" class="nav-link">
+                <i class="fas fa-fire"></i>
+                <span>Aubaines</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="/compare" class="nav-link">
+                <i class="fas fa-scale-balanced"></i>
+                <span>Comparateur</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="/basket" class="nav-link">
+                <i class="fas fa-cart-shopping"></i>
+                <span>Mon Panier</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="/trends" class="nav-link">
+                <i class="fas fa-chart-line"></i>
+                <span>Tendances</span>
+              </a>
+            </li>
+          </ul>
+          <hr style="border-color: rgba(255,255,255,0.1); margin: 0.5rem 0;">
+          <ul class="list-unstyled">
+            <li class="nav-item">
+              <a href="/" class="nav-link">
+                <i class="fas fa-home"></i>
+                <span>Tableau de Bord</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="/admin" class="nav-link active">
+                <i class="fas fa-database"></i>
+                <span>Admin BD</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="d-flex align-items-center gap-3">
+            <div
+              class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white"
+              style="width: 36px; height: 36px; font-size: 0.8rem"
+            >
+              AD
+            </div>
+            <div>
+              <div
+                class="text-white fw-medium"
+                style="font-size: 0.85rem; line-height: 1.2"
+              >
+                Admin User
+              </div>
+              <div
+                class="text-muted"
+                style="font-size: 0.75rem; line-height: 1.2"
+              >
+                admin@nutriprix.ca
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="top-header">
+          <div class="d-flex align-items-center">
+            <button class="mobile-toggle me-3" onclick="toggleSidebar()">
+              <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="page-title">
+              <i class="fas fa-database me-2 text-primary"></i>Admin BD
+            </h1>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <span class="stat-pill" id="statTotal">
+              <i class="fas fa-box text-primary"></i> --
+            </span>
+            <span class="stat-pill" id="statRetailers">
+              <i class="fas fa-store text-success"></i> --
+            </span>
+            <span class="stat-pill" id="statDates">
+              <i class="fas fa-calendar text-info"></i> --
+            </span>
+          </div>
+        </header>
+
+        <div class="p-3 p-lg-4">
+          <!-- Filters Row -->
+          <div class="card border-0 shadow-sm mb-3">
+            <div class="card-body py-2 px-3">
+              <div class="row g-2 align-items-end">
+                <div class="col-md-3">
+                  <label class="form-label mb-1" style="font-size: 0.75rem"
+                    >Recherche</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="searchInput"
+                    placeholder="Nom de produit..."
+                  />
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label mb-1" style="font-size: 0.75rem"
+                    >Détaillant</label
+                  >
+                  <select class="form-select" id="retailerFilter">
+                    <option value="">Tous</option>
+                  </select>
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label mb-1" style="font-size: 0.75rem"
+                    >Date</label
+                  >
+                  <select class="form-select" id="dateFilter">
+                    <option value="">Toutes</option>
+                  </select>
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label mb-1" style="font-size: 0.75rem"
+                    >Catégorie</label
+                  >
+                  <select class="form-select" id="categoryFilter">
+                    <option value="">Toutes</option>
+                  </select>
+                </div>
+                <div class="col-md-1">
+                  <label class="form-label mb-1" style="font-size: 0.75rem"
+                    >Par page</label
+                  >
+                  <select class="form-select" id="limitSelect">
+                    <option value="50">50</option>
+                    <option value="100" selected>100</option>
+                    <option value="250">250</option>
+                    <option value="500">500</option>
+                  </select>
+                </div>
+                <div class="col-md-2 d-flex gap-2">
+                  <button
+                    class="btn btn-primary btn-sm flex-grow-1"
+                    onclick="loadProducts(1)"
+                  >
+                    <i class="fas fa-search me-1"></i>Filtrer
+                  </button>
+                  <button
+                    class="btn btn-outline-secondary btn-sm"
+                    onclick="resetFilters()"
+                  >
+                    <i class="fas fa-undo"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Products Table -->
+          <div class="card border-0 shadow-sm">
+            <div
+              class="card-header bg-white border-bottom py-2 d-flex justify-content-between align-items-center"
+            >
+              <div>
+                <span class="fw-bold" style="font-size: 0.9rem">Produits</span>
+                <span
+                  class="text-muted ms-2"
+                  id="resultCount"
+                  style="font-size: 0.8rem"
+                ></span>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <button
+                  class="btn btn-sm btn-outline-success"
+                  onclick="exportCSV()"
+                >
+                  <i class="fas fa-download me-1"></i>CSV
+                </button>
+              </div>
+            </div>
+
+            <div id="loading" class="p-5 text-center">
+              <div class="spinner-border text-primary mb-3" role="status">
+                <span class="visually-hidden">Chargement...</span>
+              </div>
+              <p class="text-muted mb-0">Chargement des données...</p>
+            </div>
+
+            <div class="table-responsive" id="tableContainer" style="display: none">
+              <table class="table table-hover align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Détaillant</th>
+                    <th>Date</th>
+                    <th>Nom (original)</th>
+                    <th>Nom (normalisé)</th>
+                    <th>Catégorie</th>
+                    <th>Origine</th>
+                    <th>Quantité</th>
+                    <th class="text-end">Prix solde</th>
+                    <th class="text-end">Prix rég.</th>
+                    <th>Page</th>
+                  </tr>
+                </thead>
+                <tbody id="productsBody"></tbody>
+              </table>
+            </div>
+
+            <div class="card-footer bg-white border-top py-2">
+              <div class="d-flex justify-content-between align-items-center">
+                <span
+                  class="text-muted"
+                  id="pageInfo"
+                  style="font-size: 0.8rem"
+                ></span>
+                <nav>
+                  <ul
+                    class="pagination pagination-sm justify-content-center mb-0"
+                    id="pagination"
+                  ></ul>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("show");
+        document.getElementById("sidebarOverlay").classList.toggle("show");
+      }
+
+      let currentPage = 1;
+      let allProducts = []; // for CSV export
+
+      document.addEventListener("DOMContentLoaded", () => {
+        loadFilters();
+        loadProducts(1);
+
+        // Enter key triggers search
+        document.getElementById("searchInput").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") loadProducts(1);
+        });
+      });
+
+      function resetFilters() {
+        document.getElementById("searchInput").value = "";
+        document.getElementById("retailerFilter").value = "";
+        document.getElementById("dateFilter").value = "";
+        document.getElementById("categoryFilter").value = "";
+        document.getElementById("limitSelect").value = "100";
+        loadProducts(1);
+      }
+
+      async function loadFilters() {
+        try {
+          const [retRes, dateRes, statsRes] = await Promise.all([
+            fetch("/api/retailers"),
+            fetch("/api/dates"),
+            fetch("/api/stats"),
+          ]);
+          const retData = await retRes.json();
+          const dateData = await dateRes.json();
+          const statsData = await statsRes.json();
+
+          const retSelect = document.getElementById("retailerFilter");
+          retData.retailers.forEach((r) => {
+            const opt = document.createElement("option");
+            opt.value = r;
+            opt.textContent = r.charAt(0).toUpperCase() + r.slice(1);
+            retSelect.appendChild(opt);
+          });
+
+          const dateSelect = document.getElementById("dateFilter");
+          dateData.dates.forEach((d) => {
+            const opt = document.createElement("option");
+            opt.value = d;
+            opt.textContent = d;
+            dateSelect.appendChild(opt);
+          });
+
+          // Stats pills
+          document.getElementById("statTotal").innerHTML = `
+            <i class="fas fa-box text-primary"></i> ${statsData.total_products.toLocaleString()} produits`;
+          document.getElementById("statRetailers").innerHTML = `
+            <i class="fas fa-store text-success"></i> ${statsData.retailers.length} détaillants`;
+          document.getElementById("statDates").innerHTML = `
+            <i class="fas fa-calendar text-info"></i> ${statsData.dates.length} dates`;
+
+          // Load categories from products
+          loadCategories();
+        } catch (err) {
+          console.error("Error loading filters:", err);
+        }
+      }
+
+      async function loadCategories() {
+        try {
+          // Fetch a large page to get category diversity
+          const res = await fetch("/api/admin/categories");
+          const data = await res.json();
+          const select = document.getElementById("categoryFilter");
+          data.categories.forEach((c) => {
+            const opt = document.createElement("option");
+            opt.value = c;
+            opt.textContent = c;
+            select.appendChild(opt);
+          });
+        } catch (err) {
+          console.error("Error loading categories:", err);
+        }
+      }
+
+      async function loadProducts(page) {
+        currentPage = page;
+        const loading = document.getElementById("loading");
+        const tableContainer = document.getElementById("tableContainer");
+        const tbody = document.getElementById("productsBody");
+
+        loading.style.display = "block";
+        tableContainer.style.display = "none";
+
+        const search = document.getElementById("searchInput").value;
+        const retailer = document.getElementById("retailerFilter").value;
+        const date = document.getElementById("dateFilter").value;
+        const category = document.getElementById("categoryFilter").value;
+        const limit = document.getElementById("limitSelect").value;
+
+        try {
+          let url = `/api/admin/products?page=${page}&limit=${limit}`;
+          if (search) url += `&search=${encodeURIComponent(search)}`;
+          if (retailer) url += `&retailer=${encodeURIComponent(retailer)}`;
+          if (date) url += `&date=${encodeURIComponent(date)}`;
+          if (category) url += `&category=${encodeURIComponent(category)}`;
+
+          const res = await fetch(url);
+          const data = await res.json();
+
+          allProducts = data.products;
+          const offset = (data.page - 1) * data.limit;
+
+          tbody.innerHTML = "";
+          if (data.products.length === 0) {
+            tbody.innerHTML =
+              '<tr><td colspan="11" class="text-center py-4 text-muted">Aucun produit trouvé</td></tr>';
+          } else {
+            data.products.forEach((p, i) => {
+              const row = document.createElement("tr");
+              row.innerHTML = `
+                <td class="text-muted">${offset + i + 1}</td>
+                <td><span class="retailer-badge">${p.retailer}</span></td>
+                <td style="white-space:nowrap">${p.date}</td>
+                <td>${p.name || '<span class="text-muted">-</span>'}</td>
+                <td>${p.normalized_name || '<span class="text-muted">-</span>'}</td>
+                <td>${p.category ? '<span class="category-badge">' + p.category + "</span>" : "-"}</td>
+                <td>${p.origin ? '<span class="origin-badge">' + p.origin + "</span>" : "-"}</td>
+                <td>${p.quantity || "-"}</td>
+                <td class="text-end">${p.price != null ? '<span class="price-sale">$' + p.price.toFixed(2) + "</span>" : "-"}</td>
+                <td class="text-end">${p.regular_price != null ? '<span class="price-regular">$' + p.regular_price.toFixed(2) + "</span>" : "-"}</td>
+                <td class="text-muted">${p.page || "-"}</td>
+              `;
+              tbody.appendChild(row);
+            });
+          }
+
+          document.getElementById("resultCount").textContent =
+            `(${data.total.toLocaleString()} résultats)`;
+          document.getElementById("pageInfo").textContent =
+            `Page ${data.page} / ${data.pages}`;
+
+          renderPagination(data.page, data.pages);
+        } catch (err) {
+          console.error("Error:", err);
+          tbody.innerHTML = `<tr><td colspan="11" class="text-center text-danger py-4">${err.message}</td></tr>`;
+        } finally {
+          loading.style.display = "none";
+          tableContainer.style.display = "table";
+        }
+      }
+
+      function renderPagination(current, total) {
+        const ul = document.getElementById("pagination");
+        ul.innerHTML = "";
+        if (total <= 1) return;
+
+        // Previous
+        const prev = document.createElement("li");
+        prev.className = `page-item ${current === 1 ? "disabled" : ""}`;
+        prev.innerHTML = `<button class="page-link" onclick="loadProducts(${current - 1})"><i class="fas fa-chevron-left"></i></button>`;
+        ul.appendChild(prev);
+
+        // Page numbers
+        let start = Math.max(1, current - 3);
+        let end = Math.min(total, current + 3);
+        if (start > 1) {
+          ul.appendChild(pageItem(1, current));
+          if (start > 2) {
+            const dots = document.createElement("li");
+            dots.className = "page-item disabled";
+            dots.innerHTML = '<span class="page-link">...</span>';
+            ul.appendChild(dots);
+          }
+        }
+        for (let i = start; i <= end; i++) {
+          ul.appendChild(pageItem(i, current));
+        }
+        if (end < total) {
+          if (end < total - 1) {
+            const dots = document.createElement("li");
+            dots.className = "page-item disabled";
+            dots.innerHTML = '<span class="page-link">...</span>';
+            ul.appendChild(dots);
+          }
+          ul.appendChild(pageItem(total, current));
+        }
+
+        // Next
+        const next = document.createElement("li");
+        next.className = `page-item ${current === total ? "disabled" : ""}`;
+        next.innerHTML = `<button class="page-link" onclick="loadProducts(${current + 1})"><i class="fas fa-chevron-right"></i></button>`;
+        ul.appendChild(next);
+      }
+
+      function pageItem(num, current) {
+        const li = document.createElement("li");
+        li.className = `page-item ${num === current ? "active" : ""}`;
+        li.innerHTML = `<button class="page-link" onclick="loadProducts(${num})">${num}</button>`;
+        return li;
+      }
+
+      function exportCSV() {
+        if (!allProducts || allProducts.length === 0) return;
+        const headers = [
+          "retailer",
+          "date",
+          "name",
+          "normalized_name",
+          "category",
+          "origin",
+          "quantity",
+          "price",
+          "regular_price",
+          "page",
+        ];
+        const rows = allProducts.map((p) =>
+          headers
+            .map((h) => {
+              const val = p[h] ?? "";
+              return '"' + String(val).replace(/"/g, '""') + '"';
+            })
+            .join(",")
+        );
+        const csv = headers.join(",") + "\n" + rows.join("\n");
+        const blob = new Blob([csv], { type: "text/csv" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `nutriprix_products_page${currentPage}.csv`;
+        a.click();
+      }
+    </script>
+  </body>
+</html>

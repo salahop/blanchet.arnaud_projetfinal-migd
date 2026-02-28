@@ -1,0 +1,347 @@
+#!/usr/bin/env python3
+"""
+Unit tests for the normalization pipeline's critical functions.
+
+Tests cover: French singularization, weight/volume parsing, unit price computation,
+comparable name generation, brand stripping, and fuzzy grouping blacklist.
+
+Usage:
+    python3 -m pytest test_normalization.py -v
+    python3 test_normalization.py  # standalone
+"""
+
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+
+import unittest
+from normalize_outputs import (
+    make_comparable, strip_accents, CONFUSABLE_BLACKLIST,
+    singularize_french, singularize_product_name,
+    parse_weight_kg, parse_volume_litre, compute_unit_price,
+    strip_brands_from_name, degeneralize_name, classify_unit,
+)
+
+
+class TestSingularizeFrench(unittest.TestCase):
+    """Test French singularization rules."""
+
+    def test_regular_s_removal(self):
+        self.assertEqual(singularize_french("avocats"), "avocat")
+        self.assertEqual(singularize_french("citrons"), "citron")
+        self.assertEqual(singularize_french("produits"), "produit")
+
+    def test_eaux_to_eau(self):
+        self.assertEqual(singularize_french("gâteaux"), "gâteau")
+        self.assertEqual(singularize_french("morceaux"), "morceau")
+        self.assertEqual(singularize_french("couteaux"), "couteau")
+
+    def test_aux_to_al(self):
+        self.assertEqual(singularize_french("journaux"), "journal")
+        self.assertEqual(singularize_french("animaux"), "animal")
+
+    def test_aux_exceptions(self):
+        self.assertEqual(singularize_french("noyaux"), "noyaux")
+        self.assertEqual(singularize_french("taux"), "taux")
+
+    def test_es_to_e(self):
+        self.assertEqual(singularize_french("oranges"), "orange")
+        self.assertEqual(singularize_french("tomates"), "tomate")
+        self.assertEqual(singularize_french("pommes"), "pomme")
+
+    def test_invariable_words(self):
+        self.assertEqual(singularize_french("ananas"), "ananas")
+        self.assertEqual(singularize_french("mais"), "mais")
+        self.assertEqual(singularize_french("radis"), "radis")
+        self.assertEqual(singularize_french("noix"), "noix")
+        self.assertEqual(singularize_french("riz"), "riz")
+        self.assertEqual(singularize_french("brebis"), "brebis")
+
+    def test_inherently_plural(self):
+        self.assertEqual(singularize_french("pâtes"), "pâtes")
+        self.assertEqual(singularize_french("lentilles"), "lentilles")
+        self.assertEqual(singularize_french("épinards"), "épinards")
+        self.assertEqual(singularize_french("frites"), "frites")
+        self.assertEqual(singularize_french("céréales"), "céréales")
+
+    def test_double_s_preserved(self):
+        # Words ending in -ss should NOT have s removed
+        self.assertEqual(singularize_french("express"), "express")
+
+    def test_short_words_unchanged(self):
+        self.assertEqual(singularize_french("os"), "os")
+        self.assertEqual(singularize_french(""), "")
+        self.assertEqual(singularize_french("a"), "a")
+
+    def test_product_name_singularization(self):
+        """Singularize only the last word of compound names."""
+        # "Gala" doesn't match any plural pattern → unchanged
+        self.assertEqual(singularize_product_name("Pommes Gala"), "Pommes Gala")
+        self.assertEqual(singularize_product_name("Jus d'oranges"), "Jus d'orange")
+        self.assertEqual(singularize_product_name(""), "")
+
+
+class TestParseWeightKg(unittest.TestCase):
+    """Test weight parsing and conversion to kg."""
+
+    def test_kilograms(self):
+        self.assertAlmostEqual(parse_weight_kg("1kg"), 1.0)
+        self.assertAlmostEqual(parse_weight_kg("2.5 kg"), 2.5)
+        self.assertAlmostEqual(parse_weight_kg("0.5kg"), 0.5)
+
+    def test_grams(self):
+        self.assertAlmostEqual(parse_weight_kg("500g"), 0.5)
+        self.assertAlmostEqual(parse_weight_kg("227 g"), 0.227)
+        self.assertAlmostEqual(parse_weight_kg("100g"), 0.1)
+
+    def test_pounds(self):
+        self.assertAlmostEqual(parse_weight_kg("1lb"), 0.453592, places=4)
+        self.assertAlmostEqual(parse_weight_kg("2 lbs"), 0.453592 * 2, places=4)
+
+    def test_ounces(self):
+        self.assertAlmostEqual(parse_weight_kg("16oz"), 0.0283495 * 16, places=4)
+
+    def test_multipliers(self):
+        self.assertAlmostEqual(parse_weight_kg("2x700g"), 1.4)
+        self.assertAlmostEqual(parse_weight_kg("3 x 500 g"), 1.5)
+
+    def test_commas_as_decimal(self):
+        self.assertAlmostEqual(parse_weight_kg("1,5kg"), 1.5)
+
+    def test_non_weight(self):
+        self.assertIsNone(parse_weight_kg("6 unités"))
+        self.assertIsNone(parse_weight_kg(""))
+        self.assertIsNone(parse_weight_kg(None))
+        self.assertIsNone(parse_weight_kg("500ml"))
+
+    def test_uppercase(self):
+        # Current implementation lowercases, so "500G" → "500g" → 0.5
+        self.assertAlmostEqual(parse_weight_kg("500G"), 0.5)
+
+
+class TestParseVolumeLitre(unittest.TestCase):
+    """Test volume parsing and conversion to litres."""
+
+    def test_litres(self):
+        self.assertAlmostEqual(parse_volume_litre("1l"), 1.0)
+        self.assertAlmostEqual(parse_volume_litre("2 L"), 2.0)
+        self.assertAlmostEqual(parse_volume_litre("1.5 litre"), 1.5)
+
+    def test_millilitres(self):
+        self.assertAlmostEqual(parse_volume_litre("500ml"), 0.5)
+        self.assertAlmostEqual(parse_volume_litre("355 ml"), 0.355)
+
+    def test_multipliers(self):
+        self.assertAlmostEqual(parse_volume_litre("12x355ml"), 12 * 0.355)
+        self.assertAlmostEqual(parse_volume_litre("6 x 500 ml"), 3.0)
+
+    def test_non_volume(self):
+        self.assertIsNone(parse_volume_litre("500g"))
+        self.assertIsNone(parse_volume_litre(""))
+        self.assertIsNone(parse_volume_litre(None))
+        self.assertIsNone(parse_volume_litre("6 unités"))
+
+
+class TestComputeUnitPrice(unittest.TestCase):
+    """Test unit price computation."""
+
+    def test_weight_based(self):
+        product = {'price': 5.99, 'quantity': '500g'}
+        up, ut = compute_unit_price(product)
+        self.assertEqual(ut, '$/kg')
+        self.assertAlmostEqual(up, 5.99 / 0.5, places=2)
+
+    def test_volume_based(self):
+        product = {'price': 3.99, 'quantity': '1l'}
+        up, ut = compute_unit_price(product)
+        self.assertEqual(ut, '$/L')
+        self.assertAlmostEqual(up, 3.99, places=2)
+
+    def test_count_based(self):
+        product = {'price': 2.99, 'quantity': 'unité'}
+        up, ut = compute_unit_price(product)
+        self.assertEqual(ut, '$/unit')
+        self.assertAlmostEqual(up, 2.99, places=2)
+
+    def test_no_price(self):
+        product = {'price': None, 'quantity': '500g'}
+        up, ut = compute_unit_price(product)
+        self.assertIsNone(up)
+        self.assertIsNone(ut)
+
+    def test_zero_price(self):
+        product = {'price': 0, 'quantity': '500g'}
+        up, ut = compute_unit_price(product)
+        self.assertIsNone(up)
+
+
+class TestMakeComparable(unittest.TestCase):
+    """Test comparable name generation."""
+
+    def test_accent_stripping(self):
+        result = make_comparable("Crème glacée")
+        self.assertNotIn("è", result)
+        self.assertNotIn("é", result)
+
+    def test_lowercase(self):
+        result = make_comparable("POULET HACHÉ")
+        self.assertEqual(result, result.lower())
+
+    def test_ligature_normalization(self):
+        result = make_comparable("Bœuf")
+        self.assertIn("boeuf", result)
+
+    def test_fancy_quote_normalization(self):
+        result = make_comparable("Lay\u2019s")
+        self.assertIn("lay's", result)
+
+    def test_empty_fallback(self):
+        """If stripping removes everything, original should be kept."""
+        result = make_comparable("Bio")  # "bio" is in strip patterns
+        # Should not be empty
+        self.assertTrue(len(result) > 0)
+
+    def test_descriptor_stripping(self):
+        """Non-product-defining descriptors should be stripped."""
+        result = make_comparable("Poulet désossé biologique")
+        self.assertNotIn("desoss", result)
+        self.assertNotIn("bio", result)
+        self.assertIn("poulet", result)
+
+    def test_product_defining_preserved(self):
+        """Product-defining descriptors should NOT be stripped (post-improvement)."""
+        # After the STRIP_RE fix, haché/surgelé/fumé should be preserved
+        result = make_comparable("Poulet haché")
+        self.assertIn("hach", result)
+
+
+class TestStripBrands(unittest.TestCase):
+    """Test brand stripping from normalized names."""
+
+    def test_strip_manufacturer_brand(self):
+        result = strip_brands_from_name("Yogourt Liberté")
+        self.assertNotIn("Liberté", result)
+        self.assertNotIn("Liberte", result)
+        self.assertIn("Yogourt", result)
+
+    def test_keep_product_brands(self):
+        """Brands that ARE the product should not be stripped."""
+        self.assertIn("Pepsi", strip_brands_from_name("Pepsi"))
+        self.assertIn("Nutella", strip_brands_from_name("Nutella"))
+        self.assertIn("Oreo", strip_brands_from_name("Biscuit Oreo"))
+        self.assertIn("Cheerios", strip_brands_from_name("Céréale Cheerios"))
+
+    def test_empty_input(self):
+        self.assertEqual(strip_brands_from_name(""), "")
+        self.assertIsNone(strip_brands_from_name(None))
+
+    def test_full_brand_kept(self):
+        """If stripping would remove everything, original kept."""
+        result = strip_brands_from_name("Kraft")
+        # "Kraft" is a brand to strip, but stripping it leaves empty → keep original
+        self.assertTrue(len(result) > 0)
+
+    def test_multiple_brands(self):
+        result = strip_brands_from_name("Soupe Campbell's Habitant")
+        self.assertIn("Soupe", result)
+        self.assertNotIn("Campbell", result)
+
+
+class TestClassifyUnit(unittest.TestCase):
+    """Test quantity unit classification."""
+
+    def test_weight(self):
+        self.assertEqual(classify_unit("500g"), "weight")
+        self.assertEqual(classify_unit("1 kg"), "weight")
+        self.assertEqual(classify_unit("1lb"), "weight")
+        self.assertEqual(classify_unit("16 oz"), "weight")
+
+    def test_volume(self):
+        self.assertEqual(classify_unit("500ml"), "volume")
+        self.assertEqual(classify_unit("1 l"), "volume")
+        self.assertEqual(classify_unit("2 litres"), "volume")
+
+    def test_count(self):
+        self.assertEqual(classify_unit("6 unités"), "count")
+        self.assertEqual(classify_unit("unité"), "count")
+        self.assertEqual(classify_unit("12 sachets"), "count")
+
+    def test_unknown(self):
+        self.assertEqual(classify_unit(""), "unknown")
+        self.assertEqual(classify_unit(None), "unknown")
+
+
+class TestDegeneralize(unittest.TestCase):
+    """Test de-generalization of over-generic names."""
+
+    def test_soupe_tomate(self):
+        result = degeneralize_name("Soupe", "Soupe tomate Campbell's", "soupe")
+        self.assertIn("tomate", result.lower())
+
+    def test_lait_2pct(self):
+        result = degeneralize_name("Lait", "Lait Natrel 2%", "lait")
+        self.assertIn("2%", result)
+
+    def test_croustille_brand(self):
+        result = degeneralize_name("Croustille", "Croustille Doritos", "croustille")
+        self.assertIn("Doritos", result)
+
+    def test_no_match_unchanged(self):
+        result = degeneralize_name("Poulet", "Poulet entier", "poulet")
+        self.assertEqual(result, "Poulet")  # No rule for "poulet"
+
+    def test_already_specific(self):
+        """If subtype is already in the name, don't duplicate."""
+        result = degeneralize_name("Soupe tomate", "Soupe tomate Campbell's", "soupe")
+        # Should not add "tomate" again
+        self.assertEqual(result.lower().count("tomate"), 1)
+
+
+class TestConfusableBlacklist(unittest.TestCase):
+    """Test that confusable pairs are correctly blocked."""
+
+    def test_cat_dog_blacklisted(self):
+        self.assertIn(
+            frozenset(("nourriture pour chien", "nourriture pour chat")),
+            CONFUSABLE_BLACKLIST
+        )
+
+    def test_chicken_parts_blacklisted(self):
+        self.assertIn(
+            frozenset(("filet de poulet", "aile de poulet")),
+            CONFUSABLE_BLACKLIST
+        )
+        self.assertIn(
+            frozenset(("cuisse de poulet", "saucisse de poulet")),
+            CONFUSABLE_BLACKLIST
+        )
+
+    def test_potato_varieties_blacklisted(self):
+        self.assertIn(
+            frozenset(("pomme de terre rouge", "pomme de terre russet")),
+            CONFUSABLE_BLACKLIST
+        )
+
+    def test_radis_raisin_blacklisted(self):
+        self.assertIn(
+            frozenset(("radis rouge", "raisin rouge")),
+            CONFUSABLE_BLACKLIST
+        )
+
+
+class TestStripAccents(unittest.TestCase):
+    """Test accent stripping utility."""
+
+    def test_french_accents(self):
+        self.assertEqual(strip_accents("crème"), "creme")
+        self.assertEqual(strip_accents("éducation"), "education")
+        self.assertEqual(strip_accents("français"), "francais")
+        self.assertEqual(strip_accents("Noël"), "Noel")
+
+    def test_no_accents(self):
+        self.assertEqual(strip_accents("hello"), "hello")
+        self.assertEqual(strip_accents(""), "")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

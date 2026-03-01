@@ -2,20 +2,23 @@
 """
 Load normalized product data and economic indicators into PostgreSQL.
 
+Incremental: only processes new or modified normalized files (tracked via SHA-256
+hash in _load_metadata table). Unchanged files are skipped automatically.
+
 Reads from:
   - data/normalized_output/*_normalized.json  (product data)
   - data/economic_indicators/statcan_indicators.json  (economic indicators)
 
 Usage:
-  python src/load_db.py              # Load all data (create tables if missing)
-  python src/load_db.py --reset      # Drop and recreate all tables, then load
+  python src/load_db.py              # Incremental load (new/modified files only)
+  python src/load_db.py --reset      # Drop and recreate all tables, then full load
 """
 
 import argparse
+import hashlib
 import json
 import logging
 import os
-import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -75,14 +78,26 @@ CREATE TABLE IF NOT EXISTS fact_economic_indicators (
     UNIQUE(indicator_name, date_id)
 );
 
+-- File load tracking (for incremental loading)
+CREATE TABLE IF NOT EXISTS _load_metadata (
+    filename TEXT PRIMARY KEY,
+    file_hash TEXT NOT NULL,
+    retailer TEXT NOT NULL,
+    date TEXT NOT NULL,
+    rows_loaded INT DEFAULT 0,
+    loaded_at TIMESTAMP DEFAULT NOW()
+);
+
 -- Indexes for common queries
 CREATE INDEX IF NOT EXISTS idx_fact_price_retailer ON fact_price(retailer_id);
 CREATE INDEX IF NOT EXISTS idx_fact_price_date ON fact_price(date_id);
 CREATE INDEX IF NOT EXISTS idx_fact_price_product ON fact_price(product_id);
+CREATE INDEX IF NOT EXISTS idx_fact_price_retailer_date ON fact_price(retailer_id, date_id);
 CREATE INDEX IF NOT EXISTS idx_dim_product_comparable ON dim_product(comparable_name);
 """
 
 DROP_SQL = """
+DROP TABLE IF EXISTS _load_metadata CASCADE;
 DROP TABLE IF EXISTS fact_price CASCADE;
 DROP TABLE IF EXISTS fact_economic_indicators CASCADE;
 DROP TABLE IF EXISTS dim_product CASCADE;
@@ -111,22 +126,89 @@ def create_schema(conn, reset=False):
     conn.commit()
 
 
+def _file_hash(filepath):
+    """Compute SHA-256 hash of a file."""
+    h = hashlib.sha256()
+    h.update(filepath.read_bytes())
+    return h.hexdigest()
+
+
+def _get_loaded_hashes(cur):
+    """Load existing file metadata from DB."""
+    cur.execute("SELECT filename, file_hash FROM _load_metadata")
+    return {row[0]: row[1] for row in cur.fetchall()}
+
+
+def _ensure_retailer(cur, retailer, cache):
+    if retailer not in cache:
+        cur.execute(
+            "INSERT INTO dim_retailer (name) VALUES (%s) ON CONFLICT (name) DO NOTHING RETURNING retailer_id",
+            (retailer,),
+        )
+        row = cur.fetchone()
+        if row:
+            cache[retailer] = row[0]
+        else:
+            cur.execute("SELECT retailer_id FROM dim_retailer WHERE name = %s", (retailer,))
+            cache[retailer] = cur.fetchone()[0]
+    return cache[retailer]
+
+
+def _ensure_date(cur, date_str, cache):
+    if date_str not in cache:
+        date_obj = datetime.strptime(date_str, "%Y%m%d").date()
+        cur.execute(
+            "INSERT INTO dim_date (date) VALUES (%s) ON CONFLICT (date) DO NOTHING RETURNING date_id",
+            (date_obj,),
+        )
+        row = cur.fetchone()
+        if row:
+            cache[date_str] = row[0]
+        else:
+            cur.execute("SELECT date_id FROM dim_date WHERE date = %s", (date_obj,))
+            cache[date_str] = cur.fetchone()[0]
+    return cache[date_str]
+
+
+def _ensure_product(cur, comparable, category, cache):
+    key = (comparable, category)
+    if key not in cache:
+        cur.execute(
+            "INSERT INTO dim_product (comparable_name, category) VALUES (%s, %s) "
+            "ON CONFLICT (comparable_name, category) DO NOTHING RETURNING product_id",
+            (comparable, category),
+        )
+        row = cur.fetchone()
+        if row:
+            cache[key] = row[0]
+        else:
+            cur.execute(
+                "SELECT product_id FROM dim_product WHERE comparable_name = %s AND category = %s",
+                (comparable, category),
+            )
+            cache[key] = cur.fetchone()[0]
+    return cache[key]
+
+
 def load_products(conn):
-    """Load all normalized JSON files into PostgreSQL."""
+    """Load normalized JSON files into PostgreSQL (incremental — only new/modified files)."""
     files = sorted(NORMALIZED_DIR.glob("*_normalized.json"))
     if not files:
         logger.warning(f"No normalized files found in {NORMALIZED_DIR}")
-        return 0
+        return 0, 0, 0
 
-    # Caches for dimension lookups (avoid repeated queries)
-    retailer_cache = {}  # name -> retailer_id
-    date_cache = {}      # date_str -> date_id
-    product_cache = {}   # (comparable_name, category) -> product_id
+    # Caches for dimension lookups
+    retailer_cache = {}
+    date_cache = {}
+    product_cache = {}
 
     total_inserted = 0
+    files_new = 0
+    files_updated = 0
+    files_skipped = 0
 
     with conn.cursor() as cur:
-        # Pre-load existing dimension data
+        # Pre-load dimension caches
         cur.execute("SELECT retailer_id, name FROM dim_retailer")
         for row in cur.fetchall():
             retailer_cache[row[1]] = row[0]
@@ -139,14 +221,22 @@ def load_products(conn):
         for row in cur.fetchall():
             product_cache[(row[1], row[2])] = row[0]
 
-        # Clear existing price data (full reload)
-        cur.execute("DELETE FROM fact_price")
+        # Load existing file hashes
+        loaded_hashes = _get_loaded_hashes(cur)
 
         for filepath in files:
+            filename = filepath.name
+            current_hash = _file_hash(filepath)
+
+            # Skip unchanged files
+            if filename in loaded_hashes and loaded_hashes[filename] == current_hash:
+                files_skipped += 1
+                continue
+
             try:
                 data = json.loads(filepath.read_text(encoding="utf-8"))
             except Exception as e:
-                logger.error(f"Error reading {filepath.name}: {e}")
+                logger.error(f"Error reading {filename}: {e}")
                 continue
 
             retailer = data.get("retailer", "")
@@ -156,37 +246,24 @@ def load_products(conn):
             if not retailer or not date_str or not products:
                 continue
 
-            # Ensure retailer exists
-            if retailer not in retailer_cache:
-                cur.execute(
-                    "INSERT INTO dim_retailer (name) VALUES (%s) ON CONFLICT (name) DO NOTHING RETURNING retailer_id",
-                    (retailer,),
-                )
-                row = cur.fetchone()
-                if row:
-                    retailer_cache[retailer] = row[0]
-                else:
-                    cur.execute("SELECT retailer_id FROM dim_retailer WHERE name = %s", (retailer,))
-                    retailer_cache[retailer] = cur.fetchone()[0]
+            is_update = filename in loaded_hashes
+            if is_update:
+                files_updated += 1
+                logger.info(f"  {filename}: modified — replacing data")
+            else:
+                files_new += 1
+                logger.info(f"  {filename}: new file")
 
-            # Ensure date exists (convert YYYYMMDD to DATE)
-            if date_str not in date_cache:
-                date_obj = datetime.strptime(date_str, "%Y%m%d").date()
-                cur.execute(
-                    "INSERT INTO dim_date (date) VALUES (%s) ON CONFLICT (date) DO NOTHING RETURNING date_id",
-                    (date_obj,),
-                )
-                row = cur.fetchone()
-                if row:
-                    date_cache[date_str] = row[0]
-                else:
-                    cur.execute("SELECT date_id FROM dim_date WHERE date = %s", (date_obj,))
-                    date_cache[date_str] = cur.fetchone()[0]
+            retailer_id = _ensure_retailer(cur, retailer, retailer_cache)
+            date_id = _ensure_date(cur, date_str, date_cache)
 
-            retailer_id = retailer_cache[retailer]
-            date_id = date_cache[date_str]
+            # Delete old rows for this retailer+date (safe for both new and updated files)
+            cur.execute(
+                "DELETE FROM fact_price WHERE retailer_id = %s AND date_id = %s",
+                (retailer_id, date_id),
+            )
 
-            # Prepare fact rows
+            # Prepare and insert fact rows
             fact_rows = []
             for p in products:
                 comparable = p.get("comparable_name", "")
@@ -194,26 +271,10 @@ def load_products(conn):
                 if not comparable:
                     continue
 
-                # Ensure product dimension exists
-                key = (comparable, category)
-                if key not in product_cache:
-                    cur.execute(
-                        "INSERT INTO dim_product (comparable_name, category) VALUES (%s, %s) "
-                        "ON CONFLICT (comparable_name, category) DO NOTHING RETURNING product_id",
-                        (comparable, category),
-                    )
-                    row = cur.fetchone()
-                    if row:
-                        product_cache[key] = row[0]
-                    else:
-                        cur.execute(
-                            "SELECT product_id FROM dim_product WHERE comparable_name = %s AND category = %s",
-                            (comparable, category),
-                        )
-                        product_cache[key] = cur.fetchone()[0]
+                product_id = _ensure_product(cur, comparable, category, product_cache)
 
                 fact_rows.append((
-                    product_cache[key],
+                    product_id,
                     retailer_id,
                     date_id,
                     p.get("name"),
@@ -236,10 +297,25 @@ def load_products(conn):
                 )
                 total_inserted += len(fact_rows)
 
-            logger.info(f"  {filepath.name}: {len(fact_rows)} products")
+            # Record file hash in metadata
+            cur.execute(
+                """INSERT INTO _load_metadata (filename, file_hash, retailer, date, rows_loaded, loaded_at)
+                   VALUES (%s, %s, %s, %s, %s, NOW())
+                   ON CONFLICT (filename) DO UPDATE
+                   SET file_hash = EXCLUDED.file_hash,
+                       rows_loaded = EXCLUDED.rows_loaded,
+                       loaded_at = NOW()""",
+                (filename, current_hash, retailer, date_str, len(fact_rows)),
+            )
+
+            logger.info(f"    -> {len(fact_rows)} products loaded")
 
     conn.commit()
-    return total_inserted
+
+    if files_skipped:
+        logger.info(f"  Skipped {files_skipped} unchanged files")
+
+    return total_inserted, files_new, files_updated
 
 
 def load_economic_indicators(conn):
@@ -264,9 +340,6 @@ def load_economic_indicators(conn):
         cur.execute("SELECT date_id, date FROM dim_date")
         for row in cur.fetchall():
             date_cache[str(row[1])] = row[0]
-
-        # Clear existing indicators
-        cur.execute("DELETE FROM fact_economic_indicators")
 
         for item in indicators:
             date_str = item.get("date", "")  # Format: "2025-01-01"
@@ -321,10 +394,10 @@ def main():
         print("=" * 50)
         print()
 
-        # Load products
+        # Load products (incremental)
         print("Loading products from normalized output...")
-        n_products = load_products(conn)
-        print(f"  -> {n_products} product rows loaded")
+        n_products, n_new, n_updated = load_products(conn)
+        print(f"  -> {n_products} product rows loaded ({n_new} new files, {n_updated} updated)")
         print()
 
         # Load economic indicators

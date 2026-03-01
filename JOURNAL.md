@@ -664,3 +664,209 @@ Pour répondre à la critique #6 (méthodologie circulaire), j'ai développé tr
 3. **La précision compte autant que le rappel** : L'ancienne méthodologie ne mesurait que le nombre de matches cross-détaillant. Les 7,2% de faux positifs à >10x de ratio de prix montrent qu'il faut mesurer les deux
 4. **L'ablation révèle les composants utiles** : Le regroupement flou domine ; le stripping de marques et la singularisation ont un impact marginal
 5. **Les intervalles de confiance quantifient l'incertitude** : ±8% sur les groupes à 4+ détaillants — important pour les affirmations dans un contexte académique
+
+---
+
+## 2026-03-01 — Automatisation du pipeline et migration vers Mistral pour l'extraction
+
+### Objectif
+
+Créer un pipeline hebdomadaire entièrement automatisé (téléchargement → extraction → normalisation → chargement BD → tests de fumée) capable de fonctionner dans Docker sans intervention humaine, et migrer le fournisseur VLM principal de OpenAI GPT-5.2 vers Mistral Large 3 pour l'extraction.
+
+### Pipeline orchestrateur (`run_weekly_pipeline.py`)
+
+Création d'un orchestrateur complet qui enchaîne les 5 étapes avec :
+
+- **`StepResult` dataclass** : Chaque étape retourne un résultat structuré (status, métriques, erreurs, avertissements, durée, coût API, tentative)
+- **`CostTracker`** : Suivi cumulatif des coûts API avec budget hebdomadaire configurable (25$ par défaut)
+- **`run_with_retry()`** : Wrapper de retry avec backoff, sensible au budget de coûts
+- **Quality gates** (`src/pipeline/quality_gates.py`) : Validation entre chaque étape avec seuils configurables
+- **Notifications email** (`src/pipeline/notifications.py`) : Rapport HTML via SMTP (smtplib natif, zéro dépendance)
+- **Smoke tests** (`src/pipeline/smoke_tests.py`) : Tests HTTP des endpoints API + exécution de pytest
+- **Configuration YAML** (`config/pipeline_config.yaml`) : Seuils, retry, budget, SMTP, endpoints
+
+#### Flags CLI
+
+```
+--dry-run          Afficher ce qui serait exécuté
+--step STEP        Exécuter une seule étape
+--skip-notify      Sauter la notification email
+--skip-smoke       Sauter les smoke tests
+--test-notify      Envoyer une notification de test
+```
+
+#### Codes de sortie
+
+| Code | Signification |
+|------|---------------|
+| 0 | Toutes les étapes réussies |
+| 1 | Succès partiel (avertissements) |
+| 2 | Échec critique (pipeline arrêté) |
+| 3 | Erreur de configuration |
+
+### Chargement BD incrémental (`src/load_db.py`)
+
+Modification de `load_db.py` pour supporter le chargement incrémental :
+
+- Table `_load_metadata` avec hash SHA-256 de chaque fichier chargé
+- Seuls les fichiers nouveaux ou modifiés sont rechargés
+- Retour d'un dict structuré `{rows_loaded, new_files, updated_files, skipped_files, total_fact_rows}`
+
+### Migration vers Mistral pour l'extraction
+
+#### Le bug de routage (critique)
+
+Lors du premier test end-to-end en Docker, les logs ont révélé 454 appels OpenAI contre seulement 76 appels Mistral. Investigation :
+
+- `orchestrator.py` passait bien `provider="mistral"` aux 6 étapes
+- **Mais les étapes 1 à 5 n'avaient pas de branche `elif provider == "mistral"`**
+- Le code tombait dans le `else` qui utilisait OpenAI par défaut
+- Seule l'étape 6 (ajoutée lors d'une session précédente) avait la branche Mistral
+
+**Correction** : Ajout de `elif provider == "mistral": vlm = LLMOCRExtractor(provider="mistral")` dans les 5 fichiers d'étapes.
+
+#### Fichiers modifiés pour la migration
+
+| Fichier | Changement |
+|---------|------------|
+| `src/ocr_llm.py` | Modèle Mistral par défaut : `pixtral-large-latest` → `mistral-large-2512` |
+| `src/extraction/orchestrator.py` | Provider par défaut : `"openai"` → `"mistral"` pour les 6 étapes |
+| `src/extraction/step1_extract_names.py` | Ajout branche `elif provider == "mistral"` |
+| `src/extraction/step2_extract_origins.py` | Ajout branche `elif provider == "mistral"` |
+| `src/extraction/step3_extract_quantities.py` | Ajout branche `elif provider == "mistral"` |
+| `src/extraction/step4_extract_prices.py` | Ajout branche `elif provider == "mistral"` |
+| `src/extraction/step5_extract_regular_prices.py` | Ajout branche `elif provider == "mistral"` |
+| `config/pipeline_config.yaml` | `extraction_provider: mistral` |
+
+### Configuration Docker
+
+#### Nouveau service `pipeline` dans `docker-compose.yml`
+
+```yaml
+pipeline:
+  build:
+    context: ..
+    dockerfile: config/Dockerfile
+  container_name: pipeline-runner
+  volumes:
+    - ../src:/app/src
+    - ../data:/app/data
+    - ../config/pipeline_config.yaml:/app/config/pipeline_config.yaml
+    - ../run_weekly_pipeline.py:/app/run_weekly_pipeline.py
+    - ../run_batch_extraction.py:/app/run_batch_extraction.py
+    - ../normalize_outputs.py:/app/normalize_outputs.py
+    - ../evaluate_normalization.py:/app/evaluate_normalization.py
+    - ../test_normalization.py:/app/test_normalization.py
+    - ../logs:/app/logs
+  env_file:
+    - ../.env
+  environment:
+    - POSTGRES_HOST=postgres
+    - PIPELINE_VIZ_URL=http://viz-service:5000
+  profiles:
+    - pipeline
+```
+
+- **`profiles: [pipeline]`** : Le service ne démarre pas avec `docker compose up` — il faut `--profile pipeline`
+- **Volume mounts** : Le code source est monté pour permettre les modifications sans rebuild
+- **`PIPELINE_VIZ_URL`** : Variable d'environnement pour que les smoke tests utilisent le réseau Docker interne
+
+#### Commandes Docker
+
+```bash
+# Lancer le pipeline complet
+docker compose -f config/docker-compose.yml --profile pipeline run --rm pipeline
+
+# Lancer une seule étape
+docker compose -f config/docker-compose.yml --profile pipeline run --rm pipeline \
+  python run_weekly_pipeline.py --step extraction --skip-notify
+
+# Smoke tests seulement
+docker compose -f config/docker-compose.yml --profile pipeline run --rm pipeline \
+  python run_weekly_pipeline.py --step smoke_tests --skip-notify
+```
+
+### Correction de la condition de course dans le merge
+
+Lors du test, un fichier `maxi_20260226_page12.json` a survécu au merge. Cause : le nettoyage utilisait `range(1, total_pages+1)` pour supprimer les fichiers page par page, mais avec la latence de synchronisation des volumes Docker, certains fichiers n'étaient pas encore visibles.
+
+**Correction** : Remplacement par un nettoyage basé sur glob :
+
+```python
+import glob as _glob
+page_pattern = str(output_dir / f"{retailer}_{date}_page*.json")
+for page_file in _glob.glob(page_pattern):
+    Path(page_file).unlink()
+```
+
+### Dépendances ajoutées
+
+- `PyYAML==6.0.1` — requis par `run_weekly_pipeline.py` pour lire la config YAML
+- `pytest==8.3.4` — requis par les smoke tests pour exécuter les tests unitaires dans Docker
+
+### Test end-to-end réussi (Docker)
+
+Le pipeline a été exécuté avec succès de bout en bout dans Docker pour les circulaires du 20260226 :
+
+| Étape | Durée | Coût | Résultat |
+|-------|-------|------|----------|
+| Téléchargement | 6s | 0,00$ | 6 circulaires (déjà présentes) |
+| Extraction | 40min | 3,60$ | 692 pages, 6 circulaires complètes |
+| Normalisation | 23min | 1,40$ | 17 000+ produits normalisés |
+| Chargement BD | 1s | 0,00$ | Données chargées avec succès |
+| Smoke tests | 1s | 0,00$ | 5/5 endpoints OK, pytest OK |
+| **Total** | **~63min** | **5,00$** | **Succès complet** |
+
+#### Distribution des appels API (extraction)
+
+- **Mistral** : 3 852+ appels (étapes 1-5, provider principal)
+- **Anthropic** : 346+ appels (étape 6, vérification croisée aveugle)
+- **OpenAI** : 0 appels (confirmé après correction du bug de routage)
+
+### Résultats d'extraction mis à jour
+
+Avec l'ajout des circulaires du 20260226, le corpus passe à 66 circulaires :
+
+| Détaillant | Circulaires | Produits |
+|------------|------------|----------|
+| Adonis | 11 | ~2 400 |
+| IGA | 11 | ~2 800 |
+| Maxi | 11 | ~2 100 |
+| Metro | 11 | ~3 100 |
+| Provigo | 11 | ~1 800 |
+| Super C | 11 | ~2 300 |
+| **Total** | **66** | **~14 500** |
+
+### Fichiers créés
+
+```
+src/pipeline/__init__.py          # Package init
+src/pipeline/notifications.py     # Email via SMTP
+src/pipeline/quality_gates.py     # Validation entre étapes
+src/pipeline/smoke_tests.py       # Tests HTTP + pytest
+config/pipeline_config.yaml       # Configuration du pipeline
+run_weekly_pipeline.py            # Orchestrateur principal
+```
+
+### Fichiers modifiés
+
+```
+src/load_db.py                    # Chargement incrémental avec hash SHA-256
+src/download_flyers.py            # Retour de résultat structuré par download()
+src/ocr_llm.py                    # Retry 429 Mistral, modèle par défaut
+src/extraction/orchestrator.py    # Provider Mistral par défaut
+src/extraction/step1-5            # Ajout branche provider Mistral
+config/docker-compose.yml         # Service pipeline
+config/Dockerfile                 # Fichiers pipeline inclus
+requirements.txt                  # PyYAML, pytest
+run_batch_extraction.py           # Correction merge race condition
+CLAUDE.md                         # Documentation mise à jour
+```
+
+### Leçons apprises
+
+1. **Toujours vérifier le routage du provider** : Un `if/else` sans branche `elif` pour un nouveau provider est un bug silencieux — les appels tombent dans le mauvais provider sans erreur
+2. **Les volumes Docker ajoutent de la latence** : Les opérations sur les fichiers (merge, nettoyage) doivent utiliser des patterns glob plutôt que des listes prédéfinies
+3. **Le pipeline Mistral est ~3.6x moins cher** : 5,00$ pour un run complet de 66 circulaires vs ~18$ estimé avec GPT-5.2
+4. **L'architecture en profils Docker** est idéale pour les services on-demand comme le pipeline — pas de conteneur qui tourne en permanence
+5. **Les smoke tests dans Docker** doivent utiliser les noms de service Docker (`viz-service:5000`) et non `localhost` — d'où la variable `PIPELINE_VIZ_URL`

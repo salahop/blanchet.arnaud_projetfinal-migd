@@ -22,14 +22,15 @@ This file documents the project context, architecture decisions, and development
 2. **VLM Extraction Pipeline** (`src/extraction/orchestrator.py`) - 6-step extraction using Vision Language Models
 3. **Normalization** (`normalize_outputs.py`) - Mistral Large 3 LLM + extensive local post-processing for cross-retailer product matching
 3b. **Normalization Evaluation** (`evaluate_normalization.py`, `evaluate_advanced.py`, `test_normalization.py`) - Gold standard evaluation, ablation study, baselines, bootstrap CIs, unit tests
-4. **Database Loader** (`src/load_db.py`) - Loads normalized data into PostgreSQL star schema
+4. **Database Loader** (`src/load_db.py`) - Incremental loader with file hash tracking into PostgreSQL star schema
 5. **Visualization Service** (`src/viz_service.py`) - Flask web dashboard with 5 consumer pages
-6. **Benchmarking** (`benchmark_accuracy_gpt52.py`, `benchmark_mistral_5step.py`) - Accuracy comparison against ground truth
-7. **PostgreSQL** - Star schema (dim_product, dim_retailer, dim_date, fact_price)
+6. **Weekly Pipeline Orchestrator** (`run_weekly_pipeline.py`) - Automated end-to-end pipeline with quality gates, retry, cost tracking, and notifications
+7. **Benchmarking** (`benchmark_accuracy_gpt52.py`, `benchmark_mistral_5step.py`) - Accuracy comparison against ground truth
+8. **PostgreSQL** - Star schema (dim_product, dim_retailer, dim_date, fact_price)
 
 ### VLM Extraction Pipeline (6 Steps)
 
-The main extraction pipeline uses OpenAI GPT-5.2 for high-accuracy product data extraction:
+The main extraction pipeline uses Mistral Large 3 (`mistral-large-2512`) as primary VLM, with Anthropic Claude for Step 6 cross-verification:
 
 | Step | File | Purpose |
 |------|------|---------|
@@ -57,6 +58,7 @@ The validation step performs 3 tasks:
 
 ```
 projetfinal-migd/
+├── run_weekly_pipeline.py         # Weekly pipeline orchestrator (download→extract→normalize→load→test)
 ├── run_batch_extraction.py        # Batch extraction for all flyers (page-level concurrency)
 ├── normalize_outputs.py           # Product normalization (Mistral LLM + local post-processing)
 ├── evaluate_normalization.py      # Gold standard evaluation (price ratio heuristics, PR curves)
@@ -69,8 +71,17 @@ projetfinal-migd/
 ├── NORMALIZATION_CRITIQUE.md      # Academic critique of normalization (800+ lines, 4 parts)
 ├── JOURNAL.md                     # Full development journal
 ├── config/
-│   └── docker-compose.yml         # Docker: PostgreSQL + viz-service
+│   ├── docker-compose.yml         # Docker: PostgreSQL + viz-service + pipeline
+│   ├── pipeline_config.yaml       # Pipeline thresholds, retry, cost, SMTP, smoke tests
+│   ├── Dockerfile                 # Pipeline container (poppler + Python deps)
+│   ├── Dockerfile.airflow         # Airflow container
+│   └── Dockerfile.viz             # Viz-service container
 ├── src/
+│   ├── pipeline/                  # Pipeline automation modules
+│   │   ├── __init__.py
+│   │   ├── notifications.py       # Email via SMTP (smtplib, zero deps)
+│   │   ├── quality_gates.py       # Validation functions per step
+│   │   └── smoke_tests.py         # HTTP endpoint checks + pytest runner
 │   ├── extraction/                # VLM extraction pipeline
 │   │   ├── orchestrator.py        # Main extraction orchestrator (6 steps)
 │   │   ├── step1_extract_names.py
@@ -163,6 +174,18 @@ docker compose -f config/docker-compose.yml restart viz-service
 
 # Load/reload data into PostgreSQL
 docker compose -f config/docker-compose.yml exec viz-service python3 src/load_db.py
+
+# Run the weekly pipeline (on-demand, one-shot)
+docker compose -f config/docker-compose.yml run --rm pipeline python run_weekly_pipeline.py --skip-notify
+
+# Run a single pipeline step
+docker compose -f config/docker-compose.yml run --rm pipeline python run_weekly_pipeline.py --step extraction --skip-notify
+
+# Run smoke tests only
+docker compose -f config/docker-compose.yml run --rm pipeline python run_weekly_pipeline.py --step smoke_tests --skip-notify
+
+# Dry run (show what would happen)
+docker compose -f config/docker-compose.yml run --rm pipeline python run_weekly_pipeline.py --dry-run
 ```
 
 ## Running the Extraction
@@ -382,23 +405,39 @@ Mistral Large 3 is **~3.6x cheaper** (~$55 vs ~$200 for 692 pages).
 5. **Image enhancement** - Contrast (1.5x) and sharpness (2x) for re-extraction in step 6
 6. **Provider-specific compression** - 4.5MB limit for Anthropic calls, 19MB for OpenAI
 
-## Full Extraction Results (2026-02-22)
+## Full Extraction Results (2026-03-01)
 
-All 60 flyers (6 retailers x 10 weeks) extracted successfully:
+All 66 flyers (6 retailers x 11 weeks) extracted successfully. Week 20260226 was the first automated pipeline run using Mistral Large 3:
 
 | Retailer | Flyers | Products |
 |----------|--------|----------|
-| Adonis | 10 | 2,208 |
-| IGA | 10 | 2,529 |
-| Maxi | 10 | 1,944 |
-| Metro | 10 | 2,869 |
-| Provigo | 10 | 1,650 |
-| Super C | 10 | 2,136 |
-| **Total** | **60** | **13,336** |
+| Adonis | 11 | ~2,400 |
+| IGA | 11 | ~2,800 |
+| Maxi | 11 | ~2,200 |
+| Metro | 11 | ~3,400 |
+| Provigo | 11 | ~1,900 |
+| Super C | 11 | ~2,600 |
+| **Total** | **66** | **~15,300** |
 
-Extraction time: ~2.4 hours total (692 pages, 8 concurrent pages, ~3.5 pages/min)
+Week 20260226 extraction (Mistral): 72 pages, concurrency 8, ~40 min, $3.60
 
 ## Development History
+
+### 2026-03-01 - Weekly Pipeline Automation & Mistral Extraction Switch
+
+- **Branch `automatisation`** created for all automation work
+- **Incremental `load_db.py`**: Added `_load_metadata` table with SHA-256 file hashing for delta loading. Replaced blanket `DELETE FROM fact_price` with per-file hash comparison (skip unchanged, delete+reinsert for new/modified). Added compound index `idx_fact_price_retailer_date`
+- **Weekly pipeline orchestrator** (`run_weekly_pipeline.py`): Chains download → extraction → normalization → DB load → smoke tests with `StepResult` dataclass, `CostTracker`, and `run_with_retry()`. CLI flags: `--dry-run`, `--step`, `--skip-notify`, `--skip-smoke`, `--test-notify`. Exit codes: 0=success, 1=warning, 2=failure, 3=config error
+- **Quality gates** (`src/pipeline/quality_gates.py`): Validates each step against configurable thresholds (min products, unit price coverage, row divergence, etc.)
+- **Email notifications** (`src/pipeline/notifications.py`): SMTP via `smtplib` (zero deps). Env vars: `PIPELINE_SMTP_USER`, `PIPELINE_SMTP_PASS`, `PIPELINE_ALERT_EMAIL`
+- **Smoke tests** (`src/pipeline/smoke_tests.py`): HTTP endpoint checks + pytest runner. `PIPELINE_VIZ_URL` env var for Docker networking
+- **Pipeline config** (`config/pipeline_config.yaml`): Thresholds, retry policy, cost budgets, SMTP settings, smoke test endpoints
+- **Download scripts modified**: All 6 downloader classes return structured result dicts `{retailer, files_created, success, error}`. `save_pdf()` returns filename or `None`
+- **Mistral 429 retry**: Added infinite retry with exponential backoff to `_call_mistral()` in `ocr_llm.py` (was missing, unlike OpenAI/Anthropic)
+- **Extraction switched to Mistral Large 3**: Changed default model from `pixtral-large-latest` to `mistral-large-2512` in `ocr_llm.py`. Orchestrator steps 1-6 switched from `"openai"` to `"mistral"`. Added `elif provider == "mistral"` to all 6 step files (steps 1-5 were falling through to OpenAI!)
+- **Docker pipeline service**: Added `pipeline` service to `docker-compose.yml` with profiles, volume mounts, and `PIPELINE_VIZ_URL=http://viz-service:5000`. Updated `Dockerfile` to include orchestrator files
+- **Merge race condition fix**: `run_batch_extraction.py` now uses glob-based page file cleanup instead of range-based iteration, preventing orphaned page files from Docker volume sync timing
+- **First automated pipeline run**: Week 20260226 extracted with Mistral in Docker. 72 pages, 40 min, $5.00 total ($3.60 extraction + $1.40 normalization). All 5 HTTP smoke tests + pytest pass
 
 ### 2026-02-28 - Normalization Migration to Mistral & Academic Critique
 
@@ -513,11 +552,12 @@ Extraction time: ~2.4 hours total (692 pages, 8 concurrent pages, ~3.5 pages/min
 ## Environment
 
 - Python 3.12
-- OpenAI GPT-5.2 for VLM extraction (primary)
-- Mistral Large 3 (mistral-large-2512) for normalization and as cheaper extraction alternative (~3.6x cheaper)
-- Anthropic Claude Sonnet for ensemble verification / fallback
+- Mistral Large 3 (`mistral-large-2512`) for VLM extraction (primary) and normalization
+- Anthropic Claude Sonnet for Step 6 cross-verification (blind ensemble)
+- OpenAI GPT-5.2 available as fallback extraction provider (switch via `config/pipeline_config.yaml`)
 - PIL/Pillow for image processing
 - pdf2image for PDF conversion
+- Docker: PostgreSQL 13, Flask viz-service, pipeline runner
 
 ## Notes for Future Sessions
 
@@ -547,6 +587,11 @@ Extraction time: ~2.4 hours total (692 pages, 8 concurrent pages, ~3.5 pages/min
 - **vs_market_pct**: Positive = below market (good deal), negative = above market (false rebate). Formula: `ROUND((1 - price / median_price) * 100)`
 - **dashboard.html and analysis.html**: These two pages have standalone layouts (not using base.html) with their own sidebar. All other pages use `base.html`
 - **Product emoji matching**: `getProductVisual()` in deals.html uses 3-tier matching: exact comparable_name → substring (longer keys first for specificity) → category fallback emoji
-- **Mistral provider**: `ocr_llm.py` supports `provider="mistral"` with monkey-patching in `benchmark_mistral_5step.py` to override the default model to `mistral-large-2512`. The Mistral API endpoint is `https://api.mistral.ai/v1/chat/completions` with `response_format: {"type": "json_object"}`
+- **Mistral provider**: `ocr_llm.py` supports `provider="mistral"` with default model `mistral-large-2512`. The Mistral API endpoint is `https://api.mistral.ai/v1/chat/completions` with `response_format: {"type": "json_object"}`
+- **Mistral is now the primary extraction provider**: All 6 steps use Mistral. Step 6 also uses Anthropic for cross-verification (blind ensemble). To switch back to OpenAI, change `extraction_provider` in `config/pipeline_config.yaml` AND the provider strings in `src/extraction/orchestrator.py`
 - **Mistral benchmark caching**: `benchmark_mistral_5step.py` caches extraction results in `data/benchmark/mistral_5step_cache/`. Use `--force` to re-extract. Without cache, each run costs ~$1 in API calls
 - **Origin evaluation**: Both benchmarks evaluate origins only for fresh fruits & vegetables using word-boundary regex (`\b` + keyword + `[es]?\b`). This prevents false matches like "ail" (garlic) matching "ailes de poulet" (chicken wings). Non-produce products (meat, dairy, beer, yogourt, etc.) are excluded from origin accuracy metrics
+- **Weekly pipeline**: Run via `docker compose -f config/docker-compose.yml run --rm pipeline python run_weekly_pipeline.py`. Use `--skip-notify` until SMTP credentials are configured. The pipeline service uses `profiles: [pipeline]` so it doesn't start with `docker compose up`
+- **Pipeline cost tracking**: Each step reports estimated API cost. Total budget is $25/week (configurable in `config/pipeline_config.yaml`). Retries count against the budget
+- **Incremental DB load**: `load_db.py` now uses `_load_metadata` table with SHA-256 file hashes. Only new/modified files are loaded. First run loads everything; subsequent runs only load deltas
+- **Pipeline provider switch**: To change the VLM provider, update `extraction_provider` in `config/pipeline_config.yaml`. The pipeline reads this and passes it to the extraction step. Each step file (step1-6) has `if/elif/else` branches for anthropic/mistral/openai

@@ -1,6 +1,7 @@
 """Post-pipeline smoke tests: HTTP endpoint checks and unit test runner."""
 
 import logging
+import os
 import subprocess
 from pathlib import Path
 
@@ -17,7 +18,7 @@ def run_smoke_tests(config):
     except ImportError:
         return "warning", {"skipped": True}, ["requests not installed"], []
 
-    base_url = config["smoke_tests"]["viz_service_url"]
+    base_url = os.environ.get("PIPELINE_VIZ_URL", config["smoke_tests"]["viz_service_url"])
     endpoints = config["smoke_tests"]["endpoints"]
 
     results = []

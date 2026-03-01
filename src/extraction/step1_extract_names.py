@@ -45,6 +45,8 @@ def extract_names(image: Image.Image, data: Dict, debug: bool = False, provider:
     # Initialize VLM
     if provider == "anthropic":
         vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-6")
+    elif provider == "mistral":
+        vlm = LLMOCRExtractor(provider="mistral")
     else:
         vlm = LLMOCRExtractor(provider="openai", model="gpt-5.2")
 

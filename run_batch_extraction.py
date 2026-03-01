@@ -203,11 +203,14 @@ def merge_page_files(retailer, date, total_pages, output_dir):
     }
     merged_path.write_text(json.dumps(merged_data, indent=2, ensure_ascii=False))
 
-    # Remove per-page files
-    for page in range(1, total_pages + 1):
-        page_path = output_dir / f"{retailer}_{date}_page{page}.json"
-        if page_path.exists():
-            page_path.unlink()
+    # Remove per-page files (glob-based to catch any stragglers)
+    import glob as _glob
+    page_pattern = str(output_dir / f"{retailer}_{date}_page*.json")
+    for page_file in _glob.glob(page_pattern):
+        try:
+            Path(page_file).unlink()
+        except OSError:
+            pass  # Best-effort cleanup
 
     print(f"  Merged {total_pages} pages -> {merged_path.name} ({len(merged_products)} products)")
     return True

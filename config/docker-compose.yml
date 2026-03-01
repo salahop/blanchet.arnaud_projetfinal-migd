@@ -117,6 +117,38 @@ services:
       postgres:
         condition: service_healthy
 
+  # ── Pipeline Orchestrator (on-demand: docker compose run --rm pipeline) ──
+  pipeline:
+    build:
+      context: ..
+      dockerfile: config/Dockerfile
+    container_name: pipeline-runner
+    volumes:
+      - ../src:/app/src
+      - ../data:/app/data
+      - ../config/pipeline_config.yaml:/app/config/pipeline_config.yaml
+      - ../run_weekly_pipeline.py:/app/run_weekly_pipeline.py
+      - ../run_batch_extraction.py:/app/run_batch_extraction.py
+      - ../normalize_outputs.py:/app/normalize_outputs.py
+      - ../evaluate_normalization.py:/app/evaluate_normalization.py
+      - ../test_normalization.py:/app/test_normalization.py
+      - ../logs:/app/logs
+    env_file:
+      - ../.env
+    environment:
+      - POSTGRES_HOST=postgres
+      - POSTGRES_DB=app_db
+      - POSTGRES_USER=app_user
+      - POSTGRES_PASSWORD=app_password
+      - PIPELINE_VIZ_URL=http://viz-service:5000
+    networks:
+      - app-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+    profiles:
+      - pipeline
+
 volumes:
   postgres_data:
   airflow_db:

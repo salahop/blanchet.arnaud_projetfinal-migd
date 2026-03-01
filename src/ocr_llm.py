@@ -25,7 +25,7 @@ class LLMOCRExtractor:
             if provider == "openai":
                 self.model = "gpt-5.2"
             elif provider == "mistral":
-                self.model = "pixtral-large-latest"
+                self.model = "mistral-large-2512"
             elif provider == "anthropic":
                 self.model = "claude-sonnet-4-5-20250929"
         else:

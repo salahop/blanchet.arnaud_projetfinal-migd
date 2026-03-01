@@ -68,14 +68,14 @@ class ExtractionOrchestrator:
 
     def __init__(self, config: OrchestratorConfig):
         self.config = config
-        # Configuration 100% OpenAI GPT-5.2
+        # Primary: Mistral Large 3 (mistral-large-2512), Step 6 uses Anthropic internally for cross-verification
         self.steps = [
-            ("ÉTAPE 1: NOMS", extract_names, "openai"),
-            ("ÉTAPE 2: ORIGINES", extract_origins, "openai"),
-            ("ÉTAPE 3: QUANTITÉS", extract_quantities, "openai"),
-            ("ÉTAPE 4: PRIX EN VENTE", extract_prices, "openai"),
-            ("ÉTAPE 5: PRIX RÉGULIERS", extract_regular_prices, "openai"),
-            ("ÉTAPE 6: VALIDATION", validate_extraction, "openai")
+            ("ÉTAPE 1: NOMS", extract_names, "mistral"),
+            ("ÉTAPE 2: ORIGINES", extract_origins, "mistral"),
+            ("ÉTAPE 3: QUANTITÉS", extract_quantities, "mistral"),
+            ("ÉTAPE 4: PRIX EN VENTE", extract_prices, "mistral"),
+            ("ÉTAPE 5: PRIX RÉGULIERS", extract_regular_prices, "mistral"),
+            ("ÉTAPE 6: VALIDATION", validate_extraction, "mistral")
         ]
 
     def get_output_path(self, page_number: int) -> Path:

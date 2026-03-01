@@ -415,17 +415,31 @@ Réponds UNIQUEMENT en JSON. Si un champ est introuvable, mets null.
             "response_format": {"type": "json_object"}
         }
 
-        try:
-            response = requests.post("https://api.mistral.ai/v1/chat/completions", headers=headers, json=payload)
-            response.raise_for_status()
-            result = response.json()
-            content = result['choices'][0]['message']['content']
-            return self._parse_json(content)
-        except Exception as e:
-            print(f"Erreur Mistral: {e}")
-            if 'response' in locals():
-                print(response.text)
-            return []
+        import time as _time
+        attempt = 0
+        while True:
+            attempt += 1
+            try:
+                response = requests.post("https://api.mistral.ai/v1/chat/completions", headers=headers, json=payload)
+                if response.status_code == 429:
+                    wait = min(2 ** (attempt - 1) * 5, 120)
+                    print(f"⏳ Mistral 429 rate limit — attente {wait}s (tentative {attempt})")
+                    _time.sleep(wait)
+                    continue
+                response.raise_for_status()
+                result = response.json()
+                content = result['choices'][0]['message']['content']
+                return self._parse_json(content)
+            except requests.exceptions.RequestException as e:
+                if 'response' in locals() and hasattr(response, 'status_code') and response.status_code == 429:
+                    continue
+                print(f"❌ Erreur réseau Mistral: {e}")
+                if 'response' in locals():
+                    print(f"   Détails: {response.text}")
+                return []
+            except Exception as e:
+                print(f"❌ Erreur Mistral: {e}")
+                return []
 
     def _call_openai(self, base64_image, system_prompt, max_tokens=1000, temperature=0.1):
         headers = {

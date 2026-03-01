@@ -34,13 +34,14 @@ def file_exists(retailer_name, date_str):
 
 
 def save_pdf(image_bytes_list, retailer_name, date_str):
-    """Save images as PDF using img2pdf (lossless JPEG embedding), only if file doesn't exist"""
+    """Save images as PDF using img2pdf (lossless JPEG embedding), only if file doesn't exist.
+    Returns the filename on success, None otherwise."""
     if not image_bytes_list:
-        return False
+        return None
 
     if file_exists(retailer_name, date_str):
         logger.info(f"  ℹ File already exists: {retailer_name}_{date_str}.pdf (skipped)\n")
-        return False
+        return None
 
     pdf_filename = f"{retailer_name}_{date_str}.pdf"
     pdf_path = FLYERS_DIR / pdf_filename
@@ -49,7 +50,7 @@ def save_pdf(image_bytes_list, retailer_name, date_str):
     with open(pdf_path, 'wb') as f:
         f.write(pdf_bytes)
     logger.info(f"  ✓ Created PDF: {pdf_filename} ({len(image_bytes_list)} pages)\n")
-    return True
+    return pdf_filename
 
 
 def _to_jpeg_bytes(raw_bytes):
@@ -142,16 +143,17 @@ class MaxiDownloader:
         self.flyer_url = None  # Store the flyer URL to extract date from sttr param
     
     def download(self):
-        """Download Maxi flyers"""
+        """Download Maxi flyers. Returns {retailer, files_created, success, error}."""
+        result = {'retailer': 'maxi', 'files_created': [], 'success': False, 'error': None}
         logger.info("Processing MAXI...")
-        
+
         try:
             logger.info(f"Fetching circulaire: {MAXI_URL}\n")
             resp = self.session.get(MAXI_URL, timeout=15)
             resp.raise_for_status()
-            
+
             soup = BeautifulSoup(resp.text, 'html.parser')
-            
+
             # Step 1: Find the current week's flyer link (contains sttr=)
             flyer_url = None
             for link in soup.find_all('a', href=True):
@@ -161,7 +163,7 @@ class MaxiDownloader:
                     if not flyer_url.startswith('http'):
                         flyer_url = "https://www.circulaires.com" + flyer_url
                     break
-            
+
             if flyer_url:
                 logger.info(f"Found current flyer URL: {flyer_url}")
                 self.flyer_url = flyer_url  # Store for date extraction
@@ -175,7 +177,7 @@ class MaxiDownloader:
             for link in soup.find_all('a', href=True):
                 href = link.get('href', '')
                 text = link.get_text(strip=True)
-                
+
                 if '/maxi/circulaire/index.do' in href:
                     match = re.search(r'flyer=([^&"\']+)', href)
                     if match:
@@ -187,25 +189,31 @@ class MaxiDownloader:
                                 page_dict[page_num] = (flyer, href)
                         except:
                             pass
-            
+
             if not page_dict:
                 logger.warning("No pages found for Maxi")
-                return
-            
+                return result
+
             # Convert to sorted list
             page_data = [(num, flyer, href) for num, (flyer, href) in sorted(page_dict.items())]
             num_pages = len(page_data)
-            
+
             logger.info(f"Found {num_pages} pages\n")
-            
+
             # Download all pages
-            self._download_pages(page_data)
-        
+            created = self._download_pages(page_data)
+            if created:
+                result['files_created'].append(created)
+            result['success'] = True
+
         except Exception as e:
             logger.error(f"Error: {e}")
+            result['error'] = str(e)
+        return result
     
     def _download_pages(self, page_data):
-        """Download all pages using full-size images from zoom popups"""
+        """Download all pages using full-size images from zoom popups.
+        Returns the created filename or None."""
         images = []
 
         for page_num, flyer, href in page_data:
@@ -234,7 +242,8 @@ class MaxiDownloader:
 
         if images:
             date_str = self._get_date()
-            save_pdf(images, "maxi", date_str)
+            return save_pdf(images, "maxi", date_str)
+        return None
 
     def _get_date(self):
         """Extract date from Maxi flyer URL (sttr timestamp) or page text"""
@@ -287,7 +296,8 @@ class IgaDownloader:
         self.flyer_url = None  # Store the flyer URL to extract date from sttr param
 
     def download(self):
-        """Download IGA flyers"""
+        """Download IGA flyers. Returns {retailer, files_created, success, error}."""
+        result = {'retailer': 'iga', 'files_created': [], 'success': False, 'error': None}
         logger.info("Processing IGA...")
 
         try:
@@ -320,34 +330,34 @@ class IgaDownloader:
             for link in soup.find_all('a', href=True):
                 href = link.get('href', '')
                 text = link.get_text(strip=True)
-                
+
                 if '/supermarche-iga/circulaire/index.do' in href:
                     match = re.search(r'flyer=([^&"\']+)', href)
                     if match:
                         flyer = match.group(1)
                         try:
                             page_num = int(text.replace('\xa0', '').strip())
-                            # Only add if not already present (avoid duplicates)
                             if page_num not in page_dict:
                                 page_dict[page_num] = (flyer, href)
                         except:
                             pass
-            
+
             if not page_dict:
                 logger.warning("No pages found for IGA")
-                return
-            
-            # Convert to sorted list
+                return result
+
             page_data = [(num, flyer, href) for num, (flyer, href) in sorted(page_dict.items())]
-            num_pages = len(page_data)
-            
-            logger.info(f"Found {num_pages} pages\n")
-            
-            # Download all pages
-            self._download_pages(page_data)
-        
+            logger.info(f"Found {len(page_data)} pages\n")
+
+            created = self._download_pages(page_data)
+            if created:
+                result['files_created'].append(created)
+            result['success'] = True
+
         except Exception as e:
             logger.error(f"Error: {e}")
+            result['error'] = str(e)
+        return result
     
     def _download_pages(self, page_data):
         """Download all pages using full-size images from zoom popups"""
@@ -379,7 +389,8 @@ class IgaDownloader:
 
         if images:
             date_str = self._get_date()
-            save_pdf(images, "iga", date_str)
+            return save_pdf(images, "iga", date_str)
+        return None
 
     def _get_date(self):
         """Extract date from IGA flyer URL (sttr timestamp) or page text"""
@@ -447,17 +458,17 @@ class MetroDownloader:
         self.flyer_url = None  # Store the flyer URL to extract date from sttr param
     
     def download(self):
-        """Download Metro flyers"""
+        """Download Metro flyers. Returns {retailer, files_created, success, error}."""
+        result = {'retailer': 'metro', 'files_created': [], 'success': False, 'error': None}
         logger.info("Processing METRO...")
-        
+
         try:
             logger.info(f"Fetching circulaire: {METRO_URL}\n")
             resp = self.session.get(METRO_URL, timeout=15)
             resp.raise_for_status()
-            
+
             soup = BeautifulSoup(resp.text, 'html.parser')
-            
-            # Step 1: Find the current week's flyer link (contains sttr=)
+
             flyer_url = None
             for link in soup.find_all('a', href=True):
                 href = link.get('href', '')
@@ -466,48 +477,47 @@ class MetroDownloader:
                     if not flyer_url.startswith('http'):
                         flyer_url = "https://www.circulaires.com" + flyer_url
                     break
-            
+
             if flyer_url:
                 logger.info(f"Found current flyer URL: {flyer_url}")
-                self.flyer_url = flyer_url  # Store for date extraction
+                self.flyer_url = flyer_url
                 resp = self.session.get(flyer_url, timeout=15)
                 soup = BeautifulSoup(resp.text, 'html.parser')
             else:
                 logger.warning("Could not find specific flyer URL, trying to parse main page directly...")
 
-            # Extract page links and flyer codes - use dict to avoid duplicates
             page_dict = {}
             for link in soup.find_all('a', href=True):
                 href = link.get('href', '')
                 text = link.get_text(strip=True)
-                
+
                 if '/metro/circulaire/index.do' in href:
                     match = re.search(r'flyer=([^&"\']+)', href)
                     if match:
                         flyer = match.group(1)
                         try:
                             page_num = int(text.replace('\xa0', '').strip())
-                            # Only add if not already present (avoid duplicates)
                             if page_num not in page_dict:
                                 page_dict[page_num] = (flyer, href)
                         except:
                             pass
-            
+
             if not page_dict:
                 logger.warning("No pages found for Metro")
-                return
-            
-            # Convert to sorted list
+                return result
+
             page_data = [(num, flyer, href) for num, (flyer, href) in sorted(page_dict.items())]
-            num_pages = len(page_data)
-            
-            logger.info(f"Found {num_pages} pages\n")
-            
-            # Download all pages
-            self._download_pages(page_data)
-        
+            logger.info(f"Found {len(page_data)} pages\n")
+
+            created = self._download_pages(page_data)
+            if created:
+                result['files_created'].append(created)
+            result['success'] = True
+
         except Exception as e:
             logger.error(f"Error: {e}")
+            result['error'] = str(e)
+        return result
     
     def _download_pages(self, page_data):
         """Download all pages using full-size images from zoom popups"""
@@ -539,7 +549,8 @@ class MetroDownloader:
 
         if images:
             date_str = self._get_date()
-            save_pdf(images, "metro", date_str)
+            return save_pdf(images, "metro", date_str)
+        return None
 
     def _get_date(self):
         """Extract date from Metro flyer URL (sttr timestamp) or page text"""
@@ -592,17 +603,17 @@ class SupercDownloader:
         self.flyer_url = None  # Store the flyer URL to extract date from sttr param
     
     def download(self):
-        """Download Super C flyers"""
+        """Download Super C flyers. Returns {retailer, files_created, success, error}."""
+        result = {'retailer': 'superc', 'files_created': [], 'success': False, 'error': None}
         logger.info("Processing SUPER C...")
-        
+
         try:
             logger.info(f"Fetching circulaire: {SUPERC_URL}\n")
             resp = self.session.get(SUPERC_URL, timeout=15)
             resp.raise_for_status()
-            
+
             soup = BeautifulSoup(resp.text, 'html.parser')
-            
-            # Step 1: Find the current week's flyer link (contains sttr=)
+
             flyer_url = None
             for link in soup.find_all('a', href=True):
                 href = link.get('href', '')
@@ -611,48 +622,47 @@ class SupercDownloader:
                     if not flyer_url.startswith('http'):
                         flyer_url = "https://www.circulaires.com" + flyer_url
                     break
-            
+
             if flyer_url:
                 logger.info(f"Found current flyer URL: {flyer_url}")
-                self.flyer_url = flyer_url  # Store for date extraction
+                self.flyer_url = flyer_url
                 resp = self.session.get(flyer_url, timeout=15)
                 soup = BeautifulSoup(resp.text, 'html.parser')
             else:
                 logger.warning("Could not find specific flyer URL, trying to parse main page directly...")
 
-            # Extract page links and flyer codes - use dict to avoid duplicates
             page_dict = {}
             for link in soup.find_all('a', href=True):
                 href = link.get('href', '')
                 text = link.get_text(strip=True)
-                
+
                 if '/superc/circulaire/index.do' in href:
                     match = re.search(r'flyer=([^&"\']+)', href)
                     if match:
                         flyer = match.group(1)
                         try:
                             page_num = int(text.replace('\xa0', '').strip())
-                            # Only add if not already present (avoid duplicates)
                             if page_num not in page_dict:
                                 page_dict[page_num] = (flyer, href)
                         except:
                             pass
-            
+
             if not page_dict:
                 logger.warning("No pages found for Super C")
-                return
-            
-            # Convert to sorted list
+                return result
+
             page_data = [(num, flyer, href) for num, (flyer, href) in sorted(page_dict.items())]
-            num_pages = len(page_data)
-            
-            logger.info(f"Found {num_pages} pages\n")
-            
-            # Download all pages
-            self._download_pages(page_data)
-        
+            logger.info(f"Found {len(page_data)} pages\n")
+
+            created = self._download_pages(page_data)
+            if created:
+                result['files_created'].append(created)
+            result['success'] = True
+
         except Exception as e:
             logger.error(f"Error: {e}")
+            result['error'] = str(e)
+        return result
     
     def _download_pages(self, page_data):
         """Download all pages using full-size images from zoom popups"""
@@ -684,7 +694,8 @@ class SupercDownloader:
 
         if images:
             date_str = self._get_date()
-            save_pdf(images, "superc", date_str)
+            return save_pdf(images, "superc", date_str)
+        return None
 
     def _get_date(self):
         """Extract date from Super C flyer URL (sttr timestamp) or page text"""
@@ -737,7 +748,8 @@ class ProvigoDownloader:
         self.flyer_url = None  # Store the flyer URL to extract date from sttr param
 
     def download(self):
-        """Download Provigo flyers"""
+        """Download Provigo flyers. Returns {retailer, files_created, success, error}."""
+        result = {'retailer': 'provigo', 'files_created': [], 'success': False, 'error': None}
         logger.info("Processing PROVIGO...")
 
         try:
@@ -747,7 +759,6 @@ class ProvigoDownloader:
 
             soup = BeautifulSoup(resp.text, 'html.parser')
 
-            # Step 1: Find the current week's flyer link (contains sttr=)
             flyer_url = None
             for link in soup.find_all('a', href=True):
                 href = link.get('href', '')
@@ -759,45 +770,44 @@ class ProvigoDownloader:
 
             if flyer_url:
                 logger.info(f"Found current flyer URL: {flyer_url}")
-                self.flyer_url = flyer_url  # Store for date extraction
+                self.flyer_url = flyer_url
                 resp = self.session.get(flyer_url, timeout=15)
                 soup = BeautifulSoup(resp.text, 'html.parser')
             else:
                 logger.warning("Could not find specific flyer URL, trying to parse main page directly...")
 
-            # Extract page links and flyer codes - use dict to avoid duplicates
             page_dict = {}
             for link in soup.find_all('a', href=True):
                 href = link.get('href', '')
                 text = link.get_text(strip=True)
-                
+
                 if '/provigo/circulaire/index.do' in href:
                     match = re.search(r'flyer=([^&"\']+)', href)
                     if match:
                         flyer = match.group(1)
                         try:
                             page_num = int(text.replace('\xa0', '').strip())
-                            # Only add if not already present (avoid duplicates)
                             if page_num not in page_dict:
                                 page_dict[page_num] = (flyer, href)
                         except:
                             pass
-            
+
             if not page_dict:
                 logger.warning("No pages found for Provigo")
-                return
-            
-            # Convert to sorted list
+                return result
+
             page_data = [(num, flyer, href) for num, (flyer, href) in sorted(page_dict.items())]
-            num_pages = len(page_data)
-            
-            logger.info(f"Found {num_pages} pages\n")
-            
-            # Download all pages
-            self._download_pages(page_data)
-        
+            logger.info(f"Found {len(page_data)} pages\n")
+
+            created = self._download_pages(page_data)
+            if created:
+                result['files_created'].append(created)
+            result['success'] = True
+
         except Exception as e:
             logger.error(f"Error: {e}")
+            result['error'] = str(e)
+        return result
     
     def _download_pages(self, page_data):
         """Download all pages using full-size images from zoom popups"""
@@ -829,7 +839,8 @@ class ProvigoDownloader:
 
         if images:
             date_str = self._get_date()
-            save_pdf(images, "provigo", date_str)
+            return save_pdf(images, "provigo", date_str)
+        return None
 
     def _get_date(self):
         """Extract date from Provigo flyer URL (sttr timestamp) or page text"""
@@ -896,23 +907,21 @@ class AdonisDownloader:
         })
     
     def download(self):
-        """Download all Adonis flyer pages"""
+        """Download all Adonis flyer pages. Returns {retailer, files_created, success, error}."""
+        result = {'retailer': 'adonis', 'files_created': [], 'success': False, 'error': None}
         logger.info("=" * 60)
         logger.info("Adonis Flyer Downloader - circulaires.com")
         logger.info("=" * 60 + "\n")
-        
+
         try:
-            # Get flyer list with dates
             logger.info(f"Fetching flyer list: {ADONIS_URL}\n")
             resp = self.session.get(ADONIS_URL, timeout=15)
             resp.raise_for_status()
-            
+
             soup = BeautifulSoup(resp.text, 'html.parser')
-            
-            # Find all flyer containers with dates
+
             flyer_divs = soup.find_all('div', class_='flyers')
-            
-            # If no flyers found, try to follow the redirect link (similar to other retailers)
+
             if not flyer_divs:
                 logger.info("No flyers found on landing page, looking for redirect link...")
                 flyer_url = None
@@ -923,43 +932,45 @@ class AdonisDownloader:
                         if not flyer_url.startswith('http'):
                             flyer_url = "https://circulaires.com/d/" + flyer_url if not flyer_url.startswith('/') else "https://circulaires.com" + flyer_url
                         break
-                
+
                 if flyer_url:
-                    # Fix BeautifulSoup parsing issue where &region becomes ®ion
                     if '®ion=' in flyer_url:
                         flyer_url = flyer_url.replace('®ion=', '&region=')
-                        
-                    # Force region to Montreal to avoid selection page
                     if 'region=' in flyer_url and 'region=Montreal' not in flyer_url:
                         flyer_url = flyer_url.replace('region=', 'region=Montreal')
                     elif 'region' not in flyer_url:
                         flyer_url += "&region=Montreal"
-                        
+
                     logger.info(f"Found redirect URL: {flyer_url}")
                     resp = self.session.get(flyer_url, timeout=15)
                     soup = BeautifulSoup(resp.text, 'html.parser')
                     flyer_divs = soup.find_all('div', class_='flyers')
-            
+
             logger.info(f"Found {len(flyer_divs)} flyer periods\n")
-            
+
             for flyer_div in flyer_divs:
-                self._download_flyer_period(flyer_div)
-        
+                created = self._download_flyer_period(flyer_div)
+                if created:
+                    result['files_created'].append(created)
+            result['success'] = True
+
         except Exception as e:
             logger.error(f"Error: {e}")
+            result['error'] = str(e)
+        return result
     
     def _download_flyer_period(self, flyer_div):
-        """Download all pages for a flyer period"""
+        """Download all pages for a flyer period. Returns created filename or None."""
         try:
             # Extract week number from img src
             img = flyer_div.find('img')
             if not img:
-                return
-            
+                return None
+
             src = img.get('src', '')
             week_match = re.search(r'/(\d+)/', src)
             if not week_match:
-                return
+                return None
             
             week = week_match.group(1)
             
@@ -998,13 +1009,15 @@ class AdonisDownloader:
             logger.info(f"  Date: {date_str}\n")
             
             # Download all pages for this week
-            self._download_week_pages(week, date_str)
-        
+            return self._download_week_pages(week, date_str)
+
         except Exception as e:
             logger.error(f"Error processing flyer: {e}")
+            return None
     
     def _download_week_pages(self, week: str, date_str: str):
-        """Download all pages for a specific week and create single PDF"""
+        """Download all pages for a specific week and create single PDF.
+        Returns created filename or None."""
         base_url = f"https://circulaires.com/d/marche-adonis/{week}/ado-"
         
         page_num = 1
@@ -1035,9 +1048,10 @@ class AdonisDownloader:
         
         # Create single PDF with all pages
         if images:
-            save_pdf(images, "adonis", date_str)
+            return save_pdf(images, "adonis", date_str)
         else:
             logger.error(f"  Failed to download any pages for week {week}\n")
+            return None
     
 def main():
     """Main entry point"""

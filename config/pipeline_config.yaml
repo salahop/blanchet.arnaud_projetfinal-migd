@@ -1,0 +1,83 @@
+# Pipeline Configuration — Weekly Flyer Automation
+# ─────────────────────────────────────────────────
+
+# VLM provider for extraction (openai or mistral — easy switch)
+extraction_provider: openai
+
+# Expected retailers
+retailers:
+  expected: [adonis, iga, maxi, metro, provigo, superc]
+  min_required: 5  # Pipeline proceeds with warning if >= this many succeed
+
+# Quality gates — thresholds for each pipeline step
+quality_gates:
+  download:
+    min_file_size_kb: 100       # Minimum PDF size (detect corrupt files)
+    max_file_size_kb: 50000     # Sanity check upper bound
+
+  extraction:
+    min_products_per_retailer: 80
+    max_products_per_retailer: 500
+    expected_range: [150, 350]  # Normal range (warnings outside this)
+
+  normalization:
+    min_unit_price_coverage: 0.90   # 90%+ products should get unit prices
+    min_precision_estimate: 0.80    # From evaluate_normalization()
+    max_empty_names_pct: 0.02       # Less than 2% empty normalized_names
+
+  db_load:
+    max_row_count_divergence: 0.05  # Loaded vs normalized within 5%
+
+# Retry policy per step
+retry:
+  download:
+    max_attempts: 3
+    delay_seconds: 30
+    cost_per_retry: 0.0
+
+  extraction:
+    max_attempts: 2
+    delay_seconds: 60
+    cost_per_retry: 5.0   # ~$3-5 per full retry
+    concurrency: 8
+
+  normalization:
+    max_attempts: 2
+    delay_seconds: 30
+    cost_per_retry: 2.0   # ~$1-2 per retry
+
+  db_load:
+    max_attempts: 3
+    delay_seconds: 10
+    cost_per_retry: 0.0
+
+# Cost budget
+cost:
+  weekly_budget_usd: 25.0
+  extraction_per_page_usd: 0.05
+  normalization_per_file_usd: 0.20
+
+# Email notifications via SMTP
+# Credentials read from environment variables:
+#   PIPELINE_SMTP_USER, PIPELINE_SMTP_PASS, PIPELINE_ALERT_EMAIL
+notifications:
+  smtp_host: smtp.gmail.com
+  smtp_port: 587
+  send_on_success: true
+  send_on_warning: true
+  send_on_failure: true
+
+# Smoke tests after pipeline completion
+smoke_tests:
+  viz_service_url: "http://localhost:5001"
+  endpoints:
+    - path: "/api/health"
+      expect_status: 200
+    - path: "/api/deals?page=1&limit=5"
+      expect_status: 200
+    - path: "/api/deals/stats"
+      expect_status: 200
+    - path: "/api/trends/heatmap"
+      expect_status: 200
+    - path: "/api/admin/products?page=1&limit=5"
+      expect_status: 200

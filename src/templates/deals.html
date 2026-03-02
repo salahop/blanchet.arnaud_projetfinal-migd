@@ -371,6 +371,28 @@
     border-radius: var(--radius-xs);
   }
 
+  /* ===== ORIGIN BADGES ===== */
+  .origin-badge {
+    font-size: 0.62rem;
+    font-weight: 600;
+    padding: 0.08rem 0.35rem;
+    border-radius: var(--radius-full);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    white-space: nowrap;
+  }
+  .origin-badge.local {
+    background: #ECFDF5;
+    color: #059669;
+    border: 1px solid #A7F3D0;
+  }
+  .origin-badge.imported {
+    background: #F1F5F9;
+    color: #64748B;
+    border: 1px solid #E2E8F0;
+  }
+
   /* ===== EMPTY STATE ===== */
   .empty-state {
     grid-column: 1 / -1;
@@ -512,10 +534,17 @@
     <select class="form-select form-select-sm" id="categoryFilter" style="width: auto;" onchange="filterCategory()">
       <option value="">Toutes les categories</option>
     </select>
+    <select class="form-select form-select-sm" id="originFilter" style="width: auto;" onchange="loadDeals()">
+      <option value="">Toute provenance</option>
+      <option value="local">🇨🇦 Produits locaux</option>
+      <option value="imported">🌍 Importes</option>
+      <option value="has_origin">Avec provenance</option>
+    </select>
     <div class="ms-auto d-flex gap-2">
       <select class="form-select form-select-sm" id="sortFilter" style="width: auto;" onchange="loadDeals()">
         <option value="discount">Plus gros rabais</option>
         <option value="market">Meilleur vs marche</option>
+        <option value="unit_price">Meilleur prix unitaire</option>
         <option value="worst">Faux rabais</option>
       </select>
       <select class="form-select form-select-sm" id="retailerFilter" style="width: auto;" onchange="loadDeals()">
@@ -667,6 +696,29 @@
     return categoryConfig['Autre'];
   }
 
+  const countryFlags = {
+    'canada': '🇨🇦', 'québec': '🇨🇦', 'quebec': '🇨🇦',
+    'mexique': '🇲🇽', 'états-unis': '🇺🇸', 'usa': '🇺🇸',
+    'chili': '🇨🇱', 'pérou': '🇵🇪', 'perou': '🇵🇪',
+    'chine': '🇨🇳', 'espagne': '🇪🇸', 'italie': '🇮🇹',
+    'maroc': '🇲🇦', 'afrique du sud': '🇿🇦', 'costa rica': '🇨🇷',
+    'colombie': '🇨🇴', 'guatemala': '🇬🇹', 'honduras': '🇭🇳',
+    'argentine': '🇦🇷', 'brésil': '🇧🇷', 'bresil': '🇧🇷',
+    'nouvelle-zélande': '🇳🇿', 'australie': '🇦🇺', 'thaïlande': '🇹🇭',
+    'inde': '🇮🇳', 'égypte': '🇪🇬', 'egypte': '🇪🇬',
+  };
+
+  function getOriginBadge(origin) {
+    if (!origin) return '';
+    const lower = origin.toLowerCase();
+    const isLocal = lower.includes('canada') || lower.includes('québec') || lower.includes('quebec');
+    if (isLocal) return '<span class="origin-badge local">🇨🇦 Local</span>';
+    for (const [country, flag] of Object.entries(countryFlags)) {
+      if (lower.includes(country)) return `<span class="origin-badge imported">${flag} ${origin}</span>`;
+    }
+    return `<span class="origin-badge imported">🌍 ${origin}</span>`;
+  }
+
   function getProductVisual(deal) {
     const cn = deal.comparable_name || '';
     const cat = getCategoryConfig(deal.category);
@@ -753,6 +805,8 @@
       if (currentCategory) url += `&category=${encodeURIComponent(currentCategory)}`;
       if (retailer) url += `&retailer=${encodeURIComponent(retailer)}`;
       if (search) url += `&search=${encodeURIComponent(search)}`;
+      const origin = document.getElementById('originFilter').value;
+      if (origin) url += `&origin=${encodeURIComponent(origin)}`;
 
       const res = await fetch(url);
       const data = await res.json();
@@ -771,7 +825,7 @@
 
         grid.innerHTML += `
           <div class="deal-card" style="animation-delay: ${Math.min(idx * 30, 300)}ms;">
-            ${isFauxRabais ? '<div class="faux-rabais-ribbon">Faux rabais</div>' : ''}
+            ${isFauxRabais ? `<div class="faux-rabais-ribbon" title="Ce produit coute ${Math.abs(deal.vs_market_pct)}% plus cher que la mediane du marche${deal.fair_price ? ' (' + formatPrice(deal.fair_price) + ')' : ''}">Faux rabais</div>` : ''}
             <div class="card-header-visual" style="background: linear-gradient(135deg, ${visual.gradient[0]}, ${visual.gradient[1]});">
               <span class="product-emoji">${visual.emoji}</span>
             </div>
@@ -780,14 +834,14 @@
               <span class="discount-starburst-text">-${deal.discount_pct}%</span>
             </div>
             ${deal.vs_market_pct != null ? `
-              <div class="market-badge ${deal.vs_market_pct >= 15 ? 'great' : deal.vs_market_pct >= 0 ? 'good' : 'above'}">
+              <div class="market-badge ${deal.vs_market_pct >= 15 ? 'great' : deal.vs_market_pct >= 0 ? 'good' : 'above'}" title="${deal.vs_market_pct >= 0 ? 'Ce produit coute ' + deal.vs_market_pct + '% moins cher' : 'Ce produit coute ' + Math.abs(deal.vs_market_pct) + '% plus cher'} que la mediane du marche${deal.fair_price ? ' (' + formatPrice(deal.fair_price) + ')' : ''}">
                 ${deal.vs_market_pct >= 0 ? '▼' : '▲'} ${Math.abs(deal.vs_market_pct)}% vs marche
               </div>
             ` : ''}
             <div class="card-body">
               <div class="product-name">${deal.name}</div>
               <div class="product-meta">
-                ${deal.quantity || ''} ${deal.origin ? '&middot; ' + deal.origin : ''}
+                ${deal.quantity || ''} ${getOriginBadge(deal.origin)}
               </div>
               <div class="price-section">
                 ${savings ? `

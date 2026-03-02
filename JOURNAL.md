@@ -870,3 +870,127 @@ CLAUDE.md                         # Documentation mise à jour
 3. **Le pipeline Mistral est ~3.6x moins cher** : 5,00$ pour un run complet de 66 circulaires vs ~18$ estimé avec GPT-5.2
 4. **L'architecture en profils Docker** est idéale pour les services on-demand comme le pipeline — pas de conteneur qui tourne en permanence
 5. **Les smoke tests dans Docker** doivent utiliser les noms de service Docker (`viz-service:5000`) et non `localhost` — d'où la variable `PIPELINE_VIZ_URL`
+
+---
+
+## Phase 10 : Séparation en Blueprints, tableau de bord de normalisation et 6 nouvelles fonctionnalités (1er mars 2026)
+
+Cette phase est consacrée à la modularisation du code backend et à l'ajout de fonctionnalités de visualisation pour exploiter pleinement les données accumulées (17 047 produits, 11 semaines, 6 détaillants).
+
+### Séparation API/Frontend en Blueprints Flask
+
+Le fichier `viz_service.py`, qui avait atteint ~1 400 lignes, a été découpé en modules spécialisés :
+
+- **`src/helpers.py`** (164 lignes) : Utilitaires partagés — `get_db_connection()`, `parse_quantity()`, `UNIT_LABELS`, `enrich_with_unit_prices()`. Ces fonctions étaient auparavant dans `viz_service.py` et sont maintenant importées par les deux blueprints.
+- **`src/api/routes.py`** (~1 650 lignes) : Tous les endpoints `/api/*` (deals, compare, basket, trends, admin, historique, calendrier). C'est le plus gros fichier du service de visualisation.
+- **`src/api/normalization.py`** (161 lignes) : L'endpoint `/api/normalization/metrics` avec un cache TTL de 5 minutes (les métriques de normalisation changent rarement).
+- **`src/frontend/routes.py`** (111 lignes) : Toutes les routes HTML — chaque page est un simple `render_template()` sauf le dashboard qui requête les indicateurs économiques.
+- **`src/viz_service.py`** réduit à 33 lignes : App factory qui enregistre les 3 blueprints (`api_bp`, `normalization_bp`, `frontend_bp`), configure Jinja2 et le filtre `formatPrice`.
+
+Les 97 tests existants passent tous sans modification, validant que la séparation est transparente.
+
+### Tableau de bord de normalisation
+
+Nouvelle page `/normalization` pour visualiser la qualité de la normalisation des produits :
+
+- **Statistiques cross-retailer** : Nombre de produits à 1, 2, 3, 4, 5, 6 détaillants
+- **Estimation de précision** : Basée sur les ratios de prix — si deux produits portent le même `comparable_name` mais ont des prix très différents, c'est probablement une fausse correspondance
+- **Candidats de faux merges** : Liste des groupes de produits suspects avec leurs prix par détaillant
+- **Distribution par catégorie** : Graphique en beignet (Chart.js doughnut) montrant la répartition des 16 catégories
+
+L'endpoint `/api/normalization/metrics` utilise un cache TTL de 5 minutes pour éviter les requêtes lourdes à chaque chargement.
+
+### 6 nouvelles fonctionnalités consommateur
+
+#### Feature 5 — Tooltip sur les badges faux rabais
+
+Les badges « faux rabais » (ruban rouge sur les deals au-dessus du marché) et les badges de comparaison de marché affichent maintenant un tooltip au survol avec le prix juste et le pourcentage de comparaison. Changement mineur (~10 lignes dans `deals.html`).
+
+#### Feature 3 — Tri par prix unitaire sur la page Aubaines
+
+Ajout de l'option « Meilleur prix unitaire » dans le menu de tri. Comme `unit_price` est calculé en Python (pas une colonne SQL), l'implémentation récupère tous les deals, les enrichit avec `enrich_with_unit_prices()`, trie par `unit_price ASC` (les produits sans prix unitaire sont repoussés à la fin avec `float('inf')`), puis applique la pagination en Python.
+
+#### Feature 2 — Filtre de provenance et badges d'origine
+
+- **Filtre dropdown** : « Toute provenance », « Produits locaux 🇨🇦 », « Importés 🌍 », « Avec provenance »
+- **Badges visuels** : Remplacement du texte brut par des badges colorés — vert avec drapeau canadien pour les produits locaux (Canada/Québec), gris avec drapeau du pays pour les importés
+- **26 pays mappés** avec leur emoji drapeau (États-Unis, Mexique, Chili, France, Espagne, etc.)
+- **Endpoint stats** : `/api/deals/stats` retourne maintenant la liste des origines distinctes
+
+#### Feature 4 — 14+ insights auto-générés
+
+5 nouvelles requêtes d'insights ajoutées à `/api/trends/insights`, portant le total à ~14+ :
+
+1. **Plus grosses baisses de prix** : Compare la dernière semaine à la précédente, affiche les 3 plus grosses baisses
+2. **Catégorie la plus promue** : Pourcentage de produits avec `regular_price > price` par catégorie
+3. **Meilleures aubaines locales** : Top 3 des produits canadiens/québécois avec les plus gros rabais
+4. **Détaillant avec le plus de nouvelles promos** : Différence du nombre de promotions vs la semaine précédente
+5. **Produit le plus volatile** : Coefficient de variation le plus élevé (stddev/avg) sur 5+ semaines
+
+Chaque requête est enveloppée dans un `try/except` individuel pour que l'échec d'une requête n'affecte pas les autres.
+
+#### Feature 1 — Page « Historique des prix » (`/historique`)
+
+Nouvelle page dédiée à l'exploration de l'évolution des prix :
+
+- **Recherche** : Champ de saisie avec autocomplétion via `<datalist>` et `/api/suggestions`
+- **Indicateur « bon deal »** : Compare le prix actuel le plus bas à la moyenne sur toutes les semaines observées. Quatre niveaux : Excellent (≥15% sous la moyenne), Bon (≥5%), Moyen (±5%), Élevé (>5% au-dessus)
+- **Graphique historique** : Chart.js en ligne, une courbe par détaillant + ligne pointillée de la moyenne historique
+- **Inflation par catégorie** : Barres horizontales montrant la variation du prix moyen entre la première et la dernière semaine. Vert = déflation, rouge = inflation
+
+Deux nouveaux endpoints API :
+- `/api/historique/product/<name>` : Historique complet, moyenne, prix actuel, verdict bon-deal
+- `/api/historique/category-trends` : Inflation par catégorie
+
+#### Feature 6 — Page « Quand acheter ? » (`/calendrier`)
+
+Calendrier de promotions pour savoir quand un produit est en solde :
+
+- **Recherche** : Même système d'autocomplétion que l'historique
+- **Carte de prédiction** : Affiche la fréquence de promotion du produit (ex: « Ce produit est en promotion 45% du temps — surveille les semaines paires »)
+- **Grille de promotions** : CSS Grid avec les détaillants en lignes et les dates en colonnes
+  - Cellule verte `-XX%` : En promotion avec le pourcentage de rabais
+  - Cellule grise avec prix : Disponible mais pas en solde
+  - Cellule vide `—` : Non disponible chez ce détaillant cette semaine
+- **Légende** : Explication des couleurs
+
+Nouvel endpoint API :
+- `/api/calendrier/product/<name>` : Matrice complète {détaillant → {date → {on_promo, price, discount_pct}}}, prédiction de fréquence
+
+### Navigation mise à jour
+
+Le menu latéral de `base.html` passe de 6 à 9 pages avec l'ajout de :
+- **Historique** (icône `fa-clock-rotate-left`)
+- **Quand acheter?** (icône `fa-calendar-days`)
+- **Normalisation** (icône `fa-spell-check`)
+
+### Fichiers créés
+
+```
+src/helpers.py                    # Utilitaires partagés
+src/api/__init__.py               # Package init
+src/api/routes.py                 # Endpoints API
+src/api/normalization.py          # Métriques de normalisation
+src/frontend/__init__.py          # Package init
+src/frontend/routes.py            # Routes HTML
+src/templates/historique.html     # Page historique des prix
+src/templates/calendrier.html     # Page calendrier de promotions
+src/templates/normalization.html  # Page qualité de normalisation
+```
+
+### Fichiers modifiés
+
+```
+src/viz_service.py                # Réduit à 33 lignes (app factory)
+src/templates/base.html           # 3 nouveaux liens de navigation
+src/templates/deals.html          # Badges d'origine, tri prix unitaire, tooltip faux rabais
+CLAUDE.md                         # Documentation mise à jour
+JOURNAL.md                        # Ce journal
+```
+
+### Leçons apprises
+
+1. **Les Blueprints Flask simplifient la maintenance** : Séparer un fichier de 1 400 lignes en modules thématiques rend le code navigable sans casser aucun test
+2. **Le tri Python-side est nécessaire pour les colonnes calculées** : `unit_price` n'existe pas en base — il faut récupérer tous les résultats, enrichir, trier, puis paginer. Coût acceptable car la page `/deals` a typiquement <500 résultats par requête
+3. **Les insights individuels doivent être indépendants** : Un `try/except` par requête empêche un timeout ou une erreur SQL de supprimer tous les insights
+4. **Le cache TTL est suffisant pour les métriques de normalisation** : Les données ne changent qu'après un re-chargement DB, donc 5 minutes de cache est largement acceptable

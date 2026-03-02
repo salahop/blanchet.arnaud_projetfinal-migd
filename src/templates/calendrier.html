@@ -1,0 +1,300 @@
+{% extends "base.html" %}
+
+{% block title %}Quand acheter?{% endblock %}
+{% block page_title %}Calendrier des promotions{% endblock %}
+
+{% block extra_styles %}
+  .cal-search-section {
+    text-align: center;
+    padding: 2.5rem 1rem 2rem;
+  }
+  .cal-search-section h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--dark);
+    letter-spacing: -0.03em;
+    margin-bottom: 0.4rem;
+  }
+  .cal-search-section h2 i { color: var(--primary); }
+  .cal-search-section p {
+    color: var(--secondary);
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+  }
+  .search-wrapper {
+    max-width: 580px;
+    margin: 0 auto;
+  }
+
+  /* Prediction card */
+  .prediction-card {
+    background: linear-gradient(135deg, #F0FDFA, #CCFBF1);
+    border: 1px solid #99F6E4;
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .prediction-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .prediction-text {
+    font-size: 0.88rem;
+    color: var(--dark);
+    line-height: 1.5;
+  }
+  .prediction-pct {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--primary);
+    flex-shrink: 0;
+  }
+
+  /* Promotion grid */
+  .promo-grid {
+    display: grid;
+    gap: 3px;
+    font-size: 0.72rem;
+    overflow-x: auto;
+  }
+  .promo-header {
+    font-weight: 700;
+    color: var(--secondary);
+    text-transform: uppercase;
+    font-size: 0.58rem;
+    letter-spacing: 0.04em;
+    padding: 0.35rem 0.25rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .promo-row-label {
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 0.72rem;
+    padding: 0.4rem 0.5rem;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    text-transform: capitalize;
+  }
+  .promo-cell {
+    padding: 0.35rem 0.2rem;
+    border-radius: var(--radius-xs);
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.68rem;
+    cursor: default;
+    transition: all 200ms var(--ease-out);
+  }
+  .promo-cell:hover { transform: scale(1.06); box-shadow: var(--shadow-sm); }
+  .promo-cell.on-sale {
+    background: #ECFDF5;
+    color: #059669;
+    border: 1px solid #A7F3D0;
+  }
+  .promo-cell.no-sale {
+    background: var(--surface-dim);
+    color: var(--muted);
+  }
+  .promo-cell.empty {
+    background: transparent;
+    color: transparent;
+  }
+
+  /* Legend */
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    color: var(--secondary);
+  }
+  .legend-swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: var(--radius-xs);
+    display: inline-block;
+  }
+
+  /* Section icon */
+  .section-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-xs);
+    font-size: 0.7rem;
+    margin-right: 0.5rem;
+  }
+{% endblock %}
+
+{% block content %}
+  <!-- Search -->
+  <div class="cal-search-section">
+    <h2><i class="fas fa-calendar-days"></i> Quand acheter?</h2>
+    <p>Decouvrez quand un produit est en promotion et a quelle frequence il est en solde</p>
+    <div class="search-wrapper">
+      <div class="input-group">
+        <span class="input-group-text" style="background: var(--surface); border-color: var(--border);"><i class="fas fa-search text-muted"></i></span>
+        <input type="text" class="form-control" id="calSearch" placeholder="Ex: poulet, avocat, lait..."
+               list="calSuggestions" autocomplete="off" />
+        <datalist id="calSuggestions"></datalist>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results (hidden until search) -->
+  <div id="calResults" style="display: none;">
+    <!-- Prediction -->
+    <div id="predictionCard"></div>
+
+    <!-- Calendar Grid -->
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-header">
+        <h6 class="card-title mb-0">
+          <span class="section-icon bg-success-soft"><i class="fas fa-table-cells"></i></span>
+          <span id="gridTitle">Historique des promotions</span>
+        </h6>
+      </div>
+      <div class="card-body" id="calendarGrid" style="overflow-x: auto;"></div>
+    </div>
+
+    <!-- Legend -->
+    <div class="d-flex gap-3 mb-4">
+      <div class="legend-item">
+        <span class="legend-swatch" style="background: #ECFDF5; border: 1px solid #A7F3D0;"></span>
+        En promotion
+      </div>
+      <div class="legend-item">
+        <span class="legend-swatch" style="background: var(--surface-dim);"></span>
+        Prix regulier
+      </div>
+      <div class="legend-item">
+        <span class="legend-swatch" style="background: transparent; border: 1px dashed var(--border);"></span>
+        Non disponible
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.getElementById('calSearch');
+    let debounce = null;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(debounce);
+      const q = searchInput.value.trim();
+      if (q.length >= 2) {
+        debounce = setTimeout(() => loadSuggestions(q), 200);
+      }
+    });
+    searchInput.addEventListener('change', () => {
+      const q = searchInput.value.trim();
+      if (q.length >= 2) loadCalendar(q);
+    });
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const q = searchInput.value.trim();
+        if (q.length >= 2) loadCalendar(q);
+      }
+    });
+  });
+
+  async function loadSuggestions(q) {
+    try {
+      const res = await fetch(`/api/suggestions?q=${encodeURIComponent(q)}`);
+      const data = await res.json();
+      const dl = document.getElementById('calSuggestions');
+      dl.innerHTML = (data.suggestions || []).map(s => `<option value="${s}">`).join('');
+    } catch(e) {}
+  }
+
+  async function loadCalendar(name) {
+    try {
+      const res = await fetch(`/api/calendrier/product/${encodeURIComponent(name)}`);
+      const data = await res.json();
+      const results = document.getElementById('calResults');
+
+      if (!data.dates || data.dates.length === 0) {
+        results.style.display = 'block';
+        document.getElementById('predictionCard').innerHTML = '<div class="alert alert-secondary text-center">Aucune donnee trouvee pour ce produit.</div>';
+        document.getElementById('calendarGrid').innerHTML = '';
+        return;
+      }
+
+      results.style.display = 'block';
+      document.getElementById('gridTitle').textContent = `Historique des promotions — ${data.product_name}`;
+      renderPrediction(data.prediction);
+      renderGrid(data);
+    } catch(e) {
+      console.error('Error loading calendar:', e);
+    }
+  }
+
+  function renderPrediction(pred) {
+    const card = document.getElementById('predictionCard');
+    if (!pred) { card.innerHTML = ''; return; }
+
+    card.innerHTML = `
+      <div class="prediction-card">
+        <div class="prediction-icon"><i class="fas fa-chart-simple"></i></div>
+        <div class="prediction-text">
+          <strong>${pred.text}</strong>
+        </div>
+        <div class="prediction-pct">${pred.promo_pct}%</div>
+      </div>
+    `;
+  }
+
+  function renderGrid(data) {
+    const container = document.getElementById('calendarGrid');
+    const { dates, retailers, grid } = data;
+    const cols = dates.length + 1; // +1 for row label
+
+    // Format dates for display
+    const dateLabels = dates.map(d => {
+      const dt = new Date(d);
+      return dt.toLocaleDateString('fr-CA', { day: 'numeric', month: 'short' });
+    });
+
+    let html = `<div class="promo-grid" style="grid-template-columns: 100px repeat(${dates.length}, 1fr);">`;
+
+    // Header row
+    html += '<div class="promo-header"></div>';
+    dateLabels.forEach(d => { html += `<div class="promo-header">${d}</div>`; });
+
+    // Data rows
+    retailers.forEach(ret => {
+      html += `<div class="promo-row-label">${ret}</div>`;
+      dates.forEach(date => {
+        const cell = grid[ret] && grid[ret][date];
+        if (!cell) {
+          html += '<div class="promo-cell empty" title="Non disponible">—</div>';
+        } else if (cell.on_promo) {
+          html += `<div class="promo-cell on-sale" title="${formatPrice(cell.price)} (rabais ${cell.discount_pct}%)">-${cell.discount_pct}%</div>`;
+        } else {
+          html += `<div class="promo-cell no-sale" title="${formatPrice(cell.price)}">${formatPrice(cell.price)}</div>`;
+        }
+      });
+    });
+
+    html += '</div>';
+    container.innerHTML = html;
+  }
+</script>
+{% endblock %}

@@ -551,6 +551,7 @@ def get_deals():
         retailer = request.args.get('retailer', '')
         sort = request.args.get('sort', 'discount')
         search = request.args.get('search', '').strip()
+        origin_filter = request.args.get('origin', '').strip()
         page = int(request.args.get('page', 1))
         limit = int(request.args.get('limit', 40))
         offset = (page - 1) * limit
@@ -610,11 +611,24 @@ def get_deals():
         if search:
             query += " AND (p.comparable_name ILIKE %s OR fp.normalized_name ILIKE %s)"
             params.extend([f'%{search}%', f'%{search}%'])
+        if origin_filter == 'local':
+            query += " AND (fp.origin ILIKE %s OR fp.origin ILIKE %s)"
+            params.extend(['%canada%', '%québec%'])
+        elif origin_filter == 'imported':
+            query += " AND fp.origin IS NOT NULL AND fp.origin != '' AND fp.origin NOT ILIKE %s AND fp.origin NOT ILIKE %s"
+            params.extend(['%canada%', '%québec%'])
+        elif origin_filter == 'has_origin':
+            query += " AND fp.origin IS NOT NULL AND fp.origin != ''"
+        elif origin_filter and origin_filter not in ('', 'all'):
+            query += " AND fp.origin ILIKE %s"
+            params.append(f'%{origin_filter}%')
 
         if sort == 'market':
             order_clause = "vs_market_pct DESC NULLS LAST, discount_pct DESC"
         elif sort == 'worst':
             order_clause = "vs_market_pct ASC NULLS LAST, discount_pct ASC"
+        elif sort == 'unit_price':
+            order_clause = "d.price ASC"  # preliminary SQL sort; final sort in Python
         else:
             order_clause = "discount_pct DESC"
 
@@ -633,13 +647,21 @@ def get_deals():
 
         count_query = f"SELECT COUNT(*) as total FROM ({query}) sub"
 
-        query += " LIMIT %s OFFSET %s"
+        # For unit_price sort, fetch all rows and sort in Python after enrichment
+        unit_price_sort = (sort == 'unit_price')
+        if unit_price_sort:
+            fetch_query = query  # no LIMIT/OFFSET
+        else:
+            fetch_query = query + " LIMIT %s OFFSET %s"
 
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
             cur.execute(count_query, params)
             total = cur.fetchone()['total']
 
-            cur.execute(query, params + [limit, offset])
+            if unit_price_sort:
+                cur.execute(fetch_query, params)
+            else:
+                cur.execute(fetch_query, params + [limit, offset])
             deals = cur.fetchall()
 
             for d in deals:
@@ -657,6 +679,11 @@ def get_deals():
                     count, unit_type = parsed
                     d['unit_price'] = round(d['price'] / count, 2)
                     d['unit_label'] = UNIT_LABELS.get(unit_type, unit_type)
+
+            # Python-side sort + pagination for unit_price
+            if unit_price_sort:
+                deals.sort(key=lambda x: x.get('unit_price') or float('inf'))
+                deals = deals[offset:offset + limit]
 
         return jsonify({
             'deals': deals,
@@ -754,6 +781,22 @@ def get_deals_stats():
                 ORDER BY count DESC
             """)
             stats['retailers'] = [dict(r) for r in cur.fetchall()]
+
+            # Distinct origins for filter dropdown
+            cur.execute("""
+                WITH latest_date AS (
+                    SELECT MAX(d.date) as max_date
+                    FROM dim_date d JOIN fact_price fp ON d.date_id = fp.date_id
+                )
+                SELECT DISTINCT fp.origin
+                FROM fact_price fp
+                JOIN dim_date d ON fp.date_id = d.date_id
+                CROSS JOIN latest_date ld
+                WHERE d.date = ld.max_date
+                  AND fp.origin IS NOT NULL AND fp.origin != ''
+                ORDER BY fp.origin
+            """)
+            stats['origins'] = [r['origin'] for r in cur.fetchall()]
 
         return jsonify(stats)
     except Exception as e:
@@ -1202,6 +1245,194 @@ def get_trends_insights():
                     'text': f"Le prix moyen des {row['category']} {direction} de {abs(float(row['inflation']))}% sur la periode observee."
                 })
 
+            # --- NEW INSIGHTS ---
+
+            # 4. Biggest price drops this week vs last week
+            try:
+                cur.execute("""
+                    WITH dates AS (
+                        SELECT MAX(d.date) as latest,
+                               (SELECT MAX(d2.date) FROM dim_date d2
+                                JOIN fact_price fp2 ON d2.date_id = fp2.date_id
+                                WHERE d2.date < (SELECT MAX(d3.date) FROM dim_date d3 JOIN fact_price fp3 ON d3.date_id = fp3.date_id)) as previous
+                        FROM dim_date d JOIN fact_price fp ON d.date_id = fp.date_id
+                    ),
+                    latest_prices AS (
+                        SELECT p.comparable_name, p.category, AVG(fp.price) as avg_price
+                        FROM fact_price fp
+                        JOIN dim_product p ON fp.product_id = p.product_id
+                        JOIN dim_date d ON fp.date_id = d.date_id
+                        CROSS JOIN dates dt
+                        WHERE d.date = dt.latest AND fp.price IS NOT NULL
+                        GROUP BY p.comparable_name, p.category
+                    ),
+                    prev_prices AS (
+                        SELECT p.comparable_name, AVG(fp.price) as avg_price
+                        FROM fact_price fp
+                        JOIN dim_product p ON fp.product_id = p.product_id
+                        JOIN dim_date d ON fp.date_id = d.date_id
+                        CROSS JOIN dates dt
+                        WHERE d.date = dt.previous AND fp.price IS NOT NULL
+                        GROUP BY p.comparable_name
+                    )
+                    SELECT lp.comparable_name, lp.category,
+                           ROUND(((lp.avg_price - pp.avg_price) / pp.avg_price * 100)::numeric, 1) as pct_change,
+                           ROUND(lp.avg_price::numeric, 2) as current_price
+                    FROM latest_prices lp
+                    JOIN prev_prices pp ON lp.comparable_name = pp.comparable_name
+                    WHERE pp.avg_price > 0.5
+                    ORDER BY pct_change ASC
+                    LIMIT 3
+                """)
+                drops = cur.fetchall()
+                for row in drops:
+                    if float(row['pct_change']) < -5:
+                        insights.append({
+                            'type': 'price_drop',
+                            'icon': 'arrow-trend-down',
+                            'color': 'success',
+                            'text': f"{row['comparable_name'].title()} ({row['category']}) a baisse de {abs(float(row['pct_change']))}% cette semaine ({row['current_price']}$)."
+                        })
+            except Exception:
+                pass
+
+            # 5. Most promoted category this week
+            try:
+                cur.execute("""
+                    WITH latest_date AS (
+                        SELECT MAX(d.date) as max_date
+                        FROM dim_date d JOIN fact_price fp ON d.date_id = fp.date_id
+                    )
+                    SELECT p.category,
+                           COUNT(*) FILTER (WHERE fp.regular_price IS NOT NULL AND fp.regular_price > fp.price) as promo_count,
+                           COUNT(*) as total_count,
+                           ROUND(COUNT(*) FILTER (WHERE fp.regular_price IS NOT NULL AND fp.regular_price > fp.price) * 100.0 / COUNT(*)) as promo_pct
+                    FROM fact_price fp
+                    JOIN dim_product p ON fp.product_id = p.product_id
+                    JOIN dim_date d ON fp.date_id = d.date_id
+                    CROSS JOIN latest_date ld
+                    WHERE d.date = ld.max_date AND fp.price IS NOT NULL AND p.category != 'Autre'
+                    GROUP BY p.category
+                    HAVING COUNT(*) >= 10
+                    ORDER BY promo_pct DESC
+                    LIMIT 1
+                """)
+                promo = cur.fetchone()
+                if promo:
+                    insights.append({
+                        'type': 'promo_category',
+                        'icon': 'percent',
+                        'color': 'primary',
+                        'text': f"Categorie la plus en promotion: {promo['category']} ({promo['promo_pct']}% des produits en solde, {promo['promo_count']}/{promo['total_count']})."
+                    })
+            except Exception:
+                pass
+
+            # 6. Best local deals
+            try:
+                cur.execute("""
+                    WITH latest_date AS (
+                        SELECT MAX(d.date) as max_date
+                        FROM dim_date d JOIN fact_price fp ON d.date_id = fp.date_id
+                    )
+                    SELECT fp.normalized_name, fp.price, r.name as retailer, fp.origin,
+                           ROUND((1 - fp.price / fp.regular_price) * 100) as discount_pct
+                    FROM fact_price fp
+                    JOIN dim_product p ON fp.product_id = p.product_id
+                    JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                    JOIN dim_date d ON fp.date_id = d.date_id
+                    CROSS JOIN latest_date ld
+                    WHERE d.date = ld.max_date
+                      AND fp.regular_price IS NOT NULL AND fp.regular_price > fp.price
+                      AND (fp.origin ILIKE '%%canada%%' OR fp.origin ILIKE '%%québec%%')
+                    ORDER BY discount_pct DESC
+                    LIMIT 1
+                """)
+                local = cur.fetchone()
+                if local:
+                    insights.append({
+                        'type': 'local_deal',
+                        'icon': 'leaf',
+                        'color': 'success',
+                        'text': f"Meilleure aubaine locale: {local['normalized_name']} a {local['price']}$ chez {local['retailer']} (-{local['discount_pct']}%, {local['origin']})."
+                    })
+            except Exception:
+                pass
+
+            # 7. Retailer with most new promotions vs last week
+            try:
+                cur.execute("""
+                    WITH dates AS (
+                        SELECT MAX(d.date) as latest,
+                               (SELECT MAX(d2.date) FROM dim_date d2
+                                JOIN fact_price fp2 ON d2.date_id = fp2.date_id
+                                WHERE d2.date < (SELECT MAX(d3.date) FROM dim_date d3 JOIN fact_price fp3 ON d3.date_id = fp3.date_id)) as previous
+                        FROM dim_date d JOIN fact_price fp ON d.date_id = fp.date_id
+                    ),
+                    latest_counts AS (
+                        SELECT r.name, COUNT(*) as cnt
+                        FROM fact_price fp
+                        JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                        JOIN dim_date d ON fp.date_id = d.date_id
+                        CROSS JOIN dates dt
+                        WHERE d.date = dt.latest AND fp.regular_price IS NOT NULL AND fp.regular_price > fp.price
+                        GROUP BY r.name
+                    ),
+                    prev_counts AS (
+                        SELECT r.name, COUNT(*) as cnt
+                        FROM fact_price fp
+                        JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                        JOIN dim_date d ON fp.date_id = d.date_id
+                        CROSS JOIN dates dt
+                        WHERE d.date = dt.previous AND fp.regular_price IS NOT NULL AND fp.regular_price > fp.price
+                        GROUP BY r.name
+                    )
+                    SELECT lc.name, lc.cnt as new_count, COALESCE(pc.cnt, 0) as old_count,
+                           lc.cnt - COALESCE(pc.cnt, 0) as diff
+                    FROM latest_counts lc
+                    LEFT JOIN prev_counts pc ON lc.name = pc.name
+                    ORDER BY diff DESC
+                    LIMIT 1
+                """)
+                new_promo = cur.fetchone()
+                if new_promo and new_promo['diff'] > 0:
+                    insights.append({
+                        'type': 'new_promos',
+                        'icon': 'bullhorn',
+                        'color': 'warning',
+                        'text': f"{new_promo['name']} a {new_promo['diff']} nouvelles promotions cette semaine ({new_promo['new_count']} total vs {new_promo['old_count']} la semaine precedente)."
+                    })
+            except Exception:
+                pass
+
+            # 8. Most volatile product
+            try:
+                cur.execute("""
+                    SELECT p.comparable_name, p.category,
+                           ROUND(STDDEV(fp.price)::numeric, 2) as price_stddev,
+                           ROUND(AVG(fp.price)::numeric, 2) as avg_price,
+                           ROUND(MIN(fp.price)::numeric, 2) as min_price,
+                           ROUND(MAX(fp.price)::numeric, 2) as max_price,
+                           ROUND((STDDEV(fp.price) / AVG(fp.price) * 100)::numeric, 1) as cv_pct
+                    FROM fact_price fp
+                    JOIN dim_product p ON fp.product_id = p.product_id
+                    WHERE fp.price IS NOT NULL AND p.category != 'Autre'
+                    GROUP BY p.comparable_name, p.category
+                    HAVING COUNT(DISTINCT fp.date_id) >= 5 AND AVG(fp.price) > 1
+                    ORDER BY cv_pct DESC
+                    LIMIT 1
+                """)
+                volatile = cur.fetchone()
+                if volatile and float(volatile['cv_pct']) > 15:
+                    insights.append({
+                        'type': 'volatility',
+                        'icon': 'chart-line',
+                        'color': 'danger',
+                        'text': f"Produit le plus volatile: {volatile['comparable_name'].title()} ({volatile['category']}) — prix entre {volatile['min_price']}$ et {volatile['max_price']}$ (variation de {volatile['cv_pct']}%)."
+                    })
+            except Exception:
+                pass
+
         return jsonify({'insights': insights})
     except Exception as e:
         logger.error(f"Error in /api/trends/insights: {e}")
@@ -1220,3 +1451,217 @@ def health_check():
         return jsonify({'status': 'healthy', 'database': 'connected'}), 200
     else:
         return jsonify({'status': 'unhealthy', 'database': 'disconnected'}), 503
+
+
+@api_bp.route('/api/historique/product/<path:product_name>')
+def historique_product(product_name):
+    """Price history for a product across all retailers and weeks."""
+    conn = get_db_connection()
+    if conn is None:
+        return jsonify({'error': 'Database connection failed'}), 500
+
+    try:
+        with conn.cursor(cursor_factory=RealDictCursor) as cur:
+            # Full price history
+            cur.execute("""
+                SELECT r.name as retailer, d.date, fp.price, fp.regular_price
+                FROM fact_price fp
+                JOIN dim_product p ON fp.product_id = p.product_id
+                JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                JOIN dim_date d ON fp.date_id = d.date_id
+                WHERE p.comparable_name = %s AND fp.price IS NOT NULL
+                ORDER BY d.date, r.name
+            """, (product_name,))
+            rows = cur.fetchall()
+
+            if not rows:
+                return jsonify({'product_name': product_name, 'history': [], 'current': None, 'good_deal': None, 'avg_all_weeks': None})
+
+            # Compute overall average
+            all_prices = [float(r['price']) for r in rows]
+            avg_all = round(sum(all_prices) / len(all_prices), 2) if all_prices else None
+
+            # Current cheapest price
+            cur.execute("""
+                WITH latest_date AS (
+                    SELECT MAX(d.date) as max_date
+                    FROM dim_date d JOIN fact_price fp ON d.date_id = fp.date_id
+                )
+                SELECT fp.price, r.name as retailer, d.date
+                FROM fact_price fp
+                JOIN dim_product p ON fp.product_id = p.product_id
+                JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                JOIN dim_date d ON fp.date_id = d.date_id
+                CROSS JOIN latest_date ld
+                WHERE p.comparable_name = %s AND d.date = ld.max_date AND fp.price IS NOT NULL
+                ORDER BY fp.price ASC
+                LIMIT 1
+            """, (product_name,))
+            current = cur.fetchone()
+
+            # Good deal indicator
+            good_deal = None
+            if current and avg_all:
+                current_price = float(current['price'])
+                pct_vs_avg = round((1 - current_price / avg_all) * 100, 1)
+                if pct_vs_avg >= 15:
+                    good_deal = {'verdict': 'excellent', 'pct': pct_vs_avg, 'text': f"Excellent prix! {pct_vs_avg}% sous la moyenne"}
+                elif pct_vs_avg >= 5:
+                    good_deal = {'verdict': 'good', 'pct': pct_vs_avg, 'text': f"Bon prix. {pct_vs_avg}% sous la moyenne"}
+                elif pct_vs_avg >= -5:
+                    good_deal = {'verdict': 'average', 'pct': pct_vs_avg, 'text': "Prix dans la moyenne"}
+                else:
+                    good_deal = {'verdict': 'bad', 'pct': pct_vs_avg, 'text': f"Prix eleve. {abs(pct_vs_avg)}% au-dessus de la moyenne"}
+
+            history = []
+            for r in rows:
+                history.append({
+                    'retailer': r['retailer'],
+                    'date': str(r['date']),
+                    'price': float(r['price']),
+                    'regular_price': float(r['regular_price']) if r['regular_price'] else None
+                })
+
+        return jsonify({
+            'product_name': product_name,
+            'history': history,
+            'avg_all_weeks': avg_all,
+            'current': {
+                'price': float(current['price']),
+                'retailer': current['retailer'],
+                'date': str(current['date'])
+            } if current else None,
+            'good_deal': good_deal
+        })
+    except Exception as e:
+        logger.error(f"Error in /api/historique/product: {e}")
+        return jsonify({'error': str(e)}), 500
+    finally:
+        if conn:
+            conn.close()
+
+
+@api_bp.route('/api/historique/category-trends')
+def historique_category_trends():
+    """Category-level inflation trends over all observed weeks."""
+    conn = get_db_connection()
+    if conn is None:
+        return jsonify({'error': 'Database connection failed'}), 500
+
+    try:
+        with conn.cursor(cursor_factory=RealDictCursor) as cur:
+            cur.execute("""
+                SELECT p.category, d.date, ROUND(AVG(fp.price)::numeric, 2) as avg_price
+                FROM fact_price fp
+                JOIN dim_product p ON fp.product_id = p.product_id
+                JOIN dim_date d ON fp.date_id = d.date_id
+                WHERE fp.price IS NOT NULL AND p.category != 'Autre'
+                GROUP BY p.category, d.date
+                ORDER BY p.category, d.date
+            """)
+            rows = cur.fetchall()
+
+            # Group by category
+            from collections import defaultdict
+            cat_data = defaultdict(list)
+            for r in rows:
+                cat_data[r['category']].append({'date': str(r['date']), 'avg_price': float(r['avg_price'])})
+
+            trends = []
+            for cat, points in cat_data.items():
+                if len(points) >= 2:
+                    first_avg = points[0]['avg_price']
+                    last_avg = points[-1]['avg_price']
+                    pct_change = round((last_avg - first_avg) / first_avg * 100, 1) if first_avg > 0 else 0
+                    trends.append({
+                        'category': cat,
+                        'first_avg': first_avg,
+                        'last_avg': last_avg,
+                        'pct_change': pct_change,
+                        'history': points
+                    })
+
+            trends.sort(key=lambda x: x['pct_change'], reverse=True)
+
+        return jsonify({'trends': trends})
+    except Exception as e:
+        logger.error(f"Error in /api/historique/category-trends: {e}")
+        return jsonify({'error': str(e)}), 500
+    finally:
+        if conn:
+            conn.close()
+
+
+@api_bp.route('/api/calendrier/product/<path:product_name>')
+def calendrier_product(product_name):
+    """Promotion calendar for a product — when was it on sale at each retailer."""
+    conn = get_db_connection()
+    if conn is None:
+        return jsonify({'error': 'Database connection failed'}), 500
+
+    try:
+        with conn.cursor(cursor_factory=RealDictCursor) as cur:
+            cur.execute("""
+                SELECT r.name as retailer, d.date, fp.price, fp.regular_price,
+                       CASE WHEN fp.regular_price IS NOT NULL AND fp.regular_price > fp.price
+                            THEN true ELSE false END as on_promo,
+                       CASE WHEN fp.regular_price IS NOT NULL AND fp.regular_price > fp.price
+                            THEN ROUND((1 - fp.price / fp.regular_price) * 100)::int
+                            ELSE NULL END as discount_pct
+                FROM fact_price fp
+                JOIN dim_product p ON fp.product_id = p.product_id
+                JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                JOIN dim_date d ON fp.date_id = d.date_id
+                WHERE p.comparable_name = %s AND fp.price IS NOT NULL
+                ORDER BY d.date, r.name
+            """, (product_name,))
+            rows = cur.fetchall()
+
+            if not rows:
+                return jsonify({'product_name': product_name, 'dates': [], 'retailers': [], 'grid': {}, 'prediction': None})
+
+            grid = {}
+            dates = set()
+            promo_count = 0
+            total_entries = 0
+
+            for r in rows:
+                ret = r['retailer']
+                date = str(r['date'])
+                dates.add(date)
+                if ret not in grid:
+                    grid[ret] = {}
+                grid[ret][date] = {
+                    'on_promo': r['on_promo'],
+                    'price': float(r['price']),
+                    'discount_pct': r['discount_pct']
+                }
+                if r['on_promo']:
+                    promo_count += 1
+                total_entries += 1
+
+            sorted_dates = sorted(dates)
+
+            prediction = None
+            if total_entries > 0:
+                promo_pct = round(promo_count / total_entries * 100)
+                prediction = {
+                    'promo_count': promo_count,
+                    'total_observations': total_entries,
+                    'promo_pct': promo_pct,
+                    'text': f"Ce produit est en promotion {promo_pct}% du temps ({promo_count} fois sur {total_entries} observations)."
+                }
+
+        return jsonify({
+            'product_name': product_name,
+            'dates': sorted_dates,
+            'retailers': sorted(grid.keys()),
+            'grid': grid,
+            'prediction': prediction
+        })
+    except Exception as e:
+        logger.error(f"Error in /api/calendrier/product: {e}")
+        return jsonify({'error': str(e)}), 500
+    finally:
+        if conn:
+            conn.close()

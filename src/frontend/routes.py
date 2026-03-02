@@ -92,6 +92,18 @@ def admin():
     return render_template('admin.html')
 
 
+@frontend_bp.route('/historique')
+def historique():
+    """Price history page — per-product and category trends"""
+    return render_template('historique.html', active_page='historique')
+
+
+@frontend_bp.route('/calendrier')
+def calendrier():
+    """Promotion calendar — when to buy"""
+    return render_template('calendrier.html', active_page='calendrier')
+
+
 @frontend_bp.route('/normalization')
 def normalization():
     """Normalization quality dashboard"""

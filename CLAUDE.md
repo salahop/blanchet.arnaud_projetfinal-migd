@@ -23,7 +23,7 @@ This file documents the project context, architecture decisions, and development
 3. **Normalization** (`normalize_outputs.py`) - Mistral Large 3 LLM + extensive local post-processing for cross-retailer product matching
 3b. **Normalization Evaluation** (`evaluate_normalization.py`, `evaluate_advanced.py`, `test_normalization.py`) - Gold standard evaluation, ablation study, baselines, bootstrap CIs, unit tests
 4. **Database Loader** (`src/load_db.py`) - Incremental loader with file hash tracking into PostgreSQL star schema
-5. **Visualization Service** (`src/viz_service.py`) - Flask web dashboard with 5 consumer pages
+5. **Visualization Service** (`src/viz_service.py`) - Flask web dashboard with 9 pages (Blueprint architecture: api, frontend, normalization)
 6. **Weekly Pipeline Orchestrator** (`run_weekly_pipeline.py`) - Automated end-to-end pipeline with quality gates, retry, cost tracking, and notifications
 7. **Benchmarking** (`benchmark_accuracy_gpt52.py`, `benchmark_mistral_5step.py`) - Accuracy comparison against ground truth
 8. **PostgreSQL** - Star schema (dim_product, dim_retailer, dim_date, fact_price)
@@ -92,14 +92,25 @@ projetfinal-migd/
 │   │   └── step6_validate.py
 │   ├── ocr_llm.py                 # VLM interface (OpenAI, Anthropic, Mistral) with 429 retry
 │   ├── download_flyers.py         # Flyer downloader
+│   ├── helpers.py                  # Shared utilities (DB connection, parse_quantity, unit prices)
 │   ├── load_db.py                 # PostgreSQL star schema loader
-│   ├── viz_service.py             # Flask web dashboard (5 pages + API)
+│   ├── viz_service.py             # Flask app factory (~33 lines, registers blueprints)
+│   ├── api/                       # API Blueprint
+│   │   ├── __init__.py
+│   │   ├── routes.py              # All /api/* JSON endpoints (deals, compare, trends, etc.)
+│   │   └── normalization.py       # /api/normalization/metrics (quality dashboard data)
+│   ├── frontend/                  # Frontend Blueprint
+│   │   ├── __init__.py
+│   │   └── routes.py              # All HTML page routes
 │   ├── templates/                 # Jinja2 templates
-│   │   ├── base.html              # Base layout with sidebar navigation
-│   │   ├── deals.html             # Aubaines — deal cards with market badges
+│   │   ├── base.html              # Base layout with sidebar navigation (9 pages)
+│   │   ├── deals.html             # Aubaines — deal cards with market/origin badges
 │   │   ├── compare.html           # Comparateur — cross-retailer price comparison
 │   │   ├── basket.html            # Mon Panier — shopping list optimizer
-│   │   ├── trends.html            # Tendances — heatmap, ranking, insights
+│   │   ├── trends.html            # Tendances — heatmap, ranking, 14+ insights
+│   │   ├── historique.html        # Historique — price history, good-deal indicator
+│   │   ├── calendrier.html        # Quand acheter — promotion calendar grid
+│   │   ├── normalization.html     # Normalisation — quality metrics dashboard
 │   │   ├── admin.html             # Admin BD — product browser
 │   │   ├── dashboard.html         # Tableau de bord (standalone layout)
 │   │   └── analysis.html          # Legacy analysis (standalone layout)
@@ -120,10 +131,13 @@ projetfinal-migd/
 
 | Page | URL | Description |
 |------|-----|-------------|
-| Aubaines | `/deals` | Deal cards with emoji headers, discount badges, market comparison badges, sorting (discount/market/faux rabais), category & retailer filters |
+| Aubaines | `/deals` | Deal cards with emoji headers, discount badges, market/faux-rabais badges, origin badges, sorting (discount/market/unit price/faux rabais), category, retailer & origin filters, search |
 | Comparateur | `/compare` | Search a product, see prices at all 6 retailers, price history chart, related products |
 | Mon Panier | `/basket` | Build a shopping list, compare total cost across retailers, smart split optimization |
-| Tendances | `/trends` | Category x retailer heatmap, retailer ranking (overall & by category), auto-generated insights |
+| Tendances | `/trends` | Category x retailer heatmap, retailer ranking (overall & by category), 14+ auto-generated insights |
+| Historique | `/historique` | Search a product, see 11-week price history chart, good-deal indicator vs average, category inflation trends |
+| Quand acheter? | `/calendrier` | Search a product, see promotion calendar grid (retailers x weeks), promotion frequency prediction |
+| Normalisation | `/normalization` | Normalization quality metrics: cross-retailer stats, precision estimate, false merges, category distribution |
 | Admin BD | `/admin` | Browse all products with search, category/retailer/date filters, pagination |
 | Tableau de Bord | `/` | Economic indicators (CPI, food inflation) from Statistics Canada |
 
@@ -131,14 +145,18 @@ projetfinal-migd/
 
 | Endpoint | Description |
 |----------|-------------|
-| `/api/deals?page=&limit=&category=&retailer=&sort=` | Paginated deals with fair_price & vs_market_pct |
-| `/api/deals/stats` | Hero stats, category & retailer breakdowns |
+| `/api/deals?page=&limit=&category=&retailer=&sort=&search=&origin=` | Paginated deals with fair_price, vs_market_pct, unit_price, origin filter |
+| `/api/deals/stats` | Hero stats, category, retailer & origin breakdowns |
 | `/api/compare/<product_name>` | Cross-retailer prices, history, related products |
 | `/api/suggestions?q=` | Autocomplete suggestions for product search |
 | `/api/basket/compare` (POST) | Compare basket cost, smart split |
 | `/api/trends/heatmap` | Category x retailer avg prices |
 | `/api/trends/ranking?category=` | Retailer ranking |
-| `/api/trends/insights` | Auto-generated text insights |
+| `/api/trends/insights` | 14+ auto-generated text insights (ranking, categories, inflation, price drops, local deals, promos, volatility) |
+| `/api/historique/product/<name>` | Per-product price history, good-deal indicator vs average |
+| `/api/historique/category-trends` | Category-level inflation over all observed weeks |
+| `/api/calendrier/product/<name>` | Promotion calendar grid (retailers x dates), frequency prediction |
+| `/api/normalization/metrics` | Normalization quality metrics (cross-retailer, precision, false merges) |
 | `/api/admin/products?page=&limit=&search=&category=&retailer=&date=` | Product browser |
 
 ### Cross-Retailer Fair Price (Layer 1)
@@ -161,7 +179,7 @@ Three sort modes:
 
 ### Unit Price Normalization
 
-`parse_quantity()` in `viz_service.py` parses quantity strings into `(count, unit_type)` for fair cross-retailer comparison. `enrich_with_unit_prices()` determines the dominant unit type and flags mismatches.
+`parse_quantity()` in `src/helpers.py` parses quantity strings into `(count, unit_type)` for fair cross-retailer comparison. `enrich_with_unit_prices()` determines the dominant unit type and flags mismatches.
 
 ### Docker
 
@@ -423,6 +441,24 @@ Week 20260226 extraction (Mistral): 72 pages, concurrency 8, ~40 min, $3.60
 
 ## Development History
 
+### 2026-03-01 - Blueprint Separation, Normalization Dashboard & 6 New Consumer Features
+
+- **API/Frontend Blueprint separation**: Split monolithic `viz_service.py` (~1,400 lines) into modular Flask Blueprints:
+  - `src/helpers.py` (164 lines): Shared utilities (`get_db_connection()`, `parse_quantity()`, `enrich_with_unit_prices()`)
+  - `src/api/routes.py` (~1,650 lines): All `/api/*` JSON endpoints
+  - `src/api/normalization.py` (161 lines): `/api/normalization/metrics` with 5-min TTL cache
+  - `src/frontend/routes.py` (111 lines): All HTML page routes
+  - `src/viz_service.py` reduced to 33-line app factory registering 3 blueprints
+- **Normalization quality dashboard** (`/normalization`): New page showing cross-retailer matching stats, precision estimate, false merge candidates, category distribution doughnut chart
+- **Feature 5 — Faux rabais tooltip**: Added `title` attributes to faux-rabais ribbon and market badge showing fair price and % comparison
+- **Feature 3 — Unit price sort on deals**: Added "Meilleur prix unitaire" sort option. Since `unit_price` is computed in Python (not a DB column), fetches all deals, enriches, sorts by `unit_price ASC`, then slices for pagination
+- **Feature 2 — Provenance filter + badges on deals**: Added origin filter dropdown (local/imported/has_origin/country), visual origin badges with country flag emojis (26 countries mapped), `origins` list in `/api/deals/stats`
+- **Feature 4 — 14+ auto-generated insights**: Added 5 new insight queries to `/api/trends/insights`: biggest price drops this week, most promoted category, best local deals, retailer with most new promos, most volatile product. Each wrapped in individual try/except for resilience
+- **Feature 1 — Historique des prix page** (`/historique`): New page with product search, good-deal indicator (excellent/good/average/bad vs 11-week average), Chart.js line chart per retailer with dashed average line, category inflation horizontal bars (green=deflation, red=inflation). Two new API endpoints: `/api/historique/product/<name>` and `/api/historique/category-trends`
+- **Feature 6 — Quand acheter promotion calendar** (`/calendrier`): New page with product search, promotion frequency prediction card, CSS grid calendar (retailers as rows, dates as columns — green=on sale, gray=not on sale, empty=not available). New API endpoint: `/api/calendrier/product/<name>`
+- **Navigation expanded**: base.html sidebar now has 9 pages (added Historique, Quand acheter?, Normalisation)
+- **All 97 tests pass** with zero regressions, 32 routes registered
+
 ### 2026-03-01 - Weekly Pipeline Automation & Mistral Extraction Switch
 
 - **Branch `automatisation`** created for all automation work
@@ -595,3 +631,9 @@ Week 20260226 extraction (Mistral): 72 pages, concurrency 8, ~40 min, $3.60
 - **Pipeline cost tracking**: Each step reports estimated API cost. Total budget is $25/week (configurable in `config/pipeline_config.yaml`). Retries count against the budget
 - **Incremental DB load**: `load_db.py` now uses `_load_metadata` table with SHA-256 file hashes. Only new/modified files are loaded. First run loads everything; subsequent runs only load deltas
 - **Pipeline provider switch**: To change the VLM provider, update `extraction_provider` in `config/pipeline_config.yaml`. The pipeline reads this and passes it to the extraction step. Each step file (step1-6) has `if/elif/else` branches for anthropic/mistral/openai
+- **Blueprint architecture**: `viz_service.py` is now a thin app factory. All API logic is in `src/api/routes.py`, normalization metrics in `src/api/normalization.py`, HTML routes in `src/frontend/routes.py`, shared utilities in `src/helpers.py`
+- **Unit price sort**: When `sort=unit_price`, the `/api/deals` endpoint fetches ALL matching deals (no SQL LIMIT), enriches with `enrich_with_unit_prices()`, sorts by `unit_price ASC` in Python, then slices for pagination. Products without unit price get `float('inf')` sort key
+- **Origin filter**: `/api/deals?origin=local|imported|has_origin|<country>` — `local` matches Canada/Québec via ILIKE, `imported` excludes local, `has_origin` matches any non-null origin
+- **Good deal indicator**: `/api/historique/product/<name>` compares current cheapest price to all-weeks average. Verdict thresholds: excellent (≥15% below), good (≥5%), average (±5%), bad (>5% above)
+- **Promotion frequency**: `/api/calendrier/product/<name>` counts observations where `regular_price > price` as promotions. `promo_pct = round(promo_count / total_observations * 100)`
+- **Normalization metrics cache**: `/api/normalization/metrics` uses a global dict with 5-min TTL. Clear by restarting the viz-service

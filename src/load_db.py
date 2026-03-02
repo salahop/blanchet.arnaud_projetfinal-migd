@@ -22,11 +22,45 @@ import os
 from datetime import datetime
 from pathlib import Path
 
+import re
+
 import psycopg2
 from psycopg2.extras import execute_values
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
+
+# Safety net: filter non-product entries at load time
+_NON_PRODUCT_RE = [
+    re.compile(r'\bpoints?\b.*\b(valeur|prime|moi)\b', re.IGNORECASE),
+    re.compile(r'\b(concours|contest)\b', re.IGNORECASE),
+    re.compile(r'\bcoupons?\b.*\b(appli|points?)\b', re.IGNORECASE),
+]
+_GENERIC_CATEGORY_RE = [
+    re.compile(r'^produits?\s+de\s+nettoyage$', re.IGNORECASE),
+    re.compile(r'^produits?\s+d[\'\u2019]hygi[eè]ne', re.IGNORECASE),
+    re.compile(r'^produits?\s+pour\s+b[eé]b[eé]s?$', re.IGNORECASE),
+    re.compile(r'^produits?\s+surgel[eé]s?$', re.IGNORECASE),
+    re.compile(r'^produits?\s+de\s+boulangerie(\s+surgel[eé]s?)?$', re.IGNORECASE),
+    re.compile(r'^nourriture pour animaux$', re.IGNORECASE),
+    re.compile(r'^(l[eé]gumes|fruits)\s+de\s+saison', re.IGNORECASE),
+    re.compile(r'^viandes?\s+surgel[eé]e?s?$', re.IGNORECASE),
+    re.compile(r'^plats?\s+pr[eé]par[eé]s?\s+surgel[eé]s?$', re.IGNORECASE),
+]
+_MAX_GROCERY_PRICE = 500
+
+
+def _is_non_product(name, price):
+    """Return True if this entry should not be loaded into the DB."""
+    for pat in _NON_PRODUCT_RE:
+        if pat.search(name):
+            return True
+    for pat in _GENERIC_CATEGORY_RE:
+        if pat.search(name):
+            return True
+    if price is not None and price > _MAX_GROCERY_PRICE:
+        return True
+    return False
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 NORMALIZED_DIR = BASE_DIR / "data" / "normalized_output"
@@ -265,10 +299,18 @@ def load_products(conn):
 
             # Prepare and insert fact rows
             fact_rows = []
+            n_filtered = 0
             for p in products:
                 comparable = p.get("comparable_name", "")
                 category = p.get("category", "Autre")
                 if not comparable:
+                    continue
+
+                # Safety net: skip non-product entries
+                name = p.get("name", "")
+                price = p.get("price")
+                if _is_non_product(name, price):
+                    n_filtered += 1
                     continue
 
                 product_id = _ensure_product(cur, comparable, category, product_cache)
@@ -308,6 +350,8 @@ def load_products(conn):
                 (filename, current_hash, retailer, date_str, len(fact_rows)),
             )
 
+            if n_filtered:
+                logger.info(f"    -> {n_filtered} non-product entries filtered")
             logger.info(f"    -> {len(fact_rows)} products loaded")
 
     conn.commit()

@@ -162,6 +162,73 @@ CONFUSABLE_BLACKLIST = {
 }
 
 
+# ---------------------------------------------------------------------------
+# Non-product / hallucination filtering
+# ---------------------------------------------------------------------------
+
+# Non-product entries: loyalty points, contests, coupons
+_NON_PRODUCT_RE = [
+    re.compile(r'\bpoints?\b.*\b(valeur|prime|moi)\b', re.IGNORECASE),
+    re.compile(r'\b(concours|contest)\b', re.IGNORECASE),
+    re.compile(r'\bcoupons?\b.*\b(appli|points?)\b', re.IGNORECASE),
+]
+
+# Generic category descriptions fabricated by VLMs on infographic/promotional pages.
+# These patterns are specific enough to avoid false positives on real products like
+# "Produit de fromage à la crème Philadelphia" or "Produits surgelés Irrésistible".
+_GENERIC_CATEGORY_RE = [
+    re.compile(r'^produits?\s+de\s+nettoyage$', re.IGNORECASE),
+    re.compile(r'^produits?\s+d[\'\u2019]hygi[eè]ne', re.IGNORECASE),
+    re.compile(r'^produits?\s+pour\s+b[eé]b[eé]s?$', re.IGNORECASE),
+    re.compile(r'^produits?\s+surgel[eé]s?$', re.IGNORECASE),
+    re.compile(r'^produits?\s+de\s+boulangerie(\s+surgel[eé]s?)?$', re.IGNORECASE),
+    re.compile(r'^nourriture pour animaux$', re.IGNORECASE),
+    re.compile(r'^(l[eé]gumes|fruits)\s+de\s+saison', re.IGNORECASE),
+    re.compile(r'^viandes?\s+surgel[eé]e?s?$', re.IGNORECASE),
+    re.compile(r'^plats?\s+pr[eé]par[eé]s?\s+surgel[eé]s?$', re.IGNORECASE),
+]
+
+# Maximum plausible price for a single grocery item
+_MAX_GROCERY_PRICE = 500
+
+
+def is_non_product(product):
+    """Return True if a product entry is not a real product (loyalty points, contests, etc.)."""
+    name = product.get("name", "")
+    price = product.get("price")
+
+    # Non-product entries (loyalty points, contests, coupons)
+    for pat in _NON_PRODUCT_RE:
+        if pat.search(name):
+            return True
+
+    # Generic category descriptions fabricated by VLM hallucination
+    for pat in _GENERIC_CATEGORY_RE:
+        if pat.search(name):
+            return True
+
+    # Price ceiling — no single grocery item costs this much
+    if price is not None and price > _MAX_GROCERY_PRICE:
+        return True
+
+    return False
+
+
+def filter_non_products(products):
+    """Remove non-product entries (loyalty points, contests, hallucinated categories).
+
+    Returns (filtered_products, n_removed).
+    """
+    filtered = []
+    removed = []
+    for p in products:
+        if is_non_product(p):
+            removed.append(p)
+        else:
+            filtered.append(p)
+    return filtered, len(removed)
+
+
 def strip_accents(s):
     """Remove accents but keep base characters (é→e, ô→o, etc.)."""
     nfkd = unicodedata.normalize('NFKD', s)
@@ -1040,6 +1107,11 @@ def normalize_file(input_path, output_path):
                     split_product["_split_from"] = original_name
                     normalized_products.append(split_product)
 
+    # Filter non-products (loyalty points, contests, hallucinated categories)
+    normalized_products, n_filtered = filter_non_products(normalized_products)
+    if n_filtered:
+        print(f"    Filtered {n_filtered} non-product entries")
+
     # Local post-processing step 1: strip brands from normalized_name
     n_stripped = strip_brands_from_products(normalized_products)
     if n_stripped:
@@ -1417,9 +1489,13 @@ def reprocess_local(retailer_filter=None, use_llm_validation=False, use_embeddin
     file_data = []
     total_stripped = 0
     n_empty_recovered = 0
+    n_filtered_total = 0
     for f in files:
         data = json.loads(f.read_text())
         products = data.get("products", [])
+        # Filter non-products (loyalty points, contests, hallucinated categories)
+        products, n_filtered = filter_non_products(products)
+        n_filtered_total += n_filtered
         # Recover empty normalized_names: fall back to original name stripped of brands
         for p in products:
             nn = p.get('normalized_name', '')
@@ -1436,6 +1512,7 @@ def reprocess_local(retailer_filter=None, use_llm_validation=False, use_embeddin
         all_products.extend(products)
 
     print(f"Total products: {len(all_products)}")
+    print(f"Non-products filtered: {n_filtered_total}")
     print(f"Empty names recovered: {n_empty_recovered}")
     print(f"Brands stripped: {total_stripped}")
 

@@ -575,6 +575,26 @@ DEGENERALIZE_RULES = {
         (r'\bBreton\b', 'Breton'),
         (r'\bWheat Thins?\b', 'Wheat Thins'),
     ],
+    'jus': [
+        (r'\borange', "d'orange"),
+        (r'\bpomme', 'de pomme'),
+        (r'\braisin', 'de raisin'),
+        (r'\bcanneberge|cranberry', 'de canneberge'),
+        (r'\bmangue', 'de mangue'),
+        (r'\bananas', "d'ananas"),
+        (r'\bpamplemousse', 'de pamplemousse'),
+        (r'\bl[eé]gume|tomate', 'de légume'),
+        (r'\bfruit', 'de fruit'),
+        (r'\bcitron', 'de citron'),
+        (r'\bp[eê]che', 'de pêche'),
+        (r'\bgrenade', 'de grenade'),
+    ],
+    'nectar': [
+        (r'\bmangue', 'de mangue'),
+        (r'\bp[eê]che', 'de pêche'),
+        (r'\bfruit', 'de fruit'),
+        (r'\borange', "d'orange"),
+    ],
 }
 
 # Pre-compile patterns
@@ -720,34 +740,34 @@ BRANDS_TO_STRIP = [
     "Great Value", "Nos Compliments",
     # Major national brands
     "Kellogg's", "Kelloggs", "Kraft", "Ricardo", "Christie", "Liberté",
-    "Liberte", "Lactantia", "St-Hubert", "Lafleur", "Pom", "Saputo",
-    "Dare", "Olymel", "Première Moisson", "Premiere Moisson", "Quaker",
+    "Liberte", "Lactantia", "St-Hubert", "Lafleur", "Saputo",
+    "Dare", "Olymel", "Quaker",
     "Kim Phat", "Heinz", "Famille Fontaine", "Maple Leaf", "Campbell's",
     "Campbells", "General Mills", "Blue Dragon", "Catelli", "Primo",
-    "Del Monte", "Clover Leaf", "Tropicana", "Oikos", "Olympic", "Activia",
+    "Clover Leaf", "Oikos", "Olympic", "Activia",
     "Starbucks", "Gatorade", "CLIF", "Clif", "Orville Redenbacher",
     "McCafé", "McCafe", "Häagen-Dazs", "Haagen-Dazs", "Lay's", "Lays",
-    "St-Méthode", "St-Methode", "Country Harvest", "Isabelle Huot",
+    "Isabelle Huot",
     "Bodyarmor", "Core Power", "Hertel", "La Parisienne", "Buldak",
     "Balocco", "Aurora", "Puck", "Montellier",
     # Additional brands from analysis
     "Cedar", "Phoenicia", "Adonis", "Al Rif", "Al'ard",
     "Beatrice", "Ben's Original", "Bens Original", "Betty Crocker",
-    "Burnbrae", "Cavendish", "Coaticook", "Danone", "Dempster's",
-    "Dempsters", "Dettol", "Downy", "Dawn", "Fantino & Mondello",
+    "Burnbrae", "Cavendish", "Coaticook", "Danone",
+    "Dettol", "Downy", "Dawn", "Fantino & Mondello",
     "Frito-Lay", "Frito Lay", "Grace", "Habitant",
     "Hellmann's", "Hellmanns", "Hidden Valley", "Highline", "Hershey's",
     "Hersheys", "Irresistibles", "Janes", "Knorr", "Kraft Dinner",
     "La Cage", "Lantic", "Lesters", "Lipton", "Maxwell House",
-    "McCain", "Minute Maid", "Mott's", "Motts", "Natrel", "Nature's Path",
-    "Natures Path", "Neilson", "Nestlé", "Nestle", "Nielsen",
+    "McCain", "Natrel", "Nature's Path",
+    "Natures Path", "Neilson", "Nielsen",
     "Old El Paso", "Olivieri", "Parmalat", "Pepperidge Farm",
     "Philadelphia", "Pillsbury", "Planters", "Post",
     "President's Choice", "Presidents Choice", "Redpath", "Robin Hood",
     "Schneiders", "Sealtest", "Sensations", "Smucker's", "Smuckers",
     "Swanson", "Swiss Chalet", "Tang", "Tetley", "Tim Hortons",
-    "Tostitos", "Unico", "VH", "Villaggio", "Voortman",
-    "Weston", "Wonder", "Yoplait",
+    "Tostitos", "Unico", "VH", "Voortman",
+    "Weston", "Yoplait",
     # Middle-Eastern / Ethnic brands (common at Adonis)
     "Al Wadi", "Al Zafir", "Almaza", "Arz", "Basha", "Cortas",
     "El Zami", "Elzymi", "Frescolio", "Gardenia", "Iktimal",
@@ -785,6 +805,12 @@ BRANDS_TO_KEEP = {
     "st-viateur", "st viateur",  # St-Viateur bagels are a product type
     "la vache qui rit",
     "nespresso", "k-cup", "kcup",
+    # Bread brands — keep to distinguish bread products
+    "pom", "villaggio", "dempster's", "dempsters", "st-méthode", "st-methode",
+    "country harvest", "première moisson", "premiere moisson", "wonder", "bon matin",
+    # Juice/nectar brands — keep to distinguish juice products
+    "tropicana", "minute maid", "del monte", "oasis", "mott's", "motts",
+    "nestlé", "nestle", "sunrype",
 }
 
 # Pre-compile brand patterns for efficient matching.
@@ -887,13 +913,15 @@ a) MARQUES — Retire la marque du fabricant, mais GARDE les marques qui disting
    - Garde si la marque EST le produit: "Pepsi" → "Pepsi", "Nutella" → "Nutella"
    - Garde si la marque distingue un format/système: "Capsule K-Cup" (≠ Nespresso), "Café Nespresso" (≠ K-Cup)
    - CÉRÉALES: TOUJOURS garder la marque car c'est le seul différenciateur: "Céréales Kellogg's" → "Céréale Kellogg's", "Céréales Cheerios" → "Céréale Cheerios" (JAMAIS juste "Céréale")
+   - PAINS: TOUJOURS garder le type ET la marque: "Pain blanc Villaggio" → "Pain blanc Villaggio", "Pain hamburger POM" → "Pain hamburger Pom", "Pain tranché Bon Matin" → "Pain tranché Bon Matin" (JAMAIS juste "Pain" ou "Pain blanc" sans marque)
+   - JUS/NECTARS: TOUJOURS garder le type de jus ET la marque: "Jus d'orange Tropicana" → "Jus d'orange Tropicana", "Nectar de mangue Oasis" → "Nectar de mangue Oasis", "Jus de pomme Nestlé" → "Jus de pomme Nestlé" (JAMAIS juste "Jus" ou "Jus d'orange" sans marque)
    Si tu gardes la marque, N'AJOUTE PAS de préfixe générique redondant:
    - "Boissons PepsiCo" → "Pepsi" (pas "Boisson gazeuse Pepsi")
 
 b) COHÉRENCE — Utilise toujours la même structure pour le même produit:
    - Structure: [Produit] [Sous-type] [Variété si pertinent]
    - "Capsule de café K-Cup Starbucks", "Café en capsule K-Cup", "Café K-Cup" → toujours "Capsule de café K-Cup"
-   - "Jus d'orange Tropicana", "Jus Tropicana" → toujours "Jus d'orange"
+   - "Jus d'orange Tropicana", "Jus Tropicana" → toujours "Jus d'orange Tropicana"
 
 c) SINGULIER français: "Avocat" pas "Avocats"
 
@@ -941,12 +969,16 @@ EXEMPLES:
    "Croustille Lay's nature" → "Croustille nature"
    "Croustille Ruffles crème sure et oignon" → "Croustille crème sure et oignon"
    "Pizza Delissio garnie" → "Pizza garnie surgelée"
-   "Pain blanc Villaggio" → "Pain blanc"
-   "Pain hamburger POM" → "Pain hamburger"
+   "Pain blanc Villaggio" → "Pain blanc Villaggio"
+   "Pain hamburger POM" → "Pain hamburger Pom"
+   "Pain tranché Bon Matin" → "Pain tranché Bon Matin"
+   "Pain La Récolte de St-Méthode" → "Pain multigrains St-Méthode"
    "Pâtes spaghetti Catelli" → "Pâte spaghetti"
    "Pâté de foie" → "Pâté de foie"
-   "Jus d'orange Tropicana" → "Jus d'orange"
-   "Jus de pomme Oasis" → "Jus de pomme"
+   "Jus d'orange Tropicana" → "Jus d'orange Tropicana"
+   "Jus de pomme Oasis" → "Jus de pomme Oasis"
+   "Nectar de mangue Del Monte" → "Nectar de mangue Del Monte"
+   "Jus réfrigéré Minute Maid" → "Jus d'orange Minute Maid"
 
 SÉPARATION — Quand tu sépares, la marque EST le nom si c'est une boisson/bière:
    - "Bière Budweiser ou Coors Light" → "Budweiser", "Coors Light" (PAS "Bière Budweiser")

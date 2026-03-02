@@ -105,8 +105,8 @@ docker-compose up -d
 ### Exécuter le benchmark
 
 ```bash
-python3 benchmark_accuracy_gpt52.py
-# Résultats écrits dans ACCURACY_REPORT_GPT52.md
+python3 scripts/benchmark_accuracy_gpt52.py
+# Résultats écrits dans docs/ACCURACY_REPORT_GPT52.md
 ```
 
 ## Format de sortie
@@ -159,39 +159,52 @@ Détails par détaillant :
 
 ```
 projetfinal-migd/
-├── run_extraction.py              # Point d'entrée du pipeline d'extraction
-├── benchmark_accuracy_gpt52.py    # Script de benchmark avec comparaison floue
-├── ACCURACY_REPORT_GPT52.md       # Résultats du dernier benchmark
-├── JOURNAL.md                     # Journal complet de développement
-├── CLAUDE.md                      # Contexte technique pour Claude Code
+├── run_weekly_pipeline.py         # Orchestrateur principal du pipeline
+├── run_batch_extraction.py        # Extraction batch de toutes les circulaires
+├── normalize_outputs.py           # Normalisation (Mistral LLM + post-traitement)
+├── requirements.txt
+├── scripts/                       # Benchmarking et évaluation
+│   ├── benchmark_accuracy_gpt52.py
+│   ├── benchmark_mistral_5step.py
+│   ├── evaluate_normalization.py
+│   └── evaluate_advanced.py
+├── tests/                         # Tests unitaires et d'intégration
+│   ├── test_normalization.py
+│   ├── test_load_db.py
+│   ├── test_pipeline_e2e.py
+│   └── test_viz_service.py
+├── docs/                          # Documentation et rapports
+│   ├── JOURNAL.md
+│   ├── ACCURACY_REPORT_GPT52.md
+│   ├── ACCURACY_REPORT_MISTRAL_5STEP.md
+│   └── NORMALIZATION_CRITIQUE.md
 ├── src/
 │   ├── extraction/                # Pipeline d'extraction VLM (6 étapes)
-│   │   ├── orchestrator.py        # Orchestrateur principal
+│   │   ├── orchestrator.py
 │   │   ├── step1_extract_names.py
 │   │   ├── step2_extract_origins.py
 │   │   ├── step3_extract_quantities.py
 │   │   ├── step4_extract_prices.py
 │   │   ├── step5_extract_regular_prices.py
 │   │   └── step6_validate.py
-│   ├── ocr_llm.py                 # Interface VLM (OpenAI, Anthropic)
+│   ├── ocr_llm.py                 # Interface VLM (OpenAI, Anthropic, Mistral)
 │   ├── download_flyers.py         # Téléchargeur de circulaires
 │   ├── viz_service.py             # Tableau de bord Flask
-│   └── download_economic_indicators.py
+│   └── load_db.py                 # Chargeur PostgreSQL
 ├── data/
-│   ├── flyers/                    # Circulaires PDF téléchargées
+│   ├── flyers/                    # Circulaires PDF
 │   ├── output/                    # Extractions JSON
-│   └── benchmark/                 # Vérité terrain et résultats de benchmark
-│       ├── ground_truth/          # Fichiers GT vérifiés manuellement
-│       └── Results/               # Résultats d'extraction pour benchmark
+│   ├── normalized_output/         # Produits normalisés
+│   └── benchmark/                 # Vérité terrain et résultats
 ├── config/
-│   └── docker-compose.yml         # Configuration Docker
-└── requirements.txt
+│   └── docker-compose.yml         # Docker: PostgreSQL + Airflow + viz-service
+└── airflow/                       # DAG Airflow (pipeline hebdomadaire)
 ```
 
 ## Documentation
 
-- [JOURNAL.md](JOURNAL.md) — Journal chronologique de tout le développement
-- [ACCURACY_REPORT_GPT52.md](ACCURACY_REPORT_GPT52.md) — Rapport de précision détaillé avec erreurs par page
+- [docs/JOURNAL.md](docs/JOURNAL.md) — Journal chronologique de tout le développement
+- [docs/ACCURACY_REPORT_GPT52.md](docs/ACCURACY_REPORT_GPT52.md) — Rapport de précision détaillé avec erreurs par page
 - [CLAUDE.md](CLAUDE.md) — Contexte technique, architecture, et notes pour sessions futures
 
 ## Auteur

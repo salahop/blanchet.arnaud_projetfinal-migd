@@ -21,11 +21,11 @@ This file documents the project context, architecture decisions, and development
 1. **Flyer Downloader** (`src/download_flyers.py`) - Downloads PDF flyers from retailer websites
 2. **VLM Extraction Pipeline** (`src/extraction/orchestrator.py`) - 6-step extraction using Vision Language Models
 3. **Normalization** (`normalize_outputs.py`) - Mistral Large 3 LLM + extensive local post-processing for cross-retailer product matching
-3b. **Normalization Evaluation** (`evaluate_normalization.py`, `evaluate_advanced.py`, `test_normalization.py`) - Gold standard evaluation, ablation study, baselines, bootstrap CIs, unit tests
+3b. **Normalization Evaluation** (`scripts/evaluate_normalization.py`, `scripts/evaluate_advanced.py`, `tests/test_normalization.py`) - Gold standard evaluation, ablation study, baselines, bootstrap CIs, unit tests
 4. **Database Loader** (`src/load_db.py`) - Incremental loader with file hash tracking into PostgreSQL star schema
 5. **Visualization Service** (`src/viz_service.py`) - Flask web dashboard with 9 pages (Blueprint architecture: api, frontend, normalization)
 6. **Weekly Pipeline Orchestrator** (`run_weekly_pipeline.py`) - Automated end-to-end pipeline with quality gates, retry, cost tracking, and notifications
-7. **Benchmarking** (`benchmark_accuracy_gpt52.py`, `benchmark_mistral_5step.py`) - Accuracy comparison against ground truth
+7. **Benchmarking** (`scripts/benchmark_accuracy_gpt52.py`, `scripts/benchmark_mistral_5step.py`) - Accuracy comparison against ground truth
 8. **PostgreSQL** - Star schema (dim_product, dim_retailer, dim_date, fact_price)
 
 ### VLM Extraction Pipeline (6 Steps)
@@ -61,15 +61,21 @@ projetfinal-migd/
 ├── run_weekly_pipeline.py         # Weekly pipeline orchestrator (download→extract→normalize→load→test)
 ├── run_batch_extraction.py        # Batch extraction for all flyers (page-level concurrency)
 ├── normalize_outputs.py           # Product normalization (Mistral LLM + local post-processing)
-├── evaluate_normalization.py      # Gold standard evaluation (price ratio heuristics, PR curves)
-├── evaluate_advanced.py           # Advanced evaluation (ablation, baselines, bootstrap CIs)
-├── test_normalization.py          # Unit tests (54 tests, 10 classes)
-├── benchmark_accuracy_gpt52.py    # Accuracy benchmark script (fuzzy matching)
-├── benchmark_mistral_5step.py     # Mistral Large 3 benchmark (same 5-step pipeline)
-├── ACCURACY_REPORT_GPT52.md       # Latest GPT-5.2 benchmark results
-├── ACCURACY_REPORT_MISTRAL_5STEP.md # Mistral Large 3 5-step benchmark results
-├── NORMALIZATION_CRITIQUE.md      # Academic critique of normalization (800+ lines, 4 parts)
-├── JOURNAL.md                     # Full development journal
+├── scripts/                       # Benchmarking & evaluation scripts
+│   ├── benchmark_accuracy_gpt52.py    # Accuracy benchmark (fuzzy matching)
+│   ├── benchmark_mistral_5step.py     # Mistral Large 3 benchmark (same 5-step pipeline)
+│   ├── evaluate_normalization.py      # Gold standard evaluation (price ratio heuristics, PR curves)
+│   └── evaluate_advanced.py           # Advanced evaluation (ablation, baselines, bootstrap CIs)
+├── tests/                         # Unit & integration tests
+│   ├── test_normalization.py      # 54 unit tests, 10 classes
+│   ├── test_load_db.py            # DB loader tests
+│   ├── test_pipeline_e2e.py       # End-to-end pipeline tests
+│   └── test_viz_service.py        # Viz service API tests
+├── docs/                          # Reports & documentation
+│   ├── JOURNAL.md                 # Full development journal
+│   ├── ACCURACY_REPORT_GPT52.md   # Latest GPT-5.2 benchmark results
+│   ├── ACCURACY_REPORT_MISTRAL_5STEP.md # Mistral Large 3 5-step benchmark results
+│   └── NORMALIZATION_CRITIQUE.md  # Academic critique of normalization (800+ lines, 4 parts)
 ├── config/
 │   ├── docker-compose.yml         # Docker: PostgreSQL + viz-service + pipeline
 │   ├── pipeline_config.yaml       # Pipeline thresholds, retry, cost, SMTP, smoke tests
@@ -292,32 +298,32 @@ python3 normalize_outputs.py --reprocess
 
 ```bash
 # Gold standard evaluation (price ratio heuristics)
-python3 evaluate_normalization.py
+python3 scripts/evaluate_normalization.py
 
 # Advanced evaluation suite
-python3 evaluate_advanced.py --ablation     # Ablation study (8 configs)
-python3 evaluate_advanced.py --baselines    # Baseline comparisons (exact, Jaccard, TF-IDF)
-python3 evaluate_advanced.py --temporal     # 10-week price trends
-python3 evaluate_advanced.py --bootstrap    # Bootstrap confidence intervals
-python3 evaluate_advanced.py --all          # Everything
+python3 scripts/evaluate_advanced.py --ablation     # Ablation study (8 configs)
+python3 scripts/evaluate_advanced.py --baselines    # Baseline comparisons (exact, Jaccard, TF-IDF)
+python3 scripts/evaluate_advanced.py --temporal     # 10-week price trends
+python3 scripts/evaluate_advanced.py --bootstrap    # Bootstrap confidence intervals
+python3 scripts/evaluate_advanced.py --all          # Everything
 
 # Unit tests
-python3 -m pytest test_normalization.py -v
+python3 -m pytest tests/ -v
 ```
 
 ## Running the Benchmark
 
 ```bash
 # GPT-5.2 benchmark (reads from pre-extracted files, instant)
-python3 benchmark_accuracy_gpt52.py
-# Outputs: ACCURACY_REPORT_GPT52.md + console summary
+python3 scripts/benchmark_accuracy_gpt52.py
+# Outputs: docs/ACCURACY_REPORT_GPT52.md + console summary
 
 # Mistral Large 3 5-step benchmark (uses cached results if available)
-python3 benchmark_mistral_5step.py
-# Outputs: ACCURACY_REPORT_MISTRAL_5STEP.md + console summary
+python3 scripts/benchmark_mistral_5step.py
+# Outputs: docs/ACCURACY_REPORT_MISTRAL_5STEP.md + console summary
 
 # Force re-extraction for Mistral (API calls, ~10 min)
-python3 benchmark_mistral_5step.py --force
+python3 scripts/benchmark_mistral_5step.py --force
 ```
 
 The benchmark compares 20260212 extraction results against manually verified ground truth files (6 retailers, 1 random page each). It uses fuzzy matching:
@@ -613,7 +619,7 @@ All 66 flyers (6 retailers x 11 weeks) extracted successfully. Week 20260226 was
 - Anthropic API has a 5MB image limit — use provider-specific compression
 - Never show extracted values to a verifying LLM (anchoring bias)
 - Multi-temp sampling filters random digit confusion but not systematic VLM limitations
-- See `JOURNAL.md` for the full chronological development narrative
+- See `docs/JOURNAL.md` for the full chronological development narrative
 - Benchmark ground truth files are in `data/benchmark/ground_truth/` — named `{retailer}_{date}_page{N}_gt.json`
 - **429 rate limits**: `ocr_llm.py` retries 429s infinitely with exponential backoff (5s, 10s, 20s... capped at 120s). Running 2+ retailers concurrently can trigger heavy rate limiting; page-level concurrency within one batch run at concurrency 8 is safe
 - **Batch extraction**: `run_batch_extraction.py` uses page-level parallelism (not flyer-level). Each page is an independent thread pool task. Flyers merge automatically when all their pages complete
@@ -624,8 +630,8 @@ All 66 flyers (6 retailers x 11 weeks) extracted successfully. Week 20260226 was
 - **Fuzzy threshold**: Now 0.90 (was 0.85). Cross-category matching uses 0.95. Lower thresholds create false merges (chat/chien, radis/raisin)
 - **De-generalization**: 17 rule-based categories in `normalize_outputs.py` enrich over-generic LLM names. Add new rules to the degeneralization maps when new generic bucket issues are found
 - **Unit prices**: `unit_price` and `unit_type` fields on each normalized product. `parse_weight_kg()` and `parse_volume_litre()` handle kg/g/lb/oz and L/ml respectively
-- **Normalization evaluation**: Use `evaluate_normalization.py` for quick precision estimates, `evaluate_advanced.py --all` for full academic evaluation suite
-- **NORMALIZATION_CRITIQUE.md**: Comprehensive academic critique document — reference for understanding design decisions and known limitations
+- **Normalization evaluation**: Use `scripts/evaluate_normalization.py` for quick precision estimates, `scripts/evaluate_advanced.py --all` for full academic evaluation suite
+- **docs/NORMALIZATION_CRITIQUE.md**: Comprehensive academic critique document — reference for understanding design decisions and known limitations
 - **Docker compose**: Use `docker compose -f config/docker-compose.yml` — the compose file is in `config/`, not the project root
 - **Cereal brand exception**: The normalization prompt has a cereal-specific rule to always keep brand names
 - **Fair price threshold**: Only products at 3+ retailers get a fair_price (below that, median is unreliable). The `fair_prices` CTE uses `HAVING COUNT(DISTINCT r.name) >= 3`
@@ -634,7 +640,7 @@ All 66 flyers (6 retailers x 11 weeks) extracted successfully. Week 20260226 was
 - **Product emoji matching**: `getProductVisual()` in deals.html uses 3-tier matching: exact comparable_name → substring (longer keys first for specificity) → category fallback emoji
 - **Mistral provider**: `ocr_llm.py` supports `provider="mistral"` with default model `mistral-large-2512`. Used for normalization only. The Mistral API endpoint is `https://api.mistral.ai/v1/chat/completions` with `response_format: {"type": "json_object"}`
 - **GPT-5.2 is the primary extraction provider**: All 6 steps use OpenAI GPT-5.2. Step 6 also uses Anthropic for cross-verification (blind ensemble). Provider is set in `src/extraction/orchestrator.py` and `config/pipeline_config.yaml`
-- **Mistral benchmark caching**: `benchmark_mistral_5step.py` caches extraction results in `data/benchmark/mistral_5step_cache/`. Use `--force` to re-extract. Without cache, each run costs ~$1 in API calls
+- **Mistral benchmark caching**: `scripts/benchmark_mistral_5step.py` caches extraction results in `data/benchmark/mistral_5step_cache/`. Use `--force` to re-extract. Without cache, each run costs ~$1 in API calls
 - **Origin evaluation**: Both benchmarks evaluate origins only for fresh fruits & vegetables using word-boundary regex (`\b` + keyword + `[es]?\b`). This prevents false matches like "ail" (garlic) matching "ailes de poulet" (chicken wings). Non-produce products (meat, dairy, beer, yogourt, etc.) are excluded from origin accuracy metrics
 - **Weekly pipeline**: Run via `docker compose -f config/docker-compose.yml run --rm pipeline python run_weekly_pipeline.py`. Use `--skip-notify` until SMTP credentials are configured. The pipeline service uses `profiles: [pipeline]` so it doesn't start with `docker compose up`
 - **Pipeline cost tracking**: Each step reports estimated API cost. Total budget is $25/week (configurable in `config/pipeline_config.yaml`). Retries count against the budget

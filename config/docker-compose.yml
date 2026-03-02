@@ -24,8 +24,8 @@ x-airflow-common:
     - ../run_batch_extraction.py:/opt/airflow/project/run_batch_extraction.py
     - ../run_weekly_pipeline.py:/opt/airflow/project/run_weekly_pipeline.py
     - ../normalize_outputs.py:/opt/airflow/project/normalize_outputs.py
-    - ../evaluate_normalization.py:/opt/airflow/project/evaluate_normalization.py
-    - ../test_normalization.py:/opt/airflow/project/test_normalization.py
+    - ../scripts:/opt/airflow/project/scripts
+    - ../tests:/opt/airflow/project/tests
     - ../config/pipeline_config.yaml:/opt/airflow/project/config/pipeline_config.yaml
     - ../data:/opt/airflow/project/data
     - ../logs:/opt/airflow/project/logs
@@ -135,8 +135,8 @@ services:
       - ../run_weekly_pipeline.py:/app/run_weekly_pipeline.py
       - ../run_batch_extraction.py:/app/run_batch_extraction.py
       - ../normalize_outputs.py:/app/normalize_outputs.py
-      - ../evaluate_normalization.py:/app/evaluate_normalization.py
-      - ../test_normalization.py:/app/test_normalization.py
+      - ../scripts:/app/scripts
+      - ../tests:/app/tests
       - ../logs:/app/logs
     env_file:
       - ../.env

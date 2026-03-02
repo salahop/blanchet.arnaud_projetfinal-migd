@@ -358,7 +358,7 @@ def step_normalization(config, attempt):
     # Phase 3: Quality evaluation
     precision = None
     try:
-        from evaluate_normalization import evaluate_normalization
+        from scripts.evaluate_normalization import evaluate_normalization
         eval_results = evaluate_normalization(str(NORMALIZED_DIR), verbose=False)
         precision = eval_results.get("precision_estimate")
     except Exception as e:

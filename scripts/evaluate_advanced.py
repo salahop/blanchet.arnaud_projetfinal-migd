@@ -29,7 +29,7 @@ from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from normalize_outputs import (
     make_comparable, build_fuzzy_groups, strip_accents,
     CONFUSABLE_BLACKLIST,

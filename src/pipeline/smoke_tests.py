@@ -59,13 +59,13 @@ def run_smoke_tests(config):
 def run_unit_tests():
     """Run pytest test_normalization.py and return results.
     Returns (status, metrics, warnings, errors)."""
-    test_file = PROJECT_ROOT / "test_normalization.py"
+    test_file = PROJECT_ROOT / "tests" / "test_normalization.py"
     if not test_file.exists():
-        return "warning", {}, ["test_normalization.py not found"], []
+        return "warning", {}, ["tests/test_normalization.py not found"], []
 
     try:
         result = subprocess.run(
-            ["python3", "-m", "pytest", "test_normalization.py", "-v", "--tb=short"],
+            ["python3", "-m", "pytest", "tests/test_normalization.py", "-v", "--tb=short"],
             capture_output=True,
             text=True,
             timeout=120,

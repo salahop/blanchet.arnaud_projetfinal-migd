@@ -24,7 +24,7 @@ load_dotenv()
 Image.MAX_IMAGE_PIXELS = None
 
 # Add project root to path
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 # ─── Monkey-patch: override default Mistral model to mistral-large-2512 ───
 import src.ocr_llm as _ocr_module
@@ -45,7 +45,7 @@ from src.extraction.step3_extract_quantities import extract_quantities
 from src.extraction.step4_extract_prices import extract_prices
 from src.extraction.step5_extract_regular_prices import extract_regular_prices
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GT_DIR = os.path.join(BASE, "data", "benchmark", "ground_truth")
 FLYER_DIR = os.path.join(BASE, "data", "flyers")
 
@@ -525,7 +525,7 @@ if __name__ == "__main__":
     m = get_metrics(gc)
 
     report = generate_report(gc, page_stats, retailer_stats)
-    output_path = os.path.join(BASE, "ACCURACY_REPORT_MISTRAL_5STEP.md")
+    output_path = os.path.join(BASE, "docs", "ACCURACY_REPORT_MISTRAL_5STEP.md")
     with open(output_path, "w") as f:
         f.write(report)
 

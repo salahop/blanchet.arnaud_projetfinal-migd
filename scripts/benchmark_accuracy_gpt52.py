@@ -8,7 +8,7 @@ import unicodedata
 from difflib import SequenceMatcher
 from collections import defaultdict
 
-BASE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GT_DIR = os.path.join(BASE, "data", "benchmark", "ground_truth")
 RESULTS_DIR = os.path.join(BASE, "data", "benchmark", "Results")
 
@@ -438,7 +438,7 @@ if __name__ == "__main__":
     global_counts, page_stats, retailer_stats = run_comparison()
     report = generate_report(global_counts, page_stats, retailer_stats)
 
-    output_path = os.path.join(BASE, "ACCURACY_REPORT_GPT52.md")
+    output_path = os.path.join(BASE, "docs", "ACCURACY_REPORT_GPT52.md")
     with open(output_path, "w") as f:
         f.write(report)
 

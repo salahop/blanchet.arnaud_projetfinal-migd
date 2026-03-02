@@ -315,6 +315,27 @@ class ExtractionOrchestrator:
             print()
             return json.loads(self.get_output_path(page_number).read_text())
 
+        # Page-type classification (before any extraction)
+        from src.extraction.page_classifier import classify_page
+        classification = classify_page(page_image, provider="mistral")
+        print(f"   Classification: {classification['page_type']} "
+              f"(confiance: {classification['confidence']:.0%}) - {classification['reason']}")
+
+        if classification["page_type"] != "product_listing" and classification["confidence"] >= 0.8:
+            print(f"   Page classifiée comme non-produit — SKIP extraction")
+            print()
+            data = {
+                "retailer": self.config.retailer,
+                "date": self.config.date,
+                "page": page_number,
+                "products": [],
+                "_page_type": classification["page_type"],
+                "_classification_confidence": classification["confidence"],
+                "_validation_completed": True,
+            }
+            self.save_data(page_number, data)
+            return data
+
         # Try to load partial data
         partial_data = self.load_partial_data(page_number)
 
@@ -388,6 +409,17 @@ class ExtractionOrchestrator:
                 data=data,
                 provider=provider
             )
+
+            # Anomaly detection after Step 1 (product names)
+            if step_idx == 1 and data.get('products'):
+                from src.extraction.page_classifier import detect_anomalies
+                anomaly = detect_anomalies(
+                    data['products'], self.config.retailer, page_number
+                )
+                if anomaly['is_anomalous']:
+                    data['_anomaly_flags'] = anomaly['anomaly_flags']
+                    print(f"   ⚠️  ANOMALIE: {anomaly['product_count']} produits "
+                          f"(médiane {anomaly['retailer_median']} pour {self.config.retailer})")
 
             # Save after each step (incremental save)
             self.save_data(page_number, data)

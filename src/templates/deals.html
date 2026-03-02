@@ -416,6 +416,28 @@
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
 
+  /* ===== SEARCH INPUT ===== */
+  .search-wrapper-inline {
+    position: relative;
+    width: 220px;
+  }
+  .search-wrapper-inline input {
+    padding-left: 2rem;
+    font-size: 0.82rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .search-inline-icon {
+    position: absolute;
+    left: 0.6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.7rem;
+    color: var(--secondary);
+    pointer-events: none;
+  }
+
   /* ===== RESPONSIVE ===== */
   @media (max-width: 576px) {
     .deals-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
@@ -435,6 +457,12 @@
     .hero-stat-value { font-size: 1.4rem; }
     .hero-title { font-size: 1.4rem; }
     .faux-rabais-ribbon { font-size: 0.5rem; top: 14px; left: -34px; }
+    .filters-bar { flex-direction: column; align-items: stretch !important; gap: 0.4rem; }
+    .filters-bar .ms-auto { margin-left: 0 !important; flex-direction: column; }
+    .filters-bar .form-select, .search-wrapper-inline { width: 100% !important; max-width: none !important; }
+  }
+  @media (max-width: 400px) {
+    .deals-grid { grid-template-columns: 1fr; }
   }
 {% endblock %}
 
@@ -474,6 +502,13 @@
   <!-- Filters -->
   <div class="filters-bar">
     <span class="filters-label"><i class="fas fa-sliders me-1" style="font-size: 0.72rem; opacity: 0.6;"></i>Filtrer</span>
+    <div class="search-wrapper-inline">
+      <i class="fas fa-search search-inline-icon"></i>
+      <input type="text" class="form-control form-control-sm" id="dealsSearch"
+             placeholder="Rechercher un produit..." list="dealsSuggestions"
+             autocomplete="off" />
+      <datalist id="dealsSuggestions"></datalist>
+    </div>
     <select class="form-select form-select-sm" id="categoryFilter" style="width: auto;" onchange="filterCategory()">
       <option value="">Toutes les categories</option>
     </select>
@@ -507,6 +542,46 @@
 <script>
   let currentPage = 1;
   let currentCategory = '';
+  let searchDebounce;
+
+  function initSearch() {
+    const input = document.getElementById('dealsSearch');
+    input.addEventListener('input', () => {
+      const q = input.value.trim();
+      clearTimeout(searchDebounce);
+      if (q.length >= 2) {
+        searchDebounce = setTimeout(() => {
+          loadSearchSuggestions(q);
+          currentPage = 1;
+          loadDeals();
+        }, 300);
+      } else if (q.length === 0) {
+        currentPage = 1;
+        loadDeals();
+      }
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        clearTimeout(searchDebounce);
+        currentPage = 1;
+        loadDeals();
+      }
+    });
+  }
+
+  async function loadSearchSuggestions(q) {
+    try {
+      const res = await fetch(`/api/suggestions?q=${encodeURIComponent(q)}`);
+      const data = await res.json();
+      const dl = document.getElementById('dealsSuggestions');
+      dl.innerHTML = '';
+      data.suggestions.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s;
+        dl.appendChild(opt);
+      });
+    } catch (e) { console.error(e); }
+  }
 
   const productEmoji = {
     // Fruits
@@ -614,6 +689,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    initSearch();
     loadDealStats();
     loadDeals();
   });
@@ -672,9 +748,11 @@
     countLabel.style.display = 'none';
 
     try {
+      const search = document.getElementById('dealsSearch').value.trim();
       let url = `/api/deals?page=${currentPage}&limit=40&sort=${sortBy}`;
       if (currentCategory) url += `&category=${encodeURIComponent(currentCategory)}`;
       if (retailer) url += `&retailer=${encodeURIComponent(retailer)}`;
+      if (search) url += `&search=${encodeURIComponent(search)}`;
 
       const res = await fetch(url);
       const data = await res.json();

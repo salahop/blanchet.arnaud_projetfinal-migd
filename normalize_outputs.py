@@ -186,6 +186,23 @@ _GENERIC_CATEGORY_RE = [
     re.compile(r'^(l[eé]gumes|fruits)\s+de\s+saison', re.IGNORECASE),
     re.compile(r'^viandes?\s+surgel[eé]e?s?$', re.IGNORECASE),
     re.compile(r'^plats?\s+pr[eé]par[eé]s?\s+surgel[eé]s?$', re.IGNORECASE),
+    # Additional Metro page 5 hallucination patterns
+    re.compile(r'^conserves?\s+de\s+(l[eé]gumes?|fruits?)$', re.IGNORECASE),
+    re.compile(r'^jus\s+de\s+fruits?$', re.IGNORECASE),
+    re.compile(r'^boissons?\s+gazeuses?$', re.IGNORECASE),
+    re.compile(r'^eau\s+en\s+bouteilles?$', re.IGNORECASE),
+    re.compile(r'^(chips?|croustilles?)\s+(et|ou)\s+(croustilles?|chips?)$', re.IGNORECASE),
+    re.compile(r'^(chocolats?|bonbons?)\s+(et|ou)\s+(bonbons?|chocolats?)$', re.IGNORECASE),
+    re.compile(r'^(glaces?|sorbets?)\s+(et|ou)\s+(sorbets?|glaces?)$', re.IGNORECASE),
+    re.compile(r'^biscuits?\s+sucr[eé]e?s?\s+(et|ou)\s+sal[eé]e?s?$', re.IGNORECASE),
+    re.compile(r'^[eé]pices?\s+et\s+assaisonnements?$', re.IGNORECASE),
+    re.compile(r'^c[eé]r[eé]ales?\s+froides?$', re.IGNORECASE),
+    re.compile(r'^huiles?\s+v[eé]g[eé]tales?$', re.IGNORECASE),
+    re.compile(r'^vinaigres?$', re.IGNORECASE),
+    re.compile(r'^condiments?$', re.IGNORECASE),
+    re.compile(r'^sauces?\s+tomates?$', re.IGNORECASE),
+    re.compile(r'^soupes?\s+en\s+conserve$', re.IGNORECASE),
+    re.compile(r'^fromages?\s+fins?$', re.IGNORECASE),
 ]
 
 # Maximum plausible price for a single grocery item

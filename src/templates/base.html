@@ -668,6 +668,7 @@
         .mobile-toggle { display: block !important; }
         .top-header { padding: 0.85rem 1rem; }
         .page-content { padding: 1.25rem; }
+        .nav-link { min-height: 44px; }
       }
 
       @media (max-width: 576px) {
@@ -737,6 +738,12 @@
                 <span>Admin BD</span>
               </a>
             </li>
+            <li class="nav-item">
+              <a href="/normalization" class="nav-link {% if active_page == 'normalization' %}active{% endif %}">
+                <i class="fas fa-microscope"></i>
+                <span>Normalisation</span>
+              </a>
+            </li>
           </ul>
         </nav>
 
@@ -787,12 +794,24 @@
         document.getElementById("sidebarOverlay").classList.toggle("show");
       }
 
+      function closeSidebarOnMobile() {
+        if (window.innerWidth <= 992) {
+          document.getElementById("sidebar").classList.remove("show");
+          document.getElementById("sidebarOverlay").classList.remove("show");
+        }
+      }
+
       document.addEventListener("DOMContentLoaded", () => {
         const dateEl = document.getElementById("currentDateDisplay");
         if (dateEl) {
           const options = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
           dateEl.textContent = new Date().toLocaleDateString("fr-CA", options);
         }
+
+        // Close sidebar on nav link click (mobile)
+        document.querySelectorAll('.sidebar-nav .nav-link').forEach(link => {
+          link.addEventListener('click', closeSidebarOnMobile);
+        });
       });
 
       // Format price in Quebec French: "3,99$"

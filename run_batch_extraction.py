@@ -96,7 +96,11 @@ def get_pdf_page_count(pdf_path):
 
 
 def is_page_completed(retailer, date, page, output_dir):
-    """Check if a specific page output exists and is complete."""
+    """Check if a specific page output exists and is complete.
+
+    A page is complete when _validation_completed is True and it has products.
+    Individual products may legitimately be missing optional fields (origin, price).
+    """
     output_path = output_dir / f"{retailer}_{date}_page{page}.json"
     if not output_path.exists():
         return False
@@ -105,9 +109,6 @@ def is_page_completed(retailer, date, page, output_dir):
         products = data.get('products', [])
         if not products:
             return False
-        for product in products:
-            if not all(field in product for field in ['name', 'origin', 'quantity', 'price']):
-                return False
         if not data.get('_validation_completed'):
             return False
         return True
@@ -134,9 +135,12 @@ def scan_flyers(flyers_dir, output_dir, retailer_filter=None, date_filter=None):
         if date_filter and date != date_filter:
             continue
 
-        # Skip if merged file already exists
+        page_count = get_pdf_page_count(pdf_file)
+        if page_count == 0:
+            continue
+
+        # Skip if merged file already exists with all pages
         if is_flyer_merged(retailer, date, output_dir):
-            page_count = get_pdf_page_count(pdf_file)
             work_items.append({
                 'pdf_path': pdf_file,
                 'retailer': retailer,
@@ -147,14 +151,21 @@ def scan_flyers(flyers_dir, output_dir, retailer_filter=None, date_filter=None):
             })
             continue
 
-        page_count = get_pdf_page_count(pdf_file)
-        if page_count == 0:
-            continue
+        # Check which pages still need extraction (per-page files or incomplete merge)
+        # If there's an incomplete merged file, figure out which pages are missing
+        merged_path = output_dir / f"{retailer}_{date}.json"
+        pages_in_merge = set()
+        if merged_path.exists():
+            try:
+                data = json.loads(merged_path.read_text())
+                pages_in_merge = set(p.get('page') for p in data.get('products', []) if p.get('page'))
+            except Exception:
+                pass
 
         missing_pages = []
         completed_pages = []
         for page in range(1, page_count + 1):
-            if is_page_completed(retailer, date, page, output_dir):
+            if page in pages_in_merge or is_page_completed(retailer, date, page, output_dir):
                 completed_pages.append(page)
             else:
                 missing_pages.append(page)
@@ -175,12 +186,27 @@ def merge_page_files(retailer, date, total_pages, output_dir):
     """Merge per-page JSON files into a single flyer JSON file.
 
     Combines all {retailer}_{date}_page{N}.json into {retailer}_{date}.json
-    and removes the per-page files.
+    and removes the per-page files. Refuses to merge if any pages are missing.
     """
     merged_products = []
     merged_path = output_dir / f"{retailer}_{date}.json"
+    missing_pages = []
+
+    # If a partial merged file exists, pull existing products from it
+    existing_pages = set()
+    if merged_path.exists():
+        try:
+            existing_data = json.loads(merged_path.read_text())
+            for p in existing_data.get('products', []):
+                existing_pages.add(p.get('page'))
+            # Keep existing products — we'll add newly extracted pages below
+            merged_products.extend(existing_data.get('products', []))
+        except Exception:
+            pass
 
     for page in range(1, total_pages + 1):
+        if page in existing_pages:
+            continue  # Already have this page from the existing merged file
         page_path = output_dir / f"{retailer}_{date}_page{page}.json"
         if page_path.exists():
             try:
@@ -189,6 +215,13 @@ def merge_page_files(retailer, date, total_pages, output_dir):
                 merged_products.extend(products)
             except Exception as e:
                 print(f"  Warning: could not read {page_path.name}: {e}")
+                missing_pages.append(page)
+        else:
+            missing_pages.append(page)
+
+    if missing_pages:
+        print(f"  !! MERGE BLOCKED: {retailer}_{date} is missing page files for pages {missing_pages}")
+        return False
 
     if not merged_products:
         return False
@@ -217,13 +250,29 @@ def merge_page_files(retailer, date, total_pages, output_dir):
 
 
 def is_flyer_merged(retailer, date, output_dir):
-    """Check if a merged flyer file already exists and is complete."""
+    """Check if a merged flyer file already exists and has ALL pages.
+
+    Validates that every page from 1..total_pages has at least one product
+    in the merged file. This prevents incomplete merges (from aborted runs)
+    from being treated as complete.
+    """
     merged_path = output_dir / f"{retailer}_{date}.json"
     if not merged_path.exists():
         return False
     try:
         data = json.loads(merged_path.read_text())
-        return bool(data.get('_validation_completed') and data.get('products'))
+        if not data.get('_validation_completed') or not data.get('products'):
+            return False
+        total_pages = data.get('total_pages', 0)
+        if total_pages == 0:
+            return False
+        # Check that every page has at least one product
+        pages_present = set(p.get('page') for p in data['products'] if p.get('page'))
+        for page in range(1, total_pages + 1):
+            if page not in pages_present:
+                print(f"  Warning: {retailer}_{date}.json is missing page {page} — will re-extract")
+                return False
+        return True
     except Exception:
         return False
 

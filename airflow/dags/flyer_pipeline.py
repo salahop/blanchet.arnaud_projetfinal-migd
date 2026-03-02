@@ -1,12 +1,16 @@
 """
-DAG: Pipeline de circulaires — Téléchargement, extraction, normalisation et chargement BD.
+DAG: Pipeline hebdomadaire de circulaires.
 
-Exécution hebdomadaire le jeudi.
-Quatre étapes séquentielles :
-  1. Télécharger les nouvelles circulaires PDF
-  2. Extraire les produits via VLM (GPT-5.2)
-  3. Normaliser les noms pour comparaison inter-détaillants
-  4. Charger les données normalisées dans PostgreSQL
+Exécution : chaque jeudi à 2h du matin.
+Utilise l'orchestrateur unifié run_weekly_pipeline.py qui enchaîne :
+  1. Téléchargement des circulaires PDF
+  2. Extraction VLM (Mistral Large 3)
+  3. Normalisation (Mistral LLM + post-traitement local)
+  4. Chargement PostgreSQL
+  5. Smoke tests (endpoints API + pytest)
+
+L'orchestrateur gère ses propres retries, quality gates et cost tracking.
+catchup=True : si le PC était éteint à 2h, le pipeline s'exécute au réveil.
 """
 
 from datetime import datetime, timedelta
@@ -17,41 +21,27 @@ PROJECT_DIR = "/opt/airflow/project"
 
 default_args = {
     "owner": "airflow",
-    "retries": 1,
+    "retries": 0,  # run_weekly_pipeline.py gère ses propres retries
     "retry_delay": timedelta(minutes=5),
+    "execution_timeout": timedelta(hours=4),
 }
 
 with DAG(
     dag_id="flyer_pipeline",
     default_args=default_args,
-    description="Téléchargement, extraction, normalisation et chargement BD des circulaires",
-    schedule_interval="0 8 * * 4",  # Every Thursday at 8am
+    description="Pipeline hebdomadaire: téléchargement, extraction, normalisation et chargement BD",
+    schedule_interval="0 2 * * 4",  # Chaque jeudi à 2h du matin
     start_date=datetime(2026, 2, 1),
-    catchup=False,
-    tags=["flyers", "extraction", "normalization", "database"],
+    catchup=True,  # Exécuter les runs manqués au réveil du PC
+    max_active_runs=1,  # Un seul pipeline à la fois
+    tags=["flyers", "pipeline"],
 ) as dag:
 
-    download_flyers = BashOperator(
-        task_id="download_flyers",
-        bash_command=f"python {PROJECT_DIR}/src/download_flyers.py",
+    run_pipeline = BashOperator(
+        task_id="run_weekly_pipeline",
+        bash_command=f"cd {PROJECT_DIR} && python run_weekly_pipeline.py --skip-notify",
+        env={
+            "PYTHONPATH": PROJECT_DIR,
+            "PIPELINE_VIZ_URL": "http://viz-service:5000",
+        },
     )
-
-    extract_products = BashOperator(
-        task_id="extract_products",
-        bash_command=f"python {PROJECT_DIR}/run_batch_extraction.py --concurrency 4",
-        execution_timeout=timedelta(hours=4),
-    )
-
-    normalize_products = BashOperator(
-        task_id="normalize_products",
-        bash_command=f"python {PROJECT_DIR}/normalize_outputs.py --concurrency 4",
-        execution_timeout=timedelta(minutes=30),
-    )
-
-    load_database = BashOperator(
-        task_id="load_database",
-        bash_command=f"python {PROJECT_DIR}/src/load_db.py --reset",
-        execution_timeout=timedelta(minutes=10),
-    )
-
-    download_flyers >> extract_products >> normalize_products >> load_database

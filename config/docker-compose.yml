@@ -5,7 +5,7 @@ x-airflow-common:
     dockerfile: config/Dockerfile.airflow
   environment:
     &airflow-common-env
-    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__EXECUTOR: SequentialExecutor
     AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/airflow.db
     AIRFLOW__CORE__FERNET_KEY: ''
     AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'false'
@@ -22,8 +22,13 @@ x-airflow-common:
     - airflow_db:/opt/airflow  # SQLite metadata persists here
     - ../src:/opt/airflow/project/src
     - ../run_batch_extraction.py:/opt/airflow/project/run_batch_extraction.py
+    - ../run_weekly_pipeline.py:/opt/airflow/project/run_weekly_pipeline.py
     - ../normalize_outputs.py:/opt/airflow/project/normalize_outputs.py
+    - ../evaluate_normalization.py:/opt/airflow/project/evaluate_normalization.py
+    - ../test_normalization.py:/opt/airflow/project/test_normalization.py
+    - ../config/pipeline_config.yaml:/opt/airflow/project/config/pipeline_config.yaml
     - ../data:/opt/airflow/project/data
+    - ../logs:/opt/airflow/project/logs
   env_file:
     - ../.env
 

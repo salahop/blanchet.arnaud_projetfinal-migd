@@ -439,12 +439,16 @@ All 66 flyers (6 retailers x 11 weeks) extracted successfully. Week 20260226 was
 
 ## Development History
 
-### 2026-03-02 - Extraction Reverted to GPT-5.2
+### 2026-03-02 - Extraction Reverted to GPT-5.2, Normalization Improvements & UI Updates
 
 - **Extraction switched back from Mistral to GPT-5.2**: Mistral extraction quality was noticeably lower than GPT-5.2. Changed `orchestrator.py` steps 1-6 from `"mistral"` back to `"openai"`, page classifier also reverted. Updated `config/pipeline_config.yaml` extraction_provider to `openai`
 - **Step 6 configuration**: GPT-5.2 as primary, Anthropic Claude as fallback (for origin re-extraction and blind ensemble verification) — unchanged from before
 - **Mistral kept for normalization only**: `normalize_outputs.py` still uses Mistral Large 3 for text-only LLM normalization (cheaper, adequate quality for text tasks)
-- **20260226 data re-extracted**: Deleted all 12 output/normalized files and re-ran full extraction pipeline with GPT-5.2
+- **20260226 data re-extracted**: Deleted all 12 output/normalized files and re-ran full extraction pipeline with GPT-5.2. 99 pages extracted in 60.7 min, 1,434 products
+- **Normalization: bread and juice brands preserved**: Added PAINS and JUS/NECTARS brand-keeping exceptions in LLM prompt (same pattern as cereals). Moved 11 bread brands (Pom, Villaggio, Bon Matin, St-Méthode, Dempster's, Country Harvest, Première Moisson, Wonder) and 10 juice brands (Tropicana, Oasis, Minute Maid, Del Monte, Mott's, Nestlé, SunRype) from BRANDS_TO_STRIP to BRANDS_TO_KEEP
+- **Juice de-generalization rules**: Added 'jus' (12 fruit type patterns) and 'nectar' (4 patterns) to DEGENERALIZE_RULES to prevent over-generic "Jus" names
+- **Cross-retailer impact**: Keeping brands increases unique comparable_names (+26.6%) but reduces cross-retailer matches (trade-off: precision vs comparability). Products at 4+ retailers: 468 (all weeks), 37 (week 20260226)
+- **Flyer validity period in header**: Replaced today's date with "Circulaire du [start] au [end]" in `base.html` header. Fetches latest flyer date from `/api/deals/stats`, adds 6 days for end date. Auto-updates when new flyers are loaded
 
 ### 2026-03-01 - Blueprint Separation, Normalization Dashboard & 6 New Consumer Features
 

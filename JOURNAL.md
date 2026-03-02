@@ -994,3 +994,46 @@ JOURNAL.md                        # Ce journal
 2. **Le tri Python-side est nécessaire pour les colonnes calculées** : `unit_price` n'existe pas en base — il faut récupérer tous les résultats, enrichir, trier, puis paginer. Coût acceptable car la page `/deals` a typiquement <500 résultats par requête
 3. **Les insights individuels doivent être indépendants** : Un `try/except` par requête empêche un timeout ou une erreur SQL de supprimer tous les insights
 4. **Le cache TTL est suffisant pour les métriques de normalisation** : Les données ne changent qu'après un re-chargement DB, donc 5 minutes de cache est largement acceptable
+
+---
+
+## Phase 12 : Retour à GPT-5.2 et améliorations de la normalisation (2 mars 2026)
+
+### Retour à GPT-5.2 pour l'extraction
+
+Après avoir testé Mistral Large 3 comme modèle d'extraction principal pendant une semaine, les résultats se sont avérés sensiblement moins bons que GPT-5.2. Les noms de produits étaient moins précis, les prix avaient plus d'erreurs, et la qualité globale ne justifiait pas l'économie de coût (~3.6x moins cher). J'ai donc rebasculé l'orchestrateur sur GPT-5.2 pour les 6 étapes d'extraction, en gardant Anthropic Claude comme fallback pour l'étape 6 (vérification croisée). Mistral reste utilisé uniquement pour la normalisation (tâche text-only où sa qualité est suffisante).
+
+J'ai supprimé tous les fichiers de la semaine 20260226 (extraction + normalisation) et relancé le pipeline complet avec GPT-5.2. L'extraction des 99 pages (incluant quelques pages manquantes d'anciennes circulaires) a pris 60.7 minutes à 1.6 pages/minute. Un problème de quota OpenAI (429 persistants) a retardé le début — il a fallu ajouter des crédits avant que les appels passent.
+
+### Amélioration de la normalisation : marques de pains et jus
+
+En inspectant les résultats dans l'application, j'ai constaté que les pains et les jus perdaient leur marque et parfois leur type lors de la normalisation. Par exemple, "Pain blanc Villaggio" devenait simplement "Pain blanc", et "Jus d'orange Tropicana" devenait "Jus d'orange". Ce comportement empêchait de distinguer les produits.
+
+J'ai appliqué le même patron que pour les céréales (qui gardaient déjà leur marque) :
+
+1. **Prompt LLM** : Ajout de règles explicites PAINS et JUS/NECTARS demandant de toujours garder le type ET la marque
+2. **Listes de marques** : 11 marques de pain (Pom, Villaggio, Bon Matin, St-Méthode, Dempster's, Country Harvest, Première Moisson, Wonder, etc.) et 10 marques de jus (Tropicana, Oasis, Minute Maid, Del Monte, Mott's, Nestlé, SunRype) déplacées de BRANDS_TO_STRIP vers BRANDS_TO_KEEP
+3. **Dé-généralisation** : Ajout de 12 règles pour 'jus' (orange, pomme, raisin, canneberge, mangue, ananas, pamplemousse, légume, fruit, citron, pêche, grenade) et 4 pour 'nectar'
+
+Le résultat est nettement meilleur : "Pain hamburger Pom", "Pain tranché Villaggio", "Jus Minute Maid Fruité", "Mélange de jus Oasis". Le trade-off est une réduction des correspondances cross-retailer (un "Pain tranché Villaggio" ne matche plus avec un "Pain tranché Bon Matin"), mais les noms de produits sont beaucoup plus informatifs et fidèles à la réalité.
+
+### Affichage de la période de validité des circulaires
+
+J'ai remplacé la date du jour dans l'en-tête de l'application par la période de validité de la circulaire courante. Le header affiche maintenant "Circulaire du 26 février 2026 au 4 mars 2026" en récupérant la date du flyer le plus récent depuis l'API `/api/deals/stats` et en ajoutant 6 jours pour la fin de validité. La date se met à jour automatiquement lorsque de nouvelles circulaires sont chargées dans la base de données.
+
+### Fichiers modifiés
+
+```
+src/extraction/orchestrator.py    # Steps 1-6 repassés de "mistral" à "openai"
+config/pipeline_config.yaml       # extraction_provider: openai
+normalize_outputs.py              # Marques pain/jus gardées, dé-généralisation jus/nectar
+src/templates/base.html           # Période de validité des circulaires dans le header
+CLAUDE.md                         # Documentation mise à jour
+JOURNAL.md                        # Ce journal
+```
+
+### Leçons apprises
+
+1. **L'architecture du pipeline compte plus que le modèle** : GPT-5.2 reste supérieur à Mistral pour l'extraction VLM (images complexes), mais Mistral est suffisant pour la normalisation (texte seul). Le choix du modèle devrait être adapté à chaque tâche
+2. **Les marques sont des différenciateurs importants** : Pour les pains et jus, la marque est la seule façon de distinguer des produits visuellement identiques. Garder la marque améliore la qualité de l'information même si ça réduit les correspondances cross-retailer
+3. **Les erreurs 429 persistantes indiquent un problème de facturation, pas de rate limiting** : Un vrai rate limit se résout en 1-2 retries. Des 429 systématiques après 6+ tentatives pointent vers un quota épuisé

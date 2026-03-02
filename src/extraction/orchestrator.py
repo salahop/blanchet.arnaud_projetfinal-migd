@@ -68,14 +68,14 @@ class ExtractionOrchestrator:
 
     def __init__(self, config: OrchestratorConfig):
         self.config = config
-        # Primary: Mistral Large 3 (mistral-large-2512), Step 6 uses Anthropic internally for cross-verification
+        # Primary: OpenAI GPT-5.2, Step 6 uses Anthropic internally as fallback for cross-verification
         self.steps = [
-            ("ÉTAPE 1: NOMS", extract_names, "mistral"),
-            ("ÉTAPE 2: ORIGINES", extract_origins, "mistral"),
-            ("ÉTAPE 3: QUANTITÉS", extract_quantities, "mistral"),
-            ("ÉTAPE 4: PRIX EN VENTE", extract_prices, "mistral"),
-            ("ÉTAPE 5: PRIX RÉGULIERS", extract_regular_prices, "mistral"),
-            ("ÉTAPE 6: VALIDATION", validate_extraction, "mistral")
+            ("ÉTAPE 1: NOMS", extract_names, "openai"),
+            ("ÉTAPE 2: ORIGINES", extract_origins, "openai"),
+            ("ÉTAPE 3: QUANTITÉS", extract_quantities, "openai"),
+            ("ÉTAPE 4: PRIX EN VENTE", extract_prices, "openai"),
+            ("ÉTAPE 5: PRIX RÉGULIERS", extract_regular_prices, "openai"),
+            ("ÉTAPE 6: VALIDATION", validate_extraction, "openai")
         ]
 
     def get_output_path(self, page_number: int) -> Path:
@@ -317,7 +317,7 @@ class ExtractionOrchestrator:
 
         # Page-type classification (before any extraction)
         from src.extraction.page_classifier import classify_page
-        classification = classify_page(page_image, provider="mistral")
+        classification = classify_page(page_image, provider="openai")
         print(f"   Classification: {classification['page_type']} "
               f"(confiance: {classification['confidence']:.0%}) - {classification['reason']}")
 

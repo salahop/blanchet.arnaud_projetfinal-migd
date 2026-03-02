@@ -30,7 +30,7 @@ This file documents the project context, architecture decisions, and development
 
 ### VLM Extraction Pipeline (6 Steps)
 
-The main extraction pipeline uses Mistral Large 3 (`mistral-large-2512`) as primary VLM, with Anthropic Claude for Step 6 cross-verification:
+The main extraction pipeline uses OpenAI GPT-5.2 as primary VLM, with Anthropic Claude as fallback for Step 6 cross-verification:
 
 | Step | File | Purpose |
 |------|------|---------|
@@ -437,9 +437,14 @@ All 66 flyers (6 retailers x 11 weeks) extracted successfully. Week 20260226 was
 | Super C | 11 | ~2,600 |
 | **Total** | **66** | **~15,300** |
 
-Week 20260226 extraction (Mistral): 72 pages, concurrency 8, ~40 min, $3.60
-
 ## Development History
+
+### 2026-03-02 - Extraction Reverted to GPT-5.2
+
+- **Extraction switched back from Mistral to GPT-5.2**: Mistral extraction quality was noticeably lower than GPT-5.2. Changed `orchestrator.py` steps 1-6 from `"mistral"` back to `"openai"`, page classifier also reverted. Updated `config/pipeline_config.yaml` extraction_provider to `openai`
+- **Step 6 configuration**: GPT-5.2 as primary, Anthropic Claude as fallback (for origin re-extraction and blind ensemble verification) — unchanged from before
+- **Mistral kept for normalization only**: `normalize_outputs.py` still uses Mistral Large 3 for text-only LLM normalization (cheaper, adequate quality for text tasks)
+- **20260226 data re-extracted**: Deleted all 12 output/normalized files and re-ran full extraction pipeline with GPT-5.2
 
 ### 2026-03-01 - Blueprint Separation, Normalization Dashboard & 6 New Consumer Features
 
@@ -588,9 +593,9 @@ Week 20260226 extraction (Mistral): 72 pages, concurrency 8, ~40 min, $3.60
 ## Environment
 
 - Python 3.12
-- Mistral Large 3 (`mistral-large-2512`) for VLM extraction (primary) and normalization
-- Anthropic Claude Sonnet for Step 6 cross-verification (blind ensemble)
-- OpenAI GPT-5.2 available as fallback extraction provider (switch via `config/pipeline_config.yaml`)
+- OpenAI GPT-5.2 for VLM extraction (primary, steps 1-6)
+- Anthropic Claude Sonnet for Step 6 cross-verification / fallback (blind ensemble)
+- Mistral Large 3 (`mistral-large-2512`) for normalization (text-only, cheaper)
 - PIL/Pillow for image processing
 - pdf2image for PDF conversion
 - Docker: PostgreSQL 13, Flask viz-service, pipeline runner
@@ -623,14 +628,14 @@ Week 20260226 extraction (Mistral): 72 pages, concurrency 8, ~40 min, $3.60
 - **vs_market_pct**: Positive = below market (good deal), negative = above market (false rebate). Formula: `ROUND((1 - price / median_price) * 100)`
 - **dashboard.html and analysis.html**: These two pages have standalone layouts (not using base.html) with their own sidebar. All other pages use `base.html`
 - **Product emoji matching**: `getProductVisual()` in deals.html uses 3-tier matching: exact comparable_name → substring (longer keys first for specificity) → category fallback emoji
-- **Mistral provider**: `ocr_llm.py` supports `provider="mistral"` with default model `mistral-large-2512`. The Mistral API endpoint is `https://api.mistral.ai/v1/chat/completions` with `response_format: {"type": "json_object"}`
-- **Mistral is now the primary extraction provider**: All 6 steps use Mistral. Step 6 also uses Anthropic for cross-verification (blind ensemble). To switch back to OpenAI, change `extraction_provider` in `config/pipeline_config.yaml` AND the provider strings in `src/extraction/orchestrator.py`
+- **Mistral provider**: `ocr_llm.py` supports `provider="mistral"` with default model `mistral-large-2512`. Used for normalization only. The Mistral API endpoint is `https://api.mistral.ai/v1/chat/completions` with `response_format: {"type": "json_object"}`
+- **GPT-5.2 is the primary extraction provider**: All 6 steps use OpenAI GPT-5.2. Step 6 also uses Anthropic for cross-verification (blind ensemble). Provider is set in `src/extraction/orchestrator.py` and `config/pipeline_config.yaml`
 - **Mistral benchmark caching**: `benchmark_mistral_5step.py` caches extraction results in `data/benchmark/mistral_5step_cache/`. Use `--force` to re-extract. Without cache, each run costs ~$1 in API calls
 - **Origin evaluation**: Both benchmarks evaluate origins only for fresh fruits & vegetables using word-boundary regex (`\b` + keyword + `[es]?\b`). This prevents false matches like "ail" (garlic) matching "ailes de poulet" (chicken wings). Non-produce products (meat, dairy, beer, yogourt, etc.) are excluded from origin accuracy metrics
 - **Weekly pipeline**: Run via `docker compose -f config/docker-compose.yml run --rm pipeline python run_weekly_pipeline.py`. Use `--skip-notify` until SMTP credentials are configured. The pipeline service uses `profiles: [pipeline]` so it doesn't start with `docker compose up`
 - **Pipeline cost tracking**: Each step reports estimated API cost. Total budget is $25/week (configurable in `config/pipeline_config.yaml`). Retries count against the budget
 - **Incremental DB load**: `load_db.py` now uses `_load_metadata` table with SHA-256 file hashes. Only new/modified files are loaded. First run loads everything; subsequent runs only load deltas
-- **Pipeline provider switch**: To change the VLM provider, update `extraction_provider` in `config/pipeline_config.yaml`. The pipeline reads this and passes it to the extraction step. Each step file (step1-6) has `if/elif/else` branches for anthropic/mistral/openai
+- **Pipeline provider switch**: To change the VLM provider, update `extraction_provider` in `config/pipeline_config.yaml` AND the provider strings in `src/extraction/orchestrator.py`. Each step file (step1-6) has `if/elif/else` branches for anthropic/mistral/openai
 - **Blueprint architecture**: `viz_service.py` is now a thin app factory. All API logic is in `src/api/routes.py`, normalization metrics in `src/api/normalization.py`, HTML routes in `src/frontend/routes.py`, shared utilities in `src/helpers.py`
 - **Unit price sort**: When `sort=unit_price`, the `/api/deals` endpoint fetches ALL matching deals (no SQL LIMIT), enriches with `enrich_with_unit_prices()`, sorts by `unit_price ASC` in Python, then slices for pagination. Products without unit price get `float('inf')` sort key
 - **Origin filter**: `/api/deals?origin=local|imported|has_origin|<country>` — `local` matches Canada/Québec via ILIKE, `imported` excludes local, `has_origin` matches any non-null origin

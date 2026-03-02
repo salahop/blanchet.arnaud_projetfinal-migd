@@ -162,6 +162,90 @@ CONFUSABLE_BLACKLIST = {
 }
 
 
+# ---------------------------------------------------------------------------
+# Non-product / hallucination filtering
+# ---------------------------------------------------------------------------
+
+# Non-product entries: loyalty points, contests, coupons
+_NON_PRODUCT_RE = [
+    re.compile(r'\bpoints?\b.*\b(valeur|prime|moi)\b', re.IGNORECASE),
+    re.compile(r'\b(concours|contest)\b', re.IGNORECASE),
+    re.compile(r'\bcoupons?\b.*\b(appli|points?)\b', re.IGNORECASE),
+]
+
+# Generic category descriptions fabricated by VLMs on infographic/promotional pages.
+# These patterns are specific enough to avoid false positives on real products like
+# "Produit de fromage à la crème Philadelphia" or "Produits surgelés Irrésistible".
+_GENERIC_CATEGORY_RE = [
+    re.compile(r'^produits?\s+de\s+nettoyage$', re.IGNORECASE),
+    re.compile(r'^produits?\s+d[\'\u2019]hygi[eè]ne', re.IGNORECASE),
+    re.compile(r'^produits?\s+pour\s+b[eé]b[eé]s?$', re.IGNORECASE),
+    re.compile(r'^produits?\s+surgel[eé]s?$', re.IGNORECASE),
+    re.compile(r'^produits?\s+de\s+boulangerie(\s+surgel[eé]s?)?$', re.IGNORECASE),
+    re.compile(r'^nourriture pour animaux$', re.IGNORECASE),
+    re.compile(r'^(l[eé]gumes|fruits)\s+de\s+saison', re.IGNORECASE),
+    re.compile(r'^viandes?\s+surgel[eé]e?s?$', re.IGNORECASE),
+    re.compile(r'^plats?\s+pr[eé]par[eé]s?\s+surgel[eé]s?$', re.IGNORECASE),
+    # Additional Metro page 5 hallucination patterns
+    re.compile(r'^conserves?\s+de\s+(l[eé]gumes?|fruits?)$', re.IGNORECASE),
+    re.compile(r'^jus\s+de\s+fruits?$', re.IGNORECASE),
+    re.compile(r'^boissons?\s+gazeuses?$', re.IGNORECASE),
+    re.compile(r'^eau\s+en\s+bouteilles?$', re.IGNORECASE),
+    re.compile(r'^(chips?|croustilles?)\s+(et|ou)\s+(croustilles?|chips?)$', re.IGNORECASE),
+    re.compile(r'^(chocolats?|bonbons?)\s+(et|ou)\s+(bonbons?|chocolats?)$', re.IGNORECASE),
+    re.compile(r'^(glaces?|sorbets?)\s+(et|ou)\s+(sorbets?|glaces?)$', re.IGNORECASE),
+    re.compile(r'^biscuits?\s+sucr[eé]e?s?\s+(et|ou)\s+sal[eé]e?s?$', re.IGNORECASE),
+    re.compile(r'^[eé]pices?\s+et\s+assaisonnements?$', re.IGNORECASE),
+    re.compile(r'^c[eé]r[eé]ales?\s+froides?$', re.IGNORECASE),
+    re.compile(r'^huiles?\s+v[eé]g[eé]tales?$', re.IGNORECASE),
+    re.compile(r'^vinaigres?$', re.IGNORECASE),
+    re.compile(r'^condiments?$', re.IGNORECASE),
+    re.compile(r'^sauces?\s+tomates?$', re.IGNORECASE),
+    re.compile(r'^soupes?\s+en\s+conserve$', re.IGNORECASE),
+    re.compile(r'^fromages?\s+fins?$', re.IGNORECASE),
+]
+
+# Maximum plausible price for a single grocery item
+_MAX_GROCERY_PRICE = 500
+
+
+def is_non_product(product):
+    """Return True if a product entry is not a real product (loyalty points, contests, etc.)."""
+    name = product.get("name", "")
+    price = product.get("price")
+
+    # Non-product entries (loyalty points, contests, coupons)
+    for pat in _NON_PRODUCT_RE:
+        if pat.search(name):
+            return True
+
+    # Generic category descriptions fabricated by VLM hallucination
+    for pat in _GENERIC_CATEGORY_RE:
+        if pat.search(name):
+            return True
+
+    # Price ceiling — no single grocery item costs this much
+    if price is not None and price > _MAX_GROCERY_PRICE:
+        return True
+
+    return False
+
+
+def filter_non_products(products):
+    """Remove non-product entries (loyalty points, contests, hallucinated categories).
+
+    Returns (filtered_products, n_removed).
+    """
+    filtered = []
+    removed = []
+    for p in products:
+        if is_non_product(p):
+            removed.append(p)
+        else:
+            filtered.append(p)
+    return filtered, len(removed)
+
+
 def strip_accents(s):
     """Remove accents but keep base characters (é→e, ô→o, etc.)."""
     nfkd = unicodedata.normalize('NFKD', s)
@@ -491,6 +575,26 @@ DEGENERALIZE_RULES = {
         (r'\bBreton\b', 'Breton'),
         (r'\bWheat Thins?\b', 'Wheat Thins'),
     ],
+    'jus': [
+        (r'\borange', "d'orange"),
+        (r'\bpomme', 'de pomme'),
+        (r'\braisin', 'de raisin'),
+        (r'\bcanneberge|cranberry', 'de canneberge'),
+        (r'\bmangue', 'de mangue'),
+        (r'\bananas', "d'ananas"),
+        (r'\bpamplemousse', 'de pamplemousse'),
+        (r'\bl[eé]gume|tomate', 'de légume'),
+        (r'\bfruit', 'de fruit'),
+        (r'\bcitron', 'de citron'),
+        (r'\bp[eê]che', 'de pêche'),
+        (r'\bgrenade', 'de grenade'),
+    ],
+    'nectar': [
+        (r'\bmangue', 'de mangue'),
+        (r'\bp[eê]che', 'de pêche'),
+        (r'\bfruit', 'de fruit'),
+        (r'\borange', "d'orange"),
+    ],
 }
 
 # Pre-compile patterns
@@ -636,34 +740,34 @@ BRANDS_TO_STRIP = [
     "Great Value", "Nos Compliments",
     # Major national brands
     "Kellogg's", "Kelloggs", "Kraft", "Ricardo", "Christie", "Liberté",
-    "Liberte", "Lactantia", "St-Hubert", "Lafleur", "Pom", "Saputo",
-    "Dare", "Olymel", "Première Moisson", "Premiere Moisson", "Quaker",
+    "Liberte", "Lactantia", "St-Hubert", "Lafleur", "Saputo",
+    "Dare", "Olymel", "Quaker",
     "Kim Phat", "Heinz", "Famille Fontaine", "Maple Leaf", "Campbell's",
     "Campbells", "General Mills", "Blue Dragon", "Catelli", "Primo",
-    "Del Monte", "Clover Leaf", "Tropicana", "Oikos", "Olympic", "Activia",
+    "Clover Leaf", "Oikos", "Olympic", "Activia",
     "Starbucks", "Gatorade", "CLIF", "Clif", "Orville Redenbacher",
     "McCafé", "McCafe", "Häagen-Dazs", "Haagen-Dazs", "Lay's", "Lays",
-    "St-Méthode", "St-Methode", "Country Harvest", "Isabelle Huot",
+    "Isabelle Huot",
     "Bodyarmor", "Core Power", "Hertel", "La Parisienne", "Buldak",
     "Balocco", "Aurora", "Puck", "Montellier",
     # Additional brands from analysis
     "Cedar", "Phoenicia", "Adonis", "Al Rif", "Al'ard",
     "Beatrice", "Ben's Original", "Bens Original", "Betty Crocker",
-    "Burnbrae", "Cavendish", "Coaticook", "Danone", "Dempster's",
-    "Dempsters", "Dettol", "Downy", "Dawn", "Fantino & Mondello",
+    "Burnbrae", "Cavendish", "Coaticook", "Danone",
+    "Dettol", "Downy", "Dawn", "Fantino & Mondello",
     "Frito-Lay", "Frito Lay", "Grace", "Habitant",
     "Hellmann's", "Hellmanns", "Hidden Valley", "Highline", "Hershey's",
     "Hersheys", "Irresistibles", "Janes", "Knorr", "Kraft Dinner",
     "La Cage", "Lantic", "Lesters", "Lipton", "Maxwell House",
-    "McCain", "Minute Maid", "Mott's", "Motts", "Natrel", "Nature's Path",
-    "Natures Path", "Neilson", "Nestlé", "Nestle", "Nielsen",
+    "McCain", "Natrel", "Nature's Path",
+    "Natures Path", "Neilson", "Nielsen",
     "Old El Paso", "Olivieri", "Parmalat", "Pepperidge Farm",
     "Philadelphia", "Pillsbury", "Planters", "Post",
     "President's Choice", "Presidents Choice", "Redpath", "Robin Hood",
     "Schneiders", "Sealtest", "Sensations", "Smucker's", "Smuckers",
     "Swanson", "Swiss Chalet", "Tang", "Tetley", "Tim Hortons",
-    "Tostitos", "Unico", "VH", "Villaggio", "Voortman",
-    "Weston", "Wonder", "Yoplait",
+    "Tostitos", "Unico", "VH", "Voortman",
+    "Weston", "Yoplait",
     # Middle-Eastern / Ethnic brands (common at Adonis)
     "Al Wadi", "Al Zafir", "Almaza", "Arz", "Basha", "Cortas",
     "El Zami", "Elzymi", "Frescolio", "Gardenia", "Iktimal",
@@ -701,6 +805,12 @@ BRANDS_TO_KEEP = {
     "st-viateur", "st viateur",  # St-Viateur bagels are a product type
     "la vache qui rit",
     "nespresso", "k-cup", "kcup",
+    # Bread brands — keep to distinguish bread products
+    "pom", "villaggio", "dempster's", "dempsters", "st-méthode", "st-methode",
+    "country harvest", "première moisson", "premiere moisson", "wonder", "bon matin",
+    # Juice/nectar brands — keep to distinguish juice products
+    "tropicana", "minute maid", "del monte", "oasis", "mott's", "motts",
+    "nestlé", "nestle", "sunrype",
 }
 
 # Pre-compile brand patterns for efficient matching.
@@ -803,13 +913,15 @@ a) MARQUES — Retire la marque du fabricant, mais GARDE les marques qui disting
    - Garde si la marque EST le produit: "Pepsi" → "Pepsi", "Nutella" → "Nutella"
    - Garde si la marque distingue un format/système: "Capsule K-Cup" (≠ Nespresso), "Café Nespresso" (≠ K-Cup)
    - CÉRÉALES: TOUJOURS garder la marque car c'est le seul différenciateur: "Céréales Kellogg's" → "Céréale Kellogg's", "Céréales Cheerios" → "Céréale Cheerios" (JAMAIS juste "Céréale")
+   - PAINS: TOUJOURS garder le type ET la marque: "Pain blanc Villaggio" → "Pain blanc Villaggio", "Pain hamburger POM" → "Pain hamburger Pom", "Pain tranché Bon Matin" → "Pain tranché Bon Matin" (JAMAIS juste "Pain" ou "Pain blanc" sans marque)
+   - JUS/NECTARS: TOUJOURS garder le type de jus ET la marque: "Jus d'orange Tropicana" → "Jus d'orange Tropicana", "Nectar de mangue Oasis" → "Nectar de mangue Oasis", "Jus de pomme Nestlé" → "Jus de pomme Nestlé" (JAMAIS juste "Jus" ou "Jus d'orange" sans marque)
    Si tu gardes la marque, N'AJOUTE PAS de préfixe générique redondant:
    - "Boissons PepsiCo" → "Pepsi" (pas "Boisson gazeuse Pepsi")
 
 b) COHÉRENCE — Utilise toujours la même structure pour le même produit:
    - Structure: [Produit] [Sous-type] [Variété si pertinent]
    - "Capsule de café K-Cup Starbucks", "Café en capsule K-Cup", "Café K-Cup" → toujours "Capsule de café K-Cup"
-   - "Jus d'orange Tropicana", "Jus Tropicana" → toujours "Jus d'orange"
+   - "Jus d'orange Tropicana", "Jus Tropicana" → toujours "Jus d'orange Tropicana"
 
 c) SINGULIER français: "Avocat" pas "Avocats"
 
@@ -857,12 +969,16 @@ EXEMPLES:
    "Croustille Lay's nature" → "Croustille nature"
    "Croustille Ruffles crème sure et oignon" → "Croustille crème sure et oignon"
    "Pizza Delissio garnie" → "Pizza garnie surgelée"
-   "Pain blanc Villaggio" → "Pain blanc"
-   "Pain hamburger POM" → "Pain hamburger"
+   "Pain blanc Villaggio" → "Pain blanc Villaggio"
+   "Pain hamburger POM" → "Pain hamburger Pom"
+   "Pain tranché Bon Matin" → "Pain tranché Bon Matin"
+   "Pain La Récolte de St-Méthode" → "Pain multigrains St-Méthode"
    "Pâtes spaghetti Catelli" → "Pâte spaghetti"
    "Pâté de foie" → "Pâté de foie"
-   "Jus d'orange Tropicana" → "Jus d'orange"
-   "Jus de pomme Oasis" → "Jus de pomme"
+   "Jus d'orange Tropicana" → "Jus d'orange Tropicana"
+   "Jus de pomme Oasis" → "Jus de pomme Oasis"
+   "Nectar de mangue Del Monte" → "Nectar de mangue Del Monte"
+   "Jus réfrigéré Minute Maid" → "Jus d'orange Minute Maid"
 
 SÉPARATION — Quand tu sépares, la marque EST le nom si c'est une boisson/bière:
    - "Bière Budweiser ou Coors Light" → "Budweiser", "Coors Light" (PAS "Bière Budweiser")
@@ -1039,6 +1155,11 @@ def normalize_file(input_path, output_path):
                     split_product["category"] = entry.get("category", "Autre")
                     split_product["_split_from"] = original_name
                     normalized_products.append(split_product)
+
+    # Filter non-products (loyalty points, contests, hallucinated categories)
+    normalized_products, n_filtered = filter_non_products(normalized_products)
+    if n_filtered:
+        print(f"    Filtered {n_filtered} non-product entries")
 
     # Local post-processing step 1: strip brands from normalized_name
     n_stripped = strip_brands_from_products(normalized_products)
@@ -1417,9 +1538,13 @@ def reprocess_local(retailer_filter=None, use_llm_validation=False, use_embeddin
     file_data = []
     total_stripped = 0
     n_empty_recovered = 0
+    n_filtered_total = 0
     for f in files:
         data = json.loads(f.read_text())
         products = data.get("products", [])
+        # Filter non-products (loyalty points, contests, hallucinated categories)
+        products, n_filtered = filter_non_products(products)
+        n_filtered_total += n_filtered
         # Recover empty normalized_names: fall back to original name stripped of brands
         for p in products:
             nn = p.get('normalized_name', '')
@@ -1436,6 +1561,7 @@ def reprocess_local(retailer_filter=None, use_llm_validation=False, use_embeddin
         all_products.extend(products)
 
     print(f"Total products: {len(all_products)}")
+    print(f"Non-products filtered: {n_filtered_total}")
     print(f"Empty names recovered: {n_empty_recovered}")
     print(f"Brands stripped: {total_stripped}")
 

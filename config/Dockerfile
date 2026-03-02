@@ -12,12 +12,14 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy source code and pipeline scripts
 COPY src/ ./src/
-COPY run_batch_extraction.py normalize_outputs.py ./
+COPY config/pipeline_config.yaml ./config/pipeline_config.yaml
+COPY run_weekly_pipeline.py run_batch_extraction.py normalize_outputs.py ./
+COPY evaluate_normalization.py test_normalization.py ./
 
-# Create data directories
-RUN mkdir -p data/flyers data/output data/normalized_output
+# Create data and log directories
+RUN mkdir -p data/flyers data/output data/normalized_output logs
 
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONPATH=/app
 
-CMD ["python", "src/download_flyers.py"]
+CMD ["python", "run_weekly_pipeline.py"]

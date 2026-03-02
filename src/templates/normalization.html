@@ -1,0 +1,433 @@
+{% extends "base.html" %}
+
+{% block title %}Normalisation{% endblock %}
+{% block page_title %}Qualite de la normalisation{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block extra_styles %}
+  /* ===== HERO METRIC CARDS ===== */
+  .metric-hero {
+    text-align: center;
+    padding: 1.2rem 0.8rem;
+  }
+  .metric-hero .metric-value {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 0.25rem;
+  }
+  .metric-hero .metric-label {
+    font-size: 0.72rem;
+    color: var(--secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  /* ===== MINI STAT CARDS ===== */
+  .mini-stat {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+  }
+  .mini-stat .stat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .mini-stat .stat-value {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .mini-stat .stat-label {
+    font-size: 0.68rem;
+    color: var(--secondary);
+  }
+
+  /* ===== PROGRESS BAR ===== */
+  .coverage-bar-track {
+    height: 24px;
+    background: var(--surface-dim);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    position: relative;
+  }
+  .coverage-bar-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: white;
+    transition: width 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ===== FALSE MERGE TABLE ===== */
+  .fm-table {
+    font-size: 0.78rem;
+  }
+  .fm-table th {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--secondary);
+    font-weight: 700;
+    border-bottom: 2px solid var(--border);
+    padding: 0.5rem 0.75rem;
+  }
+  .fm-table td {
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: middle;
+  }
+  .fm-table tr:hover td {
+    background: var(--surface);
+  }
+  .ratio-badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: 0.7rem;
+  }
+  .ratio-high { background: #FEE2E2; color: #991B1B; }
+  .ratio-medium { background: #FEF3C7; color: #92400E; }
+
+  /* ===== SECTION TITLES ===== */
+  .section-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-xs);
+    font-size: 0.7rem;
+    margin-right: 0.5rem;
+  }
+{% endblock %}
+
+{% block content %}
+  <!-- Row 1: Hero Metrics -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body metric-hero">
+          <div class="metric-value text-primary" id="metricTotal">--</div>
+          <div class="metric-label">Produits normalises</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body metric-hero">
+          <div class="metric-value" style="color: var(--primary-dark);" id="metricUnique">--</div>
+          <div class="metric-label">Noms uniques</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body metric-hero">
+          <div class="metric-value" style="color: var(--success);" id="metricCross4">--</div>
+          <div class="metric-label">Match 4+ detaillants</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body metric-hero">
+          <div class="metric-value" id="metricPrecision">--</div>
+          <div class="metric-label">Precision estimee</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2: Cross-retailer breakdown + Coverage -->
+  <div class="row g-3 mb-4">
+    <div class="col-lg-7">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header">
+          <h6 class="card-title mb-0">
+            <span class="section-icon bg-primary-soft"><i class="fas fa-store"></i></span>
+            Correspondances inter-detaillants
+          </h6>
+        </div>
+        <div class="card-body">
+          <div class="row g-2" id="crossRetailerStats">
+            <div class="col-4">
+              <div class="mini-stat">
+                <div class="stat-icon bg-primary-soft"><i class="fas fa-arrows-alt-h"></i></div>
+                <div>
+                  <div class="stat-value" id="statAt2">--</div>
+                  <div class="stat-label">2+ detaillants</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="mini-stat">
+                <div class="stat-icon bg-success-soft"><i class="fas fa-check-double"></i></div>
+                <div>
+                  <div class="stat-value" id="statAt4">--</div>
+                  <div class="stat-label">4+ detaillants</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="mini-stat">
+                <div class="stat-icon bg-warning-soft"><i class="fas fa-trophy"></i></div>
+                <div>
+                  <div class="stat-value" id="statAt6">--</div>
+                  <div class="stat-label">6 detaillants</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3">
+            <div class="d-flex justify-content-between mb-1">
+              <small class="text-muted fw-semibold">Couverture prix unitaire</small>
+              <small class="fw-bold" id="coverageLabel">--%</small>
+            </div>
+            <div class="coverage-bar-track">
+              <div class="coverage-bar-fill" id="coverageBar" style="width: 0%; background: var(--primary);"></div>
+            </div>
+          </div>
+          <div class="mt-2 d-flex justify-content-between">
+            <small class="text-muted"><i class="fas fa-file-alt me-1"></i><span id="filesLoaded">--</span> fichiers charges</small>
+            <small class="text-muted"><span id="emptyNames">--</span> noms vides</small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header">
+          <h6 class="card-title mb-0">
+            <span class="section-icon bg-warning-soft"><i class="fas fa-chart-pie"></i></span>
+            Ratios de prix (precision)
+          </h6>
+        </div>
+        <div class="card-body d-flex align-items-center justify-content-center" style="min-height: 200px;">
+          <canvas id="ratioChart" style="max-height: 220px;"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 3: Category distribution chart -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-header">
+      <h6 class="card-title mb-0">
+        <span class="section-icon bg-success-soft"><i class="fas fa-tags"></i></span>
+        Distribution par categorie
+      </h6>
+    </div>
+    <div class="card-body" style="min-height: 300px;">
+      <canvas id="categoryChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Row 4: False merges table -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-header">
+      <h6 class="card-title mb-0">
+        <span class="section-icon" style="background: #FEE2E2; color: #991B1B;"><i class="fas fa-exclamation-triangle"></i></span>
+        Fusions suspectes (ratio de prix eleve)
+      </h6>
+      <p class="text-muted mb-0 mt-1" style="font-size: 0.7rem;">Produits partageant le meme comparable_name mais avec des prix tres differents entre detaillants.</p>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table fm-table mb-0">
+          <thead>
+            <tr>
+              <th>Nom comparable</th>
+              <th>Ratio</th>
+              <th>Detaillants</th>
+              <th>Noms distincts</th>
+              <th>Fourchette de prix</th>
+            </tr>
+          </thead>
+          <tbody id="falseMergesBody">
+            <tr><td colspan="5" class="text-center text-muted py-3">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  fetch('/api/normalization/metrics')
+    .then(r => r.json())
+    .then(data => {
+      if (data.error) {
+        console.error('Metrics error:', data.error);
+        return;
+      }
+      renderHeroMetrics(data);
+      renderCrossRetailer(data);
+      renderRatioChart(data);
+      renderCategoryChart(data);
+      renderFalseMerges(data);
+    })
+    .catch(err => console.error('Failed to load metrics:', err));
+});
+
+function renderHeroMetrics(data) {
+  document.getElementById('metricTotal').textContent = data.total_products.toLocaleString('fr-CA');
+  document.getElementById('metricUnique').textContent = data.unique_comparable_names.toLocaleString('fr-CA');
+  document.getElementById('metricCross4').textContent = data.cross_retailer.at_4.toLocaleString('fr-CA');
+
+  const precEl = document.getElementById('metricPrecision');
+  precEl.textContent = data.precision_estimate + '%';
+  precEl.style.color = data.precision_estimate >= 80 ? 'var(--success)' :
+                        data.precision_estimate >= 60 ? 'var(--warning)' : '#DC2626';
+}
+
+function renderCrossRetailer(data) {
+  document.getElementById('statAt2').textContent = data.cross_retailer.at_2.toLocaleString('fr-CA');
+  document.getElementById('statAt4').textContent = data.cross_retailer.at_4.toLocaleString('fr-CA');
+  document.getElementById('statAt6').textContent = data.cross_retailer.at_6.toLocaleString('fr-CA');
+
+  document.getElementById('coverageLabel').textContent = data.unit_price_coverage + '%';
+  const bar = document.getElementById('coverageBar');
+  requestAnimationFrame(() => { bar.style.width = data.unit_price_coverage + '%'; });
+
+  document.getElementById('filesLoaded').textContent = data.files_loaded;
+  document.getElementById('emptyNames').textContent = data.empty_names === 0
+    ? '0 noms vides'
+    : data.empty_names + ' noms vides';
+}
+
+function renderRatioChart(data) {
+  const buckets = data.price_ratio_buckets;
+  const ctx = document.getElementById('ratioChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['≤ 2x (bon)', '2-3x (acceptable)', '3-5x (suspect)', '5-10x (mauvais)', '> 10x (faux)'],
+      datasets: [{
+        data: [buckets.le_2x, buckets['2_3x'], buckets['3_5x'], buckets['5_10x'], buckets.gt_10x],
+        backgroundColor: ['#059669', '#0D9488', '#F59E0B', '#F97316', '#DC2626'],
+        borderWidth: 2,
+        borderColor: '#fff',
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: {
+          position: 'right',
+          labels: { font: { size: 11, family: "'Plus Jakarta Sans'" }, padding: 8, usePointStyle: true, pointStyleWidth: 8 }
+        },
+        tooltip: {
+          callbacks: {
+            label: function(ctx) {
+              const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+              const pct = total > 0 ? (ctx.parsed / total * 100).toFixed(1) : 0;
+              return ` ${ctx.label}: ${ctx.parsed} (${pct}%)`;
+            }
+          }
+        }
+      }
+    }
+  });
+}
+
+function renderCategoryChart(data) {
+  const cats = data.category_distribution;
+  const labels = Object.keys(cats);
+  const values = Object.values(cats);
+
+  const ctx = document.getElementById('categoryChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'Produits',
+        data: values,
+        backgroundColor: 'rgba(13, 148, 136, 0.7)',
+        borderColor: 'rgba(13, 148, 136, 1)',
+        borderWidth: 1,
+        borderRadius: 4,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      indexAxis: 'y',
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function(ctx) {
+              return ` ${ctx.parsed.x.toLocaleString('fr-CA')} produits`;
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { color: 'rgba(0,0,0,0.04)' },
+          ticks: { font: { size: 11 } }
+        },
+        y: {
+          grid: { display: false },
+          ticks: { font: { size: 11, family: "'Plus Jakarta Sans'" } }
+        }
+      }
+    }
+  });
+}
+
+function renderFalseMerges(data) {
+  const tbody = document.getElementById('falseMergesBody');
+  const merges = data.top_false_merges;
+
+  if (!merges || merges.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-3">Aucune fusion suspecte detectee</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = merges.map(m => {
+    const ratioClass = m.ratio > 10 ? 'ratio-high' : 'ratio-medium';
+    const names = m.distinct_names.join(', ');
+    return `<tr>
+      <td><strong>${escapeHtml(m.comparable_name)}</strong></td>
+      <td><span class="ratio-badge ${ratioClass}">${m.ratio}x</span></td>
+      <td>${m.retailer_count}</td>
+      <td style="font-size: 0.72rem; color: var(--secondary);">${escapeHtml(names)}</td>
+      <td style="font-family: 'Plus Jakarta Sans'; font-weight: 600;">${m.price_range}</td>
+    </tr>`;
+  }).join('');
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+</script>
+{% endblock %}

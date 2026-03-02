@@ -668,6 +668,7 @@
         .mobile-toggle { display: block !important; }
         .top-header { padding: 0.85rem 1rem; }
         .page-content { padding: 1.25rem; }
+        .nav-link { min-height: 44px; }
       }
 
       @media (max-width: 576px) {
@@ -720,6 +721,18 @@
                 <span>Tendances</span>
               </a>
             </li>
+            <li class="nav-item">
+              <a href="/historique" class="nav-link {% if active_page == 'historique' %}active{% endif %}">
+                <i class="fas fa-clock-rotate-left"></i>
+                <span>Historique</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="/calendrier" class="nav-link {% if active_page == 'calendrier' %}active{% endif %}">
+                <i class="fas fa-calendar-days"></i>
+                <span>Quand acheter?</span>
+              </a>
+            </li>
           </ul>
 
           <div class="sidebar-divider"></div>
@@ -735,6 +748,12 @@
               <a href="/admin" class="nav-link {% if active_page == 'admin' %}active{% endif %}">
                 <i class="fas fa-database"></i>
                 <span>Admin BD</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="/normalization" class="nav-link {% if active_page == 'normalization' %}active{% endif %}">
+                <i class="fas fa-microscope"></i>
+                <span>Normalisation</span>
               </a>
             </li>
           </ul>
@@ -787,12 +806,36 @@
         document.getElementById("sidebarOverlay").classList.toggle("show");
       }
 
+      function closeSidebarOnMobile() {
+        if (window.innerWidth <= 992) {
+          document.getElementById("sidebar").classList.remove("show");
+          document.getElementById("sidebarOverlay").classList.remove("show");
+        }
+      }
+
       document.addEventListener("DOMContentLoaded", () => {
         const dateEl = document.getElementById("currentDateDisplay");
         if (dateEl) {
-          const options = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
-          dateEl.textContent = new Date().toLocaleDateString("fr-CA", options);
+          fetch("/api/deals/stats")
+            .then(r => r.json())
+            .then(data => {
+              if (data.flyer_date) {
+                const start = new Date(data.flyer_date + "T00:00:00");
+                const end = new Date(start);
+                end.setDate(end.getDate() + 6);
+                const fmt = (d) => d.toLocaleDateString("fr-CA", { day: "numeric", month: "long", year: "numeric" });
+                dateEl.textContent = "Circulaire du " + fmt(start) + " au " + fmt(end);
+              }
+            })
+            .catch(() => {
+              dateEl.textContent = new Date().toLocaleDateString("fr-CA", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+            });
         }
+
+        // Close sidebar on nav link click (mobile)
+        document.querySelectorAll('.sidebar-nav .nav-link').forEach(link => {
+          link.addEventListener('click', closeSidebarOnMobile);
+        });
       });
 
       // Format price in Quebec French: "3,99$"

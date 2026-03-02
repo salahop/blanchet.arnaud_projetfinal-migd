@@ -92,9 +92,11 @@ def validate_extraction(image: Image.Image, data: Dict, debug: bool = False, pro
         print("⚠️  Aucun produit à valider")
         return data
 
-    # Initialize VLM
+    # Initialize VLM with the specified provider
     if provider == "anthropic":
         vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-6")
+    elif provider == "mistral":
+        vlm = LLMOCRExtractor(provider="mistral")
     else:
         vlm = LLMOCRExtractor(provider="openai", model="gpt-5.2")
 

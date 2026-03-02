@@ -664,3 +664,376 @@ Pour répondre à la critique #6 (méthodologie circulaire), j'ai développé tr
 3. **La précision compte autant que le rappel** : L'ancienne méthodologie ne mesurait que le nombre de matches cross-détaillant. Les 7,2% de faux positifs à >10x de ratio de prix montrent qu'il faut mesurer les deux
 4. **L'ablation révèle les composants utiles** : Le regroupement flou domine ; le stripping de marques et la singularisation ont un impact marginal
 5. **Les intervalles de confiance quantifient l'incertitude** : ±8% sur les groupes à 4+ détaillants — important pour les affirmations dans un contexte académique
+
+---
+
+## 2026-03-01 — Automatisation du pipeline et migration vers Mistral pour l'extraction
+
+### Objectif
+
+Créer un pipeline hebdomadaire entièrement automatisé (téléchargement → extraction → normalisation → chargement BD → tests de fumée) capable de fonctionner dans Docker sans intervention humaine, et migrer le fournisseur VLM principal de OpenAI GPT-5.2 vers Mistral Large 3 pour l'extraction.
+
+### Pipeline orchestrateur (`run_weekly_pipeline.py`)
+
+Création d'un orchestrateur complet qui enchaîne les 5 étapes avec :
+
+- **`StepResult` dataclass** : Chaque étape retourne un résultat structuré (status, métriques, erreurs, avertissements, durée, coût API, tentative)
+- **`CostTracker`** : Suivi cumulatif des coûts API avec budget hebdomadaire configurable (25$ par défaut)
+- **`run_with_retry()`** : Wrapper de retry avec backoff, sensible au budget de coûts
+- **Quality gates** (`src/pipeline/quality_gates.py`) : Validation entre chaque étape avec seuils configurables
+- **Notifications email** (`src/pipeline/notifications.py`) : Rapport HTML via SMTP (smtplib natif, zéro dépendance)
+- **Smoke tests** (`src/pipeline/smoke_tests.py`) : Tests HTTP des endpoints API + exécution de pytest
+- **Configuration YAML** (`config/pipeline_config.yaml`) : Seuils, retry, budget, SMTP, endpoints
+
+#### Flags CLI
+
+```
+--dry-run          Afficher ce qui serait exécuté
+--step STEP        Exécuter une seule étape
+--skip-notify      Sauter la notification email
+--skip-smoke       Sauter les smoke tests
+--test-notify      Envoyer une notification de test
+```
+
+#### Codes de sortie
+
+| Code | Signification |
+|------|---------------|
+| 0 | Toutes les étapes réussies |
+| 1 | Succès partiel (avertissements) |
+| 2 | Échec critique (pipeline arrêté) |
+| 3 | Erreur de configuration |
+
+### Chargement BD incrémental (`src/load_db.py`)
+
+Modification de `load_db.py` pour supporter le chargement incrémental :
+
+- Table `_load_metadata` avec hash SHA-256 de chaque fichier chargé
+- Seuls les fichiers nouveaux ou modifiés sont rechargés
+- Retour d'un dict structuré `{rows_loaded, new_files, updated_files, skipped_files, total_fact_rows}`
+
+### Migration vers Mistral pour l'extraction
+
+#### Le bug de routage (critique)
+
+Lors du premier test end-to-end en Docker, les logs ont révélé 454 appels OpenAI contre seulement 76 appels Mistral. Investigation :
+
+- `orchestrator.py` passait bien `provider="mistral"` aux 6 étapes
+- **Mais les étapes 1 à 5 n'avaient pas de branche `elif provider == "mistral"`**
+- Le code tombait dans le `else` qui utilisait OpenAI par défaut
+- Seule l'étape 6 (ajoutée lors d'une session précédente) avait la branche Mistral
+
+**Correction** : Ajout de `elif provider == "mistral": vlm = LLMOCRExtractor(provider="mistral")` dans les 5 fichiers d'étapes.
+
+#### Fichiers modifiés pour la migration
+
+| Fichier | Changement |
+|---------|------------|
+| `src/ocr_llm.py` | Modèle Mistral par défaut : `pixtral-large-latest` → `mistral-large-2512` |
+| `src/extraction/orchestrator.py` | Provider par défaut : `"openai"` → `"mistral"` pour les 6 étapes |
+| `src/extraction/step1_extract_names.py` | Ajout branche `elif provider == "mistral"` |
+| `src/extraction/step2_extract_origins.py` | Ajout branche `elif provider == "mistral"` |
+| `src/extraction/step3_extract_quantities.py` | Ajout branche `elif provider == "mistral"` |
+| `src/extraction/step4_extract_prices.py` | Ajout branche `elif provider == "mistral"` |
+| `src/extraction/step5_extract_regular_prices.py` | Ajout branche `elif provider == "mistral"` |
+| `config/pipeline_config.yaml` | `extraction_provider: mistral` |
+
+### Configuration Docker
+
+#### Nouveau service `pipeline` dans `docker-compose.yml`
+
+```yaml
+pipeline:
+  build:
+    context: ..
+    dockerfile: config/Dockerfile
+  container_name: pipeline-runner
+  volumes:
+    - ../src:/app/src
+    - ../data:/app/data
+    - ../config/pipeline_config.yaml:/app/config/pipeline_config.yaml
+    - ../run_weekly_pipeline.py:/app/run_weekly_pipeline.py
+    - ../run_batch_extraction.py:/app/run_batch_extraction.py
+    - ../normalize_outputs.py:/app/normalize_outputs.py
+    - ../evaluate_normalization.py:/app/evaluate_normalization.py
+    - ../test_normalization.py:/app/test_normalization.py
+    - ../logs:/app/logs
+  env_file:
+    - ../.env
+  environment:
+    - POSTGRES_HOST=postgres
+    - PIPELINE_VIZ_URL=http://viz-service:5000
+  profiles:
+    - pipeline
+```
+
+- **`profiles: [pipeline]`** : Le service ne démarre pas avec `docker compose up` — il faut `--profile pipeline`
+- **Volume mounts** : Le code source est monté pour permettre les modifications sans rebuild
+- **`PIPELINE_VIZ_URL`** : Variable d'environnement pour que les smoke tests utilisent le réseau Docker interne
+
+#### Commandes Docker
+
+```bash
+# Lancer le pipeline complet
+docker compose -f config/docker-compose.yml --profile pipeline run --rm pipeline
+
+# Lancer une seule étape
+docker compose -f config/docker-compose.yml --profile pipeline run --rm pipeline \
+  python run_weekly_pipeline.py --step extraction --skip-notify
+
+# Smoke tests seulement
+docker compose -f config/docker-compose.yml --profile pipeline run --rm pipeline \
+  python run_weekly_pipeline.py --step smoke_tests --skip-notify
+```
+
+### Correction de la condition de course dans le merge
+
+Lors du test, un fichier `maxi_20260226_page12.json` a survécu au merge. Cause : le nettoyage utilisait `range(1, total_pages+1)` pour supprimer les fichiers page par page, mais avec la latence de synchronisation des volumes Docker, certains fichiers n'étaient pas encore visibles.
+
+**Correction** : Remplacement par un nettoyage basé sur glob :
+
+```python
+import glob as _glob
+page_pattern = str(output_dir / f"{retailer}_{date}_page*.json")
+for page_file in _glob.glob(page_pattern):
+    Path(page_file).unlink()
+```
+
+### Dépendances ajoutées
+
+- `PyYAML==6.0.1` — requis par `run_weekly_pipeline.py` pour lire la config YAML
+- `pytest==8.3.4` — requis par les smoke tests pour exécuter les tests unitaires dans Docker
+
+### Test end-to-end réussi (Docker)
+
+Le pipeline a été exécuté avec succès de bout en bout dans Docker pour les circulaires du 20260226 :
+
+| Étape | Durée | Coût | Résultat |
+|-------|-------|------|----------|
+| Téléchargement | 6s | 0,00$ | 6 circulaires (déjà présentes) |
+| Extraction | 40min | 3,60$ | 692 pages, 6 circulaires complètes |
+| Normalisation | 23min | 1,40$ | 17 000+ produits normalisés |
+| Chargement BD | 1s | 0,00$ | Données chargées avec succès |
+| Smoke tests | 1s | 0,00$ | 5/5 endpoints OK, pytest OK |
+| **Total** | **~63min** | **5,00$** | **Succès complet** |
+
+#### Distribution des appels API (extraction)
+
+- **Mistral** : 3 852+ appels (étapes 1-5, provider principal)
+- **Anthropic** : 346+ appels (étape 6, vérification croisée aveugle)
+- **OpenAI** : 0 appels (confirmé après correction du bug de routage)
+
+### Résultats d'extraction mis à jour
+
+Avec l'ajout des circulaires du 20260226, le corpus passe à 66 circulaires :
+
+| Détaillant | Circulaires | Produits |
+|------------|------------|----------|
+| Adonis | 11 | ~2 400 |
+| IGA | 11 | ~2 800 |
+| Maxi | 11 | ~2 100 |
+| Metro | 11 | ~3 100 |
+| Provigo | 11 | ~1 800 |
+| Super C | 11 | ~2 300 |
+| **Total** | **66** | **~14 500** |
+
+### Fichiers créés
+
+```
+src/pipeline/__init__.py          # Package init
+src/pipeline/notifications.py     # Email via SMTP
+src/pipeline/quality_gates.py     # Validation entre étapes
+src/pipeline/smoke_tests.py       # Tests HTTP + pytest
+config/pipeline_config.yaml       # Configuration du pipeline
+run_weekly_pipeline.py            # Orchestrateur principal
+```
+
+### Fichiers modifiés
+
+```
+src/load_db.py                    # Chargement incrémental avec hash SHA-256
+src/download_flyers.py            # Retour de résultat structuré par download()
+src/ocr_llm.py                    # Retry 429 Mistral, modèle par défaut
+src/extraction/orchestrator.py    # Provider Mistral par défaut
+src/extraction/step1-5            # Ajout branche provider Mistral
+config/docker-compose.yml         # Service pipeline
+config/Dockerfile                 # Fichiers pipeline inclus
+requirements.txt                  # PyYAML, pytest
+run_batch_extraction.py           # Correction merge race condition
+CLAUDE.md                         # Documentation mise à jour
+```
+
+### Leçons apprises
+
+1. **Toujours vérifier le routage du provider** : Un `if/else` sans branche `elif` pour un nouveau provider est un bug silencieux — les appels tombent dans le mauvais provider sans erreur
+2. **Les volumes Docker ajoutent de la latence** : Les opérations sur les fichiers (merge, nettoyage) doivent utiliser des patterns glob plutôt que des listes prédéfinies
+3. **Le pipeline Mistral est ~3.6x moins cher** : 5,00$ pour un run complet de 66 circulaires vs ~18$ estimé avec GPT-5.2
+4. **L'architecture en profils Docker** est idéale pour les services on-demand comme le pipeline — pas de conteneur qui tourne en permanence
+5. **Les smoke tests dans Docker** doivent utiliser les noms de service Docker (`viz-service:5000`) et non `localhost` — d'où la variable `PIPELINE_VIZ_URL`
+
+---
+
+## Phase 10 : Séparation en Blueprints, tableau de bord de normalisation et 6 nouvelles fonctionnalités (1er mars 2026)
+
+Cette phase est consacrée à la modularisation du code backend et à l'ajout de fonctionnalités de visualisation pour exploiter pleinement les données accumulées (17 047 produits, 11 semaines, 6 détaillants).
+
+### Séparation API/Frontend en Blueprints Flask
+
+Le fichier `viz_service.py`, qui avait atteint ~1 400 lignes, a été découpé en modules spécialisés :
+
+- **`src/helpers.py`** (164 lignes) : Utilitaires partagés — `get_db_connection()`, `parse_quantity()`, `UNIT_LABELS`, `enrich_with_unit_prices()`. Ces fonctions étaient auparavant dans `viz_service.py` et sont maintenant importées par les deux blueprints.
+- **`src/api/routes.py`** (~1 650 lignes) : Tous les endpoints `/api/*` (deals, compare, basket, trends, admin, historique, calendrier). C'est le plus gros fichier du service de visualisation.
+- **`src/api/normalization.py`** (161 lignes) : L'endpoint `/api/normalization/metrics` avec un cache TTL de 5 minutes (les métriques de normalisation changent rarement).
+- **`src/frontend/routes.py`** (111 lignes) : Toutes les routes HTML — chaque page est un simple `render_template()` sauf le dashboard qui requête les indicateurs économiques.
+- **`src/viz_service.py`** réduit à 33 lignes : App factory qui enregistre les 3 blueprints (`api_bp`, `normalization_bp`, `frontend_bp`), configure Jinja2 et le filtre `formatPrice`.
+
+Les 97 tests existants passent tous sans modification, validant que la séparation est transparente.
+
+### Tableau de bord de normalisation
+
+Nouvelle page `/normalization` pour visualiser la qualité de la normalisation des produits :
+
+- **Statistiques cross-retailer** : Nombre de produits à 1, 2, 3, 4, 5, 6 détaillants
+- **Estimation de précision** : Basée sur les ratios de prix — si deux produits portent le même `comparable_name` mais ont des prix très différents, c'est probablement une fausse correspondance
+- **Candidats de faux merges** : Liste des groupes de produits suspects avec leurs prix par détaillant
+- **Distribution par catégorie** : Graphique en beignet (Chart.js doughnut) montrant la répartition des 16 catégories
+
+L'endpoint `/api/normalization/metrics` utilise un cache TTL de 5 minutes pour éviter les requêtes lourdes à chaque chargement.
+
+### 6 nouvelles fonctionnalités consommateur
+
+#### Feature 5 — Tooltip sur les badges faux rabais
+
+Les badges « faux rabais » (ruban rouge sur les deals au-dessus du marché) et les badges de comparaison de marché affichent maintenant un tooltip au survol avec le prix juste et le pourcentage de comparaison. Changement mineur (~10 lignes dans `deals.html`).
+
+#### Feature 3 — Tri par prix unitaire sur la page Aubaines
+
+Ajout de l'option « Meilleur prix unitaire » dans le menu de tri. Comme `unit_price` est calculé en Python (pas une colonne SQL), l'implémentation récupère tous les deals, les enrichit avec `enrich_with_unit_prices()`, trie par `unit_price ASC` (les produits sans prix unitaire sont repoussés à la fin avec `float('inf')`), puis applique la pagination en Python.
+
+#### Feature 2 — Filtre de provenance et badges d'origine
+
+- **Filtre dropdown** : « Toute provenance », « Produits locaux 🇨🇦 », « Importés 🌍 », « Avec provenance »
+- **Badges visuels** : Remplacement du texte brut par des badges colorés — vert avec drapeau canadien pour les produits locaux (Canada/Québec), gris avec drapeau du pays pour les importés
+- **26 pays mappés** avec leur emoji drapeau (États-Unis, Mexique, Chili, France, Espagne, etc.)
+- **Endpoint stats** : `/api/deals/stats` retourne maintenant la liste des origines distinctes
+
+#### Feature 4 — 14+ insights auto-générés
+
+5 nouvelles requêtes d'insights ajoutées à `/api/trends/insights`, portant le total à ~14+ :
+
+1. **Plus grosses baisses de prix** : Compare la dernière semaine à la précédente, affiche les 3 plus grosses baisses
+2. **Catégorie la plus promue** : Pourcentage de produits avec `regular_price > price` par catégorie
+3. **Meilleures aubaines locales** : Top 3 des produits canadiens/québécois avec les plus gros rabais
+4. **Détaillant avec le plus de nouvelles promos** : Différence du nombre de promotions vs la semaine précédente
+5. **Produit le plus volatile** : Coefficient de variation le plus élevé (stddev/avg) sur 5+ semaines
+
+Chaque requête est enveloppée dans un `try/except` individuel pour que l'échec d'une requête n'affecte pas les autres.
+
+#### Feature 1 — Page « Historique des prix » (`/historique`)
+
+Nouvelle page dédiée à l'exploration de l'évolution des prix :
+
+- **Recherche** : Champ de saisie avec autocomplétion via `<datalist>` et `/api/suggestions`
+- **Indicateur « bon deal »** : Compare le prix actuel le plus bas à la moyenne sur toutes les semaines observées. Quatre niveaux : Excellent (≥15% sous la moyenne), Bon (≥5%), Moyen (±5%), Élevé (>5% au-dessus)
+- **Graphique historique** : Chart.js en ligne, une courbe par détaillant + ligne pointillée de la moyenne historique
+- **Inflation par catégorie** : Barres horizontales montrant la variation du prix moyen entre la première et la dernière semaine. Vert = déflation, rouge = inflation
+
+Deux nouveaux endpoints API :
+- `/api/historique/product/<name>` : Historique complet, moyenne, prix actuel, verdict bon-deal
+- `/api/historique/category-trends` : Inflation par catégorie
+
+#### Feature 6 — Page « Quand acheter ? » (`/calendrier`)
+
+Calendrier de promotions pour savoir quand un produit est en solde :
+
+- **Recherche** : Même système d'autocomplétion que l'historique
+- **Carte de prédiction** : Affiche la fréquence de promotion du produit (ex: « Ce produit est en promotion 45% du temps — surveille les semaines paires »)
+- **Grille de promotions** : CSS Grid avec les détaillants en lignes et les dates en colonnes
+  - Cellule verte `-XX%` : En promotion avec le pourcentage de rabais
+  - Cellule grise avec prix : Disponible mais pas en solde
+  - Cellule vide `—` : Non disponible chez ce détaillant cette semaine
+- **Légende** : Explication des couleurs
+
+Nouvel endpoint API :
+- `/api/calendrier/product/<name>` : Matrice complète {détaillant → {date → {on_promo, price, discount_pct}}}, prédiction de fréquence
+
+### Navigation mise à jour
+
+Le menu latéral de `base.html` passe de 6 à 9 pages avec l'ajout de :
+- **Historique** (icône `fa-clock-rotate-left`)
+- **Quand acheter?** (icône `fa-calendar-days`)
+- **Normalisation** (icône `fa-spell-check`)
+
+### Fichiers créés
+
+```
+src/helpers.py                    # Utilitaires partagés
+src/api/__init__.py               # Package init
+src/api/routes.py                 # Endpoints API
+src/api/normalization.py          # Métriques de normalisation
+src/frontend/__init__.py          # Package init
+src/frontend/routes.py            # Routes HTML
+src/templates/historique.html     # Page historique des prix
+src/templates/calendrier.html     # Page calendrier de promotions
+src/templates/normalization.html  # Page qualité de normalisation
+```
+
+### Fichiers modifiés
+
+```
+src/viz_service.py                # Réduit à 33 lignes (app factory)
+src/templates/base.html           # 3 nouveaux liens de navigation
+src/templates/deals.html          # Badges d'origine, tri prix unitaire, tooltip faux rabais
+CLAUDE.md                         # Documentation mise à jour
+JOURNAL.md                        # Ce journal
+```
+
+### Leçons apprises
+
+1. **Les Blueprints Flask simplifient la maintenance** : Séparer un fichier de 1 400 lignes en modules thématiques rend le code navigable sans casser aucun test
+2. **Le tri Python-side est nécessaire pour les colonnes calculées** : `unit_price` n'existe pas en base — il faut récupérer tous les résultats, enrichir, trier, puis paginer. Coût acceptable car la page `/deals` a typiquement <500 résultats par requête
+3. **Les insights individuels doivent être indépendants** : Un `try/except` par requête empêche un timeout ou une erreur SQL de supprimer tous les insights
+4. **Le cache TTL est suffisant pour les métriques de normalisation** : Les données ne changent qu'après un re-chargement DB, donc 5 minutes de cache est largement acceptable
+
+---
+
+## Phase 12 : Retour à GPT-5.2 et améliorations de la normalisation (2 mars 2026)
+
+### Retour à GPT-5.2 pour l'extraction
+
+Après avoir testé Mistral Large 3 comme modèle d'extraction principal pendant une semaine, les résultats se sont avérés sensiblement moins bons que GPT-5.2. Les noms de produits étaient moins précis, les prix avaient plus d'erreurs, et la qualité globale ne justifiait pas l'économie de coût (~3.6x moins cher). J'ai donc rebasculé l'orchestrateur sur GPT-5.2 pour les 6 étapes d'extraction, en gardant Anthropic Claude comme fallback pour l'étape 6 (vérification croisée). Mistral reste utilisé uniquement pour la normalisation (tâche text-only où sa qualité est suffisante).
+
+J'ai supprimé tous les fichiers de la semaine 20260226 (extraction + normalisation) et relancé le pipeline complet avec GPT-5.2. L'extraction des 99 pages (incluant quelques pages manquantes d'anciennes circulaires) a pris 60.7 minutes à 1.6 pages/minute. Un problème de quota OpenAI (429 persistants) a retardé le début — il a fallu ajouter des crédits avant que les appels passent.
+
+### Amélioration de la normalisation : marques de pains et jus
+
+En inspectant les résultats dans l'application, j'ai constaté que les pains et les jus perdaient leur marque et parfois leur type lors de la normalisation. Par exemple, "Pain blanc Villaggio" devenait simplement "Pain blanc", et "Jus d'orange Tropicana" devenait "Jus d'orange". Ce comportement empêchait de distinguer les produits.
+
+J'ai appliqué le même patron que pour les céréales (qui gardaient déjà leur marque) :
+
+1. **Prompt LLM** : Ajout de règles explicites PAINS et JUS/NECTARS demandant de toujours garder le type ET la marque
+2. **Listes de marques** : 11 marques de pain (Pom, Villaggio, Bon Matin, St-Méthode, Dempster's, Country Harvest, Première Moisson, Wonder, etc.) et 10 marques de jus (Tropicana, Oasis, Minute Maid, Del Monte, Mott's, Nestlé, SunRype) déplacées de BRANDS_TO_STRIP vers BRANDS_TO_KEEP
+3. **Dé-généralisation** : Ajout de 12 règles pour 'jus' (orange, pomme, raisin, canneberge, mangue, ananas, pamplemousse, légume, fruit, citron, pêche, grenade) et 4 pour 'nectar'
+
+Le résultat est nettement meilleur : "Pain hamburger Pom", "Pain tranché Villaggio", "Jus Minute Maid Fruité", "Mélange de jus Oasis". Le trade-off est une réduction des correspondances cross-retailer (un "Pain tranché Villaggio" ne matche plus avec un "Pain tranché Bon Matin"), mais les noms de produits sont beaucoup plus informatifs et fidèles à la réalité.
+
+### Affichage de la période de validité des circulaires
+
+J'ai remplacé la date du jour dans l'en-tête de l'application par la période de validité de la circulaire courante. Le header affiche maintenant "Circulaire du 26 février 2026 au 4 mars 2026" en récupérant la date du flyer le plus récent depuis l'API `/api/deals/stats` et en ajoutant 6 jours pour la fin de validité. La date se met à jour automatiquement lorsque de nouvelles circulaires sont chargées dans la base de données.
+
+### Fichiers modifiés
+
+```
+src/extraction/orchestrator.py    # Steps 1-6 repassés de "mistral" à "openai"
+config/pipeline_config.yaml       # extraction_provider: openai
+normalize_outputs.py              # Marques pain/jus gardées, dé-généralisation jus/nectar
+src/templates/base.html           # Période de validité des circulaires dans le header
+CLAUDE.md                         # Documentation mise à jour
+JOURNAL.md                        # Ce journal
+```
+
+### Leçons apprises
+
+1. **L'architecture du pipeline compte plus que le modèle** : GPT-5.2 reste supérieur à Mistral pour l'extraction VLM (images complexes), mais Mistral est suffisant pour la normalisation (texte seul). Le choix du modèle devrait être adapté à chaque tâche
+2. **Les marques sont des différenciateurs importants** : Pour les pains et jus, la marque est la seule façon de distinguer des produits visuellement identiques. Garder la marque améliore la qualité de l'information même si ça réduit les correspondances cross-retailer
+3. **Les erreurs 429 persistantes indiquent un problème de facturation, pas de rate limiting** : Un vrai rate limit se résout en 1-2 retries. Des 429 systématiques après 6+ tentatives pointent vers un quota épuisé

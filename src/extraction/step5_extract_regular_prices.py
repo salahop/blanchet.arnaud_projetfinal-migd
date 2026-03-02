@@ -44,6 +44,8 @@ def extract_regular_prices(image: Image.Image, data: Dict, debug: bool = False, 
     # Initialize VLM for two-pass self-correction
     if provider == "anthropic":
         vlm = LLMOCRExtractor(provider="anthropic", model="claude-sonnet-4-6")
+    elif provider == "mistral":
+        vlm = LLMOCRExtractor(provider="mistral")
     else:
         vlm = LLMOCRExtractor(provider="openai", model="gpt-5.2")
 

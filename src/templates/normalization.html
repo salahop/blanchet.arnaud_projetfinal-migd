@@ -124,6 +124,22 @@
 {% endblock %}
 
 {% block content %}
+  <!-- Week Picker -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-body py-2 px-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="d-flex align-items-center gap-2">
+          <i class="fas fa-calendar-week" style="color: var(--primary); font-size: 0.9rem;"></i>
+          <label class="form-label mb-0" style="font-size: 0.82rem; font-weight: 600;">Semaine</label>
+        </div>
+        <select class="form-select" id="weekPicker" style="max-width: 280px; font-size: 0.85rem;">
+          <option value="">Toutes les semaines</option>
+        </select>
+        <span class="text-muted" style="font-size: 0.75rem;" id="weekInfo"></span>
+      </div>
+    </div>
+  </div>
+
   <!-- Row 1: Hero Metrics -->
   <div class="row g-3 mb-4">
     <div class="col-6 col-md-3">
@@ -276,22 +292,69 @@
 
 {% block scripts %}
 <script>
+let ratioChartInstance = null;
+let categoryChartInstance = null;
+
 document.addEventListener('DOMContentLoaded', () => {
-  fetch('/api/normalization/metrics')
+  // Load available weeks
+  fetch('/api/normalization/dates')
+    .then(r => r.json())
+    .then(data => {
+      const select = document.getElementById('weekPicker');
+      (data.dates || []).forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d;
+        // Format: "20260226" -> "Semaine du 26 fevrier 2026"
+        const year = d.substring(0, 4);
+        const month = d.substring(4, 6);
+        const day = d.substring(6, 8);
+        const dateObj = new Date(`${year}-${month}-${day}T00:00:00`);
+        const fmt = dateObj.toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' });
+        opt.textContent = `Semaine du ${fmt}`;
+        select.appendChild(opt);
+      });
+    })
+    .catch(err => console.error('Failed to load dates:', err));
+
+  // Load metrics (all weeks initially)
+  loadMetrics('');
+
+  // Week picker change handler
+  document.getElementById('weekPicker').addEventListener('change', (e) => {
+    loadMetrics(e.target.value);
+  });
+});
+
+function loadMetrics(dateFilter) {
+  const url = dateFilter
+    ? `/api/normalization/metrics?date=${encodeURIComponent(dateFilter)}`
+    : '/api/normalization/metrics';
+
+  const info = document.getElementById('weekInfo');
+  info.textContent = 'Chargement...';
+
+  fetch(url)
     .then(r => r.json())
     .then(data => {
       if (data.error) {
         console.error('Metrics error:', data.error);
+        info.textContent = 'Erreur de chargement';
         return;
       }
+      info.textContent = dateFilter
+        ? `${data.files_loaded} fichiers, ${data.total_products.toLocaleString('fr-CA')} produits`
+        : `Toutes les semaines — ${data.files_loaded} fichiers, ${data.total_products.toLocaleString('fr-CA')} produits`;
       renderHeroMetrics(data);
       renderCrossRetailer(data);
       renderRatioChart(data);
       renderCategoryChart(data);
       renderFalseMerges(data);
     })
-    .catch(err => console.error('Failed to load metrics:', err));
-});
+    .catch(err => {
+      console.error('Failed to load metrics:', err);
+      info.textContent = 'Erreur de chargement';
+    });
+}
 
 function renderHeroMetrics(data) {
   document.getElementById('metricTotal').textContent = data.total_products.toLocaleString('fr-CA');
@@ -321,8 +384,9 @@ function renderCrossRetailer(data) {
 
 function renderRatioChart(data) {
   const buckets = data.price_ratio_buckets;
+  if (ratioChartInstance) { ratioChartInstance.destroy(); }
   const ctx = document.getElementById('ratioChart').getContext('2d');
-  new Chart(ctx, {
+  ratioChartInstance = new Chart(ctx, {
     type: 'doughnut',
     data: {
       labels: ['≤ 2x (bon)', '2-3x (acceptable)', '3-5x (suspect)', '5-10x (mauvais)', '> 10x (faux)'],
@@ -360,8 +424,9 @@ function renderCategoryChart(data) {
   const labels = Object.keys(cats);
   const values = Object.values(cats);
 
+  if (categoryChartInstance) { categoryChartInstance.destroy(); }
   const ctx = document.getElementById('categoryChart').getContext('2d');
-  new Chart(ctx, {
+  categoryChartInstance = new Chart(ctx, {
     type: 'bar',
     data: {
       labels: labels,

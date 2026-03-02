@@ -1,1029 +1,519 @@
-<!DOCTYPE html>
-<html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NutriPrix - Tableau de Bord</title>
-    <!-- Bootstrap 5 CSS -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <!-- Font Awesome -->
-    <link
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-      rel="stylesheet"
-    />
-    <!-- Google Fonts: Inter -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+{% extends "base.html" %}
 
-    <style>
-      :root {
-        --sidebar-width: 260px;
-        --primary: #3b82f6;
-        --primary-dark: #2563eb;
-        --secondary: #64748b;
-        --success: #10b981;
-        --info: #0ea5e9;
-        --warning: #f59e0b;
-        --danger: #ef4444;
-        --light: #f8fafc;
-        --dark: #0f172a;
-        --sidebar-bg: #0f172a;
-        --sidebar-text: #94a3b8;
-        --sidebar-active: #ffffff;
-        --sidebar-active-bg: rgba(255, 255, 255, 0.1);
-        --border: #e2e8f0;
-        --surface: #ffffff;
-      }
+{% block title %}Tableau de Bord{% endblock %}
+{% block page_title %}Tableau de bord{% endblock %}
 
-      body {
-        font-family: "Inter", sans-serif;
-        background-color: #f1f5f9;
-        color: var(--dark);
-        overflow-x: hidden;
-      }
+{% block extra_styles %}
+  /* Stats Cards */
+  .stat-card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
 
-      /* Layout */
-      .app-container {
-        display: flex;
-        min-height: 100vh;
-      }
+  .indicator-value {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: -0.025em;
+  }
 
-      /* Sidebar */
-      .sidebar {
-        width: var(--sidebar-width);
-        background-color: var(--sidebar-bg);
-        color: var(--sidebar-text);
-        position: fixed;
-        top: 0;
-        left: 0;
-        height: 100vh;
-        z-index: 1000;
-        display: flex;
-        flex-direction: column;
-        transition: transform 0.3s ease;
-      }
+  .indicator-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--secondary);
+    letter-spacing: 0.025em;
+  }
 
-      .sidebar-header {
-        padding: 1.5rem;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      }
+  /* Table */
+  .dashboard-table { table-layout: fixed; width: 100%; }
+  .dashboard-table thead th {
+    background: var(--surface-dim);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--secondary);
+    padding: 0.5rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: 0.03em;
+  }
+  .dashboard-table tbody td {
+    padding: 0.5rem 0.5rem;
+    font-size: 0.8rem;
+    color: var(--dark);
+    border-bottom: 1px solid var(--border-light);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dashboard-table tbody tr:hover td {
+    background: var(--surface-dim);
+  }
 
-      .brand-logo {
-        font-size: 1.25rem;
-        font-weight: 700;
-        color: white;
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        text-decoration: none;
-      }
+  /* Column widths */
+  .col-retailer { width: 11%; }
+  .col-date { width: 10%; }
+  .col-product { width: 28%; }
+  .col-category { width: 13%; }
+  .col-price { width: 10%; }
+  .col-regprice { width: 10%; }
+  .col-discount { width: 9%; }
+  .col-discountpct { width: 9%; }
 
-      .sidebar-nav {
-        padding: 1.5rem 1rem;
-        flex-grow: 1;
-      }
+  .retailer-badge-db {
+    padding: 0.15rem 0.4rem;
+    border-radius: var(--radius-xs);
+    font-size: 0.65rem;
+    font-weight: 600;
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 
-      .nav-item {
-        margin-bottom: 0.5rem;
-      }
+  .sidebar-sticky-db {
+    position: sticky;
+    top: 90px;
+    z-index: 800;
+  }
 
-      .nav-link {
-        display: flex;
-        align-items: center;
-        padding: 0.75rem 1rem;
-        color: var(--sidebar-text);
-        border-radius: 6px;
-        font-weight: 500;
-        font-size: 0.9rem;
-        transition: all 0.2s;
-      }
+  @media (max-width: 992px) {
+    .sidebar-sticky-db { position: static !important; }
+  }
+{% endblock %}
 
-      .nav-link:hover {
-        color: white;
-        background-color: rgba(255, 255, 255, 0.05);
-      }
-
-      .nav-link.active {
-        color: white;
-        background-color: var(--primary);
-      }
-
-      .nav-link i {
-        width: 20px;
-        margin-right: 0.75rem;
-        text-align: center;
-      }
-
-      .sidebar-footer {
-        padding: 1.5rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
-      }
-
-      /* Main Content */
-      .main-content {
-        flex-grow: 1;
-        margin-left: var(--sidebar-width);
-        background-color: #f8fafc;
-        min-height: 100vh;
-      }
-
-      /* Top Header */
-      .top-header {
-        background: white;
-        border-bottom: 1px solid var(--border);
-        padding: 1rem 2rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        position: sticky;
-        top: 0;
-        z-index: 900;
-      }
-
-      .page-title {
-        font-size: 1.1rem;
-        font-weight: 600;
-        color: var(--dark);
-        margin: 0;
-      }
-
-      /* Cards */
-      .card {
-        background: white;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1),
-          0 1px 2px -1px rgb(0 0 0 / 0.1);
-        transition: box-shadow 0.2s;
-      }
-
-      .card:hover {
-        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1),
-          0 2px 4px -2px rgb(0 0 0 / 0.1);
-      }
-
-      /* Stats Cards */
-      .stat-card-icon {
-        width: 40px;
-        height: 40px;
-        border-radius: 8px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.1rem;
-        margin-bottom: 0.75rem;
-      }
-
-      .bg-primary-soft {
-        background: #eff6ff;
-        color: var(--primary);
-      }
-      .bg-success-soft {
-        background: #ecfdf5;
-        color: var(--success);
-      }
-      .bg-info-soft {
-        background: #f0f9ff;
-        color: var(--info);
-      }
-      .bg-warning-soft {
-        background: #fffbeb;
-        color: var(--warning);
-      }
-
-      /* Indicators */
-      .indicator-value {
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: var(--dark);
-        letter-spacing: -0.025em;
-      }
-
-      .indicator-label {
-        font-size: 0.75rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        color: var(--secondary);
-        letter-spacing: 0.025em;
-      }
-
-      /* Table */
-      .table {
-        table-layout: fixed;
-        width: 100%;
-      }
-
-      .table thead th {
-        background: #f8fafc;
-        font-size: 0.7rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        color: var(--secondary);
-        padding: 0.5rem 0.5rem;
-        border-bottom: 1px solid var(--border);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-
-      .table tbody td {
-        padding: 0.5rem 0.5rem;
-        font-size: 0.8rem;
-        color: var(--dark);
-        border-bottom: 1px solid var(--border);
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      /* Column widths */
-      .col-retailer { width: 11%; }
-      .col-date { width: 10%; }
-      .col-product { width: 28%; }
-      .col-category { width: 13%; }
-      .col-price { width: 10%; }
-      .col-regprice { width: 10%; }
-      .col-discount { width: 9%; }
-      .col-discountpct { width: 9%; }
-
-      .retailer-badge {
-        padding: 0.15rem 0.4rem;
-        border-radius: 4px;
-        font-size: 0.65rem;
-        font-weight: 600;
-        background: #eff6ff;
-        color: var(--primary);
-        border: 1px solid #dbeafe;
-        display: inline-block;
-        max-width: 100%;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      .category-badge {
-        padding: 0.15rem 0.4rem;
-        border-radius: 4px;
-        font-size: 0.65rem;
-        font-weight: 500;
-        background: #f1f5f9;
-        color: var(--secondary);
-        border: 1px solid var(--border);
-        display: inline-block;
-        max-width: 100%;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      /* Forms */
-      .form-control,
-      .form-select {
-        border-radius: 6px;
-        border-color: var(--border);
-        font-size: 0.875rem;
-        padding: 0.5rem 0.75rem;
-      }
-
-      .form-control:focus,
-      .form-select:focus {
-        border-color: var(--primary);
-        box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
-      }
-
-      .form-label {
-        font-size: 0.8rem;
-        font-weight: 500;
-        color: var(--secondary);
-        margin-bottom: 0.35rem;
-      }
-
-      /* Mobile Responsive */
-      .sidebar-overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(15, 23, 42, 0.5);
-        z-index: 999;
-        display: none;
-        backdrop-filter: blur(4px);
-        transition: all 0.3s ease;
-      }
-
-      .sidebar-overlay.show {
-        display: block;
-      }
-
-      .sidebar-sticky {
-        position: sticky;
-        top: 90px;
-        z-index: 800;
-      }
-
-      @media (max-width: 992px) {
-        .sidebar {
-          transform: translateX(-100%);
-          box-shadow: none;
-        }
-        .sidebar.show {
-          transform: translateX(0);
-          box-shadow: 4px 0 24px rgba(0, 0, 0, 0.1);
-        }
-        .main-content {
-          margin-left: 0;
-        }
-        .mobile-toggle {
-          display: block !important;
-        }
-        .sidebar-sticky {
-          position: static !important;
-        }
-      }
-
-      .mobile-toggle {
-        display: none;
-        background: none;
-        border: none;
-        font-size: 1.25rem;
-        color: var(--secondary);
-        padding: 0;
-        margin-right: 1rem;
-      }
-    </style>
-  </head>
-  <body>
-    <div class="app-container">
-      <!-- Mobile Overlay -->
-      <div
-        class="sidebar-overlay"
-        id="sidebarOverlay"
-        onclick="toggleSidebar()"
-      ></div>
-
-      <!-- Sidebar -->
-      <aside class="sidebar" id="sidebar">
-        <div class="sidebar-header">
-          <a href="/" class="brand-logo">
-            <div
-              class="bg-primary rounded-2 d-flex align-items-center justify-content-center"
-              style="width: 32px; height: 32px"
-            >
-              <i class="fas fa-shopping-basket" style="font-size: 0.9rem"></i>
-            </div>
-            <span>NutriPrix</span>
-          </a>
+{% block content %}
+  <!-- Section 1: Indicateurs economiques -->
+  <div class="card border-0 shadow-sm mb-5">
+    <div class="card-header">
+      <div class="d-flex align-items-center">
+        <div class="stat-card-icon bg-primary-soft me-3">
+          <i class="fas fa-chart-line"></i>
         </div>
-
-        <nav class="sidebar-nav">
-          <ul class="list-unstyled">
-            <li class="nav-item">
-              <a href="/deals" class="nav-link">
-                <i class="fas fa-fire"></i>
-                <span>Aubaines</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="/compare" class="nav-link">
-                <i class="fas fa-scale-balanced"></i>
-                <span>Comparateur</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="/basket" class="nav-link">
-                <i class="fas fa-cart-shopping"></i>
-                <span>Mon Panier</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="/trends" class="nav-link">
-                <i class="fas fa-chart-line"></i>
-                <span>Tendances</span>
-              </a>
-            </li>
-          </ul>
-          <hr style="border-color: rgba(255,255,255,0.1); margin: 0.5rem 0;">
-          <ul class="list-unstyled">
-            <li class="nav-item">
-              <a href="/" class="nav-link active">
-                <i class="fas fa-home"></i>
-                <span>Tableau de Bord</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="/admin" class="nav-link">
-                <i class="fas fa-database"></i>
-                <span>Admin BD</span>
-              </a>
-            </li>
-          </ul>
-        </nav>
-
-        <div class="sidebar-footer">
-          <div class="d-flex align-items-center gap-3">
-            <div
-              class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white"
-              style="width: 36px; height: 36px; font-size: 0.8rem"
-            >
-              AD
-            </div>
-            <div>
-              <div
-                class="text-white fw-medium"
-                style="font-size: 0.85rem; line-height: 1.2"
-              >
-                Admin User
-              </div>
-              <div
-                class="text-muted"
-                style="font-size: 0.75rem; line-height: 1.2"
-              >
-                admin@nutriprix.ca
-              </div>
-            </div>
-          </div>
+        <div>
+          <h6 class="fw-bold mb-0 text-dark" style="font-family: 'Plus Jakarta Sans', sans-serif;">Indicateurs economiques</h6>
+          <p class="text-secondary mb-0 small">Apercu des principaux indicateurs financiers</p>
         </div>
-      </aside>
-
-      <!-- Main Content -->
-      <main class="main-content">
-        <!-- Top Header -->
-        <header class="top-header">
-          <div class="d-flex align-items-center">
-            <button class="mobile-toggle me-3" onclick="toggleSidebar()">
-              <i class="fas fa-bars"></i>
-            </button>
-            <h1 class="page-title">Tableau de bord</h1>
-          </div>
-          <div class="d-flex align-items-center gap-3">
-            <div
-              class="d-flex align-items-center text-secondary bg-light px-3 py-1 rounded-pill border"
-            >
-              <i class="far fa-calendar-alt me-2" style="font-size: 0.8rem"></i>
-              <span
-                id="currentDateDisplay"
-                style="font-size: 0.85rem; font-weight: 500"
-              ></span>
-            </div>
-          </div>
-        </header>
-
-        <div class="p-3 p-lg-4">
-          <!-- Section 1: Indicateurs économiques -->
-          <div class="card border-0 shadow-sm mb-5">
-            <div class="card-header bg-white py-3 border-bottom">
-              <div class="d-flex align-items-center">
-                <div
-                  class="bg-primary bg-opacity-10 text-primary p-2 rounded-2 me-3"
-                >
-                  <i class="fas fa-chart-line"></i>
-                </div>
-                <div>
-                  <h6 class="fw-bold mb-0 text-dark">
-                    Indicateurs économiques
-                  </h6>
-                  <p class="text-secondary mb-0 small">
-                    Aperçu des principaux indicateurs financiers
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div class="card-body bg-light p-4">
-              <div class="row g-4">
-                {% for indicator in indicators %}
-                <div class="col-xl-3 col-md-6">
-                  <div class="card h-100 border-0 shadow-sm">
-                    <div class="card-body">
-                      <div
-                        class="d-flex justify-content-between align-items-start mb-2"
-                      >
-                        <div class="indicator-label">
-                          {{ indicator.indicator_name }}
-                        </div>
-                      </div>
-                      <div class="d-flex align-items-baseline gap-2">
-                        <div class="indicator-value">
-                          {% if 'change' in indicator.indicator_name|lower %} {{
-                          indicator.value }} {% else %} {{
-                          "%.2f"|format(indicator.value|float) }} {% endif %}
-                        </div>
-                      </div>
-                      <div class="mt-2 text-muted" style="font-size: 0.75rem">
-                        <i class="far fa-clock me-1"></i>
-                        Mise à jour: {{ indicator.date }}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                {% else %}
-                <div class="col-12">
-                  <div class="alert alert-info border-0 shadow-sm">
-                    <i class="fas fa-info-circle me-2"></i>
-                    Aucune donnée économique disponible.
-                  </div>
-                </div>
-                {% endfor %}
-              </div>
-            </div>
-          </div>
-
-          <!-- Section 2: Information sur les produits analysés -->
-          <div class="card border-0 shadow-sm mb-4">
-            <div class="card-header bg-white py-3 border-bottom">
-              <div class="d-flex align-items-center">
-                <div
-                  class="bg-success bg-opacity-10 text-success p-2 rounded-2 me-3"
-                >
-                  <i class="fas fa-shopping-basket"></i>
-                </div>
-                <div>
-                  <h6 class="fw-bold mb-0 text-dark">
-                    Information sur les produits analysés
-                  </h6>
-                  <p class="text-secondary mb-0 small">
-                    Données détaillées des circulaires et statistiques
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div class="card-body bg-light p-4">
-              <!-- Stats Row -->
-              <div class="row g-4 mb-4" id="stats-container">
-                <!-- Populated by JS -->
-              </div>
-
-              <!-- Main Content Grid -->
-              <div class="row g-4">
-                <!-- Filters -->
-                <div class="col-lg-3">
-                  <div class="card border-0 shadow-sm sidebar-sticky">
-                    <div class="card-header bg-white border-bottom py-3">
-                      <h6 class="mb-0 fw-bold">Filtres de Recherche</h6>
-                    </div>
-                    <div class="card-body">
-                      <div class="mb-3">
-                        <label class="form-label">Recherche Produit</label>
-                        <div class="input-group">
-                          <span class="input-group-text bg-light border-end-0">
-                            <i class="fas fa-search text-secondary"></i>
-                          </span>
-                          <input
-                            type="text"
-                            class="form-control border-start-0 ps-0"
-                            id="searchInput"
-                            placeholder="Ex: Pommes..."
-                            list="searchSuggestions"
-                          />
-                          <datalist id="searchSuggestions"></datalist>
-                        </div>
-                      </div>
-
-                      <div class="mb-3">
-                        <label class="form-label">Détaillant</label>
-                        <select class="form-select" id="retailerFilter">
-                          <option value="">Tous les détaillants</option>
-                        </select>
-                      </div>
-
-                      <div class="mb-4">
-                        <label class="form-label">Date de Publication</label>
-                        <select class="form-select" id="dateFilter">
-                          <option value="">Toutes les dates</option>
-                        </select>
-                      </div>
-
-                      <button
-                        class="btn btn-outline-secondary w-100 btn-sm"
-                        onclick="resetFilters()"
-                      >
-                        <i class="fas fa-undo me-2"></i>Réinitialiser
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Data Table -->
-                <div class="col-lg-9">
-                  <div class="card border-0 shadow-sm">
-                    <div
-                      class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center"
-                    >
-                      <h6 class="mb-0 fw-bold">Produits Extraits</h6>
-                      <button
-                        class="btn btn-sm btn-light border"
-                        onclick="loadProducts(currentPage)"
-                      >
-                        <i class="fas fa-sync-alt text-secondary"></i>
-                      </button>
-                    </div>
-
-                    <div id="loading" class="p-5 text-center">
-                      <div
-                        class="spinner-border text-primary mb-3"
-                        role="status"
-                      >
-                        <span class="visually-hidden">Loading...</span>
-                      </div>
-                      <p class="text-muted mb-0">Chargement des données...</p>
-                    </div>
-
-                    <div class="table-responsive" id="products-content">
-                      <table class="table table-hover align-middle mb-0">
-                        <thead>
-                          <tr>
-                            <th class="col-retailer">Détaillant</th>
-                            <th class="col-date">Date</th>
-                            <th class="col-product">Produit</th>
-                            <th class="col-category">Catégorie</th>
-                            <th class="col-price text-end">Prix solde</th>
-                            <th class="col-regprice text-end">Prix rég.</th>
-                            <th class="col-discount text-end">Rabais ($)</th>
-                            <th class="col-discountpct text-end">Rabais (%)</th>
-                          </tr>
-                        </thead>
-                        <tbody id="productsBody">
-                          <!-- Populated by JS -->
-                        </tbody>
-                      </table>
-                    </div>
-
-                    <div class="card-footer bg-white border-top py-3">
-                      <nav>
-                        <ul
-                          class="pagination justify-content-center mb-0"
-                          id="pagination"
-                        >
-                          <!-- Populated by JS -->
-                        </ul>
-                      </nav>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </main>
+      </div>
     </div>
+    <div class="card-body" style="background: var(--surface-dim); padding: 1.5rem;">
+      <div class="row g-4">
+        {% for indicator in indicators %}
+        <div class="col-xl-3 col-md-6">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div class="indicator-label">{{ indicator.indicator_name }}</div>
+              </div>
+              <div class="d-flex align-items-baseline gap-2">
+                <div class="indicator-value">
+                  {% if 'change' in indicator.indicator_name|lower %}
+                    {{ indicator.value }}
+                  {% else %}
+                    {{ "%.2f"|format(indicator.value|float) }}
+                  {% endif %}
+                </div>
+              </div>
+              <div class="mt-2 text-muted" style="font-size: 0.75rem">
+                <i class="far fa-clock me-1"></i>
+                Mise a jour: {{ indicator.date }}
+              </div>
+            </div>
+          </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+          <div class="alert alert-info border-0 shadow-sm">
+            <i class="fas fa-info-circle me-2"></i>
+            Aucune donnee economique disponible.
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Section 2: Information sur les produits analyses -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-header">
+      <div class="d-flex align-items-center">
+        <div class="stat-card-icon bg-success-soft me-3">
+          <i class="fas fa-shopping-basket"></i>
+        </div>
+        <div>
+          <h6 class="fw-bold mb-0 text-dark" style="font-family: 'Plus Jakarta Sans', sans-serif;">Information sur les produits analyses</h6>
+          <p class="text-secondary mb-0 small">Donnees detaillees des circulaires et statistiques</p>
+        </div>
+      </div>
+    </div>
+    <div class="card-body" style="background: var(--surface-dim); padding: 1.5rem;">
+      <!-- Stats Row -->
+      <div class="row g-4 mb-4" id="stats-container">
+        <!-- Populated by JS -->
+      </div>
 
-    <script>
-      function toggleSidebar() {
-        document.getElementById("sidebar").classList.toggle("show");
-        document.getElementById("sidebarOverlay").classList.toggle("show");
-      }
+      <!-- Main Content Grid -->
+      <div class="row g-4">
+        <!-- Filters -->
+        <div class="col-lg-3">
+          <div class="card border-0 shadow-sm sidebar-sticky-db">
+            <div class="card-header">
+              <h6 class="mb-0 fw-bold" style="font-family: 'Plus Jakarta Sans', sans-serif;">Filtres de Recherche</h6>
+            </div>
+            <div class="card-body">
+              <div class="mb-3">
+                <label class="form-label">Recherche Produit</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0">
+                    <i class="fas fa-search text-secondary"></i>
+                  </span>
+                  <input type="text" class="form-control border-start-0 ps-0" id="searchInput" placeholder="Ex: Pommes..." list="searchSuggestions" />
+                  <datalist id="searchSuggestions"></datalist>
+                </div>
+              </div>
 
-      let currentPage = 1;
-      let totalPages = 1;
+              <div class="mb-3">
+                <label class="form-label">Detaillant</label>
+                <select class="form-select" id="retailerFilter">
+                  <option value="">Tous les detaillants</option>
+                </select>
+              </div>
 
-      // Initialize
-      document.addEventListener("DOMContentLoaded", () => {
-        // Set current date
-        const options = {
-          weekday: "long",
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        };
-        document.getElementById("currentDateDisplay").textContent =
-          new Date().toLocaleDateString("fr-CA", options);
+              <div class="mb-4">
+                <label class="form-label">Date de Publication</label>
+                <select class="form-select" id="dateFilter">
+                  <option value="">Toutes les dates</option>
+                </select>
+              </div>
 
-        loadStats();
-        loadRetailers();
-        loadDates(""); // Load all dates initially
-        loadProducts(1);
+              <button class="btn btn-outline-secondary w-100 btn-sm" onclick="resetFilters()">
+                <i class="fas fa-undo me-2"></i>Reinitialiser
+              </button>
+            </div>
+          </div>
+        </div>
 
-        // Event Listeners
-        document
-          .getElementById("retailerFilter")
-          .addEventListener("change", (e) => {
-            loadDates(e.target.value);
-            loadProducts(1);
-          });
+        <!-- Data Table -->
+        <div class="col-lg-9">
+          <div class="card border-0 shadow-sm">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h6 class="mb-0 fw-bold" style="font-family: 'Plus Jakarta Sans', sans-serif;">Produits Extraits</h6>
+              <button class="btn btn-sm btn-light border" onclick="loadProducts(currentPage)">
+                <i class="fas fa-sync-alt text-secondary"></i>
+              </button>
+            </div>
 
-        document.getElementById("dateFilter").addEventListener("change", () => {
-          loadProducts(1);
-        });
+            <div id="loading" class="p-5 text-center">
+              <div class="spinner-border mb-3" style="color: var(--primary);" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+              <p class="text-muted mb-0">Chargement des donnees...</p>
+            </div>
 
-        let searchTimeout;
-        document
-          .getElementById("searchInput")
-          .addEventListener("input", (e) => {
-            const query = e.target.value;
+            <div class="table-responsive" id="products-content">
+              <table class="table dashboard-table table-hover align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th class="col-retailer">Detaillant</th>
+                    <th class="col-date">Date</th>
+                    <th class="col-product">Produit</th>
+                    <th class="col-category">Categorie</th>
+                    <th class="col-price text-end">Prix solde</th>
+                    <th class="col-regprice text-end">Prix reg.</th>
+                    <th class="col-discount text-end">Rabais ($)</th>
+                    <th class="col-discountpct text-end">Rabais (%)</th>
+                  </tr>
+                </thead>
+                <tbody id="productsBody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
 
-            // Load suggestions
-            if (query.length >= 2) {
-              loadSuggestions(query);
-            }
+            <div class="card-footer bg-white border-top py-3">
+              <nav>
+                <ul class="pagination justify-content-center mb-0" id="pagination">
+                  <!-- Populated by JS -->
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
 
-            clearTimeout(searchTimeout);
-            searchTimeout = setTimeout(() => {
-              if (query.length >= 2 || query.length === 0) {
-                loadProducts(1);
-              }
-            }, 500);
-          });
+{% block scripts %}
+<script>
+  let currentPage = 1;
+  let totalPages = 1;
+
+  document.addEventListener("DOMContentLoaded", () => {
+    loadStats();
+    loadRetailers();
+    loadDates("");
+    loadProducts(1);
+
+    document.getElementById("retailerFilter").addEventListener("change", (e) => {
+      loadDates(e.target.value);
+      loadProducts(1);
+    });
+
+    document.getElementById("dateFilter").addEventListener("change", () => {
+      loadProducts(1);
+    });
+
+    let searchTimeout;
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      const query = e.target.value;
+      if (query.length >= 2) { loadSuggestions(query); }
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => {
+        if (query.length >= 2 || query.length === 0) { loadProducts(1); }
+      }, 500);
+    });
+  });
+
+  function resetFilters() {
+    document.getElementById("searchInput").value = "";
+    document.getElementById("retailerFilter").value = "";
+    document.getElementById("dateFilter").value = "";
+    loadDates("");
+    loadProducts(1);
+  }
+
+  async function loadSuggestions(query) {
+    try {
+      const response = await fetch(`/api/suggestions?q=${encodeURIComponent(query)}`);
+      const data = await response.json();
+      const datalist = document.getElementById("searchSuggestions");
+      datalist.innerHTML = "";
+      data.suggestions.forEach((suggestion) => {
+        const option = document.createElement("option");
+        option.value = suggestion;
+        datalist.appendChild(option);
       });
+    } catch (error) {
+      console.error("Error loading suggestions:", error);
+    }
+  }
 
-      function resetFilters() {
-        document.getElementById("searchInput").value = "";
-        document.getElementById("retailerFilter").value = "";
-        document.getElementById("dateFilter").value = "";
-        loadDates("");
-        loadProducts(1);
+  async function loadStats() {
+    try {
+      const response = await fetch("/api/stats");
+      const data = await response.json();
+
+      const statsHtml = `
+        <div class="col-xl-3 col-md-6">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <div class="d-flex align-items-center mb-3">
+                <div class="stat-card-icon bg-primary-soft me-3"><i class="fas fa-box"></i></div>
+                <div>
+                  <h6 class="text-secondary text-uppercase fw-bold mb-0" style="font-size: 0.7rem;">Total Produits</h6>
+                  <h3 class="fw-bold text-dark mb-0" style="font-family: 'Plus Jakarta Sans', sans-serif;">${data.total_products.toLocaleString()}</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <div class="d-flex align-items-center mb-3">
+                <div class="stat-card-icon bg-success-soft me-3"><i class="fas fa-store"></i></div>
+                <div>
+                  <h6 class="text-secondary text-uppercase fw-bold mb-0" style="font-size: 0.7rem;">Detaillants</h6>
+                  <h3 class="fw-bold text-dark mb-0" style="font-family: 'Plus Jakarta Sans', sans-serif;">${data.retailers.length}</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <div class="d-flex align-items-center mb-3">
+                <div class="stat-card-icon bg-info-soft me-3"><i class="fas fa-calendar-check"></i></div>
+                <div>
+                  <h6 class="text-secondary text-uppercase fw-bold mb-0" style="font-size: 0.7rem;">Dates Analysees</h6>
+                  <h3 class="fw-bold text-dark mb-0" style="font-family: 'Plus Jakarta Sans', sans-serif;">${data.dates.length}</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <div class="d-flex align-items-center mb-3">
+                <div class="stat-card-icon bg-warning-soft me-3"><i class="fas fa-history"></i></div>
+                <div>
+                  <h6 class="text-secondary text-uppercase fw-bold mb-0" style="font-size: 0.7rem;">Derniere Mise a Jour</h6>
+                  <p class="fw-bold text-dark mb-0 h6" style="font-family: 'Plus Jakarta Sans', sans-serif;">${new Date(data.last_updated).toLocaleDateString()}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("stats-container").innerHTML = statsHtml;
+    } catch (error) {
+      console.error("Error loading stats:", error);
+    }
+  }
+
+  async function loadRetailers() {
+    try {
+      const response = await fetch("/api/retailers");
+      const data = await response.json();
+      const select = document.getElementById("retailerFilter");
+      data.retailers.forEach((retailer) => {
+        const option = document.createElement("option");
+        option.value = retailer;
+        option.textContent = retailer.toUpperCase();
+        select.appendChild(option);
+      });
+    } catch (error) {
+      console.error("Error loading retailers:", error);
+    }
+  }
+
+  async function loadDates(retailer) {
+    const select = document.getElementById("dateFilter");
+    select.innerHTML = '<option value="">Toutes les dates</option>';
+    try {
+      const url = retailer ? `/api/dates/${retailer}` : "/api/dates";
+      const response = await fetch(url);
+      const data = await response.json();
+      data.dates.forEach((date) => {
+        const option = document.createElement("option");
+        option.value = date;
+        option.textContent = date;
+        select.appendChild(option);
+      });
+    } catch (error) {
+      console.error("Error loading dates:", error);
+    }
+  }
+
+  async function loadProducts(page) {
+    currentPage = page;
+    const loading = document.getElementById("loading");
+    const content = document.getElementById("productsBody");
+    const retailer = document.getElementById("retailerFilter").value;
+    const date = document.getElementById("dateFilter").value;
+    const search = document.getElementById("searchInput").value;
+
+    loading.style.display = "block";
+    content.parentElement.style.display = "none";
+
+    try {
+      let url = "";
+      if (search.length >= 2) {
+        url = `/api/search?q=${encodeURIComponent(search)}`;
+      } else {
+        url = `/api/products?page=${page}&limit=20`;
+        if (retailer) url += `&retailer=${encodeURIComponent(retailer)}`;
+        if (date) url += `&date=${encodeURIComponent(date)}`;
       }
 
-      async function loadSuggestions(query) {
-        try {
-          const response = await fetch(
-            `/api/suggestions?q=${encodeURIComponent(query)}`
-          );
-          const data = await response.json();
-          const datalist = document.getElementById("searchSuggestions");
-          datalist.innerHTML = "";
+      const response = await fetch(url);
+      const data = await response.json();
+      const products = data.results || data.products;
+      renderProducts(products);
 
-          data.suggestions.forEach((suggestion) => {
-            const option = document.createElement("option");
-            option.value = suggestion;
-            datalist.appendChild(option);
-          });
-        } catch (error) {
-          console.error("Error loading suggestions:", error);
-        }
+      if (!data.results) {
+        renderPagination(data.page, data.pages);
+      } else {
+        document.getElementById("pagination").innerHTML = "";
+      }
+    } catch (error) {
+      console.error("Error loading products:", error);
+      content.innerHTML = `<tr><td colspan="8" class="text-center text-danger py-5">
+        <div class="d-flex flex-column align-items-center">
+          <i class="fas fa-exclamation-circle fs-1 mb-3"></i>
+          <h5 class="fw-bold">Erreur de chargement</h5>
+          <p class="text-muted">${error.message}</p>
+        </div>
+      </td></tr>`;
+    } finally {
+      loading.style.display = "none";
+      content.parentElement.style.display = "table";
+    }
+  }
+
+  function renderProducts(products) {
+    const tbody = document.getElementById("productsBody");
+    tbody.innerHTML = "";
+
+    if (!products || products.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" class="text-center py-5 text-muted"><i class="fas fa-search fs-1 mb-3 d-block opacity-25"></i>Aucun produit trouve</td></tr>';
+      return;
+    }
+
+    products.forEach((product) => {
+      const row = document.createElement("tr");
+      const retClass = 'retailer-' + (product.retailer || '').toLowerCase().replace(/\s+/g, '-');
+
+      let discountDollarHtml = "-";
+      let discountPctHtml = "-";
+      if (product.price != null && product.regular_price != null && product.regular_price > product.price) {
+        const discountDollars = (product.regular_price - product.price).toFixed(2);
+        const discountPct = ((1 - product.price / product.regular_price) * 100).toFixed(0);
+        discountDollarHtml = `<span class="text-success fw-bold">-$${discountDollars}</span>`;
+        discountPctHtml = `<span class="text-success fw-bold">-${discountPct}%</span>`;
       }
 
-      async function loadStats() {
-        try {
-          const response = await fetch("/api/stats");
-          const data = await response.json();
+      row.innerHTML = `
+        <td><span class="retailer-badge-db badge-retailer ${retClass}"><i class="fas fa-store me-1"></i>${product.retailer}</span></td>
+        <td><span class="text-secondary small fw-medium">${product.date}</span></td>
+        <td><span class="fw-bold text-dark">${product.name || "Inconnu"}</span></td>
+        <td><span class="badge-category">${product.category || "N/A"}</span></td>
+        <td class="text-end"><span class="price-sale">${product.price != null ? "$" + product.price.toFixed(2) : "N/A"}</span></td>
+        <td class="text-end">${product.regular_price != null ? '<span class="price-regular">$' + product.regular_price.toFixed(2) + '</span>' : '-'}</td>
+        <td class="text-end">${discountDollarHtml}</td>
+        <td class="text-end">${discountPctHtml}</td>
+      `;
+      tbody.appendChild(row);
+    });
+  }
 
-          const statsHtml = `
-                    <div class="col-xl-3 col-md-6">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-body">
-                                <div class="d-flex align-items-center mb-3">
-                                    <div class="stat-card-icon bg-primary-soft me-3">
-                                        <i class="fas fa-box"></i>
-                                    </div>
-                                    <div>
-                                        <h6 class="text-secondary text-uppercase fw-bold mb-0" style="font-size: 0.7rem;">Total Produits</h6>
-                                        <h3 class="fw-bold text-dark mb-0">${data.total_products.toLocaleString()}</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-md-6">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-body">
-                                <div class="d-flex align-items-center mb-3">
-                                    <div class="stat-card-icon bg-success-soft me-3">
-                                        <i class="fas fa-store"></i>
-                                    </div>
-                                    <div>
-                                        <h6 class="text-secondary text-uppercase fw-bold mb-0" style="font-size: 0.7rem;">Détaillants</h6>
-                                        <h3 class="fw-bold text-dark mb-0">${
-                                          data.retailers.length
-                                        }</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-md-6">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-body">
-                                <div class="d-flex align-items-center mb-3">
-                                    <div class="stat-card-icon bg-info-soft me-3">
-                                        <i class="fas fa-calendar-check"></i>
-                                    </div>
-                                    <div>
-                                        <h6 class="text-secondary text-uppercase fw-bold mb-0" style="font-size: 0.7rem;">Dates Analysées</h6>
-                                        <h3 class="fw-bold text-dark mb-0">${
-                                          data.dates.length
-                                        }</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-3 col-md-6">
-                        <div class="card h-100 border-0 shadow-sm">
-                            <div class="card-body">
-                                <div class="d-flex align-items-center mb-3">
-                                    <div class="stat-card-icon bg-warning-soft me-3">
-                                        <i class="fas fa-history"></i>
-                                    </div>
-                                    <div>
-                                        <h6 class="text-secondary text-uppercase fw-bold mb-0" style="font-size: 0.7rem;">Dernière Mise à Jour</h6>
-                                        <p class="fw-bold text-dark mb-0 h6">${new Date(
-                                          data.last_updated
-                                        ).toLocaleDateString()}</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-          document.getElementById("stats-container").innerHTML = statsHtml;
-        } catch (error) {
-          console.error("Error loading stats:", error);
-        }
-      }
+  function renderPagination(currentPage, totalPages) {
+    const pagination = document.getElementById("pagination");
+    pagination.innerHTML = "";
+    if (totalPages <= 1) return;
 
-      async function loadRetailers() {
-        try {
-          const response = await fetch("/api/retailers");
-          const data = await response.json();
-          const select = document.getElementById("retailerFilter");
+    const prevLi = document.createElement("li");
+    prevLi.className = `page-item ${currentPage === 1 ? "disabled" : ""}`;
+    prevLi.innerHTML = `<button class="page-link" onclick="loadProducts(${currentPage - 1})"><i class="fas fa-chevron-left"></i></button>`;
+    pagination.appendChild(prevLi);
 
-          data.retailers.forEach((retailer) => {
-            const option = document.createElement("option");
-            option.value = retailer;
-            option.textContent = retailer.toUpperCase();
-            select.appendChild(option);
-          });
-        } catch (error) {
-          console.error("Error loading retailers:", error);
-        }
-      }
+    let startPage = Math.max(1, currentPage - 2);
+    let endPage = Math.min(totalPages, currentPage + 2);
+    for (let i = startPage; i <= endPage; i++) {
+      const li = document.createElement("li");
+      li.className = `page-item ${i === currentPage ? "active" : ""}`;
+      li.innerHTML = `<button class="page-link" onclick="loadProducts(${i})">${i}</button>`;
+      pagination.appendChild(li);
+    }
 
-      async function loadDates(retailer) {
-        const select = document.getElementById("dateFilter");
-        select.innerHTML = '<option value="">Toutes les dates</option>';
-
-        try {
-          const url = retailer ? `/api/dates/${retailer}` : "/api/dates";
-          const response = await fetch(url);
-          const data = await response.json();
-
-          data.dates.forEach((date) => {
-            const option = document.createElement("option");
-            option.value = date;
-            option.textContent = date;
-            select.appendChild(option);
-          });
-        } catch (error) {
-          console.error("Error loading dates:", error);
-        }
-      }
-
-      async function loadProducts(page) {
-        currentPage = page;
-        const loading = document.getElementById("loading");
-        const content = document.getElementById("productsBody");
-        const retailer = document.getElementById("retailerFilter").value;
-        const date = document.getElementById("dateFilter").value;
-        const search = document.getElementById("searchInput").value;
-
-        loading.style.display = "block";
-        content.parentElement.style.display = "none"; // Hide table while loading
-
-        try {
-          let url = "";
-          if (search.length >= 2) {
-            url = `/api/search?q=${encodeURIComponent(search)}`;
-          } else {
-            url = `/api/products?page=${page}&limit=20`;
-            if (retailer) url += `&retailer=${encodeURIComponent(retailer)}`;
-            if (date) url += `&date=${encodeURIComponent(date)}`;
-          }
-
-          const response = await fetch(url);
-          const data = await response.json();
-
-          const products = data.results || data.products;
-          renderProducts(products);
-
-          if (!data.results) {
-            renderPagination(data.page, data.pages);
-          } else {
-            document.getElementById("pagination").innerHTML = "";
-          }
-        } catch (error) {
-          console.error("Error loading products:", error);
-          content.innerHTML = `<tr><td colspan="8" class="text-center text-danger py-5">
-                    <div class="d-flex flex-column align-items-center">
-                        <i class="fas fa-exclamation-circle fs-1 mb-3"></i>
-                        <h5 class="fw-bold">Erreur de chargement</h5>
-                        <p class="text-muted">${error.message}</p>
-                    </div>
-                </td></tr>`;
-        } finally {
-          loading.style.display = "none";
-          content.parentElement.style.display = "table"; // Show table
-        }
-      }
-
-      function renderProducts(products) {
-        const tbody = document.getElementById("productsBody");
-        tbody.innerHTML = "";
-
-        if (!products || products.length === 0) {
-          tbody.innerHTML =
-            '<tr><td colspan="8" class="text-center py-5 text-muted"><i class="fas fa-search fs-1 mb-3 d-block opacity-25"></i>Aucun produit trouvé</td></tr>';
-          return;
-        }
-
-        products.forEach((product) => {
-          const row = document.createElement("tr");
-
-          // Discount calculation
-          let discountDollarHtml = "-";
-          let discountPctHtml = "-";
-          if (product.price != null && product.regular_price != null && product.regular_price > product.price) {
-            const discountDollars = (product.regular_price - product.price).toFixed(2);
-            const discountPct = ((1 - product.price / product.regular_price) * 100).toFixed(0);
-            discountDollarHtml = `<span class="text-success fw-bold">-$${discountDollars}</span>`;
-            discountPctHtml = `<span class="text-success fw-bold">-${discountPct}%</span>`;
-          }
-
-          row.innerHTML = `
-                    <td>
-                        <div class="retailer-badge">
-                            <i class="fas fa-store me-1"></i>
-                            ${product.retailer}
-                        </div>
-                    </td>
-                    <td>
-                        <span class="text-secondary small fw-medium">
-                            ${product.date}
-                        </span>
-                    </td>
-                    <td>
-                        <span class="fw-bold text-dark">
-                            ${product.name || "Inconnu"}
-                        </span>
-                    </td>
-                    <td>
-                        <span class="category-badge">
-                            ${product.category || "N/A"}
-                        </span>
-                    </td>
-                    <td class="text-end">
-                        <span class="fw-bold" style="color: var(--danger)">
-                            ${product.price != null ? "$" + product.price.toFixed(2) : "N/A"}
-                        </span>
-                    </td>
-                    <td class="text-end">
-                        ${product.regular_price != null
-                          ? '<span class="text-muted">$' + product.regular_price.toFixed(2) + '</span>'
-                          : '-'}
-                    </td>
-                    <td class="text-end">
-                        ${discountDollarHtml}
-                    </td>
-                    <td class="text-end">
-                        ${discountPctHtml}
-                    </td>
-                `;
-          tbody.appendChild(row);
-        });
-      }
-
-      function renderPagination(currentPage, totalPages) {
-        const pagination = document.getElementById("pagination");
-        pagination.innerHTML = "";
-
-        if (totalPages <= 1) return;
-
-        // Previous
-        const prevLi = document.createElement("li");
-        prevLi.className = `page-item ${currentPage === 1 ? "disabled" : ""}`;
-        prevLi.innerHTML = `<button class="page-link" onclick="loadProducts(${
-          currentPage - 1
-        })"><i class="fas fa-chevron-left"></i></button>`;
-        pagination.appendChild(prevLi);
-
-        // Pages
-        let startPage = Math.max(1, currentPage - 2);
-        let endPage = Math.min(totalPages, currentPage + 2);
-
-        for (let i = startPage; i <= endPage; i++) {
-          const li = document.createElement("li");
-          li.className = `page-item ${i === currentPage ? "active" : ""}`;
-          li.innerHTML = `<button class="page-link" onclick="loadProducts(${i})">${i}</button>`;
-          pagination.appendChild(li);
-        }
-
-        // Next
-        const nextLi = document.createElement("li");
-        nextLi.className = `page-item ${
-          currentPage === totalPages ? "disabled" : ""
-        }`;
-        nextLi.innerHTML = `<button class="page-link" onclick="loadProducts(${
-          currentPage + 1
-        })"><i class="fas fa-chevron-right"></i></button>`;
-        pagination.appendChild(nextLi);
-      }
-    </script>
-  </body>
-</html>
+    const nextLi = document.createElement("li");
+    nextLi.className = `page-item ${currentPage === totalPages ? "disabled" : ""}`;
+    nextLi.innerHTML = `<button class="page-link" onclick="loadProducts(${currentPage + 1})"><i class="fas fa-chevron-right"></i></button>`;
+    pagination.appendChild(nextLi);
+  }
+</script>
+{% endblock %}

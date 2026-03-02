@@ -7,10 +7,11 @@ and identifies potential false merges from normalized JSON files.
 Results are cached for 5 minutes.
 """
 
-from flask import Blueprint, jsonify
+from flask import Blueprint, jsonify, request
 from pathlib import Path
 from collections import Counter, defaultdict
 import json
+import re
 import time
 import logging
 
@@ -18,16 +19,20 @@ logger = logging.getLogger(__name__)
 
 normalization_bp = Blueprint('normalization', __name__)
 
-# In-memory cache (5-minute TTL)
-_cache = {'data': None, 'timestamp': 0}
+# In-memory cache (5-minute TTL), keyed by date filter
+_cache = {}
 _CACHE_TTL = 300  # seconds
 
 # Path to normalized output files
 _NORMALIZED_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "normalized_output"
 
 
-def _load_all_products():
-    """Load all products from normalized JSON files."""
+def _load_all_products(date_filter=None):
+    """Load all products from normalized JSON files.
+
+    Args:
+        date_filter: Optional date string (e.g. '20260226') to load only that week's files.
+    """
     products = []
     files_loaded = 0
     norm_dir = _NORMALIZED_DIR
@@ -35,6 +40,10 @@ def _load_all_products():
         return products, files_loaded
 
     for f in sorted(norm_dir.glob("*_normalized.json")):
+        # If date filter is set, only load files matching the date
+        if date_filter:
+            if date_filter not in f.name:
+                continue
         try:
             with open(f, encoding="utf-8") as fh:
                 data = json.load(fh)
@@ -46,6 +55,22 @@ def _load_all_products():
             logger.warning(f"Error loading {f.name}: {e}")
 
     return products, files_loaded
+
+
+def _get_available_dates():
+    """Get list of available dates from normalized files."""
+    dates = set()
+    norm_dir = _NORMALIZED_DIR
+    if not norm_dir.exists():
+        return sorted(dates, reverse=True)
+
+    for f in norm_dir.glob("*_normalized.json"):
+        # Extract date from filename like "adonis_20260226_normalized.json"
+        match = re.search(r'_(\d{8})_normalized\.json$', f.name)
+        if match:
+            dates.add(match.group(1))
+
+    return sorted(dates, reverse=True)
 
 
 def _compute_metrics(products, files_loaded):
@@ -96,6 +121,10 @@ def _compute_metrics(products, files_loaded):
     category_distribution = dict(cat_counter.most_common())
 
     # Price ratio analysis (for groups with 2+ retailers and valid prices)
+    # Exclude groups where the min median price is below $2 — low-priced items
+    # (cans, single-serve, small spice packets) naturally have high ratios
+    # without being false merges (e.g. $0.33 vs $1.00 = 3x but plausible).
+    _MIN_PRICE_FOR_RATIO = 2.0
     ratio_buckets = {'le_2x': 0, '2_3x': 0, '3_5x': 0, '5_10x': 0, 'gt_10x': 0}
     false_merge_candidates = []
 
@@ -121,6 +150,10 @@ def _compute_metrics(products, files_loaded):
         min_p = min(median_prices)
         max_p = max(median_prices)
         if min_p <= 0:
+            continue
+
+        # Skip low-priced groups from precision calculation
+        if min_p < _MIN_PRICE_FOR_RATIO:
             continue
 
         ratio = max_p / min_p
@@ -174,18 +207,32 @@ def _compute_metrics(products, files_loaded):
     }
 
 
+@normalization_bp.route('/api/normalization/dates')
+def normalization_dates():
+    """List available dates for normalization data."""
+    try:
+        dates = _get_available_dates()
+        return jsonify({'dates': dates})
+    except Exception as e:
+        logger.error(f"Error listing normalization dates: {e}")
+        return jsonify({'error': str(e)}), 500
+
+
 @normalization_bp.route('/api/normalization/metrics')
 def normalization_metrics():
-    """Normalization quality metrics (cached 5 minutes)."""
+    """Normalization quality metrics (cached 5 minutes per date filter)."""
+    date_filter = request.args.get('date', '')
+    cache_key = date_filter or '__all__'
+
     now = time.time()
-    if _cache['data'] is not None and (now - _cache['timestamp']) < _CACHE_TTL:
-        return jsonify(_cache['data'])
+    if cache_key in _cache and _cache[cache_key]['data'] is not None and (now - _cache[cache_key]['timestamp']) < _CACHE_TTL:
+        return jsonify(_cache[cache_key]['data'])
 
     try:
-        products, files_loaded = _load_all_products()
+        products, files_loaded = _load_all_products(date_filter=date_filter or None)
         metrics = _compute_metrics(products, files_loaded)
-        _cache['data'] = metrics
-        _cache['timestamp'] = now
+        metrics['selected_date'] = date_filter or None
+        _cache[cache_key] = {'data': metrics, 'timestamp': now}
         return jsonify(metrics)
     except Exception as e:
         logger.error(f"Error computing normalization metrics: {e}")

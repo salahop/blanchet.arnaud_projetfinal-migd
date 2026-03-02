@@ -53,7 +53,7 @@ def dashboard():
         finally:
             conn.close()
 
-    return render_template('dashboard.html', indicators=indicators)
+    return render_template('dashboard.html', indicators=indicators, active_page='dashboard')
 
 
 @frontend_bp.route('/analysis')
@@ -89,7 +89,7 @@ def trends():
 @frontend_bp.route('/admin')
 def admin():
     """Admin page — browse all products in the database"""
-    return render_template('admin.html')
+    return render_template('admin.html', active_page='admin')
 
 
 @frontend_bp.route('/historique')

@@ -121,8 +121,8 @@
       "price": 4.97,
       "regular_price": 7.99,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Beurre",
-      "comparable_name": "beurre",
+      "normalized_name": "Beurre Selection",
+      "comparable_name": "beurre selection",
       "unit_price": 10.95,
       "unit_type": "$/kg"
     },
@@ -165,8 +165,8 @@
       "price": 1.44,
       "regular_price": 2.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille",
-      "comparable_name": "croustille",
+      "normalized_name": "Croustille Irrésistible",
+      "comparable_name": "croustille irresistible",
       "unit_price": 9.6,
       "unit_type": "$/kg"
     },
@@ -271,8 +271,8 @@
       "price": 1.99,
       "regular_price": 3.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Biscuit",
-      "comparable_name": "biscuit",
+      "normalized_name": "Biscuit Selection",
+      "comparable_name": "biscuit selection",
       "unit_price": 6.12,
       "unit_type": "$/kg"
     },
@@ -556,8 +556,11 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Croissant au beurre",
       "comparable_name": "croissant au beurre",
-      "unit_price": 10.51,
-      "unit_type": "$/kg"
+      "unit_price": 105.09,
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Fromage feta",
@@ -642,8 +645,8 @@
       "price": 4.99,
       "regular_price": 7.29,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréale Kellogg'",
+      "comparable_name": "cereale kellogg'",
       "unit_price": 4.99,
       "unit_type": "$/unit"
     },
@@ -670,10 +673,10 @@
       "quantity": "1,5L",
       "price": 3.99,
       "regular_price": 5.99,
-      "normalized_name": "Crème glacée",
+      "normalized_name": "Crème glacée Nestlé",
       "category": "Surgelés",
       "_split_from": "Dessert glacé Parlour Nestlé ou crème glacée Natrel",
-      "comparable_name": "creme glacee",
+      "comparable_name": "creme glacee nestle",
       "unit_price": 2.66,
       "unit_type": "$/L"
     },
@@ -717,8 +720,11 @@
       "category": "Boissons",
       "_split_from": "Bière Modelo, Hoegaarden, Moretti ou Sapporo",
       "comparable_name": "modelo",
-      "unit_price": 5.34,
-      "unit_type": "$/L"
+      "unit_price": 64.06,
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_8.9x"
+      ]
     },
     {
       "name": "Hoegaarden",
@@ -732,7 +738,7 @@
       "category": "Boissons",
       "_split_from": "Bière Modelo, Hoegaarden, Moretti ou Sapporo",
       "comparable_name": "hoegaarden",
-      "unit_price": 5.34,
+      "unit_price": 64.06,
       "unit_type": "$/L"
     },
     {
@@ -747,7 +753,7 @@
       "category": "Boissons",
       "_split_from": "Bière Modelo, Hoegaarden, Moretti ou Sapporo",
       "comparable_name": "moretti",
-      "unit_price": 5.34,
+      "unit_price": 64.06,
       "unit_type": "$/L"
     },
     {
@@ -762,8 +768,11 @@
       "category": "Boissons",
       "_split_from": "Bière Modelo, Hoegaarden, Moretti ou Sapporo",
       "comparable_name": "sapporo",
-      "unit_price": 5.34,
-      "unit_type": "$/L"
+      "unit_price": 64.06,
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_13.4x"
+      ]
     },
     {
       "name": "Labatt",
@@ -777,8 +786,11 @@
       "category": "Boissons",
       "_split_from": "Bière Labatt, Michelob Ultra, Molson Miller Lite ou Sleeman Clear 2.0",
       "comparable_name": "labatt",
-      "unit_price": 4.25,
-      "unit_type": "$/L"
+      "unit_price": 127.58,
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Michelob Ultra",
@@ -792,8 +804,12 @@
       "category": "Boissons",
       "_split_from": "Bière Labatt, Michelob Ultra, Molson Miller Lite ou Sleeman Clear 2.0",
       "comparable_name": "michelob ultra",
-      "unit_price": 4.25,
-      "unit_type": "$/L"
+      "unit_price": 127.58,
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "implausible_unit_price_high",
+        "cross_retailer_outlier_30.2x"
+      ]
     },
     {
       "name": "Molson Miller Lite",
@@ -807,8 +823,11 @@
       "category": "Boissons",
       "_split_from": "Bière Labatt, Michelob Ultra, Molson Miller Lite ou Sleeman Clear 2.0",
       "comparable_name": "molson miller lite",
-      "unit_price": 4.25,
-      "unit_type": "$/L"
+      "unit_price": 127.58,
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Sleeman Clear 2.0",
@@ -822,8 +841,11 @@
       "category": "Boissons",
       "_split_from": "Bière Labatt, Michelob Ultra, Molson Miller Lite ou Sleeman Clear 2.0",
       "comparable_name": "sleeman clear 2.0",
-      "unit_price": 4.25,
-      "unit_type": "$/L"
+      "unit_price": 127.58,
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Bière Blanche de Chambly",
@@ -1032,7 +1054,10 @@
       "normalized_name": "Capsule de café",
       "comparable_name": "capsule de cafe",
       "unit_price": 26.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Thé glacé Nestea",
@@ -2404,7 +2429,10 @@
       "normalized_name": "Yogourt probiotique",
       "comparable_name": "yogourt probiotique",
       "unit_price": 1.33,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Ensemble à tacos Old El Paso",
@@ -2470,8 +2498,8 @@
       "quantity": "unité",
       "price": 1.0,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Pâtes Primo",
-      "comparable_name": "pates primo",
+      "normalized_name": "Pâtes",
+      "comparable_name": "pates",
       "unit_price": 1.0,
       "unit_type": "$/unit"
     },
@@ -2581,7 +2609,10 @@
       "_split_from": "Fromage râpé ou en bloc P'tit Québec",
       "comparable_name": "fromage rape",
       "unit_price": 3.0,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Fromage en bloc",
@@ -3064,9 +3095,9 @@
       "price": 4.99,
       "regular_price": 5.99,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Muffin",
-      "comparable_name": "muffin",
-      "unit_price": 14.18,
+      "normalized_name": "Muffin Isabelle Huot",
+      "comparable_name": "muffin isabelle huot",
+      "unit_price": 56.7,
       "unit_type": "$/kg"
     },
     {
@@ -3399,7 +3430,7 @@
       "category": "Charcuterie et fromages",
       "normalized_name": "Pepperoni tranché",
       "comparable_name": "pepperoni tranche",
-      "unit_price": 16.65,
+      "unit_price": 33.31,
       "unit_type": "$/kg"
     },
     {
@@ -3427,7 +3458,7 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Fromage gouda",
       "comparable_name": "fromage gouda",
-      "unit_price": 35.98,
+      "unit_price": 71.96,
       "unit_type": "$/kg"
     },
     {
@@ -3753,8 +3784,8 @@
       "price": 7.49,
       "regular_price": 9.29,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait sans lactose",
-      "comparable_name": "lait",
+      "normalized_name": "Lait sans lactose Natrel",
+      "comparable_name": "lait natrel",
       "unit_price": 3.75,
       "unit_type": "$/L"
     },
@@ -3943,8 +3974,8 @@
       "price": 5.99,
       "regular_price": 9.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Chocolat",
-      "comparable_name": "chocolat",
+      "normalized_name": "Chocolat Excellence Lindt",
+      "comparable_name": "chocolat excellence lindt",
       "unit_price": 59.9,
       "unit_type": "$/kg"
     },
@@ -4033,8 +4064,8 @@
       "regular_price": 34.99,
       "origin": "États-Unis",
       "category": "Boissons",
-      "normalized_name": "Café moulu",
-      "comparable_name": "cafe moulu",
+      "normalized_name": "Café moulu McCafé",
+      "comparable_name": "cafe moulu mccafe",
       "unit_price": 35.42,
       "unit_type": "$/kg"
     },
@@ -4197,7 +4228,10 @@
       "normalized_name": "Épice",
       "comparable_name": "epice",
       "unit_price": 33.26,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_10.0x"
+      ]
     },
     {
       "name": "Farine Selection",
@@ -4262,7 +4296,10 @@
       "normalized_name": "Vin rouge, blanc ou rosé",
       "comparable_name": "vin rouge, blanc ou rose",
       "unit_price": 0.2,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Crème Favuzzi",
@@ -4430,8 +4467,8 @@
       "price": 2.99,
       "regular_price": 4.19,
       "category": "Collations et confiseries",
-      "normalized_name": "Craquelins Crisps Dare",
-      "comparable_name": "craquelins crisps dare",
+      "normalized_name": "Craquelins Crisp",
+      "comparable_name": "craquelins crisp",
       "unit_price": 29.9,
       "unit_type": "$/kg"
     },
@@ -4592,7 +4629,10 @@
       "normalized_name": "Tisane",
       "comparable_name": "tisane",
       "unit_price": 4.29,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Boisson réfrigérée biologique Kombucha Rise",
@@ -4617,8 +4657,8 @@
       "price": 5.99,
       "regular_price": 7.49,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait au chocolat",
-      "comparable_name": "lait au chocolat",
+      "normalized_name": "Lait au chocolat Beatrice",
+      "comparable_name": "lait au chocolat beatrice",
       "unit_price": 3.0,
       "unit_type": "$/L"
     },
@@ -4762,7 +4802,10 @@
       "normalized_name": "Pâte spaghetti",
       "comparable_name": "pate spaghettini",
       "unit_price": 0.78,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Pâtes Primo Farfalle",
@@ -4789,8 +4832,8 @@
       "price": 2.79,
       "regular_price": 3.49,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Pâte assortie",
-      "comparable_name": "pate",
+      "normalized_name": "Pâte assortie Primo",
+      "comparable_name": "pate primo",
       "unit_price": 3.99,
       "unit_type": "$/kg"
     },

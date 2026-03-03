@@ -111,7 +111,10 @@
       "normalized_name": "Poulet pané",
       "comparable_name": "poulet pane",
       "unit_price": 8.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pizza croûte mince Casa di Mama",
@@ -290,8 +293,8 @@
       "price": 1.88,
       "regular_price": 2.99,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Riz",
-      "comparable_name": "riz",
+      "normalized_name": "Riz Selection",
+      "comparable_name": "riz selection",
       "unit_price": 2.09,
       "unit_type": "$/kg"
     },
@@ -304,8 +307,8 @@
       "price": 9.99,
       "regular_price": 14.99,
       "category": "Boissons",
-      "normalized_name": "Jus",
-      "comparable_name": "jus",
+      "normalized_name": "Jus Selection",
+      "comparable_name": "jus selection",
       "unit_price": 1.25,
       "unit_type": "$/L"
     },
@@ -1657,7 +1660,7 @@
       "regular_price": 6.49,
       "category": "Charcuterie et fromages",
       "normalized_name": "Simili poulet tranché",
-      "comparable_name": "simili-poulet tranche",
+      "comparable_name": "simili poulet tranche",
       "unit_price": 29.95,
       "unit_type": "$/kg"
     },
@@ -1792,10 +1795,10 @@
       "quantity": "2L",
       "price": 5.99,
       "regular_price": 7.19,
-      "normalized_name": "Lait au chocolat",
+      "normalized_name": "Lait au chocolat Beatrice",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Lait au chocolat Québon, Sealtest ou Beatrice",
-      "comparable_name": "lait au chocolat",
+      "comparable_name": "lait au chocolat beatrice",
       "unit_price": 3.0,
       "unit_type": "$/L"
     },
@@ -1904,8 +1907,8 @@
       "quantity": "1,75L",
       "price": 4.49,
       "category": "Boissons",
-      "normalized_name": "Jus de fruit",
-      "comparable_name": "jus de fruit",
+      "normalized_name": "Jus de fruit Oasis",
+      "comparable_name": "jus de fruit oasis",
       "unit_price": 2.57,
       "unit_type": "$/L"
     },
@@ -1959,8 +1962,8 @@
       "price": 8.49,
       "regular_price": 9.49,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Beurre",
-      "comparable_name": "beurre",
+      "normalized_name": "Beurre Lactantia",
+      "comparable_name": "beurre lactantia",
       "unit_price": 18.7,
       "unit_type": "$/kg"
     },
@@ -2004,7 +2007,10 @@
       "normalized_name": "Mélange à sauce",
       "comparable_name": "melange a sauce",
       "unit_price": 67.6,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Cocktail de légumes Garden Cocktail",
@@ -2113,8 +2119,8 @@
       "price": 2.49,
       "regular_price": 2.99,
       "category": "Boissons",
-      "normalized_name": "Jus de tomate",
-      "comparable_name": "jus de tomate",
+      "normalized_name": "Jus de tomate Heinz",
+      "comparable_name": "jus de tomate heinz",
       "unit_price": 4.61,
       "unit_type": "$/L"
     },
@@ -2282,8 +2288,8 @@
       "quantity": "100g",
       "price": 3.79,
       "category": "Collations et confiseries",
-      "normalized_name": "Chocolat",
-      "comparable_name": "chocolat",
+      "normalized_name": "Chocolat Swiss Classic Lindt",
+      "comparable_name": "chocolat swiss classic lindt",
       "unit_price": 37.9,
       "unit_type": "$/kg"
     },

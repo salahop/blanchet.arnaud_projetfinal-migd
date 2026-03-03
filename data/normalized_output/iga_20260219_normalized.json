@@ -242,7 +242,10 @@
       "normalized_name": "Datte Medjool",
       "comparable_name": "datte medjool",
       "unit_price": 0.5,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Datte Deglet Nour",
@@ -287,7 +290,10 @@
       "_split_from": "Dattes Medjoul, Deglet Nour, Sukkari ou Khudri Golden Valley",
       "comparable_name": "datte khudari",
       "unit_price": 1.5,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Bacon",
@@ -297,10 +303,10 @@
       "quantity": "375g ou 500g",
       "price": 6.77,
       "regular_price": 10.49,
-      "normalized_name": "Bacon",
+      "normalized_name": "Bacon Lafleur",
       "category": "Charcuterie et fromages",
       "_split_from": "Bacon Lafleur ou bacon précuit Lafleur",
-      "comparable_name": "bacon",
+      "comparable_name": "bacon lafleur",
       "unit_price": 18.05,
       "unit_type": "$/kg"
     },
@@ -482,7 +488,10 @@
       "normalized_name": "Saumon fumé",
       "comparable_name": "saumon fume",
       "unit_price": 57.07,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Légume surgelé",
@@ -610,10 +619,10 @@
       "quantity": "1,36L",
       "price": 2.99,
       "regular_price": 5.79,
-      "normalized_name": "Jus de tomate",
+      "normalized_name": "Jus de tomate Habitant",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Jus de tomate Heinz ou soupe Habitant ou tomates Pastene",
-      "comparable_name": "jus de tomate",
+      "comparable_name": "jus de tomate habitant",
       "unit_price": 2.2,
       "unit_type": "$/L"
     },
@@ -683,10 +692,10 @@
       "quantity": "796 ml",
       "price": 1.99,
       "regular_price": 2.99,
-      "normalized_name": "Soupe",
+      "normalized_name": "Soupe Habitant",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Habitant soupe ou tomates Pastene",
-      "comparable_name": "soupe",
+      "comparable_name": "soupe habitant",
       "unit_price": 2.5,
       "unit_type": "$/L"
     },
@@ -747,7 +756,10 @@
       "_split_from": "Bière Coors Light ou Sleeman Clear 2.0 ou Budweiser ou Corona Extra ou Heineken ou Sapporo",
       "comparable_name": "budweiser",
       "unit_price": 4.87,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Corona Extra",
@@ -762,7 +774,10 @@
       "_split_from": "Bière Coors Light ou Sleeman Clear 2.0 ou Budweiser ou Corona Extra ou Heineken ou Sapporo",
       "comparable_name": "corona extra",
       "unit_price": 4.87,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Heineken",
@@ -777,7 +792,10 @@
       "_split_from": "Bière Coors Light ou Sleeman Clear 2.0 ou Budweiser ou Corona Extra ou Heineken ou Sapporo",
       "comparable_name": "heineken",
       "unit_price": 4.87,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Sapporo",
@@ -913,8 +931,8 @@
       "quantity": "unité",
       "price": 2.22,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille",
-      "comparable_name": "croustille",
+      "normalized_name": "Croustille Crisper",
+      "comparable_name": "croustille crisper",
       "unit_price": 2.22,
       "unit_type": "$/unit"
     },
@@ -1098,7 +1116,10 @@
       "normalized_name": "Melon d’eau",
       "comparable_name": "melon d'eau",
       "unit_price": 5.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Choux de Bruxelles",
@@ -1251,7 +1272,10 @@
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
       "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Tofu biologique Soyganic",
@@ -1856,7 +1880,10 @@
       "_split_from": "Pastrami ou viande fumée Lesters",
       "comparable_name": "viande fumee",
       "unit_price": 9.04,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Pepperoni Roma",
@@ -2807,7 +2834,10 @@
       "_split_from": "Petits pains kaiser ou panini",
       "comparable_name": "pain kaiser",
       "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Pain panini",
@@ -2954,8 +2984,8 @@
       "price": 2.99,
       "regular_price": 3.49,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait au chocolat",
-      "comparable_name": "lait au chocolat",
+      "normalized_name": "Lait au chocolat Beatrice",
+      "comparable_name": "lait au chocolat beatrice",
       "unit_price": 2.99,
       "unit_type": "$/L"
     },
@@ -2969,8 +2999,8 @@
       "regular_price": 6.29,
       "origin": "Canada",
       "category": "Boissons",
-      "normalized_name": "Jus d'orange",
-      "comparable_name": "jus d'orange",
+      "normalized_name": "Jus d'orange Compliment",
+      "comparable_name": "jus d'orange compliment",
       "unit_price": 3.24,
       "unit_type": "$/L"
     },
@@ -3031,8 +3061,8 @@
       "price": 4.49,
       "regular_price": 5.99,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréale Quaker",
+      "comparable_name": "cereale quaker",
       "unit_price": 8.8,
       "unit_type": "$/kg"
     },
@@ -3131,8 +3161,8 @@
       "price": 11.29,
       "regular_price": 14.79,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Café moulu",
-      "comparable_name": "cafe moulu",
+      "normalized_name": "Café moulu Tim Horton",
+      "comparable_name": "cafe moulu tim horton",
       "unit_price": 37.63,
       "unit_type": "$/kg"
     },
@@ -3700,10 +3730,10 @@
       "quantity": "2L",
       "price": 4.99,
       "regular_price": 5.69,
-      "normalized_name": "Lait",
+      "normalized_name": "Lait Lactantia",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Lait ou crème Lactantia",
-      "comparable_name": "lait",
+      "comparable_name": "lait lactantia",
       "unit_price": 2.5,
       "unit_type": "$/L"
     },
@@ -3902,8 +3932,8 @@
       "price": 4.99,
       "regular_price": 5.99,
       "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée Coaticook",
+      "comparable_name": "creme glacee coaticook",
       "unit_price": 2.5,
       "unit_type": "$/L"
     },
@@ -4382,7 +4412,10 @@
       "normalized_name": "Saumon fumé surgelé",
       "comparable_name": "saumon fume surgele",
       "unit_price": 99.9,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Jambon fumé toupie désossé Olymel",
@@ -4740,7 +4773,10 @@
       "normalized_name": "Croustille d’algue",
       "comparable_name": "croustille d'algue",
       "unit_price": 299.0,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Coca-Cola",
@@ -4942,7 +4978,10 @@
       "normalized_name": "Assaisonnement",
       "comparable_name": "assaisonnement",
       "unit_price": 66.03,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Produits Nivea sélectionnés",

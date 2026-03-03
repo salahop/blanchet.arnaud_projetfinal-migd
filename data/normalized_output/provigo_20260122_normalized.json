@@ -268,8 +268,8 @@
       "quantity": "540ml",
       "price": 1.25,
       "category": "Condiments et sauces",
-      "normalized_name": "Jus de tomate",
-      "comparable_name": "jus de tomate",
+      "normalized_name": "Jus de tomate Heinz",
+      "comparable_name": "jus de tomate heinz",
       "unit_price": 2.31,
       "unit_type": "$/L"
     },
@@ -417,10 +417,10 @@
       "page": 2,
       "quantity": "311-340 g / 200 g ou 10 un.",
       "price": 12.0,
-      "normalized_name": "Café moulu",
+      "normalized_name": "Café moulu K-Cup",
       "category": "Boissons",
       "_split_from": "Café moulu Starbucks, K-Cups ou contenant de chocolat chaud",
-      "comparable_name": "cafe moulu",
+      "comparable_name": "cafe moulu k-cup",
       "unit_price": 35.29,
       "unit_type": "$/kg"
     },
@@ -460,8 +460,8 @@
       "quantity": "311-525 g",
       "price": 3.0,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréale Post",
+      "comparable_name": "cereale post",
       "unit_price": 5.71,
       "unit_type": "$/kg"
     },
@@ -568,10 +568,10 @@
       "page": 7,
       "quantity": "340-375g",
       "price": 1.5,
-      "normalized_name": "Pâte",
+      "normalized_name": "Pâte Catelli",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Pâtes Smart ou grains entiers Catelli",
-      "comparable_name": "pate",
+      "comparable_name": "pate catelli",
       "unit_price": 4.0,
       "unit_type": "$/kg"
     },
@@ -637,8 +637,8 @@
       "quantity": "80-100g",
       "price": 5.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Chocolat",
-      "comparable_name": "chocolat",
+      "normalized_name": "Chocolat Excellence Lindt",
+      "comparable_name": "chocolat excellence lindt",
       "unit_price": 59.9,
       "unit_type": "$/kg"
     },
@@ -653,7 +653,10 @@
       "normalized_name": "Détergent à lessive",
       "comparable_name": "detergent a lessive",
       "unit_price": 21.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg_$/L"
+      ]
     },
     {
       "name": "Budweiser",
@@ -930,7 +933,10 @@
       "normalized_name": "Nourriture pour chat",
       "comparable_name": "nourriture pour chat",
       "unit_price": 0.5,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Cerises",
@@ -959,7 +965,10 @@
       "_split_from": "Tomates raisins ou mini-concombres Délices du Marché",
       "comparable_name": "tomate raisin",
       "unit_price": 4.5,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg_$/L"
+      ]
     },
     {
       "name": "Concombre mini",
@@ -974,7 +983,10 @@
       "_split_from": "Tomates raisins ou mini-concombres Délices du Marché",
       "comparable_name": "concombre mini",
       "unit_price": 4.5,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Racine de gingembre",
@@ -1017,7 +1029,10 @@
       "_split_from": "Gros ananas sans couronne ou mangues sans nom",
       "comparable_name": "ananas",
       "unit_price": 5.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Mangue",
@@ -1453,8 +1468,8 @@
       "quantity": "12 unité",
       "price": 7.0,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Petit gâteau",
-      "comparable_name": "gateau",
+      "normalized_name": "Petit gâteau Délices du Marché",
+      "comparable_name": "gateau delices du marche",
       "unit_price": 7.0,
       "unit_type": "$/unit"
     },
@@ -1466,8 +1481,8 @@
       "quantity": "1 unité",
       "price": 7.0,
       "category": "Collations et confiseries",
-      "normalized_name": "Biscuit",
-      "comparable_name": "biscuit",
+      "normalized_name": "Biscuits",
+      "comparable_name": "biscuits",
       "unit_price": 7.0,
       "unit_type": "$/unit"
     },
@@ -1825,10 +1840,10 @@
       "origin": "Canada",
       "quantity": "650g",
       "price": 5.0,
-      "normalized_name": "Yogourt",
+      "normalized_name": "Yogourt Yoplait",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Contenants de yogourt Source ou Source avec protéines (Yoplait)",
-      "comparable_name": "yogourt",
+      "comparable_name": "yogourt yoplait",
       "unit_price": 7.69,
       "unit_type": "$/kg"
     },
@@ -1938,7 +1953,10 @@
       "normalized_name": "Épice",
       "comparable_name": "epice",
       "unit_price": 70.0,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Biscuit Whippet",
@@ -2150,7 +2168,7 @@
       "category": "Produits ménagers",
       "_split_from": "Nettoyant à vitres Windex ou nettoyant récurant à bulles Scrubbing Bubbles ou Fantastik",
       "comparable_name": "nettoyant a vitre",
-      "unit_price": 0.01,
+      "unit_price": 5.22,
       "unit_type": "$/L"
     },
     {
@@ -2164,7 +2182,7 @@
       "category": "Produits ménagers",
       "_split_from": "Nettoyant à vitres Windex ou nettoyant récurant à bulles Scrubbing Bubbles ou Fantastik",
       "comparable_name": "nettoyant tout usage",
-      "unit_price": 0.01,
+      "unit_price": 5.22,
       "unit_type": "$/L"
     },
     {
@@ -2190,7 +2208,7 @@
       "category": "Animaux",
       "normalized_name": "Gâterie pour chat",
       "comparable_name": "gaterie pour chat",
-      "unit_price": 0.1,
+      "unit_price": 16.61,
       "unit_type": "$/kg"
     },
     {
@@ -2204,7 +2222,7 @@
       "category": "Produits ménagers",
       "_split_from": "Nettoyant à vitres Windex ou nettoyant récurant à bulles Scrubbing Bubbles ou Fantastik",
       "comparable_name": "nettoyant recurant",
-      "unit_price": 0.01,
+      "unit_price": 5.22,
       "unit_type": "$/L"
     },
     {
@@ -2271,7 +2289,10 @@
       "normalized_name": "Croustille tortilla",
       "comparable_name": "croustille tortilla",
       "unit_price": 7.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Salsa Tostitos",
@@ -2284,7 +2305,10 @@
       "normalized_name": "Salsa",
       "comparable_name": "salsa",
       "unit_price": 7.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Pepsi",
@@ -2409,7 +2433,10 @@
       "normalized_name": "Charcuterie",
       "comparable_name": "charcuterie",
       "unit_price": 4.86,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Produit de fromage à la crème Philadelphia",
@@ -2531,7 +2558,10 @@
       "normalized_name": "Assaisonnement pour tacos",
       "comparable_name": "assaisonnement pour taco",
       "unit_price": 59.29,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Yogourt Oikos",

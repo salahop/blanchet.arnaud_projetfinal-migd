@@ -307,9 +307,12 @@
         const isBest = up === bestUnitPrice;
         const retClass = getRetailerClass(p.retailer);
         const showContext = p.unit_count && p.unit_count > 1;
+        const anomalyHtml = p.anomaly_warning
+          ? `<div class="compare-meta" style="color: #D97706; font-size: 0.65rem;"><i class="fas fa-exclamation-triangle"></i> Prix unitaire inhabituel</div>`
+          : '';
         cardsEl.innerHTML += `
           <div class="col-lg-2 col-md-4 col-6">
-            <div class="retailer-compare-card ${isBest ? 'best-price' : ''}">
+            <div class="retailer-compare-card ${isBest ? 'best-price' : ''}" ${p.anomaly_warning ? 'style="border-color: #FBBF24;"' : ''}>
               <div class="retailer-name">
                 <span class="badge-retailer ${retClass}"><i class="fas fa-store"></i> ${p.retailer}</span>
               </div>
@@ -319,12 +322,19 @@
               ${p.regular_price ? `<div class="compare-regular">${formatPrice(p.regular_price)}</div>` : ''}
               ${p.discount_pct ? `<div class="compare-discount"><span class="badge-discount">-${p.discount_pct}%</span></div>` : ''}
               ${!showContext ? `<div class="compare-meta">${p.quantity || ''}</div>` : ''}
+              ${anomalyHtml}
             </div>
           </div>
         `;
       });
+      const unitLabelsMap = {'unité': "l'unité", 'lb': 'la lb', 'kg': 'le kg', 'L': 'le L'};
+      const dominantUnit = prices.length > 0 ? (prices[0].unit_label || null) : null;
       mismatchPrices.forEach(p => {
         const retClass = getRetailerClass(p.retailer);
+        const itemUnit = unitLabelsMap[p.unit_type] || p.unit_type || '?';
+        const mismatchText = dominantUnit
+          ? `Format different (${itemUnit} vs ${dominantUnit})`
+          : 'Format different';
         cardsEl.innerHTML += `
           <div class="col-lg-2 col-md-4 col-6">
             <div class="retailer-compare-card" style="opacity: 0.65;">
@@ -333,7 +343,9 @@
               </div>
               <div class="compare-price">${formatPrice(p.price)}</div>
               <div class="compare-meta">${p.quantity || ''}</div>
-              <div class="compare-meta" style="color: var(--warning-dark); font-style: italic;">unite differente</div>
+              <div class="compare-meta" style="color: var(--warning-dark); font-style: italic;">
+                <i class="fas fa-exclamation-triangle" style="font-size: 0.65rem;"></i> ${mismatchText}
+              </div>
             </div>
           </div>
         `;

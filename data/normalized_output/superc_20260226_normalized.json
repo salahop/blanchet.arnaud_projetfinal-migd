@@ -489,8 +489,8 @@
       "price": 3.49,
       "regular_price": 5.49,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréale Quaker",
+      "comparable_name": "cereale quaker",
       "unit_price": 7.35,
       "unit_type": "$/kg"
     },
@@ -533,8 +533,11 @@
       "category": "Surgelés",
       "normalized_name": "Sandwich surgelé",
       "comparable_name": "sandwich surgele",
-      "unit_price": 21.51,
-      "unit_type": "$/kg"
+      "unit_price": 86.03,
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Boisson gazeuse Pepsi ou Coke",
@@ -547,7 +550,7 @@
       "category": "Boissons",
       "normalized_name": "Boisson gazeuse Pepsi ou Coke",
       "comparable_name": "boisson gazeuse pepsi ou coke",
-      "unit_price": 1.52,
+      "unit_price": 36.59,
       "unit_type": "$/L"
     },
     {
@@ -576,7 +579,7 @@
       "category": "Autre",
       "normalized_name": "Bière Labatt, Molson ou Sleeman",
       "comparable_name": "biere labatt, molson ou sleeman",
-      "unit_price": 4.17,
+      "unit_price": 99.97,
       "unit_type": "$/L"
     },
     {
@@ -605,7 +608,7 @@
       "category": "Autre",
       "normalized_name": "Bière Corona Extra, Stella Artois, Heineken ou Sapporo",
       "comparable_name": "biere corona extra, stella artois, heineken ou sapporo",
-      "unit_price": 4.02,
+      "unit_price": 96.56,
       "unit_type": "$/L"
     },
     {
@@ -834,7 +837,10 @@
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
       "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Carottes",
@@ -912,7 +918,10 @@
       "normalized_name": "Melon d’eau sans pépin",
       "comparable_name": "melon d'eau",
       "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Kiwi",
@@ -1429,8 +1438,8 @@
       "price": 5.99,
       "regular_price": 6.69,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait sans lactose",
-      "comparable_name": "lait",
+      "normalized_name": "Lait sans lactose Natrel",
+      "comparable_name": "lait natrel",
       "unit_price": 3.0,
       "unit_type": "$/L"
     },
@@ -1500,8 +1509,8 @@
       "price": 2.99,
       "regular_price": 4.19,
       "category": "Collations et confiseries",
-      "normalized_name": "Chocolat",
-      "comparable_name": "chocolat",
+      "normalized_name": "Chocolat Hershey'",
+      "comparable_name": "chocolat hershey'",
       "unit_price": 24.92,
       "unit_type": "$/kg"
     },
@@ -1528,8 +1537,8 @@
       "price": 2.5,
       "regular_price": 3.29,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille",
-      "comparable_name": "croustille",
+      "normalized_name": "Amuse-gueule Crisper",
+      "comparable_name": "amuse-gueule crisper",
       "unit_price": 17.24,
       "unit_type": "$/kg"
     },
@@ -1614,8 +1623,8 @@
       "price": 10.29,
       "regular_price": 12.99,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Yogourt",
-      "comparable_name": "yogourt",
+      "normalized_name": "Yogourt Iögo",
+      "comparable_name": "yogourt iogo",
       "unit_price": 5.14,
       "unit_type": "$/kg"
     },
@@ -1762,18 +1771,18 @@
       "unit_type": "$/unit"
     },
     {
-      "name": "Pâtes alimentaires Barilla",
+      "name": "Pâtes alimentaires Catelli",
       "retailer": "superc",
       "date": "20260226",
-      "page": 7,
-      "quantity": "255-454g",
-      "price": 3.99,
-      "regular_price": 5.19,
-      "origin": "Italie",
+      "page": 14,
+      "quantity": "375-500 g",
+      "price": 1.67,
+      "regular_price": 2.29,
+      "origin": "Canada",
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Pâte alimentaire",
+      "normalized_name": "Pâtes alimentaire",
       "comparable_name": "pate alimentaire",
-      "unit_price": 8.79,
+      "unit_price": 3.34,
       "unit_type": "$/kg"
     },
     {
@@ -1860,7 +1869,10 @@
       "normalized_name": "Purificateur d'air",
       "comparable_name": "purificateur d'air",
       "unit_price": 541.25,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Muffins Irrésistible",
@@ -1871,8 +1883,8 @@
       "price": 6.0,
       "regular_price": 6.5,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Muffin",
-      "comparable_name": "muffin",
+      "normalized_name": "Muffin Irrésistible",
+      "comparable_name": "muffin irresistible",
       "unit_price": 10.0,
       "unit_type": "$/kg"
     },
@@ -1961,8 +1973,8 @@
       "price": 8.77,
       "regular_price": 10.99,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Gâteau",
-      "comparable_name": "gateau",
+      "normalized_name": "Gâteau Irrésistible",
+      "comparable_name": "gateau irresistible",
       "unit_price": 17.54,
       "unit_type": "$/kg"
     },
@@ -2031,7 +2043,7 @@
       "category": "Collations et confiseries",
       "normalized_name": "Collation aux pomme",
       "comparable_name": "collation aux pomme",
-      "unit_price": 2.94,
+      "unit_price": 17.61,
       "unit_type": "$/kg"
     },
     {
@@ -2043,8 +2055,8 @@
       "price": 4.99,
       "regular_price": 6.99,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée Irrésistible",
+      "comparable_name": "creme glacee irresistible",
       "unit_price": 3.33,
       "unit_type": "$/L"
     },
@@ -2057,8 +2069,8 @@
       "price": 14.99,
       "regular_price": 19.99,
       "category": "Boissons",
-      "normalized_name": "Jus",
-      "comparable_name": "jus",
+      "normalized_name": "Jus Selection",
+      "comparable_name": "jus selection",
       "unit_price": 1.87,
       "unit_type": "$/L"
     },
@@ -2184,8 +2196,8 @@
       "price": 11.99,
       "regular_price": 14.99,
       "category": "Boissons",
-      "normalized_name": "Boisson gazeuse",
-      "comparable_name": "boisson gazeuse",
+      "normalized_name": "Boisson gazeuse Selection",
+      "comparable_name": "boisson gazeuse selection",
       "unit_price": 1.41,
       "unit_type": "$/L"
     },
@@ -3147,7 +3159,7 @@
       "category": "Boissons",
       "normalized_name": "Powerade",
       "comparable_name": "powerade",
-      "unit_price": 1.41,
+      "unit_price": 33.82,
       "unit_type": "$/L"
     },
     {
@@ -3162,7 +3174,7 @@
       "category": "Boissons",
       "_split_from": "Thé glacé Fuze ou Peace Tea",
       "comparable_name": "the glace fuze",
-      "unit_price": 1.83,
+      "unit_price": 21.96,
       "unit_type": "$/L"
     },
     {
@@ -3177,7 +3189,7 @@
       "category": "Boissons",
       "_split_from": "Thé glacé Fuze ou Peace Tea",
       "comparable_name": "peace tea",
-      "unit_price": 1.83,
+      "unit_price": 21.96,
       "unit_type": "$/L"
     },
     {
@@ -3249,21 +3261,6 @@
       "normalized_name": "Barre Val Nature",
       "comparable_name": "barre val nature",
       "unit_price": 23.0,
-      "unit_type": "$/kg"
-    },
-    {
-      "name": "Pâtes alimentaires Catelli",
-      "retailer": "superc",
-      "date": "20260226",
-      "page": 14,
-      "quantity": "375-500 g",
-      "price": 1.67,
-      "regular_price": 2.29,
-      "origin": "Canada",
-      "category": "Pâtes, riz et céréales",
-      "normalized_name": "Pâtes alimentaires Catelli",
-      "comparable_name": "pates alimentaires catelli",
-      "unit_price": 3.34,
       "unit_type": "$/kg"
     },
     {
@@ -3550,7 +3547,7 @@
       "regular_price": 9.99,
       "category": "Fruits et légumes",
       "normalized_name": "Mangue rouge",
-      "comparable_name": "mangue rouge",
+      "comparable_name": "mangues rouge",
       "unit_price": 4.0,
       "unit_type": "$/kg"
     },
@@ -3654,7 +3651,7 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Tofu extra ferme",
       "comparable_name": "tofu extra-ferme",
-      "unit_price": 8.09,
+      "unit_price": 24.26,
       "unit_type": "$/kg"
     },
     {

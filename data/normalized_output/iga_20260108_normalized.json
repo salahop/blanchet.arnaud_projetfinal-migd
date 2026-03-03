@@ -28,8 +28,8 @@
       "regular_price": 7.99,
       "origin": "Canada",
       "category": "Charcuterie et fromages",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon tranché Mère Michèle",
+      "comparable_name": "bacon tranche mere michele",
       "unit_price": 13.31,
       "unit_type": "$/kg"
     },
@@ -219,7 +219,10 @@
       "_split_from": "Bagels, muffins anglais, pains à hamburger ou à hot dog ou tortillas",
       "comparable_name": "bagel",
       "unit_price": 1.44,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Muffin anglais",
@@ -723,8 +726,8 @@
       "price": 23.99,
       "regular_price": 29.99,
       "category": "Boissons",
-      "normalized_name": "Jus biologique",
-      "comparable_name": "jus",
+      "normalized_name": "Jus biologique Greenhouse",
+      "comparable_name": "jus greenhouse",
       "unit_price": 19.04,
       "unit_type": "$/L"
     },
@@ -1666,8 +1669,8 @@
       "quantity": "400g à 485g",
       "price": 14.99,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Gâteau",
-      "comparable_name": "gateau",
+      "normalized_name": "Gâteau Ricardo",
+      "comparable_name": "gateau ricardo",
       "unit_price": 37.48,
       "unit_type": "$/kg"
     },
@@ -2018,8 +2021,8 @@
       "price": 6.99,
       "regular_price": 7.99,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Beurre",
-      "comparable_name": "beurre",
+      "normalized_name": "Beurre Compliment",
+      "comparable_name": "beurre compliment",
       "unit_price": 27.96,
       "unit_type": "$/kg"
     },

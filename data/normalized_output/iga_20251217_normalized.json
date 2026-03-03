@@ -151,8 +151,8 @@
       "quantity": "177g ou 235g",
       "price": 2.47,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille",
-      "comparable_name": "croustille",
+      "normalized_name": "Croustilles Lay’",
+      "comparable_name": "croustille lay'",
       "unit_price": 13.95,
       "unit_type": "$/kg"
     },
@@ -244,8 +244,8 @@
       "price": 4.49,
       "regular_price": 5.99,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Beurre",
-      "comparable_name": "beurre",
+      "normalized_name": "Beurre Lactantia",
+      "comparable_name": "beurre lactantia",
       "unit_price": 9.89,
       "unit_type": "$/kg"
     },
@@ -366,7 +366,10 @@
       "normalized_name": "Repas surgelé",
       "comparable_name": "repas surgele",
       "unit_price": 3.28,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Pizza surgelée Resto Pizz",
@@ -388,10 +391,10 @@
       "page": 2,
       "quantity": "210g à 525g",
       "price": 3.87,
-      "normalized_name": "Céréale",
+      "normalized_name": "Céréale Kellogg'",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales ou substitut de repas Kellogg's",
-      "comparable_name": "cereale",
+      "comparable_name": "cereale kellogg'",
       "unit_price": 18.43,
       "unit_type": "$/kg"
     },
@@ -1984,8 +1987,8 @@
       "quantity": "12 x 341 ml",
       "price": 7.99,
       "category": "Boissons",
-      "normalized_name": "Thé glacé",
-      "comparable_name": "the glace",
+      "normalized_name": "Thé glacé Fuze",
+      "comparable_name": "the glace fuze",
       "unit_price": 1.95,
       "unit_type": "$/L"
     },
@@ -2444,8 +2447,8 @@
       "quantity": "1.5L",
       "price": 4.99,
       "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée Compliment",
+      "comparable_name": "creme glacee compliment",
       "unit_price": 3.33,
       "unit_type": "$/L"
     },

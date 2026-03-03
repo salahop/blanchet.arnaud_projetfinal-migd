@@ -558,8 +558,8 @@
       "quantity": "375g",
       "price": 5.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon Sélection",
+      "comparable_name": "bacon selection",
       "unit_price": 15.97,
       "unit_type": "$/kg"
     },
@@ -680,8 +680,8 @@
       "price": 2.99,
       "regular_price": 3.99,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Riz",
-      "comparable_name": "riz",
+      "normalized_name": "Riz Ben's Original",
+      "comparable_name": "riz ben's",
       "unit_price": 12.46,
       "unit_type": "$/kg"
     },
@@ -1103,7 +1103,7 @@
       "regular_price": 2.99,
       "category": "Fruits et légumes",
       "normalized_name": "Mangue rouge",
-      "comparable_name": "mangue rouge",
+      "comparable_name": "mangues rouge",
       "unit_price": 2.69,
       "unit_type": "$/unit"
     },
@@ -1197,7 +1197,10 @@
       "normalized_name": "Bleuet",
       "comparable_name": "bleuet",
       "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Carottes nantaises douces",
@@ -1349,7 +1352,10 @@
       "_split_from": "Plant de fines herbes Gourma (romarin, basilic ou coriandre)",
       "comparable_name": "basilic",
       "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Coriandre",
@@ -1365,7 +1371,10 @@
       "_split_from": "Plant de fines herbes Gourma (romarin, basilic ou coriandre)",
       "comparable_name": "coriandre",
       "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Tomates de serre Bella",
@@ -1462,7 +1471,10 @@
       "normalized_name": "Préparation de guacamole",
       "comparable_name": "preparation de guacamole",
       "unit_price": 71.07,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Noix de cajou entières Irrésistible",
@@ -2041,7 +2053,7 @@
       "regular_price": 9.99,
       "category": "Surgelés",
       "normalized_name": "Portion de poulet panée",
-      "comparable_name": "portion de poulet panee",
+      "comparable_name": "portions de poulet panee",
       "unit_price": 19.98,
       "unit_type": "$/kg"
     },
@@ -2067,8 +2079,8 @@
       "quantity": "200g",
       "price": 4.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Pâté",
-      "comparable_name": "pate",
+      "normalized_name": "Pâté St-Hubert",
+      "comparable_name": "pate st-hubert",
       "unit_price": 24.95,
       "unit_type": "$/kg"
     },
@@ -2248,8 +2260,8 @@
       "price": 12.99,
       "regular_price": 14.99,
       "category": "Surgelés",
-      "normalized_name": "Pizza",
-      "comparable_name": "pizza",
+      "normalized_name": "Pizza Bleumer",
+      "comparable_name": "pizza bleumer",
       "unit_price": 35.59,
       "unit_type": "$/kg"
     },
@@ -2517,8 +2529,8 @@
       "quantity": "480g",
       "price": 4.99,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Muffin",
-      "comparable_name": "muffin",
+      "normalized_name": "Muffin Isabelle Huot",
+      "comparable_name": "muffin isabelle huot",
       "unit_price": 10.4,
       "unit_type": "$/kg"
     },
@@ -2547,7 +2559,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Brioche à la cannelle",
       "comparable_name": "brioche a la cannelle",
-      "unit_price": 8.59,
+      "unit_price": 17.17,
       "unit_type": "$/kg"
     },
     {
@@ -2561,7 +2573,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Beigne",
       "comparable_name": "beigne",
-      "unit_price": 13.42,
+      "unit_price": 26.85,
       "unit_type": "$/kg"
     },
     {
@@ -2601,7 +2613,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Croissant",
       "comparable_name": "croissant",
-      "unit_price": 9.03,
+      "unit_price": 90.27,
       "unit_type": "$/kg"
     },
     {
@@ -2616,7 +2628,10 @@
       "normalized_name": "Bagel",
       "comparable_name": "bagel",
       "unit_price": 3.49,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Bologne Olymel",
@@ -2725,10 +2740,10 @@
       "quantity": "700 ml",
       "price": 7.99,
       "regular_price": 11.99,
-      "normalized_name": "Soupe",
+      "normalized_name": "Soupe Première Moisson",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Soupe, potage ou crème Première Moisson",
-      "comparable_name": "soupe",
+      "comparable_name": "soupe premiere moisson",
       "unit_price": 11.41,
       "unit_type": "$/L"
     },
@@ -2866,7 +2881,7 @@
       "regular_price": 5.99,
       "category": "Charcuterie et fromages",
       "normalized_name": "Simili poulet tranché",
-      "comparable_name": "simili-poulet tranche",
+      "comparable_name": "simili poulet tranche",
       "unit_price": 27.45,
       "unit_type": "$/kg"
     },
@@ -2881,7 +2896,10 @@
       "normalized_name": "Sandwich assorti",
       "comparable_name": "sandwich",
       "unit_price": 12.49,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Sous-marins de viandes froides",
@@ -3051,7 +3069,7 @@
       "price": 2.99,
       "category": "Condiments et sauces",
       "normalized_name": "Sauce Selection",
-      "comparable_name": "sauce",
+      "comparable_name": "sauce selection",
       "unit_price": 8.54,
       "unit_type": "$/L"
     },
@@ -3214,7 +3232,10 @@
       "normalized_name": "Moutarde",
       "comparable_name": "moutarde",
       "unit_price": 4.49,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Sauces El Ma Mia",
@@ -3294,7 +3315,10 @@
       "normalized_name": "Maïs soufflé",
       "comparable_name": "mais souffle",
       "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Gardenin Suprême",
@@ -3332,7 +3356,7 @@
       "price": 2.99,
       "category": "Collations et confiseries",
       "normalized_name": "Craquelins Crisp",
-      "comparable_name": "craquelin crisper",
+      "comparable_name": "craquelins crisp",
       "unit_price": 29.9,
       "unit_type": "$/kg"
     },
@@ -3440,8 +3464,8 @@
       "price": 3.49,
       "regular_price": 4.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille",
-      "comparable_name": "croustille",
+      "normalized_name": "Croustilles Frankie'",
+      "comparable_name": "croustilles frankie'",
       "unit_price": 24.75,
       "unit_type": "$/kg"
     },
@@ -3799,7 +3823,10 @@
       "normalized_name": "Heineken",
       "comparable_name": "heineken",
       "unit_price": 22.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Bière Miller Lite",
@@ -3976,8 +4003,8 @@
       "quantity": "2L",
       "price": 2.99,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait",
-      "comparable_name": "lait",
+      "normalized_name": "Lait Natrel",
+      "comparable_name": "lait natrel",
       "unit_price": 1.5,
       "unit_type": "$/L"
     },
@@ -4016,8 +4043,8 @@
       "price": 5.99,
       "regular_price": 6.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Chocolat",
-      "comparable_name": "chocolat",
+      "normalized_name": "Chocolat Green & Black'",
+      "comparable_name": "chocolat green & black'",
       "unit_price": 66.56,
       "unit_type": "$/kg"
     },
@@ -4032,7 +4059,11 @@
       "normalized_name": "Fromage gouda",
       "comparable_name": "fromage gouda",
       "unit_price": 250.0,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high",
+        "cross_retailer_outlier_6.5x"
+      ]
     },
     {
       "name": "Crevettes à la noix de coco Irresistible",
@@ -4058,7 +4089,10 @@
       "normalized_name": "Pomme de terre farcie",
       "comparable_name": "pomme de terre frite",
       "unit_price": 93.75,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Maïs à éclater Orville Redenbacher",
@@ -4098,7 +4132,11 @@
       "normalized_name": "Sac refermable",
       "comparable_name": "sac refermable",
       "unit_price": 0.45,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Pâte réfrigérée Pillsbury",
@@ -4140,7 +4178,10 @@
       "normalized_name": "Muffin anglais",
       "comparable_name": "muffin anglais",
       "unit_price": 4.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Biscuits Leclerc Vital",
@@ -4220,8 +4261,8 @@
       "quantity": "1,75 L",
       "price": 5.49,
       "category": "Boissons",
-      "normalized_name": "Jus",
-      "comparable_name": "jus",
+      "normalized_name": "Jus Oasis",
+      "comparable_name": "jus oasis",
       "unit_price": 3.14,
       "unit_type": "$/L"
     },
@@ -4292,8 +4333,8 @@
       "price": 6.99,
       "regular_price": 8.79,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréales Kellogg format familial",
+      "comparable_name": "cereales kellogg familial",
       "unit_price": 15.53,
       "unit_type": "$/kg"
     },
@@ -4418,7 +4459,10 @@
       "normalized_name": "Cristaux de saveur",
       "comparable_name": "cristaux de",
       "unit_price": 105.0,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Crème sure Sealtest",
@@ -4501,7 +4545,10 @@
       "normalized_name": "Pizza surgelée",
       "comparable_name": "pizza surgelee",
       "unit_price": 54.97,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Nouilles instantanées Sapporo Ichiban",
@@ -4582,7 +4629,10 @@
       "normalized_name": "Bière Archibald",
       "comparable_name": "biere archibald",
       "unit_price": 20.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Bière microbrasserie 12 canettes",
@@ -4593,8 +4643,8 @@
       "price": 21.99,
       "regular_price": 26.59,
       "category": "Boissons",
-      "normalized_name": "Bière",
-      "comparable_name": "biere",
+      "normalized_name": "Bière microbrasserie 12 canette",
+      "comparable_name": "biere microbrasserie 12 canette",
       "unit_price": 21.99,
       "unit_type": "$/unit"
     },
@@ -4872,8 +4922,8 @@
       "price": 6.99,
       "regular_price": 7.99,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Pain",
-      "comparable_name": "pain",
+      "normalized_name": "Pain Little Northern Bakehouse",
+      "comparable_name": "pain little northern bakehouse",
       "unit_price": 14.5,
       "unit_type": "$/kg"
     },

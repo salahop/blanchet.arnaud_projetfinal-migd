@@ -70,7 +70,7 @@
       "category": "Fruits et légumes",
       "_split_from": "Légumes Géant Vert ou Le Sieur",
       "comparable_name": "legume",
-      "unit_price": 0.01,
+      "unit_price": 2.51,
       "unit_type": "$/L"
     },
     {
@@ -99,7 +99,10 @@
       "normalized_name": "Saucisse de porc",
       "comparable_name": "saucisse de porc",
       "unit_price": 6.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Raisin vert",
@@ -171,7 +174,7 @@
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage mozzarella Saputo Mozzarellissima ou râpé Kingssey",
       "comparable_name": "fromage mozzarella",
-      "unit_price": 0.01,
+      "unit_price": 9.83,
       "unit_type": "$/kg"
     },
     {
@@ -183,7 +186,7 @@
       "price": 0.99,
       "category": "Fruits et légumes",
       "normalized_name": "Mangue rouge",
-      "comparable_name": "mangue rouge",
+      "comparable_name": "mangues rouge",
       "unit_price": 0.99,
       "unit_type": "$/unit"
     },
@@ -374,8 +377,8 @@
       "quantity": "1,54 L",
       "price": 0.25,
       "category": "Boissons",
-      "normalized_name": "Jus d'orange",
-      "comparable_name": "jus d'orange",
+      "normalized_name": "Jus d'orange PC",
+      "comparable_name": "jus d'orange pc",
       "unit_price": 0.16,
       "unit_type": "$/L"
     },
@@ -386,10 +389,10 @@
       "page": 1,
       "quantity": "1.36-1.53L ou 1.89L",
       "price": 3.88,
-      "normalized_name": "Thé glacé",
+      "normalized_name": "Thé glacé Tropicana",
       "category": "Boissons",
       "_split_from": "Jus d'orange Tropicana ou thé glacé Pure Leaf ou boissons non-laitières Silk",
-      "comparable_name": "the glace",
+      "comparable_name": "the glace tropicana",
       "unit_price": 2.54,
       "unit_type": "$/L"
     },
@@ -715,7 +718,10 @@
       "normalized_name": "Fromage parmesan",
       "comparable_name": "fromage parmesan",
       "unit_price": 10.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Framboises ou bleuets",
@@ -781,8 +787,8 @@
       "quantity": "6 unité",
       "price": 3.88,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Petit pain",
-      "comparable_name": "pain",
+      "normalized_name": "Petit pain Sans nom",
+      "comparable_name": "pain sans nom",
       "unit_price": 3.88,
       "unit_type": "$/unit"
     },
@@ -796,7 +802,7 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Fromage Ficello ou collations Black Diamond ou barre ou râpé Cracker Barrel",
       "comparable_name": "fromage ficello ou collations black diamond ou barre ou rape cracker barrel",
-      "unit_price": 0.07,
+      "unit_price": 18.51,
       "unit_type": "$/kg"
     },
     {
@@ -836,7 +842,10 @@
       "normalized_name": "Mayonnaise",
       "comparable_name": "mayonnaise",
       "unit_price": 0.56,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Margarine Becel",
@@ -898,8 +907,8 @@
       "quantity": "40x200 ml",
       "price": 15.22,
       "category": "Boissons",
-      "normalized_name": "Jus de fruit",
-      "comparable_name": "jus de fruit",
+      "normalized_name": "Jus de fruit Oasis",
+      "comparable_name": "jus de fruit oasis",
       "unit_price": 1.9,
       "unit_type": "$/L"
     },
@@ -1030,7 +1039,7 @@
       "category": "Pâtes, riz et céréales",
       "normalized_name": "Pâtes Smart ou boisson Santé",
       "comparable_name": "pates smart ou boisson sante",
-      "unit_price": 0.02,
+      "unit_price": 6.67,
       "unit_type": "$/kg"
     },
     {
@@ -1238,10 +1247,10 @@
       "page": 4,
       "quantity": "600g",
       "price": 5.22,
-      "normalized_name": "Biscuit",
+      "normalized_name": "Biscuit Délices du Marché",
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Biscuits ou mini beignes Délices du Marché",
-      "comparable_name": "biscuit",
+      "comparable_name": "biscuit delices du marche",
       "unit_price": 8.7,
       "unit_type": "$/kg"
     },
@@ -1301,8 +1310,8 @@
       "page": 4,
       "quantity": "202-231g",
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Petit gâteau",
-      "comparable_name": "gateau"
+      "normalized_name": "Petit gâteau Hostess",
+      "comparable_name": "gateau hostess"
     },
     {
       "name": "Pains à sous-marins Mrs Dunster's",
@@ -1618,8 +1627,8 @@
       "quantity": "500g",
       "price": 7.88,
       "category": "Viandes et volailles",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon Lafleur",
+      "comparable_name": "bacon lafleur",
       "unit_price": 15.76,
       "unit_type": "$/kg"
     },
@@ -1806,7 +1815,7 @@
       "price": 11.88,
       "category": "Viandes et volailles",
       "normalized_name": "Lanière de poulet panée",
-      "comparable_name": "laniere de poulet pane",
+      "comparable_name": "laniere de poulet panee",
       "unit_price": 23.76,
       "unit_type": "$/kg"
     },
@@ -1821,7 +1830,10 @@
       "normalized_name": "Fromage cheddar",
       "comparable_name": "fromage cheddar",
       "unit_price": 6.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Fromage mascarpone",
@@ -2060,8 +2072,11 @@
       "category": "Condiments et sauces",
       "normalized_name": "Sauce pour pâtes",
       "comparable_name": "sauce pour pates",
-      "unit_price": 0.0,
-      "unit_type": "$/L"
+      "unit_price": 0.77,
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Sauce à cuisson",
@@ -2290,8 +2305,8 @@
       "quantity": "85-100 g",
       "price": 4.88,
       "category": "Collations et confiseries",
-      "normalized_name": "Chocolat",
-      "comparable_name": "chocolat",
+      "normalized_name": "Barres de chocolat Lindt Excellence",
+      "comparable_name": "barres de chocolat lindt excellence",
       "unit_price": 48.8,
       "unit_type": "$/kg"
     },
@@ -2360,7 +2375,11 @@
       "normalized_name": "Farine",
       "comparable_name": "farine",
       "unit_price": 0.2,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Eau de source",
@@ -2519,8 +2538,8 @@
       "quantity": "2L",
       "price": 5.0,
       "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée Chapman’",
+      "comparable_name": "creme glacee chapman'",
       "unit_price": 2.5,
       "unit_type": "$/L"
     },
@@ -2563,7 +2582,10 @@
       "normalized_name": "Thé",
       "comparable_name": "the",
       "unit_price": 4.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Yogourt glacé",
@@ -2617,7 +2639,10 @@
       "normalized_name": "Friandise glacée",
       "comparable_name": "friandise glacee",
       "unit_price": 5.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Sandwiches Uncrustables Smucker's",
@@ -2768,7 +2793,7 @@
       "category": "Collations et confiseries",
       "_split_from": "Barres protéinées Kind ou carrés moelleux Kind",
       "comparable_name": "barre proteinee kind",
-      "unit_price": 0.16,
+      "unit_price": 32.22,
       "unit_type": "$/kg"
     },
     {
@@ -2782,7 +2807,7 @@
       "category": "Collations et confiseries",
       "_split_from": "Barres protéinées Kind ou carrés moelleux Kind",
       "comparable_name": "carre moelleux kind",
-      "unit_price": 0.16,
+      "unit_price": 32.22,
       "unit_type": "$/kg"
     },
     {
@@ -2822,7 +2847,7 @@
       "category": "Collations et confiseries",
       "_split_from": "Mélange de fruits et noix biologique Prana ou soupe biologique à base de plantes Amy's",
       "comparable_name": "melange de fruits et noix",
-      "unit_price": 0.26,
+      "unit_price": 33.33,
       "unit_type": "$/kg"
     },
     {
@@ -2836,7 +2861,7 @@
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Mélange de fruits et noix biologique Prana ou soupe biologique à base de plantes Amy's",
       "comparable_name": "soupe a base de plante",
-      "unit_price": 0.26,
+      "unit_price": 33.33,
       "unit_type": "$/kg"
     },
     {
@@ -2927,10 +2952,10 @@
       "page": 8,
       "quantity": "355-473 mL",
       "price": 3.0,
-      "normalized_name": "Boisson énergisante",
+      "normalized_name": "Boisson énergisante Starbuck",
       "category": "Boissons",
       "_split_from": "Boissons énergisantes Celsius, Starbucks ou Rockstar",
-      "comparable_name": "boisson energisante",
+      "comparable_name": "boisson energisante starbuck",
       "unit_price": 6.34,
       "unit_type": "$/L"
     },
@@ -2959,7 +2984,7 @@
       "category": "Boissons",
       "_split_from": "Eau pétillante Bubly ou Montellier",
       "comparable_name": "eau petillante bubly",
-      "unit_price": 1.83,
+      "unit_price": 18.31,
       "unit_type": "$/L"
     },
     {
@@ -2973,8 +2998,11 @@
       "category": "Boissons",
       "_split_from": "Eau pétillante Bubly ou Montellier",
       "comparable_name": "eau petillante",
-      "unit_price": 1.83,
-      "unit_type": "$/L"
+      "unit_price": 18.31,
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_12.0x"
+      ]
     },
     {
       "name": "Craquelins Crispers Christie (certaines variétés)",
@@ -2985,7 +3013,7 @@
       "price": 2.5,
       "category": "Collations et confiseries",
       "normalized_name": "Craquelins Crispers (certaines variétés)",
-      "comparable_name": "craquelin crisper",
+      "comparable_name": "craquelins crisp",
       "unit_price": 17.24,
       "unit_type": "$/kg"
     },
@@ -3095,8 +3123,8 @@
       "quantity": "455-718 g",
       "price": 4.87,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréale General Mill",
+      "comparable_name": "cereale general mill",
       "unit_price": 6.78,
       "unit_type": "$/kg"
     },
@@ -3204,7 +3232,10 @@
       "normalized_name": "Quenelle",
       "comparable_name": "quenelle",
       "unit_price": 2.65,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Saucisses fumées PC",
@@ -3230,7 +3261,10 @@
       "normalized_name": "Fromage en barre",
       "comparable_name": "fromage en barre",
       "unit_price": 1.25,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Liquide lave-glace sans nom",
@@ -3243,7 +3277,10 @@
       "normalized_name": "Liquide lave-glace",
       "comparable_name": "liquide lave-glace",
       "unit_price": 0.07,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Amandes enrobées de chocolat au lait PC",
@@ -3269,7 +3306,10 @@
       "normalized_name": "Croustille nature",
       "comparable_name": "croustille nature",
       "unit_price": 1.25,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Vinaigre blanc pur sans nom Format Club",
@@ -3282,7 +3322,10 @@
       "normalized_name": "Vinaigre blanc",
       "comparable_name": "vinaigre blanc",
       "unit_price": 0.06,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Beurre d’arachide sans nom",
@@ -3295,7 +3338,11 @@
       "normalized_name": "Beurre d'arachide",
       "comparable_name": "beurre d'arachide",
       "unit_price": 0.5,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Tomates en dés sans nom",
@@ -3308,7 +3355,10 @@
       "normalized_name": "Tomate en dé",
       "comparable_name": "tomate en de",
       "unit_price": 0.31,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Beurre de campagne baratté PC",
@@ -3347,7 +3397,10 @@
       "normalized_name": "Crème sure",
       "comparable_name": "creme sure",
       "unit_price": 1.0,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Sirop d'érable PC",
@@ -3383,8 +3436,8 @@
       "quantity": "1L",
       "price": 0.75,
       "category": "Boissons",
-      "normalized_name": "Jus",
-      "comparable_name": "jus",
+      "normalized_name": "Jus PC",
+      "comparable_name": "jus pc",
       "unit_price": 0.75,
       "unit_type": "$/L"
     },

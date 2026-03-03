@@ -277,8 +277,8 @@
       "quantity": "unité",
       "price": 8.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Chocolat",
-      "comparable_name": "chocolat",
+      "normalized_name": "Chocolat Lindt Célébration",
+      "comparable_name": "chocolat lindt celebration",
       "unit_price": 8.49,
       "unit_type": "$/unit"
     },
@@ -296,7 +296,10 @@
       "_split_from": "Pommes de terre rouges, russet ou à chair jaune",
       "comparable_name": "pomme de terre rouge",
       "unit_price": 0.88,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Pomme de terre russet",
@@ -367,8 +370,8 @@
       "price": 5.88,
       "regular_price": 9.49,
       "category": "Boissons",
-      "normalized_name": "Jus",
-      "comparable_name": "jus",
+      "normalized_name": "Jus réfrigéré Simply",
+      "comparable_name": "jus refrigere simply",
       "unit_price": 2.61,
       "unit_type": "$/L"
     },
@@ -443,7 +446,10 @@
       "normalized_name": "Tourtière",
       "comparable_name": "tourtiere",
       "unit_price": 9.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Préparation de fromage fondu Singles Kraft",
@@ -748,7 +754,10 @@
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
       "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Raisin rouge",
@@ -803,10 +812,10 @@
       "quantity": "unité",
       "price": 4.99,
       "regular_price": 6.99,
-      "normalized_name": "Jus de grenade",
+      "normalized_name": "Jus de grenade Pom",
       "category": "Boissons",
       "_split_from": "Jus Pom Wonderful Fresh ou jus Loop",
-      "comparable_name": "jus de grenade",
+      "comparable_name": "jus de grenade pom",
       "unit_price": 4.99,
       "unit_type": "$/unit"
     },
@@ -1333,7 +1342,10 @@
       "normalized_name": "Épice",
       "comparable_name": "epice",
       "unit_price": 166.33,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Olives Pilaros",
@@ -1382,8 +1394,8 @@
       "quantity": "1.5L",
       "price": 4.99,
       "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée Moments des fêtes Chapman'",
+      "comparable_name": "creme glacee moments des fetes chapman'",
       "unit_price": 3.33,
       "unit_type": "$/L"
     },

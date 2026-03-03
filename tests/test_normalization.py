@@ -20,6 +20,8 @@ from normalize_outputs import (
     singularize_french, singularize_product_name,
     parse_weight_kg, parse_volume_litre, compute_unit_price,
     strip_brands_from_name, degeneralize_name, classify_unit,
+    flag_unit_price_anomalies, flag_cross_retailer_anomalies,
+    flag_quantity_mismatches,
 )
 
 
@@ -341,6 +343,129 @@ class TestStripAccents(unittest.TestCase):
     def test_no_accents(self):
         self.assertEqual(strip_accents("hello"), "hello")
         self.assertEqual(strip_accents(""), "")
+
+
+class TestSlashQuantityParsing(unittest.TestCase):
+    """Test that slash-separated variant sizes are handled correctly."""
+
+    def test_slash_weight_takes_max(self):
+        self.assertAlmostEqual(parse_weight_kg("637/850 g"), 0.85, places=3)
+
+    def test_slash_weight_compact(self):
+        self.assertAlmostEqual(parse_weight_kg("690/700g"), 0.70, places=3)
+
+    def test_slash_volume_takes_max(self):
+        self.assertAlmostEqual(parse_volume_litre("750/890 mL"), 0.89, places=3)
+
+    def test_multiplier_still_works(self):
+        self.assertAlmostEqual(parse_weight_kg("2x700g"), 1.4, places=3)
+
+    def test_dash_range_still_works(self):
+        self.assertAlmostEqual(parse_weight_kg("637-907 g"), 0.907, places=3)
+
+    def test_slash_unit_price_realistic(self):
+        p = {'price': 6.99, 'quantity': '637/850 g'}
+        up, ut = compute_unit_price(p)
+        self.assertEqual(ut, '$/kg')
+        self.assertGreater(up, 5.0)
+        self.assertLess(up, 15.0)
+
+
+class TestUnitPricePlausibility(unittest.TestCase):
+    """Test per-category unit price plausibility checking."""
+
+    def test_normal_fruit_not_flagged(self):
+        products = [{'category': 'Fruits et légumes', 'unit_price': 5.0, 'unit_type': '$/kg'}]
+        n = flag_unit_price_anomalies(products)
+        self.assertEqual(n, 0)
+        self.assertNotIn('_anomaly_flags', products[0])
+
+    def test_absurd_low_fruit_flagged(self):
+        products = [{'category': 'Fruits et légumes', 'unit_price': 0.01, 'unit_type': '$/kg'}]
+        n = flag_unit_price_anomalies(products)
+        self.assertEqual(n, 1)
+        self.assertIn('implausible_unit_price_low', products[0]['_anomaly_flags'])
+
+    def test_absurd_high_fruit_flagged(self):
+        products = [{'category': 'Fruits et légumes', 'unit_price': 500.0, 'unit_type': '$/kg'}]
+        n = flag_unit_price_anomalies(products)
+        self.assertEqual(n, 1)
+        self.assertIn('implausible_unit_price_high', products[0]['_anomaly_flags'])
+
+    def test_no_unit_price_skipped(self):
+        products = [{'category': 'Fruits et légumes', 'unit_price': None, 'unit_type': None}]
+        n = flag_unit_price_anomalies(products)
+        self.assertEqual(n, 0)
+
+
+class TestCrossRetailerAnomalies(unittest.TestCase):
+    """Test cross-retailer outlier detection."""
+
+    def test_normal_spread_not_flagged(self):
+        products = [
+            {'comparable_name': 'avocat', 'date': '20260101', 'unit_type': '$/unit', 'unit_price': 5.0},
+            {'comparable_name': 'avocat', 'date': '20260101', 'unit_type': '$/unit', 'unit_price': 6.0},
+        ]
+        n = flag_cross_retailer_anomalies(products)
+        self.assertEqual(n, 0)
+
+    def test_outlier_flagged(self):
+        products = [
+            {'comparable_name': 'avocat', 'date': '20260101', 'unit_type': '$/unit', 'unit_price': 5.0},
+            {'comparable_name': 'avocat', 'date': '20260101', 'unit_type': '$/unit', 'unit_price': 6.0},
+            {'comparable_name': 'avocat', 'date': '20260101', 'unit_type': '$/unit', 'unit_price': 100.0},
+        ]
+        n = flag_cross_retailer_anomalies(products)
+        self.assertGreater(n, 0)
+        flagged = [p for p in products if p.get('_anomaly_flags')]
+        self.assertEqual(flagged[0]['unit_price'], 100.0)
+
+    def test_single_item_not_flagged(self):
+        products = [
+            {'comparable_name': 'avocat', 'date': '20260101', 'unit_type': '$/unit', 'unit_price': 100.0},
+        ]
+        n = flag_cross_retailer_anomalies(products)
+        self.assertEqual(n, 0)
+
+
+class TestQuantityMismatches(unittest.TestCase):
+    """Test quantity-price heuristic for detecting likely multi-packs."""
+
+    def test_avocado_pattern_flagged(self):
+        products = [
+            {'comparable_name': 'avocat', 'date': '20260226', 'unit_type': '$/unit',
+             'price': 2.99, 'regular_price': 5.99, 'quantity': 'unité', 'retailer': 'adonis'},
+            {'comparable_name': 'avocat', 'date': '20260226', 'unit_type': '$/unit',
+             'price': 2.88, 'regular_price': 3.89, 'quantity': '5 unité', 'retailer': 'maxi'},
+            {'comparable_name': 'avocat', 'date': '20260226', 'unit_type': '$/unit',
+             'price': 4.99, 'regular_price': 6.99, 'quantity': 'unité', 'retailer': 'superc'},
+        ]
+        n = flag_quantity_mismatches(products)
+        self.assertGreater(n, 0)
+        adonis_flags = products[0].get('_anomaly_flags', [])
+        self.assertTrue(any('likely_multipack' in f for f in adonis_flags))
+        superc_flags = products[2].get('_anomaly_flags', [])
+        self.assertTrue(any('likely_multipack' in f for f in superc_flags))
+
+    def test_all_single_unit_not_flagged(self):
+        products = [
+            {'comparable_name': 'pomme', 'date': '20260226', 'unit_type': '$/unit',
+             'price': 1.50, 'quantity': 'unité', 'retailer': 'a'},
+            {'comparable_name': 'pomme', 'date': '20260226', 'unit_type': '$/unit',
+             'price': 1.80, 'quantity': 'unité', 'retailer': 'b'},
+        ]
+        n = flag_quantity_mismatches(products)
+        self.assertEqual(n, 0)
+
+    def test_multipack_itself_not_flagged(self):
+        products = [
+            {'comparable_name': 'avocat', 'date': '20260226', 'unit_type': '$/unit',
+             'price': 2.88, 'quantity': '5 unité', 'retailer': 'maxi'},
+            {'comparable_name': 'avocat', 'date': '20260226', 'unit_type': '$/unit',
+             'price': 4.50, 'quantity': '5 unité', 'retailer': 'provigo'},
+        ]
+        n = flag_quantity_mismatches(products)
+        self.assertEqual(n, 0)
 
 
 if __name__ == "__main__":

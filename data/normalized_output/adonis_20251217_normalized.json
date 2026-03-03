@@ -173,10 +173,10 @@
       "page": 1,
       "quantity": "170-230g ch. varié",
       "regular_price": 9.99,
-      "normalized_name": "Fromage",
+      "normalized_name": "Fromage Irrésistible",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage Président, Irrésistible, Oka ou Saint-Paulin",
-      "comparable_name": "fromage"
+      "comparable_name": "fromage irresistible"
     },
     {
       "name": "Fromage Oka",
@@ -232,10 +232,10 @@
       "quantity": "2 litres",
       "price": 4.94,
       "regular_price": 9.59,
-      "normalized_name": "Crème glacée",
+      "normalized_name": "Crème glacée Coaticook",
       "category": "Surgelés",
       "_split_from": "Crème glacée, dessert glacé Coaticook, Antabli ou cornet glacé Drumstick",
-      "comparable_name": "creme glacee",
+      "comparable_name": "creme glacee coaticook",
       "unit_price": 2.47,
       "unit_type": "$/L"
     },
@@ -620,7 +620,10 @@
       "normalized_name": "Café instantané",
       "comparable_name": "cafe instantane",
       "unit_price": 9.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pâté Clément Le Gourmand",
@@ -751,7 +754,10 @@
       "_split_from": "Croustilles Miss Vickie's ou arachides grillées Planters",
       "comparable_name": "arachide grillee",
       "unit_price": 3.33,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Produits surgelés Irrésistible",
@@ -998,7 +1004,10 @@
       "normalized_name": "Bleuet",
       "comparable_name": "bleuet",
       "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Citron",
@@ -1179,7 +1188,10 @@
       "normalized_name": "Herbe",
       "comparable_name": "herbe",
       "unit_price": 119.05,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Kiwis en panier",
@@ -1449,8 +1461,8 @@
       "price": 5.99,
       "regular_price": 8.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon Selection",
+      "comparable_name": "bacon selection",
       "unit_price": 15.97,
       "unit_type": "$/kg"
     },
@@ -1704,8 +1716,8 @@
       "quantity": "454g",
       "price": 4.99,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Beurre",
-      "comparable_name": "beurre",
+      "normalized_name": "Beurre Président",
+      "comparable_name": "beurre president",
       "unit_price": 10.99,
       "unit_type": "$/kg"
     },
@@ -1731,8 +1743,8 @@
       "quantity": "4x100g",
       "price": 2.99,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Yogourt",
-      "comparable_name": "yogourt",
+      "normalized_name": "Yogourt iögo",
+      "comparable_name": "yogourt iogo",
       "unit_price": 7.48,
       "unit_type": "$/kg"
     },
@@ -1789,8 +1801,8 @@
       "price": 4.49,
       "regular_price": 5.49,
       "category": "Boissons",
-      "normalized_name": "Jus",
-      "comparable_name": "jus",
+      "normalized_name": "Jus Irrésistible",
+      "comparable_name": "jus irresistible",
       "unit_price": 2.72,
       "unit_type": "$/L"
     },
@@ -1802,10 +1814,10 @@
       "quantity": "1 L",
       "price": 2.99,
       "regular_price": 4.39,
-      "normalized_name": "Lait au chocolat",
+      "normalized_name": "Lait au chocolat Beatrice",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Lait au chocolat ou lait babeurre Beatrice",
-      "comparable_name": "lait au chocolat",
+      "comparable_name": "lait au chocolat beatrice",
       "unit_price": 2.99,
       "unit_type": "$/L"
     },
@@ -2237,7 +2249,10 @@
       "normalized_name": "Pizza garnie surgelée",
       "comparable_name": "pizza garnie surgelee",
       "unit_price": 7.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Sauce à l’ail, hummus ou baba ghannouj Adonis",
@@ -2386,8 +2401,8 @@
       "price": 1.0,
       "regular_price": 2.79,
       "category": "Boissons",
-      "normalized_name": "Jus de fruit",
-      "comparable_name": "jus de fruit",
+      "normalized_name": "Jus de fruit Del Monte",
+      "comparable_name": "jus de fruit del monte",
       "unit_price": 1.04,
       "unit_type": "$/L"
     },
@@ -2569,7 +2584,7 @@
       "regular_price": 6.59,
       "category": "Pâtes, riz et céréales",
       "normalized_name": "Céréale Sélection",
-      "comparable_name": "cereale",
+      "comparable_name": "cereale selection",
       "unit_price": 6.61,
       "unit_type": "$/kg"
     },

@@ -847,7 +847,7 @@
                   ` : ''}
                   ${deal.regular_price ? `<span class="reg-price">${formatPrice(deal.regular_price)}</span>` : ''}
                 </div>
-                ${deal.unit_price ? `<span class="unit-price-tag">${formatPrice(deal.unit_price)}/${deal.unit_label || 'u'}</span>` : ''}
+                ${deal.unit_price ? `<span class="unit-price-tag">${formatPrice(deal.unit_price)}/${deal.unit_label || 'u'}${deal.anomaly_warning ? ' <i class="fas fa-exclamation-triangle" style="color:#D97706;" title="Prix unitaire inhabituel pour cette categorie"></i>' : ''}</span>` : ''}
               </div>
               <div class="card-footer-row">
                 <span class="badge-category">${deal.category}</span>

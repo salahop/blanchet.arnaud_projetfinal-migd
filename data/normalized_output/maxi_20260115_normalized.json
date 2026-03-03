@@ -70,7 +70,7 @@
       "category": "Pâtes, riz et céréales",
       "normalized_name": "Pâtes",
       "comparable_name": "pates",
-      "unit_price": 0.0,
+      "unit_price": 1.77,
       "unit_type": "$/kg"
     },
     {
@@ -277,8 +277,8 @@
       "quantity": "1,54 L",
       "price": 0.25,
       "category": "Boissons",
-      "normalized_name": "Jus d’orange",
-      "comparable_name": "jus d'orange",
+      "normalized_name": "Jus d’orange PC",
+      "comparable_name": "jus d'orange pc",
       "unit_price": 0.16,
       "unit_type": "$/L"
     },
@@ -776,10 +776,10 @@
       "page": 2,
       "quantity": "1.5L ou 510g",
       "price": 5.88,
-      "normalized_name": "Crème glacée",
+      "normalized_name": "Crème glacée McCain",
       "category": "Surgelés",
       "_split_from": "Crème glacée Chapman ou gâteaux McCain",
-      "comparable_name": "creme glacee",
+      "comparable_name": "creme glacee mccain",
       "unit_price": 11.53,
       "unit_type": "$/kg"
     },
@@ -1466,7 +1466,10 @@
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
       "unit_price": 3.88,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Poivrons doux Délices du Marché",
@@ -1480,7 +1483,10 @@
       "normalized_name": "Poivron doux",
       "comparable_name": "poivron doux",
       "unit_price": 4.88,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Mini concombres Naturellement imparfaits sans nom",
@@ -1601,8 +1607,8 @@
       "page": 4,
       "quantity": "500-675 g",
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Pain",
-      "comparable_name": "pain"
+      "normalized_name": "Pain Gadoua",
+      "comparable_name": "pain gadoua"
     },
     {
       "name": "Pommes Cortland",
@@ -1673,7 +1679,10 @@
       "normalized_name": "Mini muffin",
       "comparable_name": "mini muffin",
       "unit_price": 1.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Pain de seigle Natural Bakery",
@@ -1741,7 +1750,7 @@
       "category": "Viandes et volailles",
       "normalized_name": "Saucisse",
       "comparable_name": "saucisse",
-      "unit_price": 0.03,
+      "unit_price": 13.07,
       "unit_type": "$/kg"
     },
     {
@@ -1935,7 +1944,10 @@
       "_split_from": "Fromage OKA ou Saint-Paulin",
       "comparable_name": "fromage oka",
       "unit_price": 6.88,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Fromage Saint-Paulin",
@@ -1949,7 +1961,10 @@
       "_split_from": "Fromage OKA ou Saint-Paulin",
       "comparable_name": "fromage saint-paulin",
       "unit_price": 6.88,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Fromage en tranche",
@@ -2070,8 +2085,8 @@
       "quantity": "1L",
       "price": 0.75,
       "category": "Boissons",
-      "normalized_name": "Jus de fruit",
-      "comparable_name": "jus de fruit",
+      "normalized_name": "Jus de fruit PC",
+      "comparable_name": "jus de fruit pc",
       "unit_price": 0.75,
       "unit_type": "$/L"
     },
@@ -2082,10 +2097,10 @@
       "page": 6,
       "quantity": "960 ml ou 2 L",
       "price": 1.44,
-      "normalized_name": "Nectar",
+      "normalized_name": "Nectar Oasis",
       "category": "Boissons",
       "_split_from": "Jus Oasis, nectar Del Monte ou thé glacé Arizona",
-      "comparable_name": "nectar",
+      "comparable_name": "nectar oasis",
       "unit_price": 0.72,
       "unit_type": "$/L"
     },
@@ -2096,10 +2111,10 @@
       "page": 6,
       "quantity": "1 L ou 710 mL",
       "price": 1.22,
-      "normalized_name": "Thé glacé",
+      "normalized_name": "Thé glacé Montellier",
       "category": "Boissons",
       "_split_from": "Eau pétillante Montellier ou thé glacé Brisk",
-      "comparable_name": "the glace",
+      "comparable_name": "the glace montellier",
       "unit_price": 1.22,
       "unit_type": "$/L"
     },
@@ -2181,8 +2196,8 @@
       "quantity": "300-430 g",
       "price": 3.88,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréale General Mill",
+      "comparable_name": "cereale general mill",
       "unit_price": 9.02,
       "unit_type": "$/kg"
     },
@@ -2248,8 +2263,8 @@
       "quantity": "200 g",
       "price": 0.25,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille",
-      "comparable_name": "croustille",
+      "normalized_name": "Croustille sans nom",
+      "comparable_name": "croustille sans nom",
       "unit_price": 1.25,
       "unit_type": "$/kg"
     },
@@ -2488,7 +2503,11 @@
       "normalized_name": "Farine",
       "comparable_name": "farine",
       "unit_price": 0.2,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Café glacé Starbucks",
@@ -2668,7 +2687,10 @@
       "normalized_name": "Essuie-tout",
       "comparable_name": "essuie-tout",
       "unit_price": 1.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Gros oeufs Burnbrae oméga 3",
@@ -2717,8 +2739,8 @@
       "quantity": "62-68g",
       "price": 2.0,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Riz",
-      "comparable_name": "riz",
+      "normalized_name": "Riz Ben's Original",
+      "comparable_name": "riz ben's",
       "unit_price": 29.41,
       "unit_type": "$/kg"
     },
@@ -2890,7 +2912,7 @@
       "category": "Condiments et sauces",
       "normalized_name": "Assaisonnement pour sauce spaghetti",
       "comparable_name": "assaisonnement pour sauce spaghetti",
-      "unit_price": 0.29,
+      "unit_price": 32.33,
       "unit_type": "$/kg"
     },
     {
@@ -2901,8 +2923,8 @@
       "quantity": "8 un.",
       "price": 2.25,
       "category": "Collations et confiseries",
-      "normalized_name": "Chocolat",
-      "comparable_name": "chocolat",
+      "normalized_name": "Chocolat Nestlé",
+      "comparable_name": "chocolat nestle",
       "unit_price": 2.25,
       "unit_type": "$/unit"
     },
@@ -3318,10 +3340,10 @@
       "page": 9,
       "quantity": "1,75L",
       "price": 3.29,
-      "normalized_name": "Jus de pomme",
+      "normalized_name": "Jus de pomme Sans nom",
       "category": "Boissons",
       "_split_from": "Jus de pomme ou d’orange Sans nom",
-      "comparable_name": "jus de pomme",
+      "comparable_name": "jus de pomme sans nom",
       "unit_price": 1.88,
       "unit_type": "$/L"
     },
@@ -3371,7 +3393,11 @@
       "normalized_name": "Beurre d’arachide",
       "comparable_name": "beurre d'arachide",
       "unit_price": 0.5,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Crème à café sans nom",
@@ -3496,8 +3522,11 @@
       "category": "Condiments et sauces",
       "normalized_name": "Sauce pour pâtes",
       "comparable_name": "sauce pour pates",
-      "unit_price": 0.0,
-      "unit_type": "$/L"
+      "unit_price": 0.77,
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Plat cuisiné",
@@ -3535,8 +3564,8 @@
       "quantity": "631-900g",
       "price": 17.97,
       "category": "Boissons",
-      "normalized_name": "Café moulu",
-      "comparable_name": "cafe moulu",
+      "normalized_name": "Café moulu Maxwell House",
+      "comparable_name": "cafe moulu maxwell house",
       "unit_price": 19.97,
       "unit_type": "$/kg"
     },
@@ -3561,8 +3590,8 @@
       "quantity": "150 g",
       "price": 6.0,
       "category": "Boissons",
-      "normalized_name": "Café instantané",
-      "comparable_name": "cafe instantane",
+      "normalized_name": "Café instantané Maxwell House",
+      "comparable_name": "cafe instantane maxwell house",
       "unit_price": 40.0,
       "unit_type": "$/kg"
     },
@@ -3646,7 +3675,7 @@
       "category": "Produits laitiers et oeufs",
       "_split_from": "Yogourt Siggi’s ou iÖGO",
       "comparable_name": "yogourt siggi'",
-      "unit_price": 0.01,
+      "unit_price": 8.67,
       "unit_type": "$/kg"
     },
     {
@@ -3660,7 +3689,7 @@
       "category": "Produits laitiers et oeufs",
       "_split_from": "Yogourt Astro ou iÖGO",
       "comparable_name": "yogourt iogo",
-      "unit_price": 0.01,
+      "unit_price": 4.67,
       "unit_type": "$/kg"
     },
     {
@@ -3674,7 +3703,7 @@
       "category": "Produits laitiers et oeufs",
       "_split_from": "Yogourt Astro ou iÖGO",
       "comparable_name": "yogourt astro",
-      "unit_price": 0.01,
+      "unit_price": 4.67,
       "unit_type": "$/kg"
     },
     {
@@ -3753,8 +3782,8 @@
       "quantity": "4L",
       "price": 4.67,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait",
-      "comparable_name": "lait",
+      "normalized_name": "Lait Sealtest",
+      "comparable_name": "lait sealtest",
       "unit_price": 1.17,
       "unit_type": "$/L"
     },
@@ -3808,7 +3837,10 @@
       "normalized_name": "Liquide lave-glace",
       "comparable_name": "liquide lave-glace",
       "unit_price": 0.07,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Amandes enrobées de chocolat au lait PC",
@@ -3834,7 +3866,11 @@
       "normalized_name": "Vinaigre blanc",
       "comparable_name": "vinaigre blanc",
       "unit_price": 0.06,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Tomates en dés sans nom",
@@ -3860,7 +3896,10 @@
       "normalized_name": "Mayonnaise",
       "comparable_name": "mayonnaise",
       "unit_price": 0.56,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Beurre de campagne baratté PC",
@@ -3870,8 +3909,8 @@
       "quantity": "454 g",
       "price": 1.5,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Beurre",
-      "comparable_name": "beurre",
+      "normalized_name": "Beurre PC",
+      "comparable_name": "beurre pc",
       "unit_price": 3.3,
       "unit_type": "$/kg"
     },
@@ -3899,7 +3938,10 @@
       "normalized_name": "Crème sure",
       "comparable_name": "creme sure",
       "unit_price": 1.0,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Sirop d'érable PC",

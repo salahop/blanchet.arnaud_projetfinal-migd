@@ -28,7 +28,10 @@
       "normalized_name": "Fromage mozzarella",
       "comparable_name": "fromage mozzarella",
       "unit_price": 5.55,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Poitrines de poulet désossées Zabiha Halal",
@@ -113,7 +116,10 @@
       "normalized_name": "Sirop d’érable",
       "comparable_name": "sirop d'erable",
       "unit_price": 5.88,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Filet de truite Steelhead frais",
@@ -208,8 +214,8 @@
       "price": 6.94,
       "regular_price": 9.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Pâté",
-      "comparable_name": "pate",
+      "normalized_name": "Pâté Plaisirs Gastronomique",
+      "comparable_name": "pate plaisirs gastronomique",
       "unit_price": 23.13,
       "unit_type": "$/kg"
     },
@@ -373,7 +379,10 @@
       "normalized_name": "Saucisse de poulet fumée",
       "comparable_name": "saucisse de poulet fumee",
       "unit_price": 2.78,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Fromage à la crème Lactantia",
@@ -442,8 +451,8 @@
       "price": 4.47,
       "regular_price": 5.29,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait",
-      "comparable_name": "lait",
+      "normalized_name": "Lait Lactantia",
+      "comparable_name": "lait lactantia",
       "unit_price": 2.23,
       "unit_type": "$/L"
     },
@@ -803,8 +812,8 @@
       "page": 3,
       "quantity": "1,54 L",
       "category": "Boissons",
-      "normalized_name": "Jus d'orange",
-      "comparable_name": "jus d'orange"
+      "normalized_name": "Jus d'orange Irrésistible",
+      "comparable_name": "jus d'orange irresistible"
     },
     {
       "name": "Pâtes alimentaires Selection",
@@ -1051,7 +1060,10 @@
       "_split_from": "Pommes Cortland, McIntosh ou pommes Spartan, Empire, Russet",
       "comparable_name": "pomme cortland",
       "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pomme McIntosh",
@@ -1067,7 +1079,10 @@
       "_split_from": "Pommes Cortland, McIntosh ou pommes Spartan, Empire, Russet",
       "comparable_name": "pomme mcintosh",
       "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pomme Spartan",
@@ -1099,7 +1114,10 @@
       "_split_from": "Pommes Cortland, McIntosh ou pommes Spartan, Empire, Russet",
       "comparable_name": "pomme empire",
       "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pomme Russet",
@@ -1577,7 +1595,10 @@
       "normalized_name": "Poulet entier",
       "comparable_name": "poulet entier",
       "unit_price": 4.49,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Cubes de boeuf bourguignon",
@@ -1632,8 +1653,8 @@
       "quantity": "500g",
       "price": 8.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon Lafleur",
+      "comparable_name": "bacon lafleur",
       "unit_price": 17.98,
       "unit_type": "$/kg"
     },
@@ -1863,7 +1884,10 @@
       "normalized_name": "Mélange à muffin",
       "comparable_name": "melange a muffin",
       "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Craquelins Vinta",
@@ -1914,10 +1938,10 @@
       "page": 7,
       "quantity": "35-75g",
       "price": 1.11,
-      "normalized_name": "Chocolat",
+      "normalized_name": "Chocolat Nestlé",
       "category": "Collations et confiseries",
       "_split_from": "Friandises chocolatées Nestlé, Hershey's, Cadbury ou Mars",
-      "comparable_name": "chocolat",
+      "comparable_name": "chocolat nestle",
       "unit_price": 14.8,
       "unit_type": "$/kg"
     },
@@ -2090,8 +2114,8 @@
       "quantity": "595g",
       "price": 6.99,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Pain",
-      "comparable_name": "pain",
+      "normalized_name": "Pain Little Northern Bakehouse",
+      "comparable_name": "pain little northern bakehouse",
       "unit_price": 11.75,
       "unit_type": "$/kg"
     },
@@ -2284,7 +2308,10 @@
       "_split_from": "Vin rouge, blanc ou rosé",
       "comparable_name": "vin rouge",
       "unit_price": 11.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Vin blanc",
@@ -2298,7 +2325,10 @@
       "_split_from": "Vin rouge, blanc ou rosé",
       "comparable_name": "vin blanc",
       "unit_price": 11.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Vin rosé",
@@ -2489,7 +2519,7 @@
       "regular_price": 4.79,
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Fromage Selection",
-      "comparable_name": "fromage",
+      "comparable_name": "fromage selection",
       "unit_price": 15.96,
       "unit_type": "$/kg"
     },
@@ -2584,7 +2614,10 @@
       "normalized_name": "Fines herbe",
       "comparable_name": "fines herbe",
       "unit_price": 132.86,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Vinaigre blanc Selection",
@@ -3014,8 +3047,8 @@
       "price": 3.99,
       "regular_price": 4.39,
       "category": "Boissons",
-      "normalized_name": "Nectar",
-      "comparable_name": "nectar",
+      "normalized_name": "Nectar Del Monte",
+      "comparable_name": "nectar del monte",
       "unit_price": 2.49,
       "unit_type": "$/L"
     },
@@ -3147,8 +3180,8 @@
       "price": 2.99,
       "regular_price": 3.79,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Riz",
-      "comparable_name": "riz",
+      "normalized_name": "Riz Grâce",
+      "comparable_name": "riz grace",
       "unit_price": 17.09,
       "unit_type": "$/kg"
     },
@@ -3839,8 +3872,8 @@
       "price": 8.29,
       "regular_price": 9.29,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille",
-      "comparable_name": "croustille",
+      "normalized_name": "Croustille Frito-Lay",
+      "comparable_name": "croustille frito-lay",
       "unit_price": 17.98,
       "unit_type": "$/kg"
     },
@@ -4039,7 +4072,7 @@
       "regular_price": 12.99,
       "category": "Fruits et légumes",
       "normalized_name": "Mangue rouge",
-      "comparable_name": "mangue rouge",
+      "comparable_name": "mangues rouge",
       "unit_price": 5.0,
       "unit_type": "$/kg"
     },

@@ -140,8 +140,8 @@
       "quantity": "500g",
       "price": 5.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon La Cage",
+      "comparable_name": "bacon la cage",
       "unit_price": 11.98,
       "unit_type": "$/kg"
     },
@@ -255,7 +255,7 @@
       "category": "Condiments et sauces",
       "normalized_name": "Mayonnaise",
       "comparable_name": "mayonnaise",
-      "unit_price": 0.01,
+      "unit_price": 5.62,
       "unit_type": "$/L"
     },
     {
@@ -394,10 +394,10 @@
       "page": 5,
       "quantity": "90-199 g",
       "price": 2.5,
-      "normalized_name": "Croustille",
+      "normalized_name": "Croustille Quaker",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles ou galettes de riz Crispy minis Quaker",
-      "comparable_name": "croustille",
+      "comparable_name": "croustille quaker",
       "unit_price": 12.56,
       "unit_type": "$/kg"
     },
@@ -514,7 +514,10 @@
       "normalized_name": "Citron",
       "comparable_name": "citron",
       "unit_price": 0.77,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Grenade",
@@ -742,7 +745,10 @@
       "normalized_name": "Laitue romaine",
       "comparable_name": "laitue romaine",
       "unit_price": 5.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Pistache salée",
@@ -858,8 +864,8 @@
       "origin": "Canada",
       "quantity": "600 g",
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Pain",
-      "comparable_name": "pain"
+      "normalized_name": "Pain Country Harvest",
+      "comparable_name": "pain country harvest"
     },
     {
       "name": "Confiture",
@@ -941,7 +947,7 @@
       "category": "Boissons",
       "_split_from": "Boissons Minute Maid, Dél-ice ou Fuze",
       "comparable_name": "minute maid",
-      "unit_price": 2.36,
+      "unit_price": 18.85,
       "unit_type": "$/L"
     },
     {
@@ -955,7 +961,7 @@
       "category": "Boissons",
       "_split_from": "Boissons Minute Maid, Dél-ice ou Fuze",
       "comparable_name": "del-ice",
-      "unit_price": 2.36,
+      "unit_price": 18.85,
       "unit_type": "$/L"
     },
     {
@@ -969,7 +975,7 @@
       "category": "Boissons",
       "_split_from": "Boissons Minute Maid, Dél-ice ou Fuze",
       "comparable_name": "fuze",
-      "unit_price": 2.36,
+      "unit_price": 18.85,
       "unit_type": "$/L"
     },
     {
@@ -994,11 +1000,11 @@
       "page": 4,
       "quantity": "650/750 g",
       "price": 3.33,
-      "normalized_name": "Yogourt",
+      "normalized_name": "Yogourt Liberté",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Yogourt Astro, iÖGO ou Liberté classique",
-      "comparable_name": "yogourt",
-      "unit_price": 0.01,
+      "comparable_name": "yogourt liberte",
+      "unit_price": 4.44,
       "unit_type": "$/kg"
     },
     {
@@ -1052,7 +1058,7 @@
       "category": "Condiments et sauces",
       "normalized_name": "Sauce pour pâtes",
       "comparable_name": "sauce pour pates",
-      "unit_price": 0.01,
+      "unit_price": 5.45,
       "unit_type": "$/L"
     },
     {
@@ -1146,7 +1152,7 @@
       "category": "Collations et confiseries",
       "normalized_name": "Maïs soufflé",
       "comparable_name": "mais souffle",
-      "unit_price": 0.19,
+      "unit_price": 23.33,
       "unit_type": "$/kg"
     },
     {
@@ -1231,7 +1237,10 @@
       "_split_from": "Assouplissant textile ou rehausseur Downy ou Gain ou détergent à lessive Tide Pods",
       "comparable_name": "assouplissant textile",
       "unit_price": 15.77,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Rehausseur de parfum textile",
@@ -1364,10 +1373,10 @@
       "date": "20251225",
       "page": 4,
       "quantity": "4 L",
-      "normalized_name": "Lait",
+      "normalized_name": "Lait Sealtest",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Lait Québon, Sealtest ou Natrel",
-      "comparable_name": "lait"
+      "comparable_name": "lait sealtest"
     },
     {
       "name": "Galette de riz",
@@ -1394,7 +1403,10 @@
       "normalized_name": "Friandise glacée",
       "comparable_name": "friandise glacee",
       "unit_price": 4.5,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Yogourt grec Liberté",
@@ -1590,8 +1602,8 @@
       "quantity": "473 mL",
       "price": 5.0,
       "category": "Collations et confiseries",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée Ben & Jerry'",
+      "comparable_name": "creme glacee ben & jerry'",
       "unit_price": 10.57,
       "unit_type": "$/L"
     },
@@ -1710,8 +1722,8 @@
       "quantity": "12x341ml",
       "price": 7.5,
       "category": "Boissons",
-      "normalized_name": "Thé glacé",
-      "comparable_name": "the glace",
+      "normalized_name": "Thé glacé Nestea (canettes variétés)",
+      "comparable_name": "the glace nestea",
       "unit_price": 1.83,
       "unit_type": "$/L"
     },

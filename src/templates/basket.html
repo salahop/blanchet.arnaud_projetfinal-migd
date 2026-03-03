@@ -283,6 +283,33 @@
     color: var(--secondary);
   }
 
+  /* ===== MISMATCH WARNING ===== */
+  .basket-mismatch-warning {
+    font-size: 0.72rem;
+    color: #92400E;
+    background: #FEF3C7;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-radius: var(--radius-md);
+    padding: 0.4rem 0.75rem;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .item-qty {
+    font-size: 0.62rem;
+    color: var(--tertiary);
+    background: var(--surface-dim);
+    padding: 0.1rem 0.35rem;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+  }
+  .item-unit-info {
+    font-size: 0.62rem;
+    color: var(--tertiary);
+    white-space: nowrap;
+  }
+
   /* ===== EMPTY STATE ===== */
   .empty-basket-msg {
     text-align: center;
@@ -447,15 +474,21 @@
       const data = await res.json();
 
       if (data.current_prices && data.current_prices.length > 0) {
-        const prices = data.current_prices.filter(p => p.price != null && !p.unit_mismatch);
-        // Store all retailer prices for savings calculation
-        allPriceData[item.name] = prices;
-        if (prices.length > 0) {
-          prices.sort((a, b) => (a.unit_price || a.price) - (b.unit_price || b.price));
-          const best = prices[0];
-          item.bestPrice = best.unit_price || best.price;
+        const allPrices = data.current_prices.filter(p => p.price != null);
+        // Store all retailer prices for savings calculation (use real prices)
+        allPriceData[item.name] = allPrices;
+        // Check for format mismatches across retailers
+        const hasMismatch = allPrices.some(p => p.unit_mismatch);
+        if (allPrices.length > 0) {
+          // Sort by real price (cheapest package)
+          allPrices.sort((a, b) => a.price - b.price);
+          const best = allPrices[0];
+          item.bestPrice = best.price;              // Real package price for totals
+          item.unitPrice = best.unit_price || null;  // Supplementary $/unit info
           item.retailer = best.retailer;
           item.unitLabel = best.unit_label || null;
+          item.quantity = best.quantity || null;
+          item.hasMismatch = hasMismatch;
         }
       }
     } catch (e) {
@@ -514,11 +547,12 @@
   // ===== CSV EXPORT =====
   function exportCSV() {
     if (basketItems.length === 0) return;
-    let csv = 'Produit,Prix,Detaillant\n';
+    let csv = 'Produit,Quantite,Prix,Detaillant\n';
     basketItems.forEach(item => {
       const price = item.bestPrice != null ? item.bestPrice.toFixed(2) : '';
+      const qty = item.quantity || '';
       const retailer = item.retailer || '';
-      csv += `"${item.name}",${price},"${retailer}"\n`;
+      csv += `"${item.name}","${qty}",${price},"${retailer}"\n`;
     });
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
@@ -594,6 +628,17 @@
     document.getElementById('progressFill').style.width =
       `${basketItems.length > 0 ? Math.round(checkedCount / basketItems.length * 100) : 0}%`;
 
+    // Mismatch warning banner
+    const mismatchItems = basketItems.filter(i => i.hasMismatch);
+    if (mismatchItems.length > 0) {
+      const names = mismatchItems.map(i => i.name).join(', ');
+      el.innerHTML += `
+        <div class="basket-mismatch-warning">
+          <i class="fas fa-triangle-exclamation"></i>
+          ${mismatchItems.length} produit${mismatchItems.length > 1 ? 's' : ''} avec des formats differents entre detaillants (${names}) — comparaison approximative.
+        </div>`;
+    }
+
     // Calculate savings vs most expensive store
     renderSavings(total);
   }
@@ -617,7 +662,7 @@
       itemsWithPrices.forEach(item => {
         const storePrice = (allPriceData[item.name] || []).find(p => p.retailer === store);
         if (storePrice) {
-          total += storePrice.unit_price || storePrice.price;
+          total += storePrice.price;
         } else {
           hasAll = false;
           total += item.bestPrice || 0;
@@ -658,8 +703,17 @@
       const retBadge = showRetailer && item.retailer
         ? `<span class="badge-retailer ${getRetailerClass(item.retailer)}" style="font-size: 0.62rem; padding: 0.08rem 0.3rem;"><i class="fas fa-store"></i> ${item.retailer}</span>`
         : '';
-      const labelHtml = item.unitLabel ? `<span class="item-detail">/ ${item.unitLabel}</span>` : '';
-      rightHtml = `${retBadge} <span class="item-price">${formatPrice(item.bestPrice)}</span> ${labelHtml}`;
+      // Show quantity/format (R2)
+      const qtyHtml = item.quantity ? `<span class="item-qty">${item.quantity}</span>` : '';
+      // Show unit price as supplement when different from real price (R2)
+      const unitHtml = (item.unitPrice && item.unitLabel && Math.abs(item.unitPrice - item.bestPrice) > 0.01)
+        ? `<span class="item-unit-info">(${formatPrice(item.unitPrice)} / ${item.unitLabel})</span>`
+        : (item.unitLabel ? `<span class="item-unit-info">/ ${item.unitLabel}</span>` : '');
+      // Mismatch warning icon (R3)
+      const mismatchIcon = item.hasMismatch
+        ? `<span class="item-detail" style="color: #D97706;" title="Formats differents entre detaillants"><i class="fas fa-triangle-exclamation"></i></span>`
+        : '';
+      rightHtml = `${retBadge} ${qtyHtml} ${mismatchIcon} <span class="item-price">${formatPrice(item.bestPrice)}</span> ${unitHtml}`;
     } else {
       rightHtml = '<span class="item-detail" style="color: var(--warning);">Non trouve</span>';
     }

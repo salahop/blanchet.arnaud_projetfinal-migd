@@ -10,7 +10,7 @@ from psycopg2.extras import RealDictCursor
 from datetime import datetime
 import logging
 
-from src.helpers import get_db_connection, parse_quantity, UNIT_LABELS, enrich_with_unit_prices
+from src.helpers import get_db_connection, parse_quantity, UNIT_LABELS, enrich_with_unit_prices, check_unit_price_plausibility
 
 logger = logging.getLogger(__name__)
 
@@ -700,6 +700,7 @@ def get_deals():
                     count, unit_type = parsed
                     d['unit_price'] = round(d['price'] / count, 2)
                     d['unit_label'] = UNIT_LABELS.get(unit_type, unit_type)
+                check_unit_price_plausibility(d)
 
             # Python-side sort + pagination for unit_price
             if unit_price_sort:
@@ -837,19 +838,18 @@ def compare_product(product_name):
 
     try:
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
-            # Current prices (most recent date per retailer)
+            # Current prices (only from each retailer's latest flyer)
             cur.execute("""
                 WITH latest_per_retailer AS (
                     SELECT fp.retailer_id, MAX(d.date) as max_date
                     FROM fact_price fp
-                    JOIN dim_product p ON fp.product_id = p.product_id
                     JOIN dim_date d ON fp.date_id = d.date_id
-                    WHERE p.comparable_name = %s
                     GROUP BY fp.retailer_id
                 )
                 SELECT
                     r.name as retailer,
                     fp.normalized_name as name,
+                    p.category,
                     fp.price,
                     fp.regular_price,
                     fp.quantity,
@@ -865,7 +865,7 @@ def compare_product(product_name):
                 JOIN latest_per_retailer lpr ON fp.retailer_id = lpr.retailer_id AND d.date = lpr.max_date
                 WHERE p.comparable_name = %s
                 ORDER BY fp.price ASC
-            """, (product_name, product_name))
+            """, (product_name,))
             current = cur.fetchall()
 
             for p in current:
@@ -878,6 +878,8 @@ def compare_product(product_name):
 
             # Enrich with unit prices for fair cross-retailer comparison
             enrich_with_unit_prices(current)
+            for p in current:
+                check_unit_price_plausibility(p)
 
             # Price history (all dates, all retailers)
             cur.execute("""
@@ -978,20 +980,18 @@ def compare_basket():
                     if r.get(f) is not None:
                         r[f] = float(r[f])
 
-            # Compute unit prices for each row
+            # Compute unit prices per product group (with lb↔kg conversion)
+            product_groups = {}
             for row in rows:
-                parsed = parse_quantity(row.get('quantity'))
-                if parsed and parsed[0] > 0:
-                    count, unit_type = parsed
-                    row['unit_price'] = round(row['price'] / count, 2)
-                    row['unit_label'] = UNIT_LABELS.get(unit_type, unit_type)
-                    row['unit_count'] = count
-                else:
-                    row['unit_price'] = row['price']
-                    row['unit_label'] = None
-                    row['unit_count'] = 1
+                cn = row['comparable_name']
+                if cn not in product_groups:
+                    product_groups[cn] = []
+                product_groups[cn].append(row)
 
-            # Organize by retailer
+            for cn, group in product_groups.items():
+                enrich_with_unit_prices(group)
+
+            # Organize by retailer — use REAL price for totals, not unit_price
             retailer_totals = {}
             retailer_items = {}
             for row in rows:
@@ -1000,12 +1000,12 @@ def compare_basket():
                     retailer_totals[ret] = 0
                     retailer_items[ret] = {}
                 cn = row['comparable_name']
-                if cn not in retailer_items[ret] or row['unit_price'] < retailer_items[ret][cn]['unit_price']:
+                if cn not in retailer_items[ret] or row['price'] < retailer_items[ret][cn]['price']:
                     retailer_items[ret][cn] = row
 
             for ret in retailer_items:
                 retailer_totals[ret] = round(sum(
-                    item['unit_price'] for item in retailer_items[ret].values()
+                    item['price'] for item in retailer_items[ret].values()
                 ), 2)
 
             # Build retailer summary
@@ -1022,14 +1022,14 @@ def compare_basket():
                     'missing': missing
                 })
 
-            # Smart split
+            # Smart split — use REAL price for comparison
             best_per_item = {}
             for item_name in items:
                 best_price = None
                 best_ret = None
                 for ret in retailer_items:
                     if item_name in retailer_items[ret]:
-                        p = retailer_items[ret][item_name]['unit_price']
+                        p = retailer_items[ret][item_name]['price']
                         if best_price is None or p < best_price:
                             best_price = p
                             best_ret = ret

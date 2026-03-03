@@ -173,7 +173,10 @@
       "normalized_name": "Pizza surgelée",
       "comparable_name": "pizza surgelee",
       "unit_price": 5.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Cantaloup",
@@ -216,7 +219,10 @@
       "normalized_name": "Côte levée de porc",
       "comparable_name": "cote levee de porc",
       "unit_price": 9.55,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pizza Resto Pizz",
@@ -254,10 +260,10 @@
       "quantity": "125-200 g ou 340-400 g ou 300-375 g",
       "price": 4.0,
       "regular_price": 7.55,
-      "normalized_name": "Fromage",
+      "normalized_name": "Fromage Saputo",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage Saputo ou salades Fontaine Santé ou produits gastronomiques",
-      "comparable_name": "fromage",
+      "comparable_name": "fromage saputo",
       "unit_price": 20.0,
       "unit_type": "$/kg"
     },
@@ -299,8 +305,8 @@
       "quantity": "2 L",
       "price": 4.99,
       "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée Coaticook",
+      "comparable_name": "creme glacee coaticook",
       "unit_price": 2.5,
       "unit_type": "$/L"
     },
@@ -406,8 +412,8 @@
       "quantity": "200 g",
       "price": 1.0,
       "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Pâté",
-      "comparable_name": "pate",
+      "normalized_name": "Pâté Swanson",
+      "comparable_name": "pate swanson",
       "unit_price": 5.0,
       "unit_type": "$/kg"
     },
@@ -508,7 +514,7 @@
       "category": "Condiments et sauces",
       "_split_from": "Trempettes ou mini hummus",
       "comparable_name": "hummus",
-      "unit_price": 0.07,
+      "unit_price": 13.22,
       "unit_type": "$/kg"
     },
     {
@@ -675,8 +681,8 @@
       "quantity": "283-525 g",
       "price": 3.0,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréale Post",
+      "comparable_name": "cereale post",
       "unit_price": 5.71,
       "unit_type": "$/kg"
     },
@@ -687,10 +693,10 @@
       "page": 2,
       "quantity": "2.5 L ou 12x100 g",
       "price": 6.5,
-      "normalized_name": "Jus",
+      "normalized_name": "Jus Del Monte",
       "category": "Boissons",
       "_split_from": "Jus Del Monte ou yogourt Activia",
-      "comparable_name": "jus",
+      "comparable_name": "jus del monte",
       "unit_price": 65.0,
       "unit_type": "$/kg"
     },
@@ -1062,8 +1068,8 @@
       "quantity": "282-336 g",
       "price": 2.67,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Petit gâteau",
-      "comparable_name": "gateau",
+      "normalized_name": "Petit gâteau Vachon",
+      "comparable_name": "gateau vachon",
       "unit_price": 7.95,
       "unit_type": "$/kg"
     },
@@ -1104,9 +1110,12 @@
       "normalized_name": "Mangue rouge",
       "category": "Fruits et légumes",
       "_split_from": "Mangues rouges ou Ataulfo",
-      "comparable_name": "mangue rouge",
+      "comparable_name": "mangues rouge",
       "unit_price": 1.5,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Mangue Ataulfo",
@@ -1376,8 +1385,8 @@
       "quantity": "6 un.",
       "price": 6.0,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Muffin",
-      "comparable_name": "muffin",
+      "normalized_name": "Muffin Délices du Marché",
+      "comparable_name": "muffin delices du marche",
       "unit_price": 6.0,
       "unit_type": "$/unit"
     },
@@ -1390,8 +1399,8 @@
       "quantity": "640-840g",
       "price": 6.0,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Petit pain",
-      "comparable_name": "pain",
+      "normalized_name": "Petit pain Boulangerie ACE",
+      "comparable_name": "pain boulangerie ace",
       "unit_price": 7.14,
       "unit_type": "$/kg"
     },
@@ -1537,7 +1546,7 @@
       "category": "Viandes et volailles",
       "normalized_name": "Brochette de souvlaki",
       "comparable_name": "brochette de souvlaki",
-      "unit_price": 0.04,
+      "unit_price": 20.3,
       "unit_type": "$/kg"
     },
     {
@@ -1593,7 +1602,10 @@
       "normalized_name": "Foie de veau",
       "comparable_name": "foie de veau",
       "unit_price": 14.29,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pompanos entiers SeaQuest surgelés",
@@ -1714,7 +1726,10 @@
       "normalized_name": "Fromage Babybel",
       "comparable_name": "fromage babybel",
       "unit_price": 11.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Tofu Unisoya",
@@ -1810,7 +1825,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Tomate en conserve",
       "comparable_name": "tomate en conserve",
-      "unit_price": 0.0,
+      "unit_price": 2.51,
       "unit_type": "$/L"
     },
     {
@@ -1823,7 +1838,7 @@
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Plat d’accompagnement",
       "comparable_name": "plat d'accompagnement",
-      "unit_price": 0.09,
+      "unit_price": 11.05,
       "unit_type": "$/kg"
     },
     {
@@ -1836,7 +1851,7 @@
       "category": "Collations et confiseries",
       "normalized_name": "Craquelin Cheez-It",
       "comparable_name": "craquelin cheez-it",
-      "unit_price": 0.05,
+      "unit_price": 10.0,
       "unit_type": "$/kg"
     },
     {
@@ -1945,7 +1960,7 @@
       "category": "Collations et confiseries",
       "_split_from": "Biscuits Suprême ou Meteo ou Maxi Fruits ou Normandie Date",
       "comparable_name": "biscuit supreme",
-      "unit_price": 0.03,
+      "unit_price": 8.33,
       "unit_type": "$/kg"
     },
     {
@@ -1959,7 +1974,7 @@
       "category": "Collations et confiseries",
       "_split_from": "Biscuits Suprême ou Meteo ou Maxi Fruits ou Normandie Date",
       "comparable_name": "biscuit meteo",
-      "unit_price": 0.03,
+      "unit_price": 8.33,
       "unit_type": "$/kg"
     },
     {
@@ -1973,7 +1988,7 @@
       "category": "Collations et confiseries",
       "_split_from": "Biscuits Suprême ou Meteo ou Maxi Fruits ou Normandie Date",
       "comparable_name": "biscuit maxi fruit",
-      "unit_price": 0.03,
+      "unit_price": 8.33,
       "unit_type": "$/kg"
     },
     {
@@ -1987,7 +2002,7 @@
       "category": "Collations et confiseries",
       "_split_from": "Biscuits Suprême ou Meteo ou Maxi Fruits ou Normandie Date",
       "comparable_name": "biscuit normandie date",
-      "unit_price": 0.03,
+      "unit_price": 8.33,
       "unit_type": "$/kg"
     },
     {
@@ -2085,7 +2100,10 @@
       "normalized_name": "Gruau-frigo",
       "comparable_name": "gruau-frigo",
       "unit_price": 110.17,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Gaufre Eggo",
@@ -2301,10 +2319,10 @@
       "page": 7,
       "quantity": "90-99 g",
       "price": 3.0,
-      "normalized_name": "Croustille",
+      "normalized_name": "Croustille Quaker",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles ou galettes de riz Crispy minis Quaker",
-      "comparable_name": "croustille",
+      "comparable_name": "croustille quaker",
       "unit_price": 30.3,
       "unit_type": "$/kg"
     },
@@ -2372,8 +2390,8 @@
       "quantity": "1,75 L",
       "price": 0.5,
       "category": "Boissons",
-      "normalized_name": "Thé glacé",
-      "comparable_name": "the glace",
+      "normalized_name": "Thé glacé sans nom",
+      "comparable_name": "the glace sans nom",
       "unit_price": 0.29,
       "unit_type": "$/L"
     },
@@ -2437,10 +2455,13 @@
       "quantity": "unité",
       "price": 3.5,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Riz",
-      "comparable_name": "riz",
+      "normalized_name": "Riz Ben's Original",
+      "comparable_name": "riz ben's",
       "unit_price": 3.5,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pouding Snack Pack",
@@ -2476,8 +2497,8 @@
       "quantity": "1.54 L",
       "price": 3.5,
       "category": "Boissons",
-      "normalized_name": "Boisson gazeuse",
-      "comparable_name": "boisson gazeuse",
+      "normalized_name": "Boisson gazeuse Minute Maid",
+      "comparable_name": "boisson gazeuse minute maid",
       "unit_price": 2.27,
       "unit_type": "$/L"
     },
@@ -2629,7 +2650,11 @@
       "normalized_name": "Légume surgelé",
       "comparable_name": "legume surgele",
       "unit_price": 0.67,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Produit à cuisson PAM",
@@ -2765,7 +2790,10 @@
       "_split_from": "Chocolat Kinder ou coeurs de gelée Jolly Rancher",
       "comparable_name": "chocolat kinder",
       "unit_price": 18.0,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Gelée Jolly Rancher",
@@ -3190,7 +3218,10 @@
       "normalized_name": "Saucisse de poulet fumée",
       "comparable_name": "saucisse de poulet fumee",
       "unit_price": 0.67,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Sirop Nesquik",
@@ -3203,7 +3234,7 @@
       "category": "Boissons",
       "_split_from": "Sirop ou poudre Nesquik",
       "comparable_name": "sirop nesquik",
-      "unit_price": 0.02,
+      "unit_price": 11.11,
       "unit_type": "$/kg"
     },
     {
@@ -3217,7 +3248,7 @@
       "category": "Boissons",
       "_split_from": "Sirop ou poudre Nesquik",
       "comparable_name": "poudre nesquik",
-      "unit_price": 0.02,
+      "unit_price": 11.11,
       "unit_type": "$/kg"
     },
     {
@@ -3353,7 +3384,7 @@
       "category": "Condiments et sauces",
       "normalized_name": "Bouillon , Oxo ou Bovril",
       "comparable_name": "bouillon , oxo ou bovril",
-      "unit_price": 0.19,
+      "unit_price": 28.57,
       "unit_type": "$/kg"
     },
     {
@@ -3419,12 +3450,15 @@
       "page": 11,
       "quantity": "unité",
       "price": 3.5,
-      "normalized_name": "Yogourt",
+      "normalized_name": "Yogourt Liberté",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Yogourt Yoplait ou Liberté",
-      "comparable_name": "yogourt",
+      "comparable_name": "yogourt liberte",
       "unit_price": 3.5,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Produit de soin buccal",
@@ -3577,7 +3611,10 @@
       "_split_from": "Produits Tide, Gain, Downy, Cheer, Bounce ou Ivory Neige",
       "comparable_name": "detergent a lessive",
       "unit_price": 40.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Adoucissant",
@@ -3632,7 +3669,7 @@
       "category": "Produits ménagers",
       "_split_from": "Nettoyant pour vitres Windex ou nettoyants Scrubbing Bubbles ou Fantastik",
       "comparable_name": "nettoyant pour vitre",
-      "unit_price": 0.01,
+      "unit_price": 10.53,
       "unit_type": "$/L"
     },
     {
@@ -3642,11 +3679,11 @@
       "page": 11,
       "quantity": "765/950 mL; 946/950 mL; 650 mL",
       "price": 10.0,
-      "normalized_name": "Nettoyant",
+      "normalized_name": "Nettoyant Fanta",
       "category": "Produits ménagers",
       "_split_from": "Nettoyant pour vitres Windex ou nettoyants Scrubbing Bubbles ou Fantastik",
-      "comparable_name": "nettoyant",
-      "unit_price": 0.01,
+      "comparable_name": "nettoyant fanta",
+      "unit_price": 10.53,
       "unit_type": "$/L"
     },
     {
@@ -3738,7 +3775,7 @@
       "category": "Collations et confiseries",
       "normalized_name": "Craquelins Premium Plus",
       "comparable_name": "craquelins plus",
-      "unit_price": 0.02,
+      "unit_price": 8.32,
       "unit_type": "$/kg"
     },
     {
@@ -3842,8 +3879,8 @@
       "quantity": "4L",
       "price": 3.25,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait",
-      "comparable_name": "lait",
+      "normalized_name": "Lait Sealtest",
+      "comparable_name": "lait sealtest",
       "unit_price": 0.81,
       "unit_type": "$/L"
     },
@@ -3856,7 +3893,7 @@
       "price": 2.5,
       "category": "Collations et confiseries",
       "normalized_name": "Craquelin Crisper",
-      "comparable_name": "craquelin crisper",
+      "comparable_name": "craquelins crisp",
       "unit_price": 17.24,
       "unit_type": "$/kg"
     },
@@ -3923,7 +3960,7 @@
       "category": "Collations et confiseries",
       "normalized_name": "Biscuit Celebration",
       "comparable_name": "biscuit celebration",
-      "unit_price": 0.06,
+      "unit_price": 12.5,
       "unit_type": "$/kg"
     },
     {
@@ -3950,7 +3987,10 @@
       "normalized_name": "Épice",
       "comparable_name": "epice",
       "unit_price": 3.33,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Café instantané PC",
@@ -3960,10 +4000,13 @@
       "quantity": "80-100 g",
       "price": 0.5,
       "category": "Boissons",
-      "normalized_name": "Café instantané",
+      "normalized_name": "Café instantané PC",
       "comparable_name": "cafe instantane",
       "unit_price": 5.0,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Lanières, pépites ou burgers de poulet sans nom surgelés",
@@ -3976,7 +4019,10 @@
       "normalized_name": "Lanières, pépites ou burgers de poulet surgelé",
       "comparable_name": "lanieres, pepites ou burgers de poulet surgele",
       "unit_price": 0.55,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Beurre sans nom",
@@ -3986,8 +4032,8 @@
       "quantity": "454 g",
       "price": 0.5,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Beurre",
-      "comparable_name": "beurre",
+      "normalized_name": "Beurre sans nom",
+      "comparable_name": "beurre sans nom",
       "unit_price": 1.1,
       "unit_type": "$/kg"
     },
@@ -4108,7 +4154,7 @@
       "category": "Pâtes, riz et céréales",
       "_split_from": "Gnocchi ou risotto PC",
       "comparable_name": "gnocchi",
-      "unit_price": 0.01,
+      "unit_price": 2.5,
       "unit_type": "$/kg"
     },
     {
@@ -4122,7 +4168,7 @@
       "category": "Pâtes, riz et céréales",
       "_split_from": "Gnocchi ou risotto PC",
       "comparable_name": "risotto",
-      "unit_price": 0.01,
+      "unit_price": 2.5,
       "unit_type": "$/kg"
     },
     {
@@ -4136,7 +4182,10 @@
       "normalized_name": "Aile de poulet",
       "comparable_name": "aile de poulet",
       "unit_price": 2.2,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Barres de chocolat PC",
@@ -4175,7 +4224,11 @@
       "normalized_name": "Lasagne à la viande",
       "comparable_name": "lasagne a la viande",
       "unit_price": 0.88,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Express Passe",

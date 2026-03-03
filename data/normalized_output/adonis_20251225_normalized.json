@@ -282,8 +282,8 @@
       "price": 4.94,
       "regular_price": 7.49,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée Häagen-Daz",
+      "comparable_name": "creme glacee haagen-daz",
       "unit_price": 5.97,
       "unit_type": "$/L"
     },
@@ -809,7 +809,7 @@
       "regular_price": 2.99,
       "category": "Fruits et légumes",
       "normalized_name": "Mangue rouge",
-      "comparable_name": "mangue rouge",
+      "comparable_name": "mangues rouge",
       "unit_price": 2.5,
       "unit_type": "$/unit"
     },
@@ -1004,7 +1004,10 @@
       "normalized_name": "Herbe fraîche assortie",
       "comparable_name": "herbe fraiche",
       "unit_price": 119.05,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Plateaux fruits et légumes",
@@ -1471,8 +1474,8 @@
       "price": 7.99,
       "regular_price": 10.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon Maple Leaf",
+      "comparable_name": "bacon maple leaf",
       "unit_price": 21.31,
       "unit_type": "$/kg"
     },
@@ -1804,10 +1807,10 @@
       "quantity": "310ml",
       "price": 1.99,
       "regular_price": 2.49,
-      "normalized_name": "Lait",
+      "normalized_name": "Lait Neilson",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Lait Lait’s Go ou Neilson",
-      "comparable_name": "lait",
+      "comparable_name": "lait neilson",
       "unit_price": 6.42,
       "unit_type": "$/L"
     },
@@ -1845,14 +1848,14 @@
       "name": "Jus Oasis",
       "retailer": "adonis",
       "date": "20251225",
-      "page": 5,
-      "quantity": "1,5L",
-      "price": 4.79,
-      "regular_price": 6.99,
+      "page": 7,
+      "quantity": "960 ml",
+      "price": 2.49,
+      "regular_price": 2.79,
       "category": "Boissons",
-      "normalized_name": "Jus",
-      "comparable_name": "jus",
-      "unit_price": 3.19,
+      "normalized_name": "Jus Oasis",
+      "comparable_name": "jus oasis",
+      "unit_price": 2.59,
       "unit_type": "$/L"
     },
     {
@@ -1878,8 +1881,8 @@
       "price": 6.99,
       "regular_price": 8.29,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Beurre",
-      "comparable_name": "beurre",
+      "normalized_name": "Beurre Lactantia",
+      "comparable_name": "beurre lactantia",
       "unit_price": 15.4,
       "unit_type": "$/kg"
     },
@@ -2663,20 +2666,6 @@
       "unit_type": "$/L"
     },
     {
-      "name": "Jus Oasis",
-      "retailer": "adonis",
-      "date": "20251225",
-      "page": 7,
-      "quantity": "960 ml",
-      "price": 2.49,
-      "regular_price": 2.79,
-      "category": "Boissons",
-      "normalized_name": "Jus Oasis",
-      "comparable_name": "jus oasis",
-      "unit_price": 2.59,
-      "unit_type": "$/L"
-    },
-    {
       "name": "Biscuits Balocco",
       "retailer": "adonis",
       "date": "20251225",
@@ -2685,8 +2674,8 @@
       "price": 4.99,
       "regular_price": 5.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Biscuit",
-      "comparable_name": "biscuit",
+      "normalized_name": "Biscuit Balocco",
+      "comparable_name": "biscuit balocco",
       "unit_price": 7.13,
       "unit_type": "$/kg"
     },
@@ -2815,10 +2804,10 @@
       "quantity": "864-925 g",
       "price": 21.99,
       "regular_price": 24.99,
-      "normalized_name": "Café moulu",
+      "normalized_name": "Café moulu Maxwell House",
       "category": "Boissons",
       "_split_from": "Café en grain Irrésistible ou café moulu Maxwell House",
-      "comparable_name": "cafe moulu",
+      "comparable_name": "cafe moulu maxwell house",
       "unit_price": 23.77,
       "unit_type": "$/kg"
     },

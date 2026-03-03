@@ -89,7 +89,10 @@
       "normalized_name": "Poitrine de poulet désossée",
       "comparable_name": "poitrine de poulet",
       "unit_price": 2.99,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Bifteck d’aloyau",
@@ -231,8 +234,8 @@
       "price": 4.94,
       "regular_price": 9.99,
       "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée Häagen-Daz",
+      "comparable_name": "creme glacee haagen-daz",
       "unit_price": 9.88,
       "unit_type": "$/L"
     },
@@ -273,8 +276,8 @@
       "quantity": "4L",
       "price": 15.0,
       "category": "Boissons",
-      "normalized_name": "Vin blanc",
-      "comparable_name": "vin blanc",
+      "normalized_name": "Vin Nicolas Laloux (Blanc)",
+      "comparable_name": "vin nicolas laloux",
       "unit_price": 3.75,
       "unit_type": "$/L"
     },
@@ -773,7 +776,10 @@
       "_split_from": "Sacs à ordures Glad ou sacs à ordures Biovërt",
       "comparable_name": "sac a ordure",
       "unit_price": 7.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Nettoyant",
@@ -1428,8 +1434,8 @@
       "price": 4.29,
       "regular_price": 4.49,
       "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Soupe biologique Biologique",
-      "comparable_name": "soupe",
+      "normalized_name": "Soupe biologique Biologique Compliment",
+      "comparable_name": "soupe compliment",
       "unit_price": 10.78,
       "unit_type": "$/L"
     },
@@ -1573,7 +1579,10 @@
       "_split_from": "Thé ou tisane biologiques en sachets Yogi Tea",
       "comparable_name": "the",
       "unit_price": 5.29,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Tisane",
@@ -1626,12 +1635,15 @@
       "quantity": "8 à 16 unité",
       "price": 7.99,
       "regular_price": 15.79,
-      "normalized_name": "Café moulu",
+      "normalized_name": "Café moulu K-Cup",
       "category": "Boissons",
       "_split_from": "Café Nabob, Maxwell House, Carte Noire, Tassimo ou K-Cup",
-      "comparable_name": "cafe moulu",
+      "comparable_name": "cafe moulu k-cup",
       "unit_price": 7.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pâtes alimentaires Alitkane",
@@ -1670,8 +1682,8 @@
       "price": 7.99,
       "regular_price": 11.29,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Riz",
-      "comparable_name": "riz",
+      "normalized_name": "Riz Lundberg",
+      "comparable_name": "riz lundberg",
       "unit_price": 17.6,
       "unit_type": "$/kg"
     },
@@ -2399,8 +2411,8 @@
       "quantity": "24x500ml",
       "price": 4.99,
       "category": "Boissons",
-      "normalized_name": "Eau",
-      "comparable_name": "eau",
+      "normalized_name": "Eau Naya",
+      "comparable_name": "eau naya",
       "unit_price": 0.42,
       "unit_type": "$/L"
     },
@@ -2417,7 +2429,10 @@
       "_split_from": "Muffins anglais, pains à hamburger ou à hot-dog ou tortillas POM",
       "comparable_name": "muffin anglais",
       "unit_price": 2.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Pain hamburger",
@@ -2432,7 +2447,10 @@
       "_split_from": "Muffins anglais, pains à hamburger ou à hot-dog ou tortillas POM",
       "comparable_name": "pain hamburger",
       "unit_price": 2.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Pain hot-dog",
@@ -2476,7 +2494,10 @@
       "_split_from": "Muffins anglais, pains à hamburger ou à hot-dog ou tortillas POM",
       "comparable_name": "tortilla",
       "unit_price": 2.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Oeufs gros Nutri",
@@ -2519,7 +2540,10 @@
       "_split_from": "Café Nabob, Maxwell House, Carte Noire, Tassimo ou K-Cup",
       "comparable_name": "capsule de cafe tassimo",
       "unit_price": 7.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Capsule de café K-Cup",
@@ -2534,7 +2558,10 @@
       "_split_from": "Café Nabob, Maxwell House, Carte Noire, Tassimo ou K-Cup",
       "comparable_name": "capsule de cafe k-cup",
       "unit_price": 7.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Céréale Kellogg's",
@@ -2544,10 +2571,10 @@
       "quantity": "210 à 525g",
       "price": 3.87,
       "regular_price": 7.49,
-      "normalized_name": "Céréale",
+      "normalized_name": "Céréale Kellogg'",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales ou substitut de repas Kellogg's",
-      "comparable_name": "cereale",
+      "comparable_name": "cereale kellogg'",
       "unit_price": 7.37,
       "unit_type": "$/kg"
     },
@@ -2616,10 +2643,10 @@
       "quantity": "398 à 907g",
       "price": 1.29,
       "regular_price": 2.79,
-      "normalized_name": "Sauce",
+      "normalized_name": "Sauce St-Hubert",
       "category": "Condiments et sauces",
       "_split_from": "Sauce ou mélange à sauce St-Hubert",
-      "comparable_name": "sauce",
+      "comparable_name": "sauce st-hubert",
       "unit_price": 1.42,
       "unit_type": "$/kg"
     },
@@ -2636,7 +2663,10 @@
       "_split_from": "Sauce ou mélange à sauce St-Hubert",
       "comparable_name": "melange a sauce",
       "unit_price": 1.42,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Budweiser",
@@ -2766,8 +2796,8 @@
       "price": 5.99,
       "regular_price": 6.95,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon Compliment",
+      "comparable_name": "bacon compliment",
       "unit_price": 15.97,
       "unit_type": "$/kg"
     },
@@ -2847,7 +2877,10 @@
       "normalized_name": "Mandarine Sumo",
       "comparable_name": "mandarine sumo",
       "unit_price": 6.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Oranges Cara Cara",
@@ -3122,7 +3155,10 @@
       "normalized_name": "Jus de pomme",
       "comparable_name": "jus de pomme",
       "unit_price": 3.49,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Bananes biologiques et équitables",
@@ -3152,7 +3188,10 @@
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
       "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Poire Anjou",
@@ -3316,7 +3355,10 @@
       "normalized_name": "Tulipe",
       "comparable_name": "tulipe",
       "unit_price": 14.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Plante d'intérieur Aglaonema",
@@ -4200,7 +4242,10 @@
       "normalized_name": "Saumon fumé surgelé",
       "comparable_name": "saumon fume surgele",
       "unit_price": 71.36,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Produit de la mer à saveur de crabe",
@@ -5178,10 +5223,10 @@
       "quantity": "8 x 200 mL ou 10 x 200 mL",
       "price": 3.99,
       "regular_price": 4.99,
-      "normalized_name": "Thé glacé",
+      "normalized_name": "Thé glacé Minute Maid",
       "category": "Boissons",
       "_split_from": "Jus de fruits Minute Maid ou thé glacé",
-      "comparable_name": "the glace",
+      "comparable_name": "the glace minute maid",
       "unit_price": 2.49,
       "unit_type": "$/L"
     },
@@ -5299,7 +5344,10 @@
       "normalized_name": "Bâtonnet de fromage",
       "comparable_name": "batonnet de fromage",
       "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Cocktail aux légumes V8",

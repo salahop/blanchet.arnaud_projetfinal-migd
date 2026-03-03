@@ -106,8 +106,8 @@
       "quantity": "800-1000g",
       "price": 20.0,
       "category": "Boissons",
-      "normalized_name": "Café moulu",
-      "comparable_name": "cafe moulu",
+      "normalized_name": "Café moulu PC",
+      "comparable_name": "cafe moulu pc",
       "unit_price": 20.0,
       "unit_type": "$/kg"
     },
@@ -145,10 +145,10 @@
       "origin": "Canada",
       "quantity": "12x100g ou 2,5L",
       "price": 6.5,
-      "normalized_name": "Jus",
+      "normalized_name": "Jus Del Monte",
       "category": "Boissons",
       "_split_from": "Yogourt Activia ou jus Del Monte",
-      "comparable_name": "jus",
+      "comparable_name": "jus del monte",
       "unit_price": 5.42,
       "unit_type": "$/kg"
     },
@@ -273,8 +273,8 @@
       "quantity": "2 L",
       "price": 5.0,
       "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée premium Chapman'",
+      "comparable_name": "creme glacee chapman'",
       "unit_price": 2.5,
       "unit_type": "$/L"
     },
@@ -762,10 +762,10 @@
       "page": 3,
       "quantity": "340-375 g",
       "price": 1.5,
-      "normalized_name": "Pâte",
+      "normalized_name": "Pâte Catelli",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Pâtes Smart ou grains entiers Catelli",
-      "comparable_name": "pate",
+      "comparable_name": "pate catelli",
       "unit_price": 4.0,
       "unit_type": "$/kg"
     },
@@ -808,7 +808,10 @@
       "normalized_name": "Poitrine de poulet",
       "comparable_name": "poitrine de poulet",
       "unit_price": 13.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Gros œufs blancs de poules en liberté avec oméga 3 PC Menu Bleu",
@@ -1247,7 +1250,10 @@
       "normalized_name": "Pepsi",
       "comparable_name": "pepsi",
       "unit_price": 7.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Chips tortilla Tostitos",
@@ -1297,8 +1303,8 @@
       "quantity": "12 unité",
       "price": 7.0,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Petit gâteau",
-      "comparable_name": "gateau",
+      "normalized_name": "Petit gâteau Délices du Marché",
+      "comparable_name": "gateau delices du marche",
       "unit_price": 7.0,
       "unit_type": "$/unit"
     },
@@ -1310,8 +1316,8 @@
       "quantity": "455 - 725 g",
       "price": 5.0,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréale General Mill",
+      "comparable_name": "cereale general mill",
       "unit_price": 6.9,
       "unit_type": "$/kg"
     },

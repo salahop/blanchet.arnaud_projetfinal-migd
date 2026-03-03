@@ -135,7 +135,10 @@
       "_split_from": "Bâtonnets de fromage Black Diamond Ficello ou fromage râpé Cracker Barrel",
       "comparable_name": "batonnet de fromage ficello",
       "unit_price": 5.97,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Fromage cheddar",
@@ -150,7 +153,10 @@
       "_split_from": "Bâtonnets de fromage Black Diamond Ficello ou fromage râpé Cracker Barrel",
       "comparable_name": "fromage cheddar",
       "unit_price": 5.97,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Gâteau",
@@ -160,10 +166,10 @@
       "quantity": "unité",
       "price": 2.77,
       "regular_price": 4.99,
-      "normalized_name": "Gâteau",
+      "normalized_name": "Gâteau Vachon",
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Gâteaux ou tartelettes Vachon",
-      "comparable_name": "gateau",
+      "comparable_name": "gateau vachon",
       "unit_price": 2.77,
       "unit_type": "$/unit"
     },
@@ -384,10 +390,10 @@
       "quantity": "2L",
       "price": 4.49,
       "regular_price": 7.99,
-      "normalized_name": "Lait au chocolat",
+      "normalized_name": "Lait au chocolat Natrel",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Lait Natrel finement filtré 2% ou lait au chocolat Québon ou rehausseur de café International Delight",
-      "comparable_name": "lait au chocolat",
+      "comparable_name": "lait au chocolat natrel",
       "unit_price": 2.25,
       "unit_type": "$/L"
     },
@@ -486,8 +492,8 @@
       "price": 5.49,
       "regular_price": 7.49,
       "category": "Boissons",
-      "normalized_name": "Jus d'orange",
-      "comparable_name": "jus d'orange",
+      "normalized_name": "Jus d'orange Tropicana",
+      "comparable_name": "jus d'orange tropicana",
       "unit_price": 4.04,
       "unit_type": "$/L"
     },
@@ -549,7 +555,10 @@
       "_split_from": "Friandises glacées Compliments ou dessert glacé Breyers ou boisson à base de plantes Silk",
       "comparable_name": "friandise glacee",
       "unit_price": 0.24,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Dessert glacé",
@@ -564,7 +573,10 @@
       "_split_from": "Friandises glacées Compliments ou dessert glacé Breyers ou boisson à base de plantes Silk",
       "comparable_name": "dessert glace",
       "unit_price": 0.24,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Boisson à base de plantes",
@@ -2172,8 +2184,8 @@
       "price": 6.99,
       "regular_price": 8.49,
       "category": "Viandes et volailles",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon Olymel",
+      "comparable_name": "bacon olymel",
       "unit_price": 18.64,
       "unit_type": "$/kg"
     },
@@ -2483,7 +2495,10 @@
       "normalized_name": "Boîte à lunch",
       "comparable_name": "boite a lunch",
       "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Salade C’est prêt!",
@@ -2906,7 +2921,10 @@
       "_split_from": "Thé ou tisane en sachets Twinings",
       "comparable_name": "tisane",
       "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Yogourt grec biologique",
@@ -3188,10 +3206,10 @@
       "quantity": "1.5L ou 250g",
       "price": 6.79,
       "regular_price": 8.49,
-      "normalized_name": "Beurre",
+      "normalized_name": "Beurre Natrel",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Beurre biologique ou lait biologique Natrel",
-      "comparable_name": "beurre",
+      "comparable_name": "beurre natrel",
       "unit_price": 27.16,
       "unit_type": "$/kg"
     },
@@ -3203,10 +3221,10 @@
       "quantity": "1.5L ou 250g",
       "price": 6.79,
       "regular_price": 8.49,
-      "normalized_name": "Lait",
+      "normalized_name": "Lait Natrel",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Beurre biologique ou lait biologique Natrel",
-      "comparable_name": "lait",
+      "comparable_name": "lait natrel",
       "unit_price": 27.16,
       "unit_type": "$/kg"
     },
@@ -3436,10 +3454,10 @@
       "quantity": "540 ml",
       "price": 3.49,
       "regular_price": 3.99,
-      "normalized_name": "Soupe",
+      "normalized_name": "Soupe St-Hubert",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Chaudrée, potage ou soupe St-Hubert",
-      "comparable_name": "soupe",
+      "comparable_name": "soupe st-hubert",
       "unit_price": 6.46,
       "unit_type": "$/L"
     },
@@ -3479,10 +3497,10 @@
       "quantity": "398 ml ou 20 à 57 g",
       "price": 1.66,
       "regular_price": 2.69,
-      "normalized_name": "Sauce",
+      "normalized_name": "Sauce St-Hubert",
       "category": "Condiments et sauces",
       "_split_from": "Sauce ou mélange à sauce St-Hubert",
-      "comparable_name": "sauce",
+      "comparable_name": "sauce st-hubert",
       "unit_price": 29.12,
       "unit_type": "$/kg"
     },
@@ -3599,10 +3617,10 @@
       "quantity": "340g",
       "price": 2.99,
       "regular_price": 4.19,
-      "normalized_name": "Pâte sans gluten",
+      "normalized_name": "Pâte sans gluten Catelli",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Pâtes alimentaires Catelli sans gluten ou nouilles aux œufs No Yolks",
-      "comparable_name": "pate",
+      "comparable_name": "pate catelli",
       "unit_price": 8.79,
       "unit_type": "$/kg"
     },
@@ -4477,7 +4495,10 @@
       "normalized_name": "Bleuet",
       "comparable_name": "bleuet",
       "unit_price": 9.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Figues noires fraîches",
@@ -5137,7 +5158,10 @@
       "normalized_name": "Wasabi",
       "comparable_name": "wasabi",
       "unit_price": 76.51,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Nouilles instantanées Nissin",

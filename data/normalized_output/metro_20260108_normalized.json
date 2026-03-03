@@ -142,7 +142,10 @@
       "_split_from": "Pommes Cortland ou McIntosh",
       "comparable_name": "pomme cortland",
       "unit_price": 0.55,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Pomme McIntosh",
@@ -199,8 +202,8 @@
       "price": 6.99,
       "regular_price": 9.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon Lafleur",
+      "comparable_name": "bacon lafleur",
       "unit_price": 13.98,
       "unit_type": "$/kg"
     },
@@ -294,8 +297,8 @@
       "price": 3.33,
       "regular_price": 4.49,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréale General Mill",
+      "comparable_name": "cereale general mill",
       "unit_price": 9.79,
       "unit_type": "$/kg"
     },
@@ -455,8 +458,8 @@
       "quantity": "50-100g",
       "regular_price": 6.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Chocolat",
-      "comparable_name": "chocolat"
+      "normalized_name": "Chocolat Excellence Lindt",
+      "comparable_name": "chocolat excellence lindt"
     },
     {
       "name": "Huile d'olive Gallo",
@@ -545,8 +548,8 @@
       "price": 2.99,
       "regular_price": 3.79,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Riz",
-      "comparable_name": "riz",
+      "normalized_name": "Riz Bistro Express Ben’s Original",
+      "comparable_name": "riz bistro express ben's",
       "unit_price": 11.96,
       "unit_type": "$/kg"
     },
@@ -559,8 +562,8 @@
       "price": 4.99,
       "regular_price": 7.49,
       "category": "Boissons",
-      "normalized_name": "Jus d'orange",
-      "comparable_name": "jus d'orange",
+      "normalized_name": "Jus d'orange Tropicana",
+      "comparable_name": "jus d'orange tropicana",
       "unit_price": 3.67,
       "unit_type": "$/L"
     },
@@ -739,7 +742,10 @@
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
       "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Poivrons verts",
@@ -1243,7 +1249,7 @@
       "regular_price": 17.99,
       "category": "Viandes et volailles",
       "normalized_name": "Portions de poulet panée",
-      "comparable_name": "portion de poulet panee",
+      "comparable_name": "portions de poulet panee",
       "unit_price": 18.56,
       "unit_type": "$/kg"
     },
@@ -1269,8 +1275,8 @@
       "quantity": "4 unités",
       "price": 4.99,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Muffin",
-      "comparable_name": "muffin",
+      "normalized_name": "Muffin Isabelle Huot",
+      "comparable_name": "muffin isabelle huot",
       "unit_price": 4.99,
       "unit_type": "$/unit"
     },
@@ -1727,8 +1733,8 @@
       "price": 23.99,
       "regular_price": 26.99,
       "category": "Boissons",
-      "normalized_name": "Café moulu",
-      "comparable_name": "cafe moulu",
+      "normalized_name": "Café moulu Irrésistible",
+      "comparable_name": "cafe moulu irresistible",
       "unit_price": 70.56,
       "unit_type": "$/kg"
     },
@@ -1755,8 +1761,8 @@
       "price": 9.49,
       "regular_price": 9.99,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait",
-      "comparable_name": "lait",
+      "normalized_name": "Lait Lactantia",
+      "comparable_name": "lait lactantia",
       "unit_price": 4.75,
       "unit_type": "$/L"
     },
@@ -2388,8 +2394,8 @@
       "price": 3.0,
       "regular_price": 3.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille",
-      "comparable_name": "croustille",
+      "normalized_name": "Croustilles Yum Yum",
+      "comparable_name": "croustilles yum yum",
       "unit_price": 15.0,
       "unit_type": "$/kg"
     },
@@ -2500,7 +2506,7 @@
       "regular_price": 7.98,
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Fromage Sélection",
-      "comparable_name": "fromage",
+      "comparable_name": "fromage selection",
       "unit_price": 17.47,
       "unit_type": "$/kg"
     },
@@ -2573,7 +2579,10 @@
       "_split_from": "Friandises chocolatées Nestlé Aero, KitKat ou Coffee Crisp",
       "comparable_name": "chocolat kitkat",
       "unit_price": 144.04,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Chocolat Coffee Crisp",
@@ -2588,7 +2597,10 @@
       "_split_from": "Friandises chocolatées Nestlé Aero, KitKat ou Coffee Crisp",
       "comparable_name": "chocolat coffee crisp",
       "unit_price": 144.04,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     }
   ],
   "_normalization_completed": true

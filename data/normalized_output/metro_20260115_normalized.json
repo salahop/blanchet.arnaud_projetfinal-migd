@@ -113,8 +113,8 @@
       "regular_price": 1.99,
       "origin": "Canada",
       "category": "Condiments et sauces",
-      "normalized_name": "Jus de tomate",
-      "comparable_name": "jus de tomate",
+      "normalized_name": "Jus de tomate Heinz",
+      "comparable_name": "jus de tomate heinz",
       "unit_price": 0.9,
       "unit_type": "$/L"
     },
@@ -454,10 +454,10 @@
       "page": 2,
       "quantity": "345-975g",
       "regular_price": 6.99,
-      "normalized_name": "Céréale",
+      "normalized_name": "Céréale General Mill",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Kellogg's ou General Mills",
-      "comparable_name": "cereale"
+      "comparable_name": "cereale general mill"
     },
     {
       "name": "Yogourt à boire Iögo Nano",
@@ -508,7 +508,10 @@
       "normalized_name": "Pain tranché biologique",
       "comparable_name": "pain tranche",
       "unit_price": 5.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Détergent pour la lessive Gain",
@@ -634,7 +637,7 @@
       "regular_price": 11.99,
       "category": "Boissons",
       "normalized_name": "Boisson énergisante Spark",
-      "comparable_name": "boisson energisante spark",
+      "comparable_name": "boisson energisante starbuck",
       "unit_price": 21.96,
       "unit_type": "$/L"
     },
@@ -971,7 +974,10 @@
       "normalized_name": "Friandise glacée",
       "comparable_name": "friandise glacee",
       "unit_price": 5.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg_$/L"
+      ]
     },
     {
       "name": "Collation aux pommes Mieux-être",
@@ -1247,8 +1253,8 @@
       "quantity": "40x200ml",
       "price": 15.49,
       "category": "Boissons",
-      "normalized_name": "Jus",
-      "comparable_name": "jus",
+      "normalized_name": "Jus Selection",
+      "comparable_name": "jus selection",
       "unit_price": 1.94,
       "unit_type": "$/L"
     },
@@ -1363,7 +1369,7 @@
       "price": 2.69,
       "category": "Fruits et légumes",
       "normalized_name": "Mangue rouge",
-      "comparable_name": "mangue rouge",
+      "comparable_name": "mangues rouge",
       "unit_price": 2.69,
       "unit_type": "$/unit"
     },
@@ -1389,8 +1395,8 @@
       "quantity": "473 ml",
       "price": 3.99,
       "category": "Boissons",
-      "normalized_name": "Jus de grenade",
-      "comparable_name": "jus de grenade",
+      "normalized_name": "Jus de grenade Pom",
+      "comparable_name": "jus de grenade pom",
       "unit_price": 8.44,
       "unit_type": "$/L"
     },
@@ -1419,7 +1425,10 @@
       "normalized_name": "Pomelo",
       "comparable_name": "pomelo",
       "unit_price": 3.49,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Clémentines avec tige et feuilles",
@@ -1641,7 +1650,10 @@
       "_split_from": "Pousses ou mélange Les Fermes GoodLeaf",
       "comparable_name": "pousse",
       "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Mélange de pousses",
@@ -2364,7 +2376,10 @@
       "normalized_name": "Filet de poisson pané",
       "comparable_name": "filet de poisson pane",
       "unit_price": 8.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Filets de saumon sauvage du Pacifique Catch of the Day Prise du jour",
@@ -2692,7 +2707,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Pain carré",
       "comparable_name": "pain carre",
-      "unit_price": 8.72,
+      "unit_price": 34.9,
       "unit_type": "$/kg"
     },
     {
@@ -2706,7 +2721,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Petit pain panini",
       "comparable_name": "pain panini",
-      "unit_price": 15.4,
+      "unit_price": 92.41,
       "unit_type": "$/kg"
     },
     {
@@ -2762,7 +2777,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Tortilla",
       "comparable_name": "tortilla",
-      "unit_price": 2.34,
+      "unit_price": 18.71,
       "unit_type": "$/kg"
     },
     {
@@ -2776,7 +2791,10 @@
       "normalized_name": "Hummus",
       "comparable_name": "hummus",
       "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Fondue parmesan Sélection",
@@ -3300,8 +3318,8 @@
       "price": 2.99,
       "regular_price": 4.19,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait au chocolat",
-      "comparable_name": "lait au chocolat",
+      "normalized_name": "Lait au chocolat Sealtest",
+      "comparable_name": "lait au chocolat sealtest",
       "unit_price": 2.99,
       "unit_type": "$/L"
     },
@@ -3648,7 +3666,7 @@
       "price": 1.99,
       "regular_price": 2.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille",
+      "normalized_name": "Croustilles Sélection",
       "comparable_name": "croustille",
       "unit_price": 9.95,
       "unit_type": "$/kg"
@@ -3718,8 +3736,8 @@
       "price": 4.79,
       "regular_price": 5.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Chocolat",
-      "comparable_name": "chocolat",
+      "normalized_name": "Chocolat Irrésistible",
+      "comparable_name": "chocolat irresistible",
       "unit_price": 47.9,
       "unit_type": "$/kg"
     },
@@ -3749,7 +3767,10 @@
       "normalized_name": "Capsule de café",
       "comparable_name": "capsule de cafe",
       "unit_price": 11.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Sauce B.B.Q Diana ou Bulls-Eye",
@@ -3774,8 +3795,8 @@
       "price": 9.99,
       "regular_price": 11.99,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Riz",
-      "comparable_name": "riz",
+      "normalized_name": "Riz Dainty",
+      "comparable_name": "riz dainty",
       "unit_price": 6.66,
       "unit_type": "$/kg"
     },
@@ -3889,7 +3910,10 @@
       "normalized_name": "Frite de gras de canard surgelée",
       "comparable_name": "frite de gras de canard surgelee",
       "unit_price": 0.25,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Gratins dauphinois Cool & Simple",
@@ -3903,7 +3927,10 @@
       "normalized_name": "Gratin dauphinois surgelé",
       "comparable_name": "gratin dauphinois surgele",
       "unit_price": 0.25,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Sauce trempette Blue Dragon",

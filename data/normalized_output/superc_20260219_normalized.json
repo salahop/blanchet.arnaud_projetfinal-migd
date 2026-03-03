@@ -249,8 +249,8 @@
       "price": 6.97,
       "regular_price": 9.49,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Pâté",
-      "comparable_name": "pate",
+      "normalized_name": "Pâté Plaisirs Gastronomique",
+      "comparable_name": "pate plaisirs gastronomique",
       "unit_price": 11.91,
       "unit_type": "$/kg"
     },
@@ -335,8 +335,8 @@
       "page": 1,
       "quantity": "960ml",
       "category": "Boissons",
-      "normalized_name": "Jus",
-      "comparable_name": "jus"
+      "normalized_name": "Jus Oasis",
+      "comparable_name": "jus oasis"
     },
     {
       "name": "Tomates Aylmer",
@@ -379,7 +379,7 @@
       "category": "Boissons",
       "_split_from": "Bière Labatt, Molson ou Sleeman",
       "comparable_name": "labatt",
-      "unit_price": 3.44,
+      "unit_price": 82.51,
       "unit_type": "$/L"
     },
     {
@@ -394,7 +394,7 @@
       "category": "Boissons",
       "_split_from": "Bière Labatt, Molson ou Sleeman",
       "comparable_name": "molson",
-      "unit_price": 3.44,
+      "unit_price": 82.51,
       "unit_type": "$/L"
     },
     {
@@ -409,7 +409,7 @@
       "category": "Boissons",
       "_split_from": "Bière Labatt, Molson ou Sleeman",
       "comparable_name": "sleeman",
-      "unit_price": 3.44,
+      "unit_price": 82.51,
       "unit_type": "$/L"
     },
     {
@@ -422,8 +422,11 @@
       "category": "Boissons",
       "normalized_name": "Coors Light",
       "comparable_name": "coors light",
-      "unit_price": 3.44,
-      "unit_type": "$/L"
+      "unit_price": 82.51,
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_16.9x"
+      ]
     },
     {
       "name": "Bière Bud Light",
@@ -435,7 +438,7 @@
       "category": "Boissons",
       "normalized_name": "Bud Light",
       "comparable_name": "bud light",
-      "unit_price": 3.44,
+      "unit_price": 82.51,
       "unit_type": "$/L"
     },
     {
@@ -448,7 +451,7 @@
       "category": "Boissons",
       "normalized_name": "Budweiser",
       "comparable_name": "budweiser",
-      "unit_price": 3.44,
+      "unit_price": 82.51,
       "unit_type": "$/L"
     },
     {
@@ -493,7 +496,10 @@
       "normalized_name": "Tarte",
       "comparable_name": "tarte",
       "unit_price": 9.22,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Craquelins Breton Dare Vinta",
@@ -520,7 +526,7 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Yogourt grec",
       "comparable_name": "yogourt grec",
-      "unit_price": 8.72,
+      "unit_price": 34.9,
       "unit_type": "$/kg"
     },
     {
@@ -588,8 +594,8 @@
       "price": 5.47,
       "regular_price": 7.49,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréale Kellogg'",
+      "comparable_name": "cereale kellogg'",
       "unit_price": 10.94,
       "unit_type": "$/kg"
     },
@@ -735,8 +741,11 @@
       "category": "Boissons",
       "_split_from": "Bière Corona Extra, Stella Artois ou Heineken",
       "comparable_name": "corona extra",
-      "unit_price": 4.37,
-      "unit_type": "$/L"
+      "unit_price": 104.9,
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Stella Artois",
@@ -750,8 +759,11 @@
       "category": "Boissons",
       "_split_from": "Bière Corona Extra, Stella Artois ou Heineken",
       "comparable_name": "stella artois",
-      "unit_price": 4.37,
-      "unit_type": "$/L"
+      "unit_price": 104.9,
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Heineken",
@@ -765,8 +777,11 @@
       "category": "Boissons",
       "_split_from": "Bière Corona Extra, Stella Artois ou Heineken",
       "comparable_name": "heineken",
-      "unit_price": 4.37,
-      "unit_type": "$/L"
+      "unit_price": 104.9,
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Bière non alcoolisée Budweiser Zero",
@@ -779,7 +794,7 @@
       "category": "Boissons",
       "normalized_name": "Budweiser Zero",
       "comparable_name": "budweiser zero",
-      "unit_price": 4.69,
+      "unit_price": 56.31,
       "unit_type": "$/L"
     },
     {
@@ -1064,7 +1079,10 @@
       "_split_from": "Gros cantaloup ou mini melon d’eau sans pépins",
       "comparable_name": "melon d'eau",
       "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pêche",
@@ -1744,7 +1762,10 @@
       "_split_from": "Vin rouge ou blanc Christophe Dalbray, Wallaroo Trail ou Vinea",
       "comparable_name": "vin rouge wallaroo trail",
       "unit_price": 1.25,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Vin blanc Wallaroo Trail",
@@ -1759,7 +1780,10 @@
       "_split_from": "Vin rouge ou blanc Christophe Dalbray, Wallaroo Trail ou Vinea",
       "comparable_name": "vin blanc wallaroo trail",
       "unit_price": 1.25,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Vin rouge Vinea",
@@ -1842,8 +1866,8 @@
       "price": 3.29,
       "regular_price": 3.79,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Riz",
-      "comparable_name": "riz",
+      "normalized_name": "Riz Grace",
+      "comparable_name": "riz grace",
       "unit_price": 18.8,
       "unit_type": "$/kg"
     },
@@ -1884,8 +1908,8 @@
       "price": 7.49,
       "regular_price": 8.99,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait",
-      "comparable_name": "lait",
+      "normalized_name": "Lait Natrel",
+      "comparable_name": "lait natrel",
       "unit_price": 3.75,
       "unit_type": "$/L"
     },
@@ -1973,7 +1997,7 @@
       "category": "Collations et confiseries",
       "normalized_name": "Barre granola",
       "comparable_name": "barre granola",
-      "unit_price": 19.93,
+      "unit_price": 99.67,
       "unit_type": "$/kg"
     },
     {
@@ -2085,7 +2109,10 @@
       "normalized_name": "Barre tendre Chewy",
       "comparable_name": "barre tendre chewy",
       "unit_price": 0.92,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Barres tendres Quaker Dipps",
@@ -2098,7 +2125,10 @@
       "normalized_name": "Barre tendre Dipp",
       "comparable_name": "barre tendre dipp",
       "unit_price": 0.84,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Dessert glacé Parlour",
@@ -2196,7 +2226,10 @@
       "normalized_name": "Chocolat de Pâques Kinder",
       "comparable_name": "chocolat de paques kinder",
       "unit_price": 103.36,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Chocolat au lait creux Selection",
@@ -2274,8 +2307,8 @@
       "price": 2.99,
       "regular_price": 3.99,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Petit gâteau",
-      "comparable_name": "gateau",
+      "normalized_name": "Petit gâteau Hostess",
+      "comparable_name": "gateau hostess",
       "unit_price": 2.99,
       "unit_type": "$/unit"
     },
@@ -2388,8 +2421,8 @@
       "price": 1.49,
       "regular_price": 1.59,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille",
-      "comparable_name": "croustille",
+      "normalized_name": "Croustille Grace",
+      "comparable_name": "croustille grace",
       "unit_price": 17.53,
       "unit_type": "$/kg"
     },
@@ -2527,8 +2560,11 @@
       "category": "Collations et confiseries",
       "normalized_name": "Friandise chocolatée",
       "comparable_name": "friandise chocolatee",
-      "unit_price": 29.54,
-      "unit_type": "$/kg"
+      "unit_price": 118.16,
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Mélange de jujubes Selection",
@@ -2596,7 +2632,7 @@
       "category": "Surgelés",
       "normalized_name": "Yogourt glacé",
       "comparable_name": "yogourt glace",
-      "unit_price": 33.28,
+      "unit_price": 199.67,
       "unit_type": "$/L"
     },
     {
@@ -2608,8 +2644,8 @@
       "price": 1.99,
       "regular_price": 2.25,
       "category": "Boissons",
-      "normalized_name": "Boisson gazeuse",
-      "comparable_name": "boisson gazeuse",
+      "normalized_name": "Boisson gazeuse Selection",
+      "comparable_name": "boisson gazeuse selection",
       "unit_price": 0.99,
       "unit_type": "$/L"
     },
@@ -2658,8 +2694,8 @@
       "page": 9,
       "quantity": "4x100g",
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Yogourt",
-      "comparable_name": "yogourt"
+      "normalized_name": "Yogourt Irresistible",
+      "comparable_name": "yogourt irresistible"
     },
     {
       "name": "Fruits surgelés Irrésistible",
@@ -2695,8 +2731,8 @@
       "quantity": "1.54 L",
       "price": 4.49,
       "category": "Boissons",
-      "normalized_name": "Jus d'orange",
-      "comparable_name": "jus d'orange",
+      "normalized_name": "Jus d'orange Irrésistible",
+      "comparable_name": "jus d'orange irresistible",
       "unit_price": 2.92,
       "unit_type": "$/L"
     },
@@ -2735,8 +2771,8 @@
       "quantity": "100 un.",
       "price": 3.99,
       "category": "Boissons",
-      "normalized_name": "Thé",
-      "comparable_name": "the",
+      "normalized_name": "Thé Selection",
+      "comparable_name": "the selection",
       "unit_price": 3.99,
       "unit_type": "$/unit"
     },
@@ -2806,7 +2842,11 @@
       "normalized_name": "Gaufre surgelée",
       "comparable_name": "gaufre surgelee",
       "unit_price": 0.89,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Litière Selection",
@@ -2986,7 +3026,10 @@
       "normalized_name": "Quarts de cuisses de poulet Zabiha Halal",
       "comparable_name": "quarts de cuisses de poulet zabiha halal",
       "unit_price": 0.34,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Cuisses de poulet Zabihah Halal",
@@ -3314,7 +3357,7 @@
       "regular_price": 10.99,
       "category": "Autre",
       "normalized_name": "Mangues rouge",
-      "comparable_name": "mangue rouge",
+      "comparable_name": "mangues rouge",
       "unit_price": 3.5,
       "unit_type": "$/kg"
     },
@@ -3893,8 +3936,8 @@
       "price": 2.79,
       "regular_price": 5.49,
       "category": "Boissons",
-      "normalized_name": "Thé glacé",
-      "comparable_name": "the glace",
+      "normalized_name": "Thé glacé Fuze",
+      "comparable_name": "the glace fuze",
       "unit_price": 1.59,
       "unit_type": "$/L"
     },
@@ -4133,7 +4176,10 @@
       "normalized_name": "Mandarine sumo",
       "comparable_name": "mandarine sumo",
       "unit_price": 12.88,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Clémentines avec tige et feuilles",

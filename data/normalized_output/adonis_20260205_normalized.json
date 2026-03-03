@@ -414,10 +414,10 @@
       "quantity": "450 g, 796 ml",
       "price": 2.0,
       "regular_price": 3.29,
-      "normalized_name": "Pâte",
+      "normalized_name": "Pâte Unico",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Pâtes alimentaires Molisana ou tomates Unico",
-      "comparable_name": "pate",
+      "comparable_name": "pate unico",
       "unit_price": 4.44,
       "unit_type": "$/kg"
     },
@@ -553,7 +553,10 @@
       "_split_from": "Riz basmati Kubba ou olives Cedar",
       "comparable_name": "olive",
       "unit_price": 2.2,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Café instantané Nescafé",
@@ -632,8 +635,8 @@
       "price": 4.44,
       "regular_price": 5.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Biscuit",
-      "comparable_name": "biscuit",
+      "normalized_name": "Biscuit Balocco",
+      "comparable_name": "biscuit balocco",
       "unit_price": 6.34,
       "unit_type": "$/kg"
     },
@@ -674,8 +677,8 @@
       "price": 4.94,
       "regular_price": 9.49,
       "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée Nestlé",
+      "comparable_name": "creme glacee nestle",
       "unit_price": 4.94,
       "unit_type": "$/unit"
     },
@@ -860,7 +863,10 @@
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
       "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Tomates rouges en grappes",
@@ -1160,7 +1166,10 @@
       "normalized_name": "Bleuet",
       "comparable_name": "bleuet",
       "unit_price": 5.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Ananas entier",
@@ -1440,7 +1449,7 @@
       "regular_price": 2.99,
       "category": "Fruits et légumes",
       "normalized_name": "Mangue rouge",
-      "comparable_name": "mangue rouge",
+      "comparable_name": "mangues rouge",
       "unit_price": 2.5,
       "unit_type": "$/unit"
     },
@@ -1714,8 +1723,8 @@
       "price": 5.99,
       "regular_price": 8.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon Selection",
+      "comparable_name": "bacon selection",
       "unit_price": 15.97,
       "unit_type": "$/kg"
     },
@@ -1731,7 +1740,10 @@
       "normalized_name": "Pâté de foie",
       "comparable_name": "pate de foie",
       "unit_price": 7.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Lanière de poulet",
@@ -1973,8 +1985,8 @@
       "price": 5.49,
       "regular_price": 5.59,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait",
-      "comparable_name": "lait",
+      "normalized_name": "Lait Lactantia",
+      "comparable_name": "lait lactantia",
       "unit_price": 2.75,
       "unit_type": "$/L"
     },
@@ -2029,8 +2041,8 @@
       "price": 4.99,
       "regular_price": 6.99,
       "category": "Boissons",
-      "normalized_name": "Jus de fruit",
-      "comparable_name": "jus de fruit",
+      "normalized_name": "Jus de fruit Oasis",
+      "comparable_name": "jus de fruit oasis",
       "unit_price": 3.12,
       "unit_type": "$/L"
     },
@@ -2450,7 +2462,10 @@
       "_split_from": "Plateau sushi shawarma boeuf ou poulet",
       "comparable_name": "shawarma de boeuf",
       "unit_price": 49.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Shawarma de poulet",
@@ -2465,7 +2480,10 @@
       "_split_from": "Plateau sushi shawarma boeuf ou poulet",
       "comparable_name": "shawarma de poulet",
       "unit_price": 49.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Pizzas moyennes Adonis",
@@ -2479,7 +2497,10 @@
       "normalized_name": "Pizza garnie surgelée",
       "comparable_name": "pizza garnie surgelee",
       "unit_price": 7.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Aile de poulet frite",
@@ -2696,8 +2717,8 @@
       "price": 5.99,
       "regular_price": 7.49,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Muffin",
-      "comparable_name": "muffin",
+      "normalized_name": "Muffin Irrésistible",
+      "comparable_name": "muffin irresistible",
       "unit_price": 9.98,
       "unit_type": "$/kg"
     },
@@ -2767,8 +2788,8 @@
       "price": 1.99,
       "regular_price": 2.99,
       "category": "Boissons",
-      "normalized_name": "Jus",
-      "comparable_name": "jus",
+      "normalized_name": "Jus Del Monte",
+      "comparable_name": "jus del monte",
       "unit_price": 2.07,
       "unit_type": "$/L"
     },
@@ -2855,8 +2876,8 @@
       "price": 2.99,
       "regular_price": 3.99,
       "category": "Condiments et sauces",
-      "normalized_name": "Sauces Catelli",
-      "comparable_name": "sauces catelli",
+      "normalized_name": "Sauce Catelli",
+      "comparable_name": "sauce catelli",
       "unit_price": 5.98,
       "unit_type": "$/kg"
     },
@@ -3293,8 +3314,8 @@
       "price": 4.49,
       "regular_price": 6.99,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréales Kellogg’",
+      "comparable_name": "cereale kellogg'",
       "unit_price": 9.96,
       "unit_type": "$/kg"
     },

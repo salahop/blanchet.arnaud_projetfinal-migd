@@ -634,8 +634,8 @@
       "price": 4.49,
       "regular_price": 5.89,
       "category": "Collations et confiseries",
-      "normalized_name": "Chocolat",
-      "comparable_name": "chocolat",
+      "normalized_name": "Chocolat Excellence Lindt",
+      "comparable_name": "chocolat excellence lindt",
       "unit_price": 44.9,
       "unit_type": "$/kg"
     },
@@ -722,8 +722,8 @@
       "price": 4.94,
       "regular_price": 6.99,
       "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée Häagen-Daz",
+      "comparable_name": "creme glacee haagen-daz",
       "unit_price": 10.98,
       "unit_type": "$/L"
     },
@@ -847,8 +847,8 @@
       "quantity": "1L",
       "price": 1.59,
       "category": "Boissons",
-      "normalized_name": "Jus",
-      "comparable_name": "jus",
+      "normalized_name": "Jus Selection",
+      "comparable_name": "jus selection",
       "unit_price": 1.59,
       "unit_type": "$/L"
     },
@@ -925,8 +925,8 @@
       "quantity": "16x100 g",
       "price": 6.49,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Yogourt",
-      "comparable_name": "yogourt",
+      "normalized_name": "Yogourt Irrésistible",
+      "comparable_name": "yogourt irresistible",
       "unit_price": 4.06,
       "unit_type": "$/kg"
     },
@@ -1385,7 +1385,10 @@
       "_split_from": "Mélange de salade Attitude ou laitue Good Leaf",
       "comparable_name": "melange de salade",
       "unit_price": 4.69,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Laitue",
@@ -1400,7 +1403,10 @@
       "_split_from": "Mélange de salade Attitude ou laitue Good Leaf",
       "comparable_name": "laitue",
       "unit_price": 4.69,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Poireaux en rondelles",
@@ -1766,8 +1772,8 @@
       "quantity": "2 L",
       "price": 5.99,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait sans lactose",
-      "comparable_name": "lait",
+      "normalized_name": "Lait sans lactose Natrel",
+      "comparable_name": "lait natrel",
       "unit_price": 3.0,
       "unit_type": "$/L"
     },
@@ -1780,8 +1786,8 @@
       "price": 3.49,
       "regular_price": 5.29,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréale Post",
+      "comparable_name": "cereale post",
       "unit_price": 8.72,
       "unit_type": "$/kg"
     },
@@ -1836,7 +1842,10 @@
       "normalized_name": "Assaisonnement",
       "comparable_name": "assaisonnement",
       "unit_price": 52.08,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Gaufrettes Voortman",
@@ -2312,8 +2321,8 @@
       "price": 8.49,
       "regular_price": 9.99,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Riz",
-      "comparable_name": "riz",
+      "normalized_name": "Riz Ben's Original",
+      "comparable_name": "riz ben's",
       "unit_price": 3.86,
       "unit_type": "$/kg"
     },
@@ -2450,8 +2459,8 @@
       "quantity": "925g",
       "price": 13.99,
       "category": "Boissons",
-      "normalized_name": "Café moulu",
-      "comparable_name": "cafe moulu",
+      "normalized_name": "Café moulu Selection",
+      "comparable_name": "cafe moulu selection",
       "unit_price": 15.12,
       "unit_type": "$/kg"
     },
@@ -2636,7 +2645,7 @@
       "category": "Boissons",
       "normalized_name": "Corona Cero",
       "comparable_name": "corona cero",
-      "unit_price": 5.4,
+      "unit_price": 64.76,
       "unit_type": "$/L"
     },
     {
@@ -2914,8 +2923,8 @@
       "price": 2.88,
       "regular_price": 3.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Biscuit",
-      "comparable_name": "biscuit",
+      "normalized_name": "Biscuits Crispy",
+      "comparable_name": "biscuits crispy",
       "unit_price": 8.23,
       "unit_type": "$/kg"
     },
@@ -3031,7 +3040,10 @@
       "normalized_name": "Sébaste",
       "comparable_name": "sebaste",
       "unit_price": 11.99,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Mélange de la mer Irrésistible",
@@ -3462,7 +3474,10 @@
       "normalized_name": "Champignon cèpe",
       "comparable_name": "champignon cepe",
       "unit_price": 427.86,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Champignons portobellos Mieux-être biologique",
@@ -3504,7 +3519,10 @@
       "normalized_name": "Mélange de champignons sauvages forestier",
       "comparable_name": "melange de champignons sauvages forestier",
       "unit_price": 427.86,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Champignons sauvages shiitake",
@@ -3518,7 +3536,10 @@
       "normalized_name": "Champignon shiitake",
       "comparable_name": "champignon shiitake",
       "unit_price": 356.43,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Champignons pleurotes Mieux-être biologique",
@@ -3560,7 +3581,10 @@
       "normalized_name": "Mélange de champignons pleurotes sauvage",
       "comparable_name": "melange de champignons pleurotes sauvage",
       "unit_price": 356.43,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Mélange de champignons sauvages pour mijoté",
@@ -3574,7 +3598,10 @@
       "normalized_name": "Mélange de champignons sauvages pour mijoté",
       "comparable_name": "melange de champignons sauvages pour mijote",
       "unit_price": 427.86,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Champignons mélange sauté Mieux-être biologique",

@@ -249,8 +249,8 @@
       "price": 3.99,
       "regular_price": 5.49,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Yogourt",
-      "comparable_name": "yogourt",
+      "normalized_name": "Yogourt Riviera",
+      "comparable_name": "yogourt riviera",
       "unit_price": 5.32,
       "unit_type": "$/kg"
     },
@@ -522,8 +522,8 @@
       "price": 3.99,
       "regular_price": 5.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Chocolat",
-      "comparable_name": "chocolat",
+      "normalized_name": "Chocolat Lindt",
+      "comparable_name": "chocolat lindt",
       "unit_price": 39.9,
       "unit_type": "$/kg"
     },
@@ -563,8 +563,8 @@
       "price": 4.94,
       "regular_price": 7.49,
       "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée Häagen-Daz",
+      "comparable_name": "creme glacee haagen-daz",
       "unit_price": 9.88,
       "unit_type": "$/L"
     },
@@ -1897,7 +1897,10 @@
       "_split_from": "Ananas entier ou décortiqué",
       "comparable_name": "ananas decortique",
       "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Olives mixtes marinées dénoyautées",
@@ -2423,8 +2426,8 @@
       "quantity": "4L",
       "price": 5.99,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait",
-      "comparable_name": "lait",
+      "normalized_name": "Lait Beatrice",
+      "comparable_name": "lait beatrice",
       "unit_price": 1.5,
       "unit_type": "$/L"
     },
@@ -2437,8 +2440,8 @@
       "price": 7.99,
       "regular_price": 9.29,
       "category": "Boissons",
-      "normalized_name": "Jus d'orange",
-      "comparable_name": "jus d'orange",
+      "normalized_name": "Jus d'orange Oasis",
+      "comparable_name": "jus d'orange oasis",
       "unit_price": 3.2,
       "unit_type": "$/L"
     },
@@ -2855,7 +2858,10 @@
       "_split_from": "Gâteau tiramisu ou chocolat blanc caramel",
       "comparable_name": "gateau tiramisu",
       "unit_price": 24.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Gâteau chocolat blanc caramel",
@@ -2929,7 +2935,10 @@
       "_split_from": "Plateau sushi ou poulet shawarma",
       "comparable_name": "plateau sushi",
       "unit_price": 49.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Plat shawarma boeuf",
@@ -2944,7 +2953,10 @@
       "_split_from": "Plateau sushi shawarma boeuf ou poulet",
       "comparable_name": "plat shawarma boeuf",
       "unit_price": 49.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Pain orge Deli Samira",
@@ -2973,7 +2985,10 @@
       "_split_from": "Plateau sushi ou poulet shawarma",
       "comparable_name": "plat shawarma poulet",
       "unit_price": 49.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Trempettes Adonis",
@@ -3347,8 +3362,8 @@
       "price": 4.99,
       "regular_price": 6.49,
       "category": "Boissons",
-      "normalized_name": "Eau",
-      "comparable_name": "eau",
+      "normalized_name": "Eau de source naturelle Eska",
+      "comparable_name": "eau de source naturelle eska",
       "unit_price": 0.42,
       "unit_type": "$/L"
     },
@@ -3427,10 +3442,10 @@
       "quantity": "225-250g",
       "price": 1.99,
       "regular_price": 2.99,
-      "normalized_name": "Biscuit",
+      "normalized_name": "Biscuit Cedar",
       "category": "Collations et confiseries",
       "_split_from": "Guimauves Cedar ou biscuits Papadopoulos",
-      "comparable_name": "biscuit",
+      "comparable_name": "biscuit cedar",
       "unit_price": 7.96,
       "unit_type": "$/kg"
     },
@@ -3470,12 +3485,15 @@
       "quantity": "unité",
       "price": 5.99,
       "regular_price": 9.29,
-      "normalized_name": "Céréale",
+      "normalized_name": "Céréale General Mill",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Kellogg's ou General Mills",
-      "comparable_name": "cereale",
+      "comparable_name": "cereale general mill",
       "unit_price": 5.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Confiture Selection",
@@ -3663,8 +3681,8 @@
       "price": 4.99,
       "regular_price": 7.49,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Pain",
-      "comparable_name": "pain",
+      "normalized_name": "Pain biologique Inéwa",
+      "comparable_name": "pain inewa",
       "unit_price": 9.07,
       "unit_type": "$/kg"
     },

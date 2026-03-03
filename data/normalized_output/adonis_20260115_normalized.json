@@ -692,7 +692,10 @@
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
       "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Oranges",
@@ -951,7 +954,10 @@
       "normalized_name": "Bleuet",
       "comparable_name": "bleuet",
       "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Fraises",
@@ -1374,7 +1380,10 @@
       "normalized_name": "Brochette de crevette",
       "comparable_name": "brochette de crevette",
       "unit_price": 1.25,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Filets de tilapia",
@@ -1455,8 +1464,8 @@
       "price": 3.99,
       "regular_price": 5.49,
       "category": "Boissons",
-      "normalized_name": "Jus",
-      "comparable_name": "jus",
+      "normalized_name": "Jus Irrésistible",
+      "comparable_name": "jus irresistible",
       "unit_price": 2.42,
       "unit_type": "$/L"
     },
@@ -1498,10 +1507,10 @@
       "quantity": "630-650g",
       "price": 4.99,
       "regular_price": 6.99,
-      "normalized_name": "Yogourt",
+      "normalized_name": "Yogourt Yoplait",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Yogourt iÖGO ou Yoplait",
-      "comparable_name": "yogourt",
+      "comparable_name": "yogourt yoplait",
       "unit_price": 7.68,
       "unit_type": "$/kg"
     },
@@ -1556,10 +1565,10 @@
       "quantity": "1L",
       "price": 2.99,
       "regular_price": 4.39,
-      "normalized_name": "Lait au chocolat",
+      "normalized_name": "Lait au chocolat Beatrice",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Lait au chocolat ou lait barbotte Beatrice",
-      "comparable_name": "lait au chocolat",
+      "comparable_name": "lait au chocolat beatrice",
       "unit_price": 2.99,
       "unit_type": "$/L"
     },
@@ -1586,10 +1595,10 @@
       "quantity": "1.54L",
       "price": 2.5,
       "regular_price": 4.49,
-      "normalized_name": "Thé glacé",
+      "normalized_name": "Thé glacé Irrésistible",
       "category": "Boissons",
       "_split_from": "Thé glacé ou limonade Irrésistible",
-      "comparable_name": "the glace",
+      "comparable_name": "the glace irresistible",
       "unit_price": 1.62,
       "unit_type": "$/L"
     },
@@ -1823,7 +1832,10 @@
       "_split_from": "Bologne de boeuf ou poulet Halal Alzahrae",
       "comparable_name": "bologne de boeuf",
       "unit_price": 2.24,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Bologne de poulet",
@@ -1838,7 +1850,10 @@
       "_split_from": "Bologne de boeuf ou poulet Halal Alzahrae",
       "comparable_name": "bologne de poulet",
       "unit_price": 2.24,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Viandes froides Marc Angelo",
@@ -2012,8 +2027,8 @@
       "quantity": "475g",
       "regular_price": 3.99,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Pain",
-      "comparable_name": "pain"
+      "normalized_name": "Pain Première Moisson",
+      "comparable_name": "pain premiere moisson"
     },
     {
       "name": "Salades préemballées",
@@ -2672,10 +2687,10 @@
       "quantity": "100 g",
       "price": 8.99,
       "regular_price": 11.99,
-      "normalized_name": "Café instantané",
+      "normalized_name": "Café instantané Nespresso",
       "category": "Boissons",
       "_split_from": "Café instantané Nescafé Gold ou café espresso Nespresso Starbucks",
-      "comparable_name": "cafe instantane",
+      "comparable_name": "cafe instantane nespresso",
       "unit_price": 89.9,
       "unit_type": "$/kg"
     },
@@ -2745,8 +2760,8 @@
       "price": 5.99,
       "regular_price": 8.49,
       "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée Nestlé",
+      "comparable_name": "creme glacee nestle",
       "unit_price": 3.99,
       "unit_type": "$/L"
     },
@@ -2843,8 +2858,8 @@
       "price": 2.5,
       "regular_price": 3.99,
       "category": "Boissons",
-      "normalized_name": "Thé",
-      "comparable_name": "the",
+      "normalized_name": "Thé Cedar",
+      "comparable_name": "the cedar",
       "unit_price": 83.33,
       "unit_type": "$/kg"
     },

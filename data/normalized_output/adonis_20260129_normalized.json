@@ -30,7 +30,10 @@
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
       "unit_price": 2.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Oranges Navel sans pépins",
@@ -526,8 +529,8 @@
       "price": 4.94,
       "regular_price": 7.49,
       "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée Häagen-Daz",
+      "comparable_name": "creme glacee haagen-daz",
       "unit_price": 10.98,
       "unit_type": "$/L"
     },
@@ -925,7 +928,10 @@
       "normalized_name": "Crème de pistache",
       "comparable_name": "creme de pistache",
       "unit_price": 83.28,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Papier parchemin Selection",
@@ -1978,8 +1984,8 @@
       "price": 8.99,
       "regular_price": 10.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon Maple Leaf",
+      "comparable_name": "bacon maple leaf",
       "unit_price": 23.97,
       "unit_type": "$/kg"
     },
@@ -2176,8 +2182,8 @@
       "price": 3.49,
       "regular_price": 4.79,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Yogourt",
-      "comparable_name": "yogourt",
+      "normalized_name": "Yogourt Danone",
+      "comparable_name": "yogourt danone",
       "unit_price": 6.25,
       "unit_type": "$/L"
     },
@@ -2259,10 +2265,10 @@
       "quantity": "310 ml",
       "price": 1.99,
       "regular_price": 2.49,
-      "normalized_name": "Lait",
+      "normalized_name": "Lait Neilson",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Lait Lait’s Go ou Neilson",
-      "comparable_name": "lait",
+      "comparable_name": "lait neilson",
       "unit_price": 6.42,
       "unit_type": "$/L"
     },
@@ -2289,8 +2295,8 @@
       "price": 3.99,
       "regular_price": 6.99,
       "category": "Boissons",
-      "normalized_name": "Jus",
-      "comparable_name": "jus",
+      "normalized_name": "Jus Selection",
+      "comparable_name": "jus selection",
       "unit_price": 1.6,
       "unit_type": "$/L"
     },
@@ -2706,8 +2712,8 @@
       "price": 4.99,
       "regular_price": 5.99,
       "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Soupes Adonis",
-      "comparable_name": "soupes adonis",
+      "normalized_name": "Soupe Adonis",
+      "comparable_name": "soupe adonis",
       "unit_price": 5.54,
       "unit_type": "$/L"
     },
@@ -2793,7 +2799,10 @@
       "normalized_name": "Tortilla",
       "comparable_name": "tortilla",
       "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Boulgour Aoun",
@@ -3720,8 +3729,8 @@
       "page": 9,
       "quantity": "1L",
       "category": "Boissons",
-      "normalized_name": "Jus de fruit",
-      "comparable_name": "jus de fruit"
+      "normalized_name": "Jus de fruit Oasis",
+      "comparable_name": "jus de fruit oasis"
     },
     {
       "name": "Céréales Kellogg's Rice Krispies",

@@ -173,8 +173,8 @@
       "price": 4.99,
       "regular_price": 6.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon Selection",
+      "comparable_name": "bacon selection",
       "unit_price": 13.31,
       "unit_type": "$/kg"
     },
@@ -230,12 +230,15 @@
       "quantity": "unité",
       "price": 3.33,
       "regular_price": 7.49,
-      "normalized_name": "Céréale",
+      "normalized_name": "Céréale Kellogg'",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Kellogg's ou Quaker",
-      "comparable_name": "cereale",
+      "comparable_name": "cereale kellogg'",
       "unit_price": 3.33,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Bol poké",
@@ -289,8 +292,8 @@
       "price": 4.77,
       "regular_price": 6.49,
       "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée Irrésistible",
+      "comparable_name": "creme glacee irresistible",
       "unit_price": 3.18,
       "unit_type": "$/L"
     },
@@ -334,7 +337,10 @@
       "normalized_name": "Lanière de poulet",
       "comparable_name": "laniere de poulet",
       "unit_price": 10.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Haricots français",
@@ -361,7 +367,7 @@
       "regular_price": 14.99,
       "category": "Surgelés",
       "normalized_name": "Portion de poulet panée",
-      "comparable_name": "portion de poulet panee",
+      "comparable_name": "portions de poulet panee",
       "unit_price": 13.22,
       "unit_type": "$/kg"
     },
@@ -428,8 +434,8 @@
       "quantity": "336g",
       "price": 1.0,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Petit gâteau",
-      "comparable_name": "gateau",
+      "normalized_name": "Petit gâteau Vachon",
+      "comparable_name": "gateau vachon",
       "unit_price": 2.98,
       "unit_type": "$/kg"
     },
@@ -565,7 +571,7 @@
       "category": "Autre",
       "normalized_name": "Bière Labatt Michelob Ultra, Molson Miller Lite, Sleeman Clear",
       "comparable_name": "biere labatt michelob ultra, molson miller lite, sleeman clear",
-      "unit_price": 4.25,
+      "unit_price": 127.58,
       "unit_type": "$/L"
     },
     {
@@ -579,7 +585,7 @@
       "category": "Autre",
       "normalized_name": "Bière Archibald, Brasseur de Montréal, Unibroue",
       "comparable_name": "biere archibald, brasseur de montreal ou unibroue",
-      "unit_price": 4.93,
+      "unit_price": 59.13,
       "unit_type": "$/L"
     },
     {
@@ -603,8 +609,8 @@
       "price": 3.99,
       "regular_price": 7.99,
       "category": "Boissons",
-      "normalized_name": "Jus d'orange",
-      "comparable_name": "jus d'orange",
+      "normalized_name": "Jus d'orange Oasis",
+      "comparable_name": "jus d'orange oasis",
       "unit_price": 2.49,
       "unit_type": "$/L"
     },
@@ -812,7 +818,7 @@
       "price": 1.49,
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Soupe Selection",
-      "comparable_name": "soupe",
+      "comparable_name": "soupe selection",
       "unit_price": 5.25,
       "unit_type": "$/L"
     },
@@ -895,9 +901,12 @@
       "regular_price": 10.99,
       "category": "Pâtes, riz et céréales",
       "normalized_name": "Café instantané",
-      "comparable_name": "cafe instantane",
+      "comparable_name": "cafe instantane pc",
       "unit_price": 52.88,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Colorant à café Starbucks",
@@ -924,7 +933,7 @@
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Substitut de repas",
       "comparable_name": "substitut de repas",
-      "unit_price": 9.14,
+      "unit_price": 54.81,
       "unit_type": "$/L"
     },
     {
@@ -949,8 +958,8 @@
       "price": 3.99,
       "regular_price": 4.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Chocolat",
-      "comparable_name": "chocolat",
+      "normalized_name": "Chocolat Irrésistible",
+      "comparable_name": "chocolat irresistible",
       "unit_price": 39.9,
       "unit_type": "$/kg"
     },
@@ -965,7 +974,7 @@
       "category": "Boissons",
       "normalized_name": "Bière Molson Coors Light ou Miller Light",
       "comparable_name": "biere molson coors light ou miller light",
-      "unit_price": 4.02,
+      "unit_price": 96.59,
       "unit_type": "$/L"
     },
     {
@@ -977,9 +986,9 @@
       "price": 35.29,
       "regular_price": 39.29,
       "category": "Boissons",
-      "normalized_name": "Bière",
-      "comparable_name": "biere",
-      "unit_price": 4.14,
+      "normalized_name": "Bière Molson Canadian ou Molson Export",
+      "comparable_name": "biere molson canadian ou molson export",
+      "unit_price": 99.41,
       "unit_type": "$/L"
     },
     {
@@ -993,7 +1002,7 @@
       "category": "Boissons",
       "normalized_name": "Boisson de malt Simply Spiked ou Coors Seltzer",
       "comparable_name": "boisson de malt simply spiked ou coors seltzer",
-      "unit_price": 5.4,
+      "unit_price": 64.76,
       "unit_type": "$/L"
     },
     {
@@ -1007,7 +1016,7 @@
       "category": "Boissons",
       "normalized_name": "Heineken",
       "comparable_name": "heineken",
-      "unit_price": 5.81,
+      "unit_price": 69.67,
       "unit_type": "$/L"
     },
     {
@@ -1021,7 +1030,7 @@
       "category": "Boissons",
       "normalized_name": "Bière sans alcool Blue Moon ou Brasseur de Montréal",
       "comparable_name": "biere sans alcool blue moon ou brasseur de montreal",
-      "unit_price": 4.58,
+      "unit_price": 27.46,
       "unit_type": "$/L"
     },
     {
@@ -1035,7 +1044,7 @@
       "category": "Boissons",
       "normalized_name": "Pepsi ou 7Up",
       "comparable_name": "pepsi ou 7up",
-      "unit_price": 1.17,
+      "unit_price": 7.03,
       "unit_type": "$/L"
     },
     {
@@ -1049,7 +1058,7 @@
       "category": "Boissons",
       "normalized_name": "Poppi",
       "comparable_name": "poppi",
-      "unit_price": 7.04,
+      "unit_price": 28.14,
       "unit_type": "$/L"
     },
     {
@@ -1061,8 +1070,8 @@
       "price": 3.49,
       "regular_price": 4.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille",
-      "comparable_name": "croustille",
+      "normalized_name": "Croustille Quaker",
+      "comparable_name": "croustille quaker",
       "unit_price": 17.54,
       "unit_type": "$/kg"
     },
@@ -2357,8 +2366,8 @@
       "quantity": "1,36 L",
       "price": 1.0,
       "category": "Boissons",
-      "normalized_name": "Jus",
-      "comparable_name": "jus",
+      "normalized_name": "Jus SunRype",
+      "comparable_name": "jus sunrype",
       "unit_price": 0.74,
       "unit_type": "$/L"
     },
@@ -2538,7 +2547,10 @@
       "_split_from": "Fromage râpé ou en bloc P'tit Québec",
       "comparable_name": "fromage rape",
       "unit_price": 3.0,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Fromage en bloc",
@@ -2552,7 +2564,10 @@
       "_split_from": "Fromage râpé ou en bloc P'tit Québec",
       "comparable_name": "fromage en bloc",
       "unit_price": 3.0,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Filets de saumon Atlantique frais",
@@ -2847,7 +2862,10 @@
       "normalized_name": "Crevette sauvage non cuite",
       "comparable_name": "crevette sauvage non cuite",
       "unit_price": 0.75,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Crevettes d’eau douce non cuites",
@@ -2902,7 +2920,10 @@
       "normalized_name": "Riz à grain long",
       "comparable_name": "riz a grain long",
       "unit_price": 0.17,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Bouillon de boeuf",
@@ -2915,7 +2936,10 @@
       "normalized_name": "Bouillon de boeuf",
       "comparable_name": "bouillon de boeuf",
       "unit_price": 0.34,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Blanche du Pacifique cuite",
@@ -3102,8 +3126,11 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Croissant",
       "comparable_name": "croissant",
-      "unit_price": 11.88,
-      "unit_type": "$/kg"
+      "unit_price": 118.77,
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Muffins Irrésistible",
@@ -3113,8 +3140,8 @@
       "quantity": "600g",
       "price": 6.99,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Muffin",
-      "comparable_name": "muffin",
+      "normalized_name": "Muffin Irrésistible",
+      "comparable_name": "muffin irresistible",
       "unit_price": 11.65,
       "unit_type": "$/kg"
     },
@@ -3169,7 +3196,7 @@
       "regular_price": 6.49,
       "category": "Viandes et volailles",
       "normalized_name": "Simili-poulet tranché",
-      "comparable_name": "simili-poulet tranche",
+      "comparable_name": "simili poulet tranche",
       "unit_price": 29.95,
       "unit_type": "$/kg"
     },
@@ -3367,7 +3394,10 @@
       "normalized_name": "Fromage en tranche",
       "comparable_name": "fromage en tranche",
       "unit_price": 111.11,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Sandwich au poulet croustillant",
@@ -3949,8 +3979,8 @@
       "price": 5.99,
       "regular_price": 7.99,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Beurre",
-      "comparable_name": "beurre",
+      "normalized_name": "Beurre Président",
+      "comparable_name": "beurre president",
       "unit_price": 23.96,
       "unit_type": "$/kg"
     },
@@ -4309,8 +4339,8 @@
       "price": 6.88,
       "regular_price": 8.99,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait",
-      "comparable_name": "lait",
+      "normalized_name": "Lait nordique Nutrinor",
+      "comparable_name": "lait nordique nutrinor",
       "unit_price": 3.44,
       "unit_type": "$/L"
     },
@@ -4365,8 +4395,8 @@
       "price": 5.88,
       "regular_price": 6.79,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Yogourt",
-      "comparable_name": "yogourt",
+      "normalized_name": "Yogourt Riviera",
+      "comparable_name": "yogourt riviera",
       "unit_price": 12.25,
       "unit_type": "$/kg"
     },
@@ -4482,7 +4512,10 @@
       "normalized_name": "Pastille pour lave-vaisselle",
       "comparable_name": "pastille pour lave-vaisselle",
       "unit_price": 10.88,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Nouilles Blue Dragon",
@@ -4683,7 +4716,11 @@
       "normalized_name": "Huile d'olive extra vierge",
       "comparable_name": "huile d'olive extra vierge",
       "unit_price": 53.98,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "implausible_unit_price_high",
+        "cross_retailer_outlier_5.4x"
+      ]
     },
     {
       "name": "Protéine végétale Bob's Red Mill",
@@ -4709,8 +4746,8 @@
       "price": 4.99,
       "regular_price": 5.99,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Riz",
-      "comparable_name": "riz",
+      "normalized_name": "Riz biologique Dainty",
+      "comparable_name": "riz dainty",
       "unit_price": 5.54,
       "unit_type": "$/kg"
     },
@@ -4724,8 +4761,8 @@
       "price": 4.49,
       "regular_price": 4.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Biscuit",
-      "comparable_name": "biscuit",
+      "normalized_name": "Biscuits Prana",
+      "comparable_name": "biscuits prana",
       "unit_price": 37.42,
       "unit_type": "$/kg"
     },
@@ -4740,7 +4777,7 @@
       "category": "Collations et confiseries",
       "normalized_name": "Fudge à base d'avoine",
       "comparable_name": "fudge a base d'avoine",
-      "unit_price": 22.96,
+      "unit_price": 137.76,
       "unit_type": "$/L"
     },
     {
@@ -4826,7 +4863,7 @@
       "category": "Boissons",
       "normalized_name": "Eau d’érable pétillante",
       "comparable_name": "eau d'erable petillante",
-      "unit_price": 6.54,
+      "unit_price": 26.17,
       "unit_type": "$/L"
     },
     {
@@ -4855,7 +4892,10 @@
       "normalized_name": "Thé",
       "comparable_name": "the",
       "unit_price": 8.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Bouillon concentré Bovril",
@@ -4898,7 +4938,10 @@
       "normalized_name": "Mélange à chocolat chaud",
       "comparable_name": "melange a chocolat chaud",
       "unit_price": 219.6,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_14.6x"
+      ]
     },
     {
       "name": "",
@@ -4982,8 +5025,11 @@
       "category": "Collations et confiseries",
       "normalized_name": "Biscuit et craquelins Snack Pak",
       "comparable_name": "biscuit et craquelins snack pak",
-      "unit_price": 19.39,
-      "unit_type": "$/kg"
+      "unit_price": 116.33,
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Lait régulier Québon",

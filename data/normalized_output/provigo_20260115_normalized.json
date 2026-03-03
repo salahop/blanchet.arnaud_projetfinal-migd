@@ -142,7 +142,10 @@
       "normalized_name": "Poivron",
       "comparable_name": "poivron",
       "unit_price": 4.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Tomates de serre sur vigne",
@@ -180,10 +183,10 @@
       "origin": "Canada",
       "quantity": "1,54L ou 650g-700g",
       "price": 4.0,
-      "normalized_name": "Jus d’orange",
+      "normalized_name": "Jus d’orange Liberté",
       "category": "Boissons",
       "_split_from": "Jus d’orange PC ou yogourt méditerranée Liberté",
-      "comparable_name": "jus d'orange",
+      "comparable_name": "jus d'orange liberte",
       "unit_price": 6.15,
       "unit_type": "$/kg"
     },
@@ -224,8 +227,8 @@
       "quantity": "454g",
       "price": 4.98,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Beurre",
-      "comparable_name": "beurre",
+      "normalized_name": "Beurre Sans Nom",
+      "comparable_name": "beurre sans nom",
       "unit_price": 10.97,
       "unit_type": "$/kg"
     },
@@ -249,10 +252,10 @@
       "page": 6,
       "quantity": "340-375g",
       "price": 1.5,
-      "normalized_name": "Pâte",
+      "normalized_name": "Pâte Catelli",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Pâtes Smart ou grains entiers Catelli",
-      "comparable_name": "pate",
+      "comparable_name": "pate catelli",
       "unit_price": 4.0,
       "unit_type": "$/kg"
     },
@@ -307,10 +310,10 @@
       "origin": "Canada",
       "quantity": "1,54L",
       "price": 1.25,
-      "normalized_name": "Nectar",
+      "normalized_name": "Nectar Oasis",
       "category": "Boissons",
       "_split_from": "Mélanges de jus 100% Oasis, nectar Del Monte, Hydrafruit ou Pure Leaf",
-      "comparable_name": "nectar",
+      "comparable_name": "nectar oasis",
       "unit_price": 0.81,
       "unit_type": "$/L"
     },
@@ -322,10 +325,10 @@
       "origin": "Canada",
       "quantity": "1,54L",
       "price": 1.25,
-      "normalized_name": "Thé glacé",
+      "normalized_name": "Thé glacé Oasis",
       "category": "Boissons",
       "_split_from": "Mélanges de jus 100% Oasis, nectar Del Monte, Hydrafruit ou Pure Leaf",
-      "comparable_name": "the glace",
+      "comparable_name": "the glace oasis",
       "unit_price": 0.81,
       "unit_type": "$/L"
     },
@@ -383,7 +386,10 @@
       "_split_from": "Caisse de 30 canettes de bière (Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear)",
       "comparable_name": "budweiser",
       "unit_price": 44.29,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Labatt Bleue",
@@ -397,7 +403,10 @@
       "_split_from": "Caisse de 30 canettes de bière (Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear)",
       "comparable_name": "labatt bleue",
       "unit_price": 44.29,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Bud Light",
@@ -411,7 +420,10 @@
       "_split_from": "Caisse de 30 canettes de bière (Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear)",
       "comparable_name": "bud light",
       "unit_price": 44.29,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Michelob Ultra",
@@ -425,7 +437,10 @@
       "_split_from": "Caisse de 30 canettes de bière (Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear)",
       "comparable_name": "michelob ultra",
       "unit_price": 44.29,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Molson Canadian",
@@ -439,7 +454,10 @@
       "_split_from": "Caisse de 30 canettes de bière (Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear)",
       "comparable_name": "molson canadian",
       "unit_price": 44.29,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Molson Export",
@@ -467,7 +485,10 @@
       "_split_from": "Caisse de 30 canettes de bière (Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear)",
       "comparable_name": "molson dry",
       "unit_price": 44.29,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Coors Light",
@@ -481,7 +502,10 @@
       "_split_from": "Caisse de 30 canettes de bière (Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear)",
       "comparable_name": "coors light",
       "unit_price": 44.29,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Molson Ultra",
@@ -757,8 +781,8 @@
       "quantity": "350-500g",
       "price": 4.0,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréale Quaker",
+      "comparable_name": "cereale quaker",
       "unit_price": 8.0,
       "unit_type": "$/kg"
     },
@@ -770,10 +794,10 @@
       "origin": "Canada",
       "quantity": "650-750g",
       "price": 4.0,
-      "normalized_name": "Yogourt",
+      "normalized_name": "Yogourt Minute Maid",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Contenants de yogourt Astro ou boissons Minute Maid Zero Sucre",
-      "comparable_name": "yogourt",
+      "comparable_name": "yogourt minute maid",
       "unit_price": 5.33,
       "unit_type": "$/kg"
     },
@@ -785,10 +809,10 @@
       "origin": "Canada",
       "quantity": "650-750g",
       "price": 4.0,
-      "normalized_name": "Jus sans sucre",
+      "normalized_name": "Jus sans sucre Minute Maid",
       "category": "Boissons",
       "_split_from": "Contenants de yogourt Astro ou boissons Minute Maid Zero Sucre",
-      "comparable_name": "jus",
+      "comparable_name": "jus minute maid",
       "unit_price": 5.33,
       "unit_type": "$/kg"
     },
@@ -985,8 +1009,8 @@
       "quantity": "24x500ml",
       "price": 4.5,
       "category": "Boissons",
-      "normalized_name": "Eau",
-      "comparable_name": "eau",
+      "normalized_name": "Eau Eska",
+      "comparable_name": "eau eska",
       "unit_price": 0.38,
       "unit_type": "$/L"
     },
@@ -1331,7 +1355,7 @@
       "normalized_name": "Mangue rouge",
       "category": "Fruits et légumes",
       "_split_from": "Kiwi ou mangues rouges",
-      "comparable_name": "mangue rouge",
+      "comparable_name": "mangues rouge",
       "unit_price": 1.0,
       "unit_type": "$/unit"
     },
@@ -1509,7 +1533,10 @@
       "normalized_name": "Salade",
       "comparable_name": "salade",
       "unit_price": 12.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Fromage Oka coupé en magasin",
@@ -1852,7 +1879,10 @@
       "normalized_name": "Bagel",
       "comparable_name": "bagel",
       "unit_price": 4.5,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Petits gâteaux Hostess",
@@ -1863,8 +1893,8 @@
       "quantity": "unité",
       "price": 3.5,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Petit gâteau",
-      "comparable_name": "gateau",
+      "normalized_name": "Petit gâteau Hostess",
+      "comparable_name": "gateau hostess",
       "unit_price": 3.5,
       "unit_type": "$/unit"
     },
@@ -2028,7 +2058,10 @@
       "normalized_name": "Glaçage",
       "comparable_name": "glacage",
       "unit_price": 4.5,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Choucroute Kuhne",
@@ -2242,8 +2275,8 @@
       "quantity": "1.66L",
       "price": 5.5,
       "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée style crèmerie Breyer",
+      "comparable_name": "creme glacee cremerie breyer",
       "unit_price": 3.31,
       "unit_type": "$/L"
     },
@@ -2270,8 +2303,8 @@
       "price": 6.0,
       "regular_price": 6.99,
       "category": "Boissons",
-      "normalized_name": "Boisson gazeuse",
-      "comparable_name": "boisson gazeuse",
+      "normalized_name": "Boisson gazeuse PC",
+      "comparable_name": "boisson gazeuse pc",
       "unit_price": 1.41,
       "unit_type": "$/L"
     },
@@ -2427,8 +2460,8 @@
       "quantity": "800g-1.18kg",
       "price": 6.0,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lactantia fromage",
-      "comparable_name": "lactantia fromage",
+      "normalized_name": "fromage Lactantia",
+      "comparable_name": "fromage lactantia",
       "unit_price": 5.08,
       "unit_type": "$/kg"
     },
@@ -2808,7 +2841,10 @@
       "normalized_name": "Sauce aux piment",
       "comparable_name": "sauce aux piment",
       "unit_price": 61.23,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Sauce PERi-Ailes Nando's",

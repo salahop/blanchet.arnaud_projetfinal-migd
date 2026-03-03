@@ -161,7 +161,10 @@
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
       "unit_price": 2.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Menthe",
@@ -954,7 +957,7 @@
       "regular_price": 2.99,
       "category": "Fruits et légumes",
       "normalized_name": "Mangue rouge",
-      "comparable_name": "mangue rouge",
+      "comparable_name": "mangues rouge",
       "unit_price": 2.5,
       "unit_type": "$/unit"
     },
@@ -1241,7 +1244,10 @@
       "normalized_name": "Poivron doux",
       "comparable_name": "poivron doux",
       "unit_price": 5.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Salade Dole",
@@ -1553,8 +1559,8 @@
       "price": 5.99,
       "regular_price": 7.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon Selection",
+      "comparable_name": "bacon selection",
       "unit_price": 15.97,
       "unit_type": "$/kg"
     },
@@ -1739,8 +1745,8 @@
       "price": 5.99,
       "regular_price": 8.99,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Beurre",
-      "comparable_name": "beurre",
+      "normalized_name": "Beurre Lactantia",
+      "comparable_name": "beurre lactantia",
       "unit_price": 13.19,
       "unit_type": "$/kg"
     },
@@ -1767,8 +1773,8 @@
       "price": 4.99,
       "regular_price": 8.29,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait au chocolat",
-      "comparable_name": "lait au chocolat",
+      "normalized_name": "Lait au chocolat Natrel",
+      "comparable_name": "lait au chocolat natrel",
       "unit_price": 4.16,
       "unit_type": "$/L"
     },
@@ -1781,8 +1787,8 @@
       "price": 6.99,
       "regular_price": 9.29,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Yogourt",
-      "comparable_name": "yogourt",
+      "normalized_name": "Yogourt Iögo",
+      "comparable_name": "yogourt iogo",
       "unit_price": 4.37,
       "unit_type": "$/kg"
     },
@@ -1808,10 +1814,10 @@
       "quantity": "1,54 L",
       "price": 2.5,
       "regular_price": 4.79,
-      "normalized_name": "Thé glacé",
+      "normalized_name": "Thé glacé Irrésistible",
       "category": "Boissons",
       "_split_from": "Thé glacé ou limonade Irrésistible",
-      "comparable_name": "the glace",
+      "comparable_name": "the glace irresistible",
       "unit_price": 1.62,
       "unit_type": "$/L"
     },
@@ -2287,7 +2293,10 @@
       "normalized_name": "Plateau brochette shish taouk",
       "comparable_name": "plateau brochette shish taouk",
       "unit_price": 45.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Petites bouchées Adonis Halal",
@@ -2520,8 +2529,8 @@
       "price": 5.49,
       "regular_price": 5.99,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Riz",
-      "comparable_name": "riz",
+      "normalized_name": "Riz Cedar",
+      "comparable_name": "riz cedar",
       "unit_price": 3.05,
       "unit_type": "$/kg"
     },
@@ -2617,8 +2626,8 @@
       "price": 4.99,
       "regular_price": 5.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Biscuit",
-      "comparable_name": "biscuit",
+      "normalized_name": "Biscuit Balocco",
+      "comparable_name": "biscuit balocco",
       "unit_price": 7.13,
       "unit_type": "$/kg"
     },
@@ -3079,8 +3088,8 @@
       "price": 5.99,
       "regular_price": 8.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Chocolat",
-      "comparable_name": "chocolat",
+      "normalized_name": "Barres de chocolat Lindt",
+      "comparable_name": "barres de chocolat lindt",
       "unit_price": 59.9,
       "unit_type": "$/kg"
     },

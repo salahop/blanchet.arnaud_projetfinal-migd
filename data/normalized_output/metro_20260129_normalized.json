@@ -157,10 +157,10 @@
       "quantity": "1,54-1,6L",
       "price": 3.49,
       "regular_price": 4.99,
-      "normalized_name": "Jus",
+      "normalized_name": "Jus Irresistible",
       "category": "Boissons",
       "_split_from": "Jus et boissons Irresistible",
-      "comparable_name": "jus",
+      "comparable_name": "jus irresistible",
       "unit_price": 2.18,
       "unit_type": "$/L"
     },
@@ -172,10 +172,10 @@
       "quantity": "1,54-1,6L",
       "price": 3.49,
       "regular_price": 4.99,
-      "normalized_name": "Boisson",
+      "normalized_name": "Boisson Irresistible",
       "category": "Boissons",
       "_split_from": "Jus et boissons Irresistible",
-      "comparable_name": "boisson",
+      "comparable_name": "boisson irresistible",
       "unit_price": 2.18,
       "unit_type": "$/L"
     },
@@ -230,8 +230,8 @@
       "price": 1.67,
       "regular_price": 2.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille",
-      "comparable_name": "croustille",
+      "normalized_name": "Croustille Selection",
+      "comparable_name": "croustille selection",
       "unit_price": 5.57,
       "unit_type": "$/kg"
     },
@@ -440,7 +440,10 @@
       "normalized_name": "Mandarine Sumo",
       "comparable_name": "mandarine sumo",
       "unit_price": 0.99,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Jambon Sélection",
@@ -535,7 +538,10 @@
       "normalized_name": "Gaufre Eggo",
       "comparable_name": "gaufre eggo",
       "unit_price": 2.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Mélange à sauce St-Hubert",
@@ -633,7 +639,10 @@
       "normalized_name": "Bacon prêt-à-manger",
       "comparable_name": "bacon pret-a-manger",
       "unit_price": 153.85,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Bacon Maple Leaf",
@@ -643,8 +652,8 @@
       "quantity": "375g",
       "price": 10.0,
       "category": "Viandes et volailles",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon Maple Leaf",
+      "comparable_name": "bacon maple leaf",
       "unit_price": 26.67,
       "unit_type": "$/kg"
     },
@@ -763,10 +772,13 @@
       "price": 4.87,
       "regular_price": 8.99,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréale General Mill",
+      "comparable_name": "cereale general mill",
       "unit_price": 4.87,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Crème glacée Irrésistible",
@@ -777,8 +789,8 @@
       "price": 4.99,
       "regular_price": 7.99,
       "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée Irrésistible",
+      "comparable_name": "creme glacee irresistible",
       "unit_price": 3.33,
       "unit_type": "$/L"
     },
@@ -845,7 +857,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Pain à sous-marin",
       "comparable_name": "pain a sous-marin",
-      "unit_price": 3.12,
+      "unit_price": 12.5,
       "unit_type": "$/kg"
     },
     {
@@ -859,7 +871,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Petit pain panini",
       "comparable_name": "pain panini",
-      "unit_price": 2.56,
+      "unit_price": 15.37,
       "unit_type": "$/kg"
     },
     {
@@ -873,7 +885,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Petit pain viennois",
       "comparable_name": "pain viennois",
-      "unit_price": 3.95,
+      "unit_price": 23.71,
       "unit_type": "$/kg"
     },
     {
@@ -1025,7 +1037,10 @@
       "_split_from": "Bière Budweiser ou bière Bud Light (caisse de 24 canettes) avec boîte de côtes levées La Cage",
       "comparable_name": "budweiser",
       "unit_price": 8.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Miller Lite",
@@ -1237,8 +1252,8 @@
       "price": 5.99,
       "regular_price": 7.95,
       "category": "Boissons",
-      "normalized_name": "Café instantané",
-      "comparable_name": "cafe instantane",
+      "normalized_name": "Café instantané Maxwell House",
+      "comparable_name": "cafe instantane maxwell house",
       "unit_price": 39.93,
       "unit_type": "$/kg"
     },
@@ -1390,7 +1405,10 @@
       "normalized_name": "Brocoli",
       "comparable_name": "brocoli",
       "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Avocat Hass",
@@ -2665,7 +2683,10 @@
       "normalized_name": "Algues en flocons",
       "comparable_name": "algues en flocons",
       "unit_price": 333.0,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Sébaste Chasse-Marée",
@@ -2730,8 +2751,8 @@
       "quantity": "300g",
       "price": 6.99,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Muffin",
-      "comparable_name": "muffin",
+      "normalized_name": "Muffin Irrésistible",
+      "comparable_name": "muffin irresistible",
       "unit_price": 23.3,
       "unit_type": "$/kg"
     },
@@ -2981,7 +3002,10 @@
       "_split_from": "Soupe ou potage Commensal",
       "comparable_name": "potage",
       "unit_price": 6.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Pepperoni 88 Roma",
@@ -3547,8 +3571,8 @@
       "quantity": "2L",
       "price": 11.79,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait sans lactose",
-      "comparable_name": "lait",
+      "normalized_name": "Lait sans lactose Lactantia",
+      "comparable_name": "lait lactantia",
       "unit_price": 5.89,
       "unit_type": "$/L"
     },
@@ -3630,8 +3654,8 @@
       "price": 2.49,
       "regular_price": 2.99,
       "category": "Condiments et sauces",
-      "normalized_name": "Jus de tomate",
-      "comparable_name": "jus de tomate",
+      "normalized_name": "Jus de tomate Heinz",
+      "comparable_name": "jus de tomate heinz",
       "unit_price": 4.6,
       "unit_type": "$/L"
     },
@@ -3718,7 +3742,10 @@
       "normalized_name": "Mayonnaise",
       "comparable_name": "mayonnaise",
       "unit_price": 6.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Soupe Haiku",
@@ -4071,7 +4098,10 @@
       "normalized_name": "Carlsberg",
       "comparable_name": "carlsberg",
       "unit_price": 22.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Bud Light",
@@ -4085,7 +4115,10 @@
       "_split_from": "Bière Budweiser ou bière Bud Light (caisse de 24 canettes) avec boîte de côtes levées La Cage",
       "comparable_name": "bud light",
       "unit_price": 8.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Bière Sleeman (caisse de 12 canettes)",
@@ -4099,7 +4132,10 @@
       "normalized_name": "Sleeman",
       "comparable_name": "sleeman",
       "unit_price": 20.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Bière Unibroue (caisse de 12 canettes)",
@@ -4113,7 +4149,10 @@
       "normalized_name": "Unibroue",
       "comparable_name": "unibroue",
       "unit_price": 22.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Bière Archibald (12 canettes)",
@@ -4223,7 +4262,10 @@
       "normalized_name": "Pastille pour lave-vaisselle",
       "comparable_name": "pastille pour lave-vaisselle",
       "unit_price": 19.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Purificateur d’air Febreze",
@@ -4334,7 +4376,7 @@
       "category": "Boissons",
       "normalized_name": "Bière Corona Cero",
       "comparable_name": "biere corona cero",
-      "unit_price": 5.4,
+      "unit_price": 64.76,
       "unit_type": "$/L"
     },
     {
@@ -4346,8 +4388,8 @@
       "price": 9.99,
       "regular_price": 11.99,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Riz",
-      "comparable_name": "riz",
+      "normalized_name": "Riz Dainty",
+      "comparable_name": "riz dainty",
       "unit_price": 6.24,
       "unit_type": "$/kg"
     },
@@ -4376,7 +4418,7 @@
       "category": "Boissons",
       "normalized_name": "Bière La Bitt à Tibi",
       "comparable_name": "biere la bitt a tibi",
-      "unit_price": 4.93,
+      "unit_price": 59.13,
       "unit_type": "$/L"
     },
     {
@@ -4390,7 +4432,7 @@
       "category": "Boissons",
       "normalized_name": "Bière Bavaria",
       "comparable_name": "biere bavaria",
-      "unit_price": 3.75,
+      "unit_price": 29.98,
       "unit_type": "$/L"
     },
     {
@@ -4431,7 +4473,7 @@
       "price": 5.74,
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Fromage Selection",
-      "comparable_name": "fromage",
+      "comparable_name": "fromage selection",
       "unit_price": 14.35,
       "unit_type": "$/kg"
     },
@@ -4498,7 +4540,10 @@
       "normalized_name": "Capsule de café",
       "comparable_name": "capsule de cafe",
       "unit_price": 31.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Pâté à sandwich Paris Pâté",
@@ -4553,7 +4598,10 @@
       "normalized_name": "Épice",
       "comparable_name": "epice",
       "unit_price": 62.5,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Pâtes alimentaires Catelli",
@@ -4680,8 +4728,8 @@
       "quantity": "300 g",
       "price": 7.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Chocolat",
-      "comparable_name": "chocolat",
+      "normalized_name": "Chocolat irrésistible",
+      "comparable_name": "chocolat irresistible",
       "unit_price": 26.63,
       "unit_type": "$/kg"
     },
@@ -5281,8 +5329,8 @@
       "page": 22,
       "quantity": "1.75L",
       "category": "Boissons",
-      "normalized_name": "Jus de fruit",
-      "comparable_name": "jus de fruit"
+      "normalized_name": "Jus de fruit Oasis",
+      "comparable_name": "jus de fruit oasis"
     },
     {
       "name": "Rice Krispies",

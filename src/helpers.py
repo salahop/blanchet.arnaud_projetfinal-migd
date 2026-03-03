@@ -51,16 +51,22 @@ def parse_quantity(qty_str):
         '5unité'      -> (5, 'unité')
         '1lb'         -> (1, 'lb')
         '3lb'         -> (3, 'lb')
-        '454g'        -> (1, 'unité')   # product weight = 1 unit
-        '150g'        -> (1, 'unité')   # product weight = 1 unit
+        '454g'        -> (0.454, 'kg')  # grams converted to kg
+        '150g'        -> (0.15, 'kg')   # grams converted to kg
         '100 g'       -> (0.1, 'kg')    # per-100g pricing (deli)
         'le 100 g'    -> (0.1, 'kg')    # per-100g pricing (deli)
         '1kg'         -> (1, 'kg')
         '2kg'         -> (2, 'kg')
-        '12x355ml'    -> (12, 'unité')
-        '750ml'       -> (0.75, 'L')
+        '12x355ml'    -> (4.26, 'L')    # multi-pack: total volume 12×355ml
+        '24x355ml'    -> (8.52, 'L')    # multi-pack: total volume 24×355ml
+        '6x341ml'     -> (2.046, 'L')   # multi-pack: total volume
+        '12x330/355ml'-> (3.96, 'L')    # range variant with /
+        '24/341-355 ml'-> (8.184, 'L')  # / as pack separator
+        '750ml'       -> (0.75, 'L')    # milliliters converted to L
+        '960ml'       -> (0.96, 'L')
         '1L'          -> (1, 'L')
         '2L'          -> (2, 'L')
+        '1.75L'       -> (1.75, 'L')
     """
     if not qty_str:
         return None
@@ -75,10 +81,19 @@ def parse_quantity(qty_str):
     if m:
         return (float(m.group(1)), 'unité')
 
-    # Multi-pack: "NxNNNml", "N x NNN ml", "12x330-355ml" — treat as N units
-    m = re.match(r'(\d+)\s*x\s*[\d.]+(?:-[\d.]+)?\s*m[lL]', s)
+    # Slash-separated variant sizes: "637/850 g", "750/890 ml" → take the max
+    slash_m = re.match(r'([\d.]+)\s*/\s*([\d.]+)(\s*(?:g|kg|ml|l)\b)', s)
+    if slash_m:
+        val1 = float(slash_m.group(1))
+        val2 = float(slash_m.group(2))
+        s = str(max(val1, val2)) + slash_m.group(3) + s[slash_m.end():]
+
+    # Multi-pack: "NxNNNml", "N x NNN ml", "12x330-355ml", "12x330/355ml", "24/341-355 ml" — total volume in L
+    m = re.match(r'(\d+)\s*[x/]\s*([\d.]+)(?:[-/][\d.]+)?\s*m[lL]', s)
     if m:
-        return (float(m.group(1)), 'unité')
+        packs = float(m.group(1))
+        ml_per = float(m.group(2))
+        return (round(packs * ml_per / 1000, 4), 'L')
 
     # Pounds: "Nlb" or "N lb" or "N.Nlb"
     m = re.match(r'(\d+(?:\.\d+)?)\s*lb', s)
@@ -90,24 +105,25 @@ def parse_quantity(qty_str):
     if m:
         return (float(m.group(1)), 'kg')
 
-    # Grams — only "100g", "100 g", "le 100 g" are per-100g pricing (deli/charcuterie)
-    # All other gram values (150g, 200g, 454g, etc.) are product weights = 1 unit
+    # Grams — convert to kg for fair $/kg comparison
+    # "100g" is per-100g deli pricing; others are product weights converted to kg
     m = re.search(r'(\d+(?:\.\d+)?)\s*g(?:\b|$)', s)
     if m:
         grams = float(m.group(1))
         if grams == 100:
             return (0.1, 'kg')  # per-100g pricing
-        return (1, 'unité')  # product weight = sold per unit
+        return (round(grams / 1000, 4), 'kg')
 
-    # Liters: "NL" or "N L" — product size = 1 unit
+    # Liters: "NL" or "N L" — convert to L for fair $/L comparison
     m = re.match(r'(\d+(?:\.\d+)?)\s*l(?:\b|$)', s)
     if m:
-        return (1, 'unité')
+        return (float(m.group(1)), 'L')
 
-    # Milliliters: "Nml" or "N ml" — product size = 1 unit
+    # Milliliters: "Nml" or "N ml" — convert to L
     m = re.match(r'(\d+(?:\.\d+)?)\s*m[lL]', s)
     if m:
-        return (1, 'unité')
+        ml = float(m.group(1))
+        return (round(ml / 1000, 4), 'L')
 
     return None
 
@@ -119,12 +135,19 @@ UNIT_LABELS = {
     'L': 'le L',
 }
 
+# Compatible unit conversions: multiply count by factor to convert
+UNIT_CONVERSIONS = {
+    ('lb', 'kg'): 0.453592,
+    ('kg', 'lb'): 2.20462,
+}
+
 
 def enrich_with_unit_prices(prices):
     """Add unit_price, unit_label, unit_count to a list of price dicts.
 
     Determines the dominant unit_type and computes comparable unit prices.
-    Entries with a different unit_type are flagged with unit_mismatch=True.
+    Compatible units (lb↔kg) are converted to the dominant unit.
+    Entries with an incompatible unit_type are flagged with unit_mismatch=True.
     """
     parsed = []
     for p in prices:
@@ -144,6 +167,7 @@ def enrich_with_unit_prices(prices):
             p['unit_label'] = None
             p['unit_count'] = 1
             p['unit_mismatch'] = True
+            p['unit_type'] = None
             continue
 
         count, unit_type = result
@@ -152,12 +176,55 @@ def enrich_with_unit_prices(prices):
             p['unit_label'] = UNIT_LABELS.get(unit_type)
             p['unit_count'] = 1
             p['unit_mismatch'] = True
+            p['unit_type'] = unit_type
             continue
+
+        # Convert compatible units to dominant (lb↔kg)
+        original_unit = unit_type
+        if unit_type != dominant:
+            conversion = UNIT_CONVERSIONS.get((unit_type, dominant))
+            if conversion:
+                count = round(count * conversion, 4)
+                unit_type = dominant
 
         price = p.get('price') or 0
         p['unit_price'] = round(price / count, 2)
-        p['unit_count'] = count if unit_type == 'unité' else count
-        p['unit_label'] = UNIT_LABELS.get(unit_type, unit_type)
+        p['unit_count'] = count
+        p['unit_label'] = UNIT_LABELS.get(dominant, dominant)
+        p['unit_type'] = original_unit
         p['unit_mismatch'] = (unit_type != dominant)
 
     return prices
+
+
+# Lightweight unit price plausibility bounds for API runtime checks.
+# Maps (category, unit_label) → (min, max). unit_label uses UNIT_LABELS values.
+UNIT_PRICE_PLAUSIBILITY = {
+    ("Fruits et légumes", "le kg"): (0.20, 100.0),
+    ("Fruits et légumes", "l'unité"): (0.15, 50.0),
+    ("Viandes et volailles", "le kg"): (1.00, 150.0),
+    ("Viandes et volailles", "la lb"): (0.50, 70.0),
+    ("Viandes et volailles", "l'unité"): (0.30, 250.0),
+    ("Boissons", "le L"): (0.10, 100.0),
+    ("Boissons", "l'unité"): (0.15, 50.0),
+    ("Produits laitiers et oeufs", "le kg"): (1.00, 100.0),
+    ("Produits laitiers et oeufs", "le L"): (0.50, 35.0),
+    ("Poissons et fruits de mer", "le kg"): (2.00, 200.0),
+    ("Collations et confiseries", "l'unité"): (0.30, 35.0),
+}
+
+
+def check_unit_price_plausibility(price_dict):
+    """Check if a price dict's unit_price is plausible for its category.
+
+    Sets price_dict['anomaly_warning'] = True if implausible.
+    Requires 'category', 'unit_price', 'unit_label' keys.
+    """
+    cat = price_dict.get('category')
+    up = price_dict.get('unit_price')
+    label = price_dict.get('unit_label')
+    if not cat or up is None or not label:
+        return
+    bounds = UNIT_PRICE_PLAUSIBILITY.get((cat, label))
+    if bounds and (up < bounds[0] or up > bounds[1]):
+        price_dict['anomaly_warning'] = True

@@ -14,7 +14,10 @@
       "normalized_name": "Rose",
       "comparable_name": "rose",
       "unit_price": 29.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Raisin rouge sans pépin",
@@ -100,7 +103,7 @@
       "regular_price": 5.29,
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Fromage Selection",
-      "comparable_name": "fromage",
+      "comparable_name": "fromage selection",
       "unit_price": 13.32,
       "unit_type": "$/kg"
     },
@@ -188,7 +191,7 @@
       "category": "Produits laitiers et oeufs",
       "_split_from": "Yogourt Iögo ou yogourt Siggi's skyr",
       "comparable_name": "yogourt",
-      "unit_price": 4.04,
+      "unit_price": 64.7,
       "unit_type": "$/kg"
     },
     {
@@ -203,7 +206,7 @@
       "category": "Produits laitiers et oeufs",
       "_split_from": "Yogourt Iögo ou yogourt Siggi's skyr",
       "comparable_name": "yogourt skyr",
-      "unit_price": 4.04,
+      "unit_price": 64.7,
       "unit_type": "$/kg"
     },
     {
@@ -246,7 +249,10 @@
       "normalized_name": "Friandise glacée",
       "comparable_name": "friandise glacee",
       "unit_price": 56.7,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_5.2x"
+      ]
     },
     {
       "name": "Vin rouge",
@@ -261,7 +267,10 @@
       "_split_from": "Vin rouge, blanc ou rosé",
       "comparable_name": "vin rouge",
       "unit_price": 0.25,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Vin blanc",
@@ -276,7 +285,10 @@
       "_split_from": "Vin rouge, blanc ou rosé",
       "comparable_name": "vin blanc",
       "unit_price": 0.25,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Vin rosé",
@@ -291,7 +303,10 @@
       "_split_from": "Vin rouge, blanc ou rosé",
       "comparable_name": "vin rose",
       "unit_price": 0.25,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Saucisses Selection",
@@ -499,10 +514,10 @@
       "quantity": "400g",
       "price": 3.99,
       "regular_price": 6.29,
-      "normalized_name": "Céréale",
+      "normalized_name": "Céréale Post",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Post ou Weetabix",
-      "comparable_name": "cereale",
+      "comparable_name": "cereale post",
       "unit_price": 9.97,
       "unit_type": "$/kg"
     },
@@ -528,8 +543,8 @@
       "quantity": "540-585g",
       "regular_price": 11.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Pâté",
-      "comparable_name": "pate"
+      "normalized_name": "Pâté Plaisirs Gastronomique",
+      "comparable_name": "pate plaisirs gastronomique"
     },
     {
       "name": "Crevettes",
@@ -1228,7 +1243,10 @@
       "normalized_name": "Couche pour bébé",
       "comparable_name": "couche pour bebe",
       "unit_price": 32.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Café moulu Melitta",
@@ -1270,7 +1288,7 @@
       "category": "Boissons",
       "_split_from": "Bière Michelob Ultra Zero ou Corona Cero",
       "comparable_name": "michelob ultra zero",
-      "unit_price": 5.4,
+      "unit_price": 64.76,
       "unit_type": "$/L"
     },
     {
@@ -1285,7 +1303,7 @@
       "category": "Boissons",
       "_split_from": "Bière Michelob Ultra Zero ou Corona Cero",
       "comparable_name": "corona cero",
-      "unit_price": 5.4,
+      "unit_price": 64.76,
       "unit_type": "$/L"
     },
     {
@@ -1300,7 +1318,7 @@
       "category": "Boissons",
       "_split_from": "Bière Labatt Bud Light ou Budweiser",
       "comparable_name": "bud light",
-      "unit_price": 4.93,
+      "unit_price": 59.13,
       "unit_type": "$/L"
     },
     {
@@ -1315,7 +1333,7 @@
       "category": "Boissons",
       "_split_from": "Bière Labatt Bud Light ou Budweiser",
       "comparable_name": "budweiser",
-      "unit_price": 4.93,
+      "unit_price": 59.13,
       "unit_type": "$/L"
     },
     {
@@ -1330,7 +1348,7 @@
       "category": "Boissons",
       "_split_from": "Bière Corona Extra ou Stella Artois",
       "comparable_name": "corona",
-      "unit_price": 5.4,
+      "unit_price": 64.76,
       "unit_type": "$/L"
     },
     {
@@ -1345,7 +1363,7 @@
       "category": "Boissons",
       "_split_from": "Bière Corona Extra ou Stella Artois",
       "comparable_name": "stella artois",
-      "unit_price": 5.4,
+      "unit_price": 64.76,
       "unit_type": "$/L"
     },
     {
@@ -1359,7 +1377,7 @@
       "category": "Boissons",
       "normalized_name": "Boisson de malt",
       "comparable_name": "boisson de malt",
-      "unit_price": 5.4,
+      "unit_price": 64.76,
       "unit_type": "$/L"
     },
     {
@@ -1374,7 +1392,7 @@
       "category": "Boissons",
       "_split_from": "Bière Archibald ou Goose Island",
       "comparable_name": "archibald",
-      "unit_price": 4.93,
+      "unit_price": 59.13,
       "unit_type": "$/L"
     },
     {
@@ -1389,7 +1407,7 @@
       "category": "Boissons",
       "_split_from": "Bière Archibald ou Goose Island",
       "comparable_name": "goose island",
-      "unit_price": 4.93,
+      "unit_price": 59.13,
       "unit_type": "$/L"
     },
     {
@@ -1446,7 +1464,7 @@
       "category": "Boissons",
       "_split_from": "Coke ou Sprite mini canettes",
       "comparable_name": "coke",
-      "unit_price": 3.37,
+      "unit_price": 20.23,
       "unit_type": "$/L"
     },
     {
@@ -1461,7 +1479,7 @@
       "category": "Boissons",
       "_split_from": "Coke ou Sprite mini canettes",
       "comparable_name": "sprite",
-      "unit_price": 3.37,
+      "unit_price": 20.23,
       "unit_type": "$/L"
     },
     {
@@ -1869,7 +1887,10 @@
       "normalized_name": "Croustille d'algue",
       "comparable_name": "croustille d'algue",
       "unit_price": 328.0,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Nouilles Farkay",
@@ -2787,8 +2808,8 @@
       "price": 9.99,
       "regular_price": 11.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon Lafleur",
+      "comparable_name": "bacon lafleur",
       "unit_price": 19.98,
       "unit_type": "$/kg"
     },
@@ -2930,7 +2951,10 @@
       "normalized_name": "Médaillon de pétoncle",
       "comparable_name": "medaillon de petoncle",
       "unit_price": 1.79,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Crevettes à la noix de coco Blue Water",
@@ -3014,7 +3038,11 @@
       "normalized_name": "Crevette blanche non cuite",
       "comparable_name": "crevette blanche cuite",
       "unit_price": 0.75,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Crevettes sauvages de l'Argentine non cuites",
@@ -3028,7 +3056,10 @@
       "normalized_name": "Crevette sauvage non cuite",
       "comparable_name": "crevette sauvage non cuite",
       "unit_price": 1.63,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Crevettes du Pacifique cuites",
@@ -3042,7 +3073,10 @@
       "normalized_name": "Crevette cuite",
       "comparable_name": "crevette cuite",
       "unit_price": 1.63,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Crevettes de l’Argentine non cuites",
@@ -3057,7 +3091,10 @@
       "normalized_name": "Crevette non cuite",
       "comparable_name": "crevette non cuite",
       "unit_price": 1.63,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Crevettes d’eau douce non cuites",
@@ -3244,10 +3281,13 @@
       "price": 5.49,
       "regular_price": 6.29,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Biscuit",
-      "comparable_name": "biscuit",
-      "unit_price": 18.06,
-      "unit_type": "$/kg"
+      "normalized_name": "Biscuits",
+      "comparable_name": "biscuits",
+      "unit_price": 144.47,
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Pain le carré",
@@ -3260,7 +3300,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Pain carré",
       "comparable_name": "pain carre",
-      "unit_price": 8.72,
+      "unit_price": 34.9,
       "unit_type": "$/kg"
     },
     {
@@ -3288,7 +3328,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Danoise",
       "comparable_name": "danoise",
-      "unit_price": 17.62,
+      "unit_price": 70.47,
       "unit_type": "$/kg"
     },
     {
@@ -4331,8 +4371,8 @@
       "price": 8.99,
       "regular_price": 11.49,
       "category": "Boissons",
-      "normalized_name": "Jus d'orange",
-      "comparable_name": "jus d'orange",
+      "normalized_name": "Jus d'orange Tropicana",
+      "comparable_name": "jus d'orange tropicana",
       "unit_price": 3.42,
       "unit_type": "$/L"
     },
@@ -4362,8 +4402,11 @@
       "category": "Collations et confiseries",
       "normalized_name": "Pouding",
       "comparable_name": "pouding",
-      "unit_price": 7.06,
-      "unit_type": "$/kg"
+      "unit_price": 42.39,
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_7.1x"
+      ]
     },
     {
       "name": "Fruits Del Monte",
@@ -4419,7 +4462,7 @@
       "category": "Poissons et fruits de mer",
       "normalized_name": "Thon en conserve",
       "comparable_name": "thon en conserve",
-      "unit_price": 31.21,
+      "unit_price": 93.62,
       "unit_type": "$/kg"
     },
     {
@@ -4474,8 +4517,8 @@
       "price": 8.99,
       "regular_price": 10.99,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Riz",
-      "comparable_name": "riz",
+      "normalized_name": "Riz Ben's Original",
+      "comparable_name": "riz ben's",
       "unit_price": 4.09,
       "unit_type": "$/kg"
     },
@@ -4490,7 +4533,7 @@
       "category": "Boissons",
       "normalized_name": "Gatorade",
       "comparable_name": "gatorade",
-      "unit_price": 1.97,
+      "unit_price": 11.83,
       "unit_type": "$/L"
     },
     {

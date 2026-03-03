@@ -42,7 +42,10 @@
       "normalized_name": "Côte de dos de porc",
       "comparable_name": "cote de dos de porc",
       "unit_price": 1.47,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Ailes de poulet",
@@ -748,7 +751,10 @@
       "normalized_name": "Oeuf",
       "comparable_name": "oeuf",
       "unit_price": 4.49,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Germe de luzerne",
@@ -1291,7 +1297,7 @@
       "category": "Charcuterie et fromages",
       "normalized_name": "Jambon fumé",
       "comparable_name": "jambon fume",
-      "unit_price": 4.98,
+      "unit_price": 24.9,
       "unit_type": "$/kg"
     },
     {
@@ -1545,7 +1551,7 @@
       "category": "Viandes et volailles",
       "normalized_name": "Dinde rôtie",
       "comparable_name": "dinde rotie",
-      "unit_price": 7.78,
+      "unit_price": 38.9,
       "unit_type": "$/kg"
     },
     {
@@ -1559,7 +1565,7 @@
       "category": "Charcuterie et fromages",
       "normalized_name": "Jambon cuit",
       "comparable_name": "jambon cuit",
-      "unit_price": 3.98,
+      "unit_price": 19.9,
       "unit_type": "$/kg"
     },
     {
@@ -1652,8 +1658,8 @@
       "price": 5.99,
       "origin": "Canada",
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Muffin",
-      "comparable_name": "muffin",
+      "normalized_name": "Muffin Compliment",
+      "comparable_name": "muffin compliment",
       "unit_price": 5.99,
       "unit_type": "$/unit"
     },
@@ -2072,8 +2078,8 @@
       "quantity": "650g",
       "price": 3.49,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Yogourt",
-      "comparable_name": "yogourt",
+      "normalized_name": "Yogourt Yoplait",
+      "comparable_name": "yogourt yoplait",
       "unit_price": 5.37,
       "unit_type": "$/kg"
     },

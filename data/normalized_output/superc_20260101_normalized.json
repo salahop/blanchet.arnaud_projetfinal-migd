@@ -103,7 +103,10 @@
       "normalized_name": "Poulet pané",
       "comparable_name": "poulet pane",
       "unit_price": 7.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Filet de saumon coho surgelé",
@@ -179,7 +182,10 @@
       "_split_from": "Tomates Aylmer ou pâtes alimentaires Barilla",
       "comparable_name": "pate alimentaire",
       "unit_price": 1.67,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Fromage P'tit Québec",
@@ -346,10 +352,10 @@
       "page": 1,
       "quantity": "1L",
       "price": 0.99,
-      "normalized_name": "Jus d'orange",
+      "normalized_name": "Jus d'orange pom",
       "category": "Boissons",
       "_split_from": "Jus Sélection (pomme ou orange)",
-      "comparable_name": "jus d'orange",
+      "comparable_name": "jus d'orange pc",
       "unit_price": 0.99,
       "unit_type": "$/L"
     },
@@ -509,7 +515,10 @@
       "normalized_name": "Ananas",
       "comparable_name": "ananas",
       "unit_price": 0.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Pitahaya (fruit du dragon)",
@@ -612,7 +621,7 @@
       "regular_price": 1.99,
       "category": "Fruits et légumes",
       "normalized_name": "Mangue rouge",
-      "comparable_name": "mangue rouge",
+      "comparable_name": "mangues rouge",
       "unit_price": 1.79,
       "unit_type": "$/unit"
     },
@@ -1017,7 +1026,10 @@
       "_split_from": "Pastilles pour lave-vaisselle Cascade ou détergent pour la lessive Tide ou Pods Gain ou rehausseur de parfum Downy",
       "comparable_name": "detergent a lessive",
       "unit_price": 21.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Détergent à lessive en capsule",
@@ -1032,7 +1044,10 @@
       "_split_from": "Pastilles pour lave-vaisselle Cascade ou détergent pour la lessive Tide ou Pods Gain ou rehausseur de parfum Downy",
       "comparable_name": "detergent a lessive en capsule",
       "unit_price": 21.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Rehausseur de parfum pour lessive",
@@ -1452,8 +1467,8 @@
       "quantity": "540 ml",
       "price": 1.99,
       "category": "Boissons",
-      "normalized_name": "Jus de tomate",
-      "comparable_name": "jus de tomate",
+      "normalized_name": "Jus de tomate Selection",
+      "comparable_name": "jus de tomate selection",
       "unit_price": 3.69,
       "unit_type": "$/L"
     },

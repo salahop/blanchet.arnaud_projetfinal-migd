@@ -259,7 +259,10 @@
       "_split_from": "Pommes de terre petites jaunes ou Russet ou concombre sans pépins",
       "comparable_name": "concombre",
       "unit_price": 0.73,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Fromage Compliments",
@@ -414,10 +417,10 @@
       "page": 1,
       "quantity": "400 à 500 ml",
       "price": 4.94,
-      "normalized_name": "Crème glacée",
+      "normalized_name": "Crème glacée Häagen-Daz",
       "category": "Surgelés",
       "_split_from": "Crème glacée Häagen-Dazs ou friandises glacées Häagen-Dazs",
-      "comparable_name": "creme glacee",
+      "comparable_name": "creme glacee haagen-daz",
       "unit_price": 9.88,
       "unit_type": "$/L"
     },
@@ -689,7 +692,10 @@
       "normalized_name": "Tomate raisin",
       "comparable_name": "tomate raisin",
       "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Radis rouge",
@@ -852,7 +858,10 @@
       "_split_from": "Trempette biologique ou vinaigrette Litehouse",
       "comparable_name": "trempette",
       "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Vinaigrette",
@@ -866,7 +875,10 @@
       "_split_from": "Trempette biologique ou vinaigrette Litehouse",
       "comparable_name": "vinaigrette",
       "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Pistaches Wonderful",
@@ -1696,7 +1708,10 @@
       "normalized_name": "Carré surgelé",
       "comparable_name": "carre surgele",
       "unit_price": 52.75,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Fondants au chocolat surgelés Ricardo",
@@ -1745,8 +1760,8 @@
       "quantity": "300g",
       "price": 11.29,
       "category": "Boissons",
-      "normalized_name": "Café moulu",
-      "comparable_name": "cafe moulu",
+      "normalized_name": "Café moulu Tim Horton",
+      "comparable_name": "cafe moulu tim horton",
       "unit_price": 37.63,
       "unit_type": "$/kg"
     },
@@ -1925,10 +1940,10 @@
       "page": 5,
       "quantity": "2L",
       "price": 4.99,
-      "normalized_name": "Lait au chocolat",
+      "normalized_name": "Lait au chocolat Natrel",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Lait Natrel finement filtré ou lait au chocolat",
-      "comparable_name": "lait au chocolat",
+      "comparable_name": "lait au chocolat natrel",
       "unit_price": 2.5,
       "unit_type": "$/L"
     },
@@ -1953,10 +1968,10 @@
       "page": 5,
       "quantity": "960ml",
       "price": 1.99,
-      "normalized_name": "Thé glacé",
+      "normalized_name": "Thé glacé Oasis",
       "category": "Boissons",
       "_split_from": "Jus de fruits Oasis ou cocktail aux légumes ou thé glacé AriZona",
-      "comparable_name": "the glace",
+      "comparable_name": "the glace oasis",
       "unit_price": 2.07,
       "unit_type": "$/L"
     },
@@ -1995,10 +2010,10 @@
       "page": 5,
       "quantity": "10 unités",
       "price": 12.49,
-      "normalized_name": "Café",
+      "normalized_name": "Café Tim Horton",
       "category": "Boissons",
       "_split_from": "Café ou chocolat chaud Tim Hortons",
-      "comparable_name": "cafe",
+      "comparable_name": "cafe tim horton",
       "unit_price": 12.49,
       "unit_type": "$/unit"
     },
@@ -2184,10 +2199,10 @@
       "page": 5,
       "quantity": "250g ou 2L",
       "price": 6.79,
-      "normalized_name": "Beurre",
+      "normalized_name": "Beurre Natrel",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Beurre ou lait biologiques Natrel",
-      "comparable_name": "beurre",
+      "comparable_name": "beurre natrel",
       "unit_price": 27.16,
       "unit_type": "$/kg"
     },
@@ -2198,10 +2213,10 @@
       "page": 5,
       "quantity": "250g ou 2L",
       "price": 6.79,
-      "normalized_name": "Lait",
+      "normalized_name": "Lait Natrel",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Beurre ou lait biologiques Natrel",
-      "comparable_name": "lait",
+      "comparable_name": "lait natrel",
       "unit_price": 27.16,
       "unit_type": "$/kg"
     },

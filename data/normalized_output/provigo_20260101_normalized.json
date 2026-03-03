@@ -161,10 +161,10 @@
       "origin": "Canada",
       "quantity": "3L ou 750g",
       "price": 6.5,
-      "normalized_name": "Jus d'orange",
+      "normalized_name": "Jus d'orange Danone",
       "category": "Boissons",
       "_split_from": "Jus d’orange PC ou contenant de yogourt Oikos Danone",
-      "comparable_name": "jus d'orange",
+      "comparable_name": "jus d'orange danone",
       "unit_price": 8.67,
       "unit_type": "$/kg"
     },
@@ -191,8 +191,8 @@
       "quantity": "730g-865g",
       "price": 9.0,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréales format géant Kellogg’",
+      "comparable_name": "cereales geant kellogg'",
       "unit_price": 12.33,
       "unit_type": "$/kg"
     },
@@ -217,10 +217,10 @@
       "page": 1,
       "quantity": "1.75L",
       "price": 1.0,
-      "normalized_name": "Thé glacé",
+      "normalized_name": "Thé glacé Oasis",
       "category": "Boissons",
       "_split_from": "Jus Oasis, nectar Del Monte ou thé glacé Arizona",
-      "comparable_name": "the glace",
+      "comparable_name": "the glace oasis",
       "unit_price": 0.57,
       "unit_type": "$/L"
     },
@@ -276,7 +276,10 @@
       "_split_from": "Friandises glacées Yukon ou collection Chapman’s",
       "comparable_name": "friandise glacee",
       "unit_price": 4.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Papier hygiénique",
@@ -343,10 +346,10 @@
       "page": 1,
       "quantity": "340g-375g",
       "price": 1.5,
-      "normalized_name": "Pâte",
+      "normalized_name": "Pâte Catelli",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Pâtes Smart ou grains entiers Catelli",
-      "comparable_name": "pate",
+      "comparable_name": "pate catelli",
       "unit_price": 4.41,
       "unit_type": "$/kg"
     },
@@ -389,7 +392,10 @@
       "normalized_name": "Fraise",
       "comparable_name": "fraise",
       "unit_price": 7.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Tomate raisin",
@@ -505,7 +511,7 @@
       "price": 0.66,
       "category": "Fruits et légumes",
       "normalized_name": "Mangue rouge",
-      "comparable_name": "mangue rouge",
+      "comparable_name": "mangues rouge",
       "unit_price": 1.46,
       "unit_type": "$/kg"
     },
@@ -550,7 +556,10 @@
       "_split_from": "Laitue croquante ou vertes et rouges Salanova Gen V",
       "comparable_name": "laitue croquante",
       "unit_price": 3.5,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Carotte",
@@ -763,7 +772,10 @@
       "normalized_name": "Pâte alimentaire",
       "comparable_name": "pate alimentaire",
       "unit_price": 9.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Bols protéinés (bols préparés en magasin)",
@@ -934,8 +946,8 @@
       "quantity": "2L",
       "price": 8.0,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait enrichi",
-      "comparable_name": "lait",
+      "normalized_name": "Lait enrichi Natrel",
+      "comparable_name": "lait natrel",
       "unit_price": 4.0,
       "unit_type": "$/L"
     },
@@ -963,7 +975,10 @@
       "normalized_name": "Graine de chia",
       "comparable_name": "graine de chia",
       "unit_price": 15.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Crème sure Souris",
@@ -977,7 +992,10 @@
       "normalized_name": "Crème sure",
       "comparable_name": "creme sure",
       "unit_price": 5.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Noix & ass. (mélange variétés) Irresistibles",
@@ -1186,7 +1204,7 @@
       "price": 5.0,
       "category": "Autre",
       "normalized_name": "Plats cuisinés asiatiques ou soupes bol-o-grains Gnocchi ou risotto",
-      "comparable_name": "plats cuisines asiatiques ou soupes, bol-o-grains, gnocchi ou risotto",
+      "comparable_name": "plats cuisines asiatiques ou soupes bol-o-grains gnocchi ou risotto",
       "unit_price": 12.5,
       "unit_type": "$/kg"
     },
@@ -1253,8 +1271,8 @@
       "price": 5.0,
       "regular_price": 5.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Chocolat",
-      "comparable_name": "chocolat",
+      "normalized_name": "Chocolat Excellence Lindt",
+      "comparable_name": "chocolat excellence lindt",
       "unit_price": 50.0,
       "unit_type": "$/kg"
     },

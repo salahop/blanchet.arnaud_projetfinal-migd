@@ -124,9 +124,12 @@
       "price": 9.88,
       "category": "Fruits et légumes",
       "normalized_name": "Mangue rouge",
-      "comparable_name": "mangue rouge",
+      "comparable_name": "mangues rouge",
       "unit_price": 9.88,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Bleuets",
@@ -329,10 +332,10 @@
       "page": 9,
       "quantity": "145g",
       "price": 2.0,
-      "normalized_name": "Croustille",
+      "normalized_name": "Croustille Crisper",
       "category": "Collations et confiseries",
       "_split_from": "Crispers ou Miu-Miu",
-      "comparable_name": "croustille",
+      "comparable_name": "croustille crisper",
       "unit_price": 13.79,
       "unit_type": "$/kg"
     },
@@ -359,8 +362,8 @@
       "quantity": "2L",
       "price": 4.0,
       "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée super premium Plus Chapman’",
+      "comparable_name": "creme glacee super plus chapman'",
       "unit_price": 2.0,
       "unit_type": "$/L"
     },
@@ -426,10 +429,10 @@
       "page": 2,
       "quantity": "400-450g ou 1,7kg ou 8-10un.",
       "price": 4.5,
-      "normalized_name": "Café",
+      "normalized_name": "Café Nespresso",
       "category": "Boissons",
       "_split_from": "Café Starbucks, concentrés Nespresso ou contenants de chocolat chaud Carnation",
-      "comparable_name": "cafe",
+      "comparable_name": "cafe espresso",
       "unit_price": 2.65,
       "unit_type": "$/kg"
     },
@@ -459,7 +462,10 @@
       "_split_from": "Café Starbucks, concentrés Nespresso ou contenants de chocolat chaud Carnation",
       "comparable_name": "chocolat chaud",
       "unit_price": 2.65,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Céréale Cheerio",
@@ -513,7 +519,7 @@
       "normalized_name": "Biscuit",
       "category": "Collations et confiseries",
       "_split_from": "Biscuits, barres protéines ou sucrées et salées Val Nature",
-      "comparable_name": "biscuit",
+      "comparable_name": "biscuits",
       "unit_price": 21.05,
       "unit_type": "$/kg"
     },
@@ -658,7 +664,10 @@
       "_split_from": "Nettoyants pour salle de bains Scrubbing Bubbles, nettoyants Fantastik, Windex ou détachants Shout",
       "comparable_name": "nettoyant pour vitre",
       "unit_price": 7.5,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Détachant",
@@ -780,10 +789,10 @@
       "origin": "Canada",
       "quantity": "2.5L ou 1.42L",
       "price": 7.0,
-      "normalized_name": "Jus d'orange",
+      "normalized_name": "Jus d'orange PC",
       "category": "Boissons",
       "_split_from": "Jus d'orange PC ou café infusé à froid Stok",
-      "comparable_name": "jus d'orange",
+      "comparable_name": "jus d'orange pc",
       "unit_price": 2.8,
       "unit_type": "$/L"
     },
@@ -823,10 +832,10 @@
       "page": 2,
       "quantity": "750g ou 680ml ou 600ml",
       "price": 2.25,
-      "normalized_name": "Pâte",
+      "normalized_name": "Pâte Primo",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Pâtes Primo, passata ou sauce pour pâtes Primo",
-      "comparable_name": "pate",
+      "comparable_name": "pate primo",
       "unit_price": 3.0,
       "unit_type": "$/kg"
     },
@@ -929,7 +938,10 @@
       "_split_from": "Nettoyants ou produits à lessive Lysol ou capsules de détergent pour lave-vaisselle Finish",
       "comparable_name": "detergent a lessive",
       "unit_price": 10.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Assouplissant textile",
@@ -1280,7 +1292,10 @@
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
       "unit_price": 4.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Pomme Fuji",
@@ -1427,7 +1442,10 @@
       "_split_from": "Mini Babybel ou La Vache qui rit",
       "comparable_name": "fromage babybel",
       "unit_price": 4.5,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Fromage La Vache qui rit",
@@ -1900,7 +1918,10 @@
       "_split_from": "Tortillas Casa Mendosa ou Gadoua",
       "comparable_name": "tortilla",
       "unit_price": 4.49,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pain",
@@ -2097,10 +2118,10 @@
       "origin": "Canada",
       "quantity": "500g-650g",
       "price": 4.0,
-      "normalized_name": "Yogourt",
+      "normalized_name": "Yogourt Liberté",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Yogourt méditerranée Liberté ou contenantes Source ou yogourt contenant protéines Liberté ou TopLait",
-      "comparable_name": "yogourt",
+      "comparable_name": "yogourt liberte",
       "unit_price": 8.0,
       "unit_type": "$/kg"
     },
@@ -2243,7 +2264,10 @@
       "normalized_name": "Baguette",
       "comparable_name": "baguette",
       "unit_price": 4.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Thon blanc Wild Planet",
@@ -2348,8 +2372,8 @@
       "quantity": "317-850 g",
       "price": 5.0,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréale Kellogg'",
+      "comparable_name": "cereale kellogg'",
       "unit_price": 5.88,
       "unit_type": "$/kg"
     },
@@ -2379,7 +2403,10 @@
       "_split_from": "K-Cups Van Houtte ou McCafé",
       "comparable_name": "capsule de cafe",
       "unit_price": 6.5,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Biscuits Celebration Leclerc",
@@ -2501,7 +2528,10 @@
       "_split_from": "Mélange à sauce brune ou sauce, cubes ou poudres de bouillon concentré liquide Knorr",
       "comparable_name": "melange a sauce brune",
       "unit_price": 104.17,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Bouillon concentré liquide",
@@ -2515,7 +2545,10 @@
       "_split_from": "Mélange à sauce brune ou sauce, cubes ou poudres de bouillon concentré liquide Knorr",
       "comparable_name": "bouillon concentre liquide",
       "unit_price": 104.17,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Cube de bouillon",
@@ -2529,7 +2562,10 @@
       "_split_from": "Mélange à sauce brune ou sauce, cubes ou poudres de bouillon concentré liquide Knorr",
       "comparable_name": "cube de bouillon",
       "unit_price": 104.17,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Poudre de bouillon",
@@ -2543,7 +2579,10 @@
       "_split_from": "Mélange à sauce brune ou sauce, cubes ou poudres de bouillon concentré liquide Knorr",
       "comparable_name": "poudre de bouillon",
       "unit_price": 104.17,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Sauce brune",
@@ -3181,7 +3220,10 @@
       "_split_from": "Cœur Ferrero Rocher ou collection",
       "comparable_name": "chocolat ferrero rocher",
       "unit_price": 9.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Chocolat collection",
@@ -3775,8 +3817,8 @@
       "quantity": "2L",
       "price": 6.25,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait",
-      "comparable_name": "lait",
+      "normalized_name": "Lait Natrel",
+      "comparable_name": "lait natrel",
       "unit_price": 3.12,
       "unit_type": "$/L"
     },
@@ -3802,10 +3844,13 @@
       "quantity": "unité",
       "price": 9.0,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Riz",
-      "comparable_name": "riz",
+      "normalized_name": "Riz Ben's Original",
+      "comparable_name": "riz ben's",
       "unit_price": 9.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Trempette Tostitos",
@@ -3818,7 +3863,10 @@
       "normalized_name": "Trempette",
       "comparable_name": "trempette",
       "unit_price": 7.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg_$/L"
+      ]
     },
     {
       "name": "Eau pétillante Bubly",
@@ -3831,7 +3879,10 @@
       "normalized_name": "Eau pétillante",
       "comparable_name": "eau petillante",
       "unit_price": 7.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Seau de 30 morceaux d’ailes et pommes de terre en quartiers",
@@ -3882,8 +3933,8 @@
       "quantity": "12 unité",
       "price": 7.0,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Petit gâteau",
-      "comparable_name": "gateau",
+      "normalized_name": "Petit gâteau Délices du Marché",
+      "comparable_name": "gateau delices du marche",
       "unit_price": 7.0,
       "unit_type": "$/unit"
     },

@@ -441,8 +441,8 @@
       "price": 1.99,
       "regular_price": 2.99,
       "category": "Boissons",
-      "normalized_name": "Jus",
-      "comparable_name": "jus",
+      "normalized_name": "Jus Del Monte",
+      "comparable_name": "jus del monte",
       "unit_price": 2.07,
       "unit_type": "$/L"
     },
@@ -598,7 +598,10 @@
       "normalized_name": "Rose",
       "comparable_name": "rose",
       "unit_price": 28.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Baguette française nature ou blé entier Adonis",
@@ -1360,7 +1363,10 @@
       "normalized_name": "Salade",
       "comparable_name": "salade",
       "unit_price": 3.5,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Fraises",
@@ -1631,8 +1637,8 @@
       "price": 7.99,
       "regular_price": 9.99,
       "category": "Viandes et volailles",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon Maple Leaf",
+      "comparable_name": "bacon maple leaf",
       "unit_price": 21.31,
       "unit_type": "$/kg"
     },
@@ -1942,10 +1948,10 @@
       "quantity": "1L",
       "price": 2.99,
       "regular_price": 4.49,
-      "normalized_name": "Lait au chocolat",
+      "normalized_name": "Lait au chocolat Beatrice",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Lait au chocolat ou lait babeurre Beatrice",
-      "comparable_name": "lait au chocolat",
+      "comparable_name": "lait au chocolat beatrice",
       "unit_price": 2.99,
       "unit_type": "$/L"
     },
@@ -1988,8 +1994,8 @@
       "price": 5.79,
       "regular_price": 6.49,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Beurre",
-      "comparable_name": "beurre",
+      "normalized_name": "Beurre Selection",
+      "comparable_name": "beurre selection",
       "unit_price": 12.75,
       "unit_type": "$/kg"
     },
@@ -2002,8 +2008,8 @@
       "price": 6.99,
       "regular_price": 7.99,
       "category": "Boissons",
-      "normalized_name": "Jus d'orange",
-      "comparable_name": "jus d'orange",
+      "normalized_name": "Jus d'orange Irrésistible",
+      "comparable_name": "jus d'orange irresistible",
       "unit_price": 2.8,
       "unit_type": "$/L"
     },
@@ -2731,8 +2737,8 @@
       "price": 9.99,
       "regular_price": 13.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Chocolat",
-      "comparable_name": "chocolat",
+      "normalized_name": "Chocolat Swiss Classic Lindt",
+      "comparable_name": "chocolat swiss classic lindt",
       "unit_price": 33.3,
       "unit_type": "$/kg"
     },
@@ -3076,10 +3082,13 @@
       "price": 4.99,
       "regular_price": 6.49,
       "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée Nestlé",
+      "comparable_name": "creme glacee nestle",
       "unit_price": 0.28,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Brasseur de Montréal",
@@ -3691,8 +3700,8 @@
       "page": 10,
       "quantity": "4L",
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait",
-      "comparable_name": "lait"
+      "normalized_name": "Lait Lactantia",
+      "comparable_name": "lait lactantia"
     },
     {
       "name": "Maple Leaf Natural Selections jambon forêt-noire fumé",

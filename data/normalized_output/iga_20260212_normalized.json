@@ -149,7 +149,10 @@
       "_split_from": "La laitue Boston, croquante ou salanova verte et rouge de serre ou pommes de terre grelots",
       "comparable_name": "laitue boston",
       "unit_price": 1.97,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(reg_price_consistent)"
+      ]
     },
     {
       "name": "Laitue Salanova verte",
@@ -409,8 +412,8 @@
       "price": 1.99,
       "regular_price": 3.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille",
-      "comparable_name": "croustille",
+      "normalized_name": "Croustilles Yum Yum (chips)",
+      "comparable_name": "croustilles yum yum",
       "unit_price": 11.71,
       "unit_type": "$/kg"
     },
@@ -422,10 +425,10 @@
       "quantity": "400 à 450ml",
       "price": 4.94,
       "regular_price": 11.99,
-      "normalized_name": "Crème glacée",
+      "normalized_name": "Crème glacée Häagen-Daz",
       "category": "Surgelés",
       "_split_from": "Crème glacée ou friandises glacées Häagen-Dazs",
-      "comparable_name": "creme glacee",
+      "comparable_name": "creme glacee haagen-daz",
       "unit_price": 10.98,
       "unit_type": "$/L"
     },
@@ -456,7 +459,10 @@
       "normalized_name": "Sucre blanc",
       "comparable_name": "sucre blanc",
       "unit_price": 0.98,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Pomelo",
@@ -718,10 +724,10 @@
       "quantity": "398 ml ou 20 à 57 g",
       "price": 1.44,
       "regular_price": 2.79,
-      "normalized_name": "Sauce",
+      "normalized_name": "Sauce St-Hubert",
       "category": "Condiments et sauces",
       "_split_from": "Sauce ou mélange à sauce St-Hubert",
-      "comparable_name": "sauce",
+      "comparable_name": "sauce st-hubert",
       "unit_price": 25.26,
       "unit_type": "$/kg"
     },
@@ -749,8 +755,8 @@
       "price": 5.49,
       "regular_price": 7.99,
       "category": "Boissons",
-      "normalized_name": "Jus d'orange",
-      "comparable_name": "jus d'orange",
+      "normalized_name": "Jus d'orange Tropicana",
+      "comparable_name": "jus d'orange tropicana",
       "unit_price": 4.04,
       "unit_type": "$/L"
     },
@@ -777,10 +783,10 @@
       "quantity": "1,75 à 1,89 L ou 210 à 525 g",
       "price": 3.99,
       "regular_price": 7.49,
-      "normalized_name": "Céréale",
+      "normalized_name": "Céréale Kellogg'",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Boisson à base de plantes Silk ou céréales Kellogg's ou substitut de repas",
-      "comparable_name": "cereale",
+      "comparable_name": "cereale kellogg'",
       "unit_price": 7.6,
       "unit_type": "$/kg"
     },
@@ -809,8 +815,8 @@
       "regular_price": 10.49,
       "origin": "Colombia",
       "category": "Boissons",
-      "normalized_name": "Café moulu",
-      "comparable_name": "cafe moulu",
+      "normalized_name": "Café moulu Compliment",
+      "comparable_name": "cafe moulu compliment",
       "unit_price": 29.97,
       "unit_type": "$/kg"
     },
@@ -961,7 +967,10 @@
       "_split_from": "Bière Budweiser, Coors Light, Sleeman Clear 2.0, Corona Extra, Heineken ou Sapporo",
       "comparable_name": "budweiser",
       "unit_price": 3.9,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Coors Light",
@@ -2169,7 +2178,10 @@
       "normalized_name": "Poitrine de poulet désossée",
       "comparable_name": "poitrine de poulet",
       "unit_price": 10.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Poulet entier Maple Leaf Prime",
@@ -2228,7 +2240,10 @@
       "normalized_name": "Haut de cuisse de poulet désossé",
       "comparable_name": "haut de cuisse de poulet",
       "unit_price": 9.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Dinde hachée extra maigre",
@@ -2363,7 +2378,10 @@
       "normalized_name": "Foie gras de canard",
       "comparable_name": "foie gras de canard",
       "unit_price": 199.9,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Filets de morue",
@@ -2477,7 +2495,10 @@
       "normalized_name": "Gravlax de saumon",
       "comparable_name": "gravlax de saumon",
       "unit_price": 89.9,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Paella aux fruits de mer surgelée La Fisherie",
@@ -3273,8 +3294,8 @@
       "price": 22.99,
       "regular_price": 27.49,
       "category": "Boissons",
-      "normalized_name": "Café",
-      "comparable_name": "cafe",
+      "normalized_name": "Café Brûleries Faro",
+      "comparable_name": "cafe bruleries faro",
       "unit_price": 25.32,
       "unit_type": "$/kg"
     },
@@ -3658,10 +3679,10 @@
       "price": 6.49,
       "regular_price": 6.99,
       "origin": "Canada",
-      "normalized_name": "Fromage",
+      "normalized_name": "Fromage Compliment",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage Compliments ou fromage râpé Compliments",
-      "comparable_name": "fromage",
+      "comparable_name": "fromage compliment",
       "unit_price": 16.22,
       "unit_type": "$/kg"
     },
@@ -3796,7 +3817,10 @@
       "normalized_name": "Bâtonnet de fromage",
       "comparable_name": "batonnet de fromage",
       "unit_price": 5.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Chaudrée",
@@ -3836,10 +3860,10 @@
       "quantity": "540 mL",
       "price": 3.49,
       "regular_price": 3.99,
-      "normalized_name": "Soupe",
+      "normalized_name": "Soupe St-Hubert",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Chaudrée, potage ou soupe St-Hubert",
-      "comparable_name": "soupe",
+      "comparable_name": "soupe st-hubert",
       "unit_price": 6.46,
       "unit_type": "$/L"
     },
@@ -4029,7 +4053,10 @@
       "_split_from": "Assaisonnements ou épices Compliments",
       "comparable_name": "assaisonnement",
       "unit_price": 2.14,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Flocon de viande",
@@ -4363,8 +4390,8 @@
       "price": 3.29,
       "regular_price": 5.29,
       "category": "Collations et confiseries",
-      "normalized_name": "Biscuit",
-      "comparable_name": "biscuit",
+      "normalized_name": "Biscuit Compliment",
+      "comparable_name": "biscuit compliment",
       "unit_price": 10.97,
       "unit_type": "$/kg"
     },
@@ -4466,7 +4493,10 @@
       "normalized_name": "Couche pour bébé",
       "comparable_name": "couche pour bebe",
       "unit_price": 25.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Sauce Ranch épicée MAG",
@@ -4492,8 +4522,8 @@
       "price": 10.99,
       "regular_price": 15.29,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Riz",
-      "comparable_name": "riz",
+      "normalized_name": "Riz Dainty",
+      "comparable_name": "riz dainty",
       "unit_price": 6.87,
       "unit_type": "$/kg"
     },
@@ -4643,7 +4673,10 @@
       "normalized_name": "Poivron",
       "comparable_name": "poivron",
       "unit_price": 5.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Couronne de brocoli",
@@ -5312,7 +5345,10 @@
       "normalized_name": "Poire asiatique",
       "comparable_name": "poire asiatique",
       "unit_price": 8.88,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Mandarines Ponkan",
@@ -5357,7 +5393,10 @@
       "normalized_name": "Pomme Fuji",
       "comparable_name": "pomme fuji",
       "unit_price": 18.88,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Noix de coco jeune",

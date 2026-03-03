@@ -150,7 +150,7 @@
       "normalized_name": "Lanière de poulet pané",
       "category": "Surgelés",
       "_split_from": "Pépites, burgers ou lanières de poulet pané Flamingo",
-      "comparable_name": "laniere de poulet pane",
+      "comparable_name": "laniere de poulet panee",
       "unit_price": 9.56,
       "unit_type": "$/kg"
     },
@@ -207,8 +207,8 @@
       "quantity": "540ml",
       "price": 1.25,
       "category": "Boissons",
-      "normalized_name": "Jus de tomate",
-      "comparable_name": "jus de tomate",
+      "normalized_name": "Jus de tomate Heinz",
+      "comparable_name": "jus de tomate heinz",
       "unit_price": 2.31,
       "unit_type": "$/L"
     },
@@ -453,8 +453,8 @@
       "quantity": "2,5 L",
       "price": 5.0,
       "category": "Boissons",
-      "normalized_name": "Jus de fruit",
-      "comparable_name": "jus de fruit",
+      "normalized_name": "Jus de fruit Del Monte",
+      "comparable_name": "jus de fruit del monte",
       "unit_price": 2.0,
       "unit_type": "$/L"
     },
@@ -696,7 +696,10 @@
       "normalized_name": "Mélange de salade",
       "comparable_name": "melange de salade",
       "unit_price": 7.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Carottes Naturellement imparfaits",
@@ -786,8 +789,8 @@
       "origin": "Canada",
       "quantity": "6 unité",
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Muffin",
-      "comparable_name": "muffin"
+      "normalized_name": "Muffin Délices du Marché",
+      "comparable_name": "muffin delices du marche"
     },
     {
       "name": "Croissants au beurre Délices du Marché",
@@ -808,8 +811,8 @@
       "origin": "Canada",
       "quantity": "540-840g",
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Petit pain",
-      "comparable_name": "pain"
+      "normalized_name": "Petit pain Boulangerie ACE",
+      "comparable_name": "pain boulangerie ace"
     },
     {
       "name": "Biscuits Sara Lee",
@@ -818,8 +821,8 @@
       "page": 2,
       "quantity": "300g",
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Biscuit",
-      "comparable_name": "biscuit"
+      "normalized_name": "Biscuits Sara Lee",
+      "comparable_name": "biscuit sara lee"
     },
     {
       "name": "Pain aux raisins à la cannelle Sunmaid",
@@ -942,7 +945,10 @@
       "normalized_name": "Roulé suisse",
       "comparable_name": "roule suisse",
       "unit_price": 5.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Biscuit Pattes d’ours",
@@ -1036,8 +1042,8 @@
       "quantity": "2 L",
       "price": 5.5,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait sans lactose",
-      "comparable_name": "lait",
+      "normalized_name": "Lait sans lactose Lactantia",
+      "comparable_name": "lait lactantia",
       "unit_price": 2.75,
       "unit_type": "$/L"
     },
@@ -1078,7 +1084,7 @@
       "category": "Pâtes, riz et céréales",
       "_split_from": "Nouilles instantanées Mr. Noodles ou thon pâle Clover Leaf",
       "comparable_name": "nouille instantanee",
-      "unit_price": 0.1,
+      "unit_price": 8.82,
       "unit_type": "$/kg"
     },
     {
@@ -1092,7 +1098,7 @@
       "category": "Poissons et fruits de mer",
       "_split_from": "Nouilles instantanées Mr. Noodles ou thon pâle Clover Leaf",
       "comparable_name": "thon pale en conserve",
-      "unit_price": 0.1,
+      "unit_price": 8.82,
       "unit_type": "$/kg"
     },
     {
@@ -1105,7 +1111,7 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Margarine",
       "comparable_name": "margarine",
-      "unit_price": 0.01,
+      "unit_price": 8.24,
       "unit_type": "$/kg"
     },
     {
@@ -1144,8 +1150,8 @@
       "quantity": "300-497 g",
       "price": 3.5,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréale General Mill",
+      "comparable_name": "cereale general mill",
       "unit_price": 7.04,
       "unit_type": "$/kg"
     },
@@ -1197,10 +1203,10 @@
       "page": 3,
       "quantity": "540 ml ou 425 g",
       "price": 2.75,
-      "normalized_name": "Soupe",
+      "normalized_name": "Soupe Tim Horton",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Soupe ou chili Tim Hortons",
-      "comparable_name": "soupe",
+      "comparable_name": "soupe tim horton",
       "unit_price": 6.47,
       "unit_type": "$/kg"
     },
@@ -1267,10 +1273,10 @@
       "page": 3,
       "quantity": "1 L ou 2 L",
       "price": 2.25,
-      "normalized_name": "Jus 100 %",
+      "normalized_name": "Jus 100 % sans nom",
       "category": "Boissons",
       "_split_from": "Jus 100 % PC ou boissons aux fruits sans nom",
-      "comparable_name": "jus 100 %",
+      "comparable_name": "jus 100 % sans nom",
       "unit_price": 2.25,
       "unit_type": "$/L"
     },
@@ -1369,7 +1375,10 @@
       "_split_from": "Friandises glacées Chapman's Collection ou Lolly",
       "comparable_name": "friandise glacee",
       "unit_price": 3.5,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Yogourt méditerranéen",
@@ -1522,7 +1531,7 @@
       "category": "Produits ménagers",
       "normalized_name": "Détergent à vaisselle",
       "comparable_name": "detergent a vaisselle",
-      "unit_price": 0.01,
+      "unit_price": 3.02,
       "unit_type": "$/L"
     },
     {
@@ -1891,7 +1900,10 @@
       "normalized_name": "Mayonnaise",
       "comparable_name": "mayonnaise",
       "unit_price": 5.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Soupe Campbell's Chunky",

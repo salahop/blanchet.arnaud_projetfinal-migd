@@ -98,7 +98,10 @@
       "normalized_name": "Crevettes avec sauce cocktail",
       "comparable_name": "crevettes avec sauce cocktail",
       "unit_price": 61.76,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Tomate sur vigne",
@@ -193,8 +196,8 @@
       "quantity": "2L",
       "price": 4.77,
       "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée Coaticook",
+      "comparable_name": "creme glacee coaticook",
       "unit_price": 2.38,
       "unit_type": "$/L"
     },
@@ -249,8 +252,8 @@
       "quantity": "800g",
       "price": 20.0,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Café moulu",
-      "comparable_name": "cafe moulu",
+      "normalized_name": "Café moulu PC",
+      "comparable_name": "cafe moulu pc",
       "unit_price": 25.0,
       "unit_type": "$/kg"
     },
@@ -345,8 +348,8 @@
       "quantity": "200g",
       "price": 1.25,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille",
-      "comparable_name": "croustille",
+      "normalized_name": "Croustille Sans Nom",
+      "comparable_name": "croustille sans nom",
       "unit_price": 6.25,
       "unit_type": "$/kg"
     },
@@ -499,7 +502,10 @@
       "_split_from": "Laitue croquante, Salanova rouge ou verte Gen V",
       "comparable_name": "laitue croquante",
       "unit_price": 5.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Laitue Salanova rouge",
@@ -1182,8 +1188,8 @@
       "quantity": "454 g",
       "price": 6.0,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Beurre",
-      "comparable_name": "beurre",
+      "normalized_name": "Beurre Lactantia",
+      "comparable_name": "beurre lactantia",
       "unit_price": 13.22,
       "unit_type": "$/kg"
     },
@@ -1330,7 +1336,7 @@
       "quantity": "100g",
       "price": 5.0,
       "category": "Boissons",
-      "normalized_name": "Café instantané",
+      "normalized_name": "Café instantané PC",
       "comparable_name": "cafe instantane",
       "unit_price": 50.0,
       "unit_type": "$/kg"
@@ -1346,7 +1352,10 @@
       "normalized_name": "Extrait de vanille",
       "comparable_name": "extrait de vanille",
       "unit_price": 95.92,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Pâte phyllo PC",

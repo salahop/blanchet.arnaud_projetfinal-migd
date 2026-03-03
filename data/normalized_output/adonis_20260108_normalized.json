@@ -149,7 +149,10 @@
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
       "unit_price": 2.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Saumon fumé Royal Harbour",
@@ -266,7 +269,10 @@
       "normalized_name": "Pizza garnie surgelée",
       "comparable_name": "pizza garnie surgelee",
       "unit_price": 5.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Fromage en bloc Armstrong",
@@ -319,10 +325,10 @@
       "quantity": "700-900 g",
       "price": 1.67,
       "regular_price": 3.79,
-      "normalized_name": "Pâte",
+      "normalized_name": "Pâte Primo",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Pâtes ou sauces pour pâtes Primo",
-      "comparable_name": "pate",
+      "comparable_name": "pate primo",
       "unit_price": 1.86,
       "unit_type": "$/kg"
     },
@@ -1366,8 +1372,8 @@
       "price": 4.99,
       "regular_price": 7.49,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Yogourt",
-      "comparable_name": "yogourt",
+      "normalized_name": "Yogourt Astro",
+      "comparable_name": "yogourt astro",
       "unit_price": 4.16,
       "unit_type": "$/kg"
     },
@@ -1483,8 +1489,8 @@
       "price": 1.99,
       "regular_price": 2.99,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait",
-      "comparable_name": "lait",
+      "normalized_name": "Lait Lait’s Go",
+      "comparable_name": "lait lait's go",
       "unit_price": 6.12,
       "unit_type": "$/L"
     },
@@ -1569,8 +1575,8 @@
       "price": 1.99,
       "regular_price": 2.99,
       "category": "Boissons",
-      "normalized_name": "Jus de fruit",
-      "comparable_name": "jus de fruit",
+      "normalized_name": "Jus de fruit Del Monte",
+      "comparable_name": "jus de fruit del monte",
       "unit_price": 2.07,
       "unit_type": "$/L"
     },
@@ -2079,7 +2085,10 @@
       "normalized_name": "Bagel",
       "comparable_name": "bagel",
       "unit_price": 3.49,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Pain Première Moisson",
@@ -2364,8 +2373,8 @@
       "price": 5.49,
       "regular_price": 8.79,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréales Kellogg’",
+      "comparable_name": "cereale kellogg'",
       "unit_price": 8.45,
       "unit_type": "$/kg"
     },

@@ -267,8 +267,8 @@
       "page": 1,
       "quantity": "4L",
       "category": "Boissons",
-      "normalized_name": "Vin rouge",
-      "comparable_name": "vin rouge"
+      "normalized_name": "Vin Smoky Bay",
+      "comparable_name": "vin smoky bay"
     },
     {
       "name": "Vin Nicolas Laloux blanc",
@@ -277,8 +277,8 @@
       "page": 1,
       "quantity": "4L",
       "category": "Boissons",
-      "normalized_name": "Vin blanc",
-      "comparable_name": "vin blanc"
+      "normalized_name": "Vin Nicolas Laloux blanc",
+      "comparable_name": "vin nicolas laloux blanc"
     },
     {
       "name": "Mayonnaise Hellmann's",
@@ -297,8 +297,8 @@
       "page": 1,
       "quantity": "unité",
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee"
+      "normalized_name": "Crème glacée Häagen-Daz",
+      "comparable_name": "creme glacee haagen-daz"
     },
     {
       "name": "Sauce pour pâtes Classico",
@@ -446,8 +446,8 @@
       "quantity": "250g",
       "price": 3.44,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille",
-      "comparable_name": "croustille",
+      "normalized_name": "Amuse-gueule Humpty Dumpty",
+      "comparable_name": "amuse-gueule humpty dumpty",
       "unit_price": 13.76,
       "unit_type": "$/kg"
     },
@@ -507,7 +507,10 @@
       "normalized_name": "Chou-fleur",
       "comparable_name": "chou-fleur",
       "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Carottes coupées pelées",
@@ -735,7 +738,10 @@
       "normalized_name": "Coupe de boeuf",
       "comparable_name": "coupe de boeuf",
       "unit_price": 0.22,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Saucisses fraîches",
@@ -1096,8 +1102,8 @@
       "price": 4.99,
       "regular_price": 6.99,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Muffin",
-      "comparable_name": "muffin",
+      "normalized_name": "Muffin Isabelle Huot",
+      "comparable_name": "muffin isabelle huot",
       "unit_price": 4.99,
       "unit_type": "$/unit"
     },
@@ -1210,7 +1216,10 @@
       "normalized_name": "Bagel",
       "comparable_name": "bagel",
       "unit_price": 3.49,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pâté au saumon",
@@ -1490,7 +1499,10 @@
       "normalized_name": "Pâte coquille géante",
       "comparable_name": "pate coquille geante",
       "unit_price": 102.94,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Tomates broyées Primo",
@@ -1530,7 +1542,10 @@
       "normalized_name": "Saucisse fumée",
       "comparable_name": "saucisse fumee",
       "unit_price": 88.89,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_11.5x"
+      ]
     },
     {
       "name": "Salade de chou colorée Dole",
@@ -2055,7 +2070,10 @@
       "normalized_name": "Tisane",
       "comparable_name": "tisane",
       "unit_price": 5.79,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Thé Tazo thé vert",

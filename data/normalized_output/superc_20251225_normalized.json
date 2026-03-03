@@ -146,8 +146,8 @@
       "price": 4.97,
       "regular_price": 6.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon Selection",
+      "comparable_name": "bacon selection",
       "unit_price": 13.25,
       "unit_type": "$/kg"
     },
@@ -204,8 +204,8 @@
       "price": 4.77,
       "regular_price": 6.99,
       "category": "Boissons",
-      "normalized_name": "Café instantané",
-      "comparable_name": "cafe instantane",
+      "normalized_name": "Café instantané Maxwell House",
+      "comparable_name": "cafe instantane maxwell house",
       "unit_price": 31.8,
       "unit_type": "$/kg"
     },
@@ -333,8 +333,8 @@
       "price": 0.97,
       "regular_price": 1.29,
       "category": "Boissons",
-      "normalized_name": "Jus de tomate",
-      "comparable_name": "jus de tomate",
+      "normalized_name": "Jus de tomate Heinz",
+      "comparable_name": "jus de tomate heinz",
       "unit_price": 1.8,
       "unit_type": "$/L"
     },
@@ -577,7 +577,10 @@
       "normalized_name": "Asperge",
       "comparable_name": "asperge",
       "unit_price": 4.97,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Avocats",
@@ -592,7 +595,10 @@
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
       "unit_price": 3.97,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Très grosses cerises",
@@ -623,7 +629,10 @@
       "_split_from": "Citrons choix ou oranges Navel",
       "comparable_name": "citron",
       "unit_price": 4.97,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Orange Navel",
@@ -639,7 +648,10 @@
       "_split_from": "Citrons choix ou oranges Navel",
       "comparable_name": "orange navel",
       "unit_price": 4.97,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Oignons rouges",
@@ -856,8 +868,8 @@
       "price": 3.77,
       "regular_price": 4.99,
       "category": "Boissons",
-      "normalized_name": "Jus",
-      "comparable_name": "jus",
+      "normalized_name": "Jus Héritage 77",
+      "comparable_name": "jus heritage",
       "unit_price": 2.15,
       "unit_type": "$/L"
     },
@@ -917,8 +929,8 @@
       "price": 3.77,
       "regular_price": 5.29,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréale Post",
+      "comparable_name": "cereale post",
       "unit_price": 10.47,
       "unit_type": "$/kg"
     },
@@ -979,7 +991,10 @@
       "normalized_name": "Bouillon concentré",
       "comparable_name": "bouillon concentre",
       "unit_price": 5.04,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Boisson énergisante Red Bull",
@@ -1154,7 +1169,10 @@
       "normalized_name": "Boisson de soya",
       "comparable_name": "boisson de soya",
       "unit_price": 1.21,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Boisson de soya Earth’s Own Barista Soya",

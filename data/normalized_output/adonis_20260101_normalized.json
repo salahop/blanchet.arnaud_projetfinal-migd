@@ -249,8 +249,8 @@
       "price": 4.99,
       "regular_price": 7.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon Selection",
+      "comparable_name": "bacon selection",
       "unit_price": 13.31,
       "unit_type": "$/kg"
     },
@@ -631,7 +631,7 @@
       "normalized_name": "Mangue rouge",
       "category": "Fruits et légumes",
       "_split_from": "Mangues rouges et Ataulfo",
-      "comparable_name": "mangue rouge",
+      "comparable_name": "mangues rouge",
       "unit_price": 2.5,
       "unit_type": "$/unit"
     },
@@ -791,7 +791,10 @@
       "normalized_name": "Bleuet",
       "comparable_name": "bleuet",
       "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Champignon blanc",
@@ -1500,8 +1503,8 @@
       "price": 8.79,
       "regular_price": 9.89,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait",
-      "comparable_name": "lait",
+      "normalized_name": "Lait Lactantia",
+      "comparable_name": "lait lactantia",
       "unit_price": 2.2,
       "unit_type": "$/L"
     },
@@ -1527,8 +1530,8 @@
       "quantity": "650g",
       "price": 4.19,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Yogourt",
-      "comparable_name": "yogourt",
+      "normalized_name": "Yogourt Iögo",
+      "comparable_name": "yogourt iogo",
       "unit_price": 6.45,
       "unit_type": "$/kg"
     },
@@ -1640,8 +1643,8 @@
       "price": 6.99,
       "regular_price": 7.99,
       "category": "Boissons",
-      "normalized_name": "Jus d'orange",
-      "comparable_name": "jus d'orange",
+      "normalized_name": "Jus d'orange Irrésistible",
+      "comparable_name": "jus d'orange irresistible",
       "unit_price": 2.8,
       "unit_type": "$/L"
     },
@@ -2105,8 +2108,8 @@
       "price": 4.99,
       "regular_price": 5.99,
       "category": "Conserves et prêt-à-manger",
-      "normalized_name": "Soupes Adonis",
-      "comparable_name": "soupes adonis",
+      "normalized_name": "Soupe Adonis",
+      "comparable_name": "soupe adonis",
       "unit_price": 5.54,
       "unit_type": "$/L"
     },
@@ -2331,8 +2334,8 @@
       "price": 2.5,
       "regular_price": 5.99,
       "category": "Boissons",
-      "normalized_name": "Jus",
-      "comparable_name": "jus",
+      "normalized_name": "Jus Oasis",
+      "comparable_name": "jus oasis",
       "unit_price": 1.56,
       "unit_type": "$/L"
     },

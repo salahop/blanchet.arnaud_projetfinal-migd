@@ -138,6 +138,35 @@ STRIP_PATTERNS = [
 
 STRIP_RE = [re.compile(p, re.IGNORECASE) for p in STRIP_PATTERNS]
 
+# Brand-related patterns (indices in STRIP_PATTERNS) — stripped for most products
+# but preserved for generic names where the brand IS the distinguishing info.
+_BRAND_STRIP_PATTERNS = {
+    r'\bd[ée]lices du march[ée]\b',
+    r'\bsans nom\b',
+    r'\bs[ée]lection(n[ée]e?s?)?\b',
+    r'\bdu (march[ée]|jardin|jour)\b',  # "du marché" is part of "Délices du Marché" brand
+}
+STRIP_RE_NO_BRANDS = [re.compile(p, re.IGNORECASE) for p in STRIP_PATTERNS
+                      if p not in _BRAND_STRIP_PATTERNS]
+
+# Generic comparable_names that need brand differentiation.
+# When make_comparable() would reduce a name to one of these, it preserves
+# brand info so that e.g. "Bacon Selection" stays "bacon selection" instead of "bacon".
+GENERIC_NAMES_NEEDING_BRAND = {
+    'jus', 'lait', 'chocolat', 'croustille', 'yogourt', 'cereale',
+    'creme glacee', 'pain', 'gateau', 'muffin', 'riz', 'beurre',
+    'biscuit', 'sauce', 'soupe', 'the glace', 'bacon', 'fromage',
+    'boisson', 'pizza', 'pate', 'nectar', 'eau', 'biere', 'cafe',
+    'vin rouge', 'vin blanc', 'detergent', 'nettoyant',
+    # Compound generics that group different brands/products
+    'jus de fruit', 'jus 100 %', 'jus d\'orange', 'jus de pomme',
+    'jus de tomate', 'jus de grenade',
+    'boisson gazeuse', 'boisson energisante',
+    'cafe moulu', 'cafe instantane',
+    'the vert', 'the',
+    'lait au chocolat',
+}
+
 # Pairs that SequenceMatcher scores >= 0.85 but are NOT the same product.
 CONFUSABLE_BLACKLIST = {
     frozenset(("cuisse de poulet", "saucisse de poulet")),
@@ -253,7 +282,12 @@ def strip_accents(s):
 
 
 def make_comparable(name):
-    """Create a coarser product name for cross-retailer matching."""
+    """Create a coarser product name for cross-retailer matching.
+
+    When full stripping produces a generic name (e.g. 'bacon', 'jus'),
+    re-strips without brand patterns so that store brands like Selection,
+    sans nom, Délices du Marché are preserved for differentiation.
+    """
     original = name.lower().strip()
     original = strip_accents(original)
     original = original.replace('œ', 'oe').replace('Œ', 'Oe').replace('æ', 'ae').replace('Æ', 'Ae')
@@ -262,7 +296,17 @@ def make_comparable(name):
     for pattern in STRIP_RE:
         result = pattern.sub('', result)
     result = re.sub(r'\s+', ' ', result).strip()
-    return result if result else original
+    if not result:
+        return original
+    # If stripping made the name too generic, redo without brand patterns
+    if result in GENERIC_NAMES_NEEDING_BRAND:
+        result_with_brands = original
+        for pattern in STRIP_RE_NO_BRANDS:
+            result_with_brands = pattern.sub('', result_with_brands)
+        result_with_brands = re.sub(r'\s+', ' ', result_with_brands).strip()
+        if result_with_brands and result_with_brands != result:
+            return result_with_brands
+    return result
 
 
 def build_fuzzy_groups(products):
@@ -625,6 +669,51 @@ def degeneralize_name(normalized_name, original_name, comparable_name):
 
 
 # ---------------------------------------------------------------------------
+# Generic name brand enrichment — for products whose comparable_name is too
+# generic to be useful (e.g. "jus", "lait", "pain"), enrich with brand info
+# from the original extracted name.
+# GENERIC_NAMES_NEEDING_BRAND is defined near STRIP_RE (line ~154) so that
+# make_comparable() can reference it for brand preservation.
+# ---------------------------------------------------------------------------
+
+
+def enrich_generic_with_brand(normalized_name, original_name, comparable_after_degen):
+    """If comparable_name is still generic after degeneralization,
+    try to extract a brand from original_name to distinguish the product.
+
+    For generic products, the brand IS the distinguishing info (e.g. "Jus Del Monte"
+    vs "Jus Oasis" are completely different products despite both being "Jus").
+    """
+    if comparable_after_degen not in GENERIC_NAMES_NEEDING_BRAND:
+        return normalized_name
+
+    if not original_name:
+        return normalized_name
+
+    orig_lower = strip_accents(original_name.lower())
+    # Normalize smart quotes for brand matching (U+2019 → ASCII apostrophe)
+    orig_lower = orig_lower.replace('\u2019', "'").replace('\u2018', "'")
+    norm_lower = strip_accents(normalized_name.lower())
+
+    # First try: check if original has a brand from BRANDS_TO_KEEP
+    for brand in BRANDS_TO_KEEP:
+        if brand in orig_lower and brand not in norm_lower:
+            # Capitalize brand properly from original name
+            idx = orig_lower.find(brand)
+            original_brand = original_name[idx:idx + len(brand)]
+            return f"{normalized_name} {original_brand}"
+
+    # Second try: check if original has a brand from BRANDS_TO_STRIP
+    # For generic products, these brands serve as the only distinguishing info
+    for brand_lower, pattern in _brand_patterns:
+        match = pattern.search(original_name)
+        if match and brand_lower not in norm_lower:
+            return f"{normalized_name} {match.group().strip()}"
+
+    return normalized_name
+
+
+# ---------------------------------------------------------------------------
 # Local recategorization rules — rescue products from "Autre" using keyword
 # patterns matched against the original product name.
 # Each rule: (compiled_regex, target_category)
@@ -810,7 +899,11 @@ BRANDS_TO_KEEP = {
     "country harvest", "première moisson", "premiere moisson", "wonder", "bon matin",
     # Juice/nectar brands — keep to distinguish juice products
     "tropicana", "minute maid", "del monte", "oasis", "mott's", "motts",
-    "nestlé", "nestle", "sunrype",
+    "nestlé", "nestle", "sunrype", "greenhouse",
+    # Snack/pastry brands — keep to distinguish generic categories
+    "hostess", "vachon", "crispers",
+    # Additional bread brands
+    "d'italiano", "boulangerie ace",
 }
 
 # Pre-compile brand patterns for efficient matching.
@@ -1386,9 +1479,16 @@ def parse_weight_kg(quantity_str):
         return None
     q = quantity_str.lower().strip().replace(',', '.')
 
+    # Handle slash-separated variant sizes: "637/850 g" → take the max
+    slash_match = re.match(r'([\d.]+)\s*/\s*([\d.]+)', q)
+    if slash_match:
+        val1 = float(slash_match.group(1))
+        val2 = float(slash_match.group(2))
+        q = str(max(val1, val2)) + q[slash_match.end():]
+
     # Handle multiplier formats: "2x700g", "3 x 500 g"
     multiplier = 1.0
-    mult_match = re.match(r'(\d+)\s*[x/×]\s*', q)
+    mult_match = re.match(r'(\d+)\s*[x×]\s*', q)
     if mult_match:
         multiplier = float(mult_match.group(1))
         q = q[mult_match.end():]
@@ -1422,9 +1522,16 @@ def parse_volume_litre(quantity_str):
         return None
     q = quantity_str.lower().strip().replace(',', '.')
 
+    # Handle slash-separated variant sizes: "750/890 mL" → take the max
+    slash_match = re.match(r'([\d.]+)\s*/\s*([\d.]+)', q)
+    if slash_match:
+        val1 = float(slash_match.group(1))
+        val2 = float(slash_match.group(2))
+        q = str(max(val1, val2)) + q[slash_match.end():]
+
     # Handle multiplier
     multiplier = 1.0
-    mult_match = re.match(r'(\d+)\s*[x/×]\s*', q)
+    mult_match = re.match(r'(\d+)\s*[x×]\s*', q)
     if mult_match:
         multiplier = float(mult_match.group(1))
         q = q[mult_match.end():]
@@ -1465,6 +1572,197 @@ def compute_unit_price(product):
 
     # Count or unknown: use raw price
     return price, '$/unit'
+
+
+# ---------------------------------------------------------------------------
+# Post-extraction anomaly validation
+# ---------------------------------------------------------------------------
+
+# Per-category unit price plausibility bounds (min, max).
+# Based on actual p1/p99 distributions with 2-3x padding.
+UNIT_PRICE_BOUNDS = {
+    ("Fruits et légumes", "$/kg"): (0.20, 100.0),
+    ("Fruits et légumes", "$/unit"): (0.15, 50.0),
+    ("Fruits et légumes", "$/L"): (0.20, 50.0),
+    ("Viandes et volailles", "$/kg"): (1.00, 150.0),
+    ("Viandes et volailles", "$/unit"): (0.30, 250.0),
+    ("Poissons et fruits de mer", "$/kg"): (2.00, 200.0),
+    ("Poissons et fruits de mer", "$/unit"): (0.30, 80.0),
+    ("Boissons", "$/L"): (0.10, 100.0),
+    ("Boissons", "$/unit"): (0.15, 50.0),
+    ("Produits laitiers et oeufs", "$/kg"): (1.00, 100.0),
+    ("Produits laitiers et oeufs", "$/L"): (0.50, 35.0),
+    ("Produits laitiers et oeufs", "$/unit"): (0.50, 50.0),
+    ("Collations et confiseries", "$/kg"): (1.00, 100.0),
+    ("Collations et confiseries", "$/unit"): (0.30, 35.0),
+    ("Charcuterie et fromages", "$/kg"): (3.00, 250.0),
+    ("Charcuterie et fromages", "$/unit"): (0.50, 60.0),
+    ("Boulangerie et pâtisserie", "$/kg"): (1.00, 100.0),
+    ("Boulangerie et pâtisserie", "$/unit"): (0.50, 40.0),
+    ("Surgelés", "$/kg"): (1.00, 50.0),
+    ("Surgelés", "$/unit"): (0.50, 50.0),
+    ("Conserves et prêt-à-manger", "$/kg"): (1.00, 80.0),
+    ("Conserves et prêt-à-manger", "$/unit"): (0.50, 30.0),
+    ("Condiments et sauces", "$/kg"): (1.00, 50.0),
+    ("Condiments et sauces", "$/L"): (0.50, 50.0),
+    ("Condiments et sauces", "$/unit"): (0.50, 30.0),
+    ("Pâtes, riz et céréales", "$/kg"): (0.50, 50.0),
+    ("Pâtes, riz et céréales", "$/unit"): (0.50, 30.0),
+    ("Produits ménagers", "$/L"): (0.50, 50.0),
+    ("Produits ménagers", "$/unit"): (0.50, 50.0),
+}
+UNIT_PRICE_BOUNDS_DEFAULT = (0.01, 500.0)
+
+
+def flag_unit_price_anomalies(products):
+    """Flag products with implausible unit prices for their category.
+
+    Adds 'implausible_unit_price_low' or '_high' to _anomaly_flags.
+    Returns count of flagged products.
+    """
+    n_flagged = 0
+    for p in products:
+        up = p.get('unit_price')
+        ut = p.get('unit_type')
+        cat = p.get('category', 'Autre')
+        if up is None or ut is None:
+            continue
+        bounds = UNIT_PRICE_BOUNDS.get((cat, ut), UNIT_PRICE_BOUNDS_DEFAULT)
+        if up < bounds[0] or up > bounds[1]:
+            flags = p.setdefault('_anomaly_flags', [])
+            direction = 'low' if up < bounds[0] else 'high'
+            flags.append(f'implausible_unit_price_{direction}')
+            n_flagged += 1
+    return n_flagged
+
+
+def flag_cross_retailer_anomalies(all_products):
+    """Flag products whose unit price is >5x the group median.
+
+    Groups by (comparable_name, date, unit_type). Only runs on groups
+    with 2+ items. Returns count of flagged products.
+    """
+    groups = defaultdict(list)
+    for p in all_products:
+        cn = p.get('comparable_name', '')
+        date = p.get('date', '')
+        ut = p.get('unit_type')
+        up = p.get('unit_price')
+        if cn and date and ut and up is not None and up > 0:
+            groups[(cn, date, ut)].append(p)
+
+    n_flagged = 0
+    for key, items in groups.items():
+        if len(items) < 2:
+            continue
+        prices = sorted(i['unit_price'] for i in items)
+        median_price = prices[len(prices) // 2]
+        if median_price <= 0:
+            continue
+        for p in items:
+            ratio = p['unit_price'] / median_price
+            if ratio > 5.0 or ratio < 0.2:
+                flags = p.setdefault('_anomaly_flags', [])
+                flags.append(f'cross_retailer_outlier_{ratio:.1f}x')
+                n_flagged += 1
+    return n_flagged
+
+
+def flag_quantity_mismatches(all_products):
+    """Flag unit-priced products that are likely multi-packs.
+
+    Uses 3 heuristics:
+    1. Price ratio: if product at $/unit is >2x the per-unit price of
+       multi-pack versions at other retailers → flag
+    2. Regular price: if regular_price / typical_multi_count is consistent
+       with multi-pack per-unit prices → flag
+    3. Unit incompatibility: if $/unit coexists with $/kg or $/L → flag
+
+    Returns count of flagged products.
+    """
+    groups = defaultdict(list)
+    for p in all_products:
+        cn = p.get('comparable_name', '')
+        date = p.get('date', '')
+        if cn and date:
+            groups[(cn, date)].append(p)
+
+    n_flagged = 0
+    for key, items in groups.items():
+        if len(items) < 2:
+            continue
+
+        single_unit = []  # qty = "unité" or 1 unit
+        multi_unit = []   # qty = "N unité" where N > 1
+        measured = []      # $/kg or $/L
+
+        for p in items:
+            ut = p.get('unit_type', '')
+            qty_str = (p.get('quantity') or '').lower().strip()
+            price = p.get('price') or 0
+
+            if ut in ('$/kg', '$/L'):
+                measured.append(p)
+            elif ut == '$/unit':
+                # Determine if multi-unit by parsing quantity
+                m = re.match(r'(\d+)\s*unit', qty_str)
+                count = float(m.group(1)) if m else 1
+                if count > 1:
+                    multi_unit.append((p, count))
+                else:
+                    single_unit.append(p)
+
+        if not single_unit:
+            continue
+
+        # Heuristic 1+2: compare single-unit prices with multi-pack per-unit prices
+        if multi_unit:
+            per_unit_prices = []
+            for mp, count in multi_unit:
+                mp_price = mp.get('price') or 0
+                if mp_price > 0 and count > 0:
+                    per_unit_prices.append(mp_price / count)
+
+            if per_unit_prices:
+                median_per_unit = sorted(per_unit_prices)[len(per_unit_prices) // 2]
+                typical_count = sorted(c for _, c in multi_unit)[len(multi_unit) // 2]
+
+                for p in single_unit:
+                    price = p.get('price') or 0
+                    if price <= 0:
+                        continue
+
+                    reasons = []
+
+                    # Heuristic 1: price ratio
+                    if median_per_unit > 0 and price / median_per_unit > 2.0:
+                        reasons.append('price_ratio')
+
+                    # Heuristic 2: regular price consistency
+                    reg = p.get('regular_price')
+                    if reg and reg > 0 and typical_count > 1:
+                        reg_per_unit_if_multi = reg / typical_count
+                        if median_per_unit > 0:
+                            reg_ratio = reg_per_unit_if_multi / median_per_unit
+                            if 0.3 < reg_ratio < 3.0:
+                                reasons.append('reg_price_consistent')
+
+                    if reasons:
+                        flags = p.setdefault('_anomaly_flags', [])
+                        flags.append(f'likely_multipack({"+".join(reasons)})')
+                        n_flagged += 1
+
+        # Heuristic 3: unit vs measured incompatibility
+        if measured and not multi_unit:
+            measured_types = set(m.get('unit_type') for m in measured)
+            for p in single_unit:
+                price = p.get('price') or 0
+                if price > 3.0:
+                    flags = p.setdefault('_anomaly_flags', [])
+                    flags.append(f'unit_vs_{"_".join(measured_types)}')
+                    n_flagged += 1
+
+    return n_flagged
 
 
 def _apply_cross_category_merges(canonical_map, all_products, threshold=0.95):
@@ -1585,6 +1883,19 @@ def reprocess_local(retailer_filter=None, use_llm_validation=False, use_embeddin
                 n_degen += 1
     print(f"De-generalized: {n_degen}")
 
+    # Enrich still-generic names with brand from original name
+    n_brand_enriched = 0
+    for p in all_products:
+        nn = p.get('normalized_name', '')
+        original = p.get('_split_from', p.get('name', ''))
+        if nn and original:
+            temp_comparable = make_comparable(nn)
+            enriched = enrich_generic_with_brand(nn, original, temp_comparable)
+            if enriched != nn:
+                p['normalized_name'] = enriched
+                n_brand_enriched += 1
+    print(f"Brand-enriched generic names: {n_brand_enriched}")
+
     # Brand recovery: if normalized_name is a single generic word, use original name
     GENERIC_SINGLE_WORDS = {
         'produit', 'lingette', 'repas', 'collation', 'mélange',
@@ -1593,6 +1904,12 @@ def reprocess_local(retailer_filter=None, use_llm_validation=False, use_embeddin
         # Category words that degeneralize may miss (brand-only, no subtype)
         'fromage', 'sauce', 'soupe', 'bouillon', 'tartinade',
         'friandise', 'craquelin', 'pâte', 'pate',
+        # Multi-word generics
+        'jus', 'lait', 'chocolat', 'yogourt', 'crème glacée', 'creme glacee',
+        'pain', 'gâteau', 'gateau', 'muffin', 'riz', 'beurre', 'biscuit',
+        'thé glacé', 'the glace', 'bacon', 'céréale', 'cereale',
+        'croustille', 'pizza', 'café', 'cafe', 'bière', 'biere', 'eau',
+        'vin rouge', 'vin blanc',
     }
     n_brand_recovered = 0
     for p in all_products:
@@ -1675,8 +1992,27 @@ def reprocess_local(retailer_filter=None, use_llm_validation=False, use_embeddin
                 deduped.append(best)
                 n_deduped_total += len(group) - 1
         products = deduped
-
         data['products'] = products
+
+    # --- Post-extraction anomaly validation (cross-file) ---
+    all_deduped = [p for _, data, _ in file_data for p in data['products']]
+    for p in all_deduped:
+        p.pop('_anomaly_flags', None)
+
+    n_plausibility = flag_unit_price_anomalies(all_deduped)
+    n_cross = flag_cross_retailer_anomalies(all_deduped)
+    n_qty = flag_quantity_mismatches(all_deduped)
+    total_flagged = sum(1 for p in all_deduped if p.get('_anomaly_flags'))
+
+    print(f"Anomaly validation:")
+    print(f"  Unit price plausibility: {n_plausibility} flagged")
+    print(f"  Cross-retailer outliers: {n_cross} flagged")
+    print(f"  Quantity mismatches:     {n_qty} flagged")
+    print(f"  Total products flagged:  {total_flagged}")
+    print()
+
+    # Write all files (with anomaly flags)
+    for filepath, data, _ in file_data:
         filepath.write_text(json.dumps(data, indent=2, ensure_ascii=False))
 
     print(f"Reprocessed {len(files)} files.")

@@ -401,10 +401,10 @@
       "quantity": "454g, 690 ml",
       "price": 2.0,
       "regular_price": 3.29,
-      "normalized_name": "Pâte",
+      "normalized_name": "Pâte Cedar",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Pâtes DeCecco ou coulis de tomates italiennes Cedar",
-      "comparable_name": "pate",
+      "comparable_name": "pate cedar",
       "unit_price": 4.41,
       "unit_type": "$/kg"
     },
@@ -697,7 +697,10 @@
       "normalized_name": "Tomate en grappe",
       "comparable_name": "tomate en grappe",
       "unit_price": 0.49,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Concombres",
@@ -740,7 +743,10 @@
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
       "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Oignons jaunes",
@@ -1369,8 +1375,8 @@
       "price": 8.99,
       "regular_price": 11.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon Lafleur",
+      "comparable_name": "bacon lafleur",
       "unit_price": 17.98,
       "unit_type": "$/kg"
     },
@@ -1510,8 +1516,8 @@
       "price": 5.99,
       "regular_price": 8.29,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Beurre",
-      "comparable_name": "beurre",
+      "normalized_name": "Beurre Lactantia",
+      "comparable_name": "beurre lactantia",
       "unit_price": 13.19,
       "unit_type": "$/kg"
     },
@@ -1634,8 +1640,8 @@
       "price": 7.99,
       "regular_price": 9.29,
       "category": "Boissons",
-      "normalized_name": "Jus d'orange",
-      "comparable_name": "jus d'orange",
+      "normalized_name": "Jus d'orange Oasis",
+      "comparable_name": "jus d'orange oasis",
       "unit_price": 3.2,
       "unit_type": "$/L"
     },
@@ -2692,8 +2698,8 @@
       "price": 4.99,
       "regular_price": 6.99,
       "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée Nestlé",
+      "comparable_name": "creme glacee nestle",
       "unit_price": 0.28,
       "unit_type": "$/L"
     },
@@ -2808,7 +2814,10 @@
       "normalized_name": "Thé",
       "comparable_name": "the",
       "unit_price": 4.49,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Olives vertes Cedar",

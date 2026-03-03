@@ -255,7 +255,10 @@
       "_split_from": "Pizza surgelée Dr. Oetker Casa di Mama ou Ristorante",
       "comparable_name": "pizza surgelee",
       "unit_price": 10.84,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Crème glacée Natrel",
@@ -266,8 +269,8 @@
       "price": 2.99,
       "regular_price": 5.29,
       "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée Natrel",
+      "comparable_name": "creme glacee natrel",
       "unit_price": 6.32,
       "unit_type": "$/L"
     },
@@ -320,10 +323,10 @@
       "page": 11,
       "quantity": "8 x 200 mL ou 10 x 200 mL",
       "price": 3.99,
-      "normalized_name": "Thé glacé",
+      "normalized_name": "Thé glacé Minute Maid",
       "category": "Boissons",
       "_split_from": "Jus de fruits Minute Maid ou thé glacé Fuze",
-      "comparable_name": "the glace",
+      "comparable_name": "the glace minute maid",
       "unit_price": 2.49,
       "unit_type": "$/L"
     },
@@ -465,7 +468,10 @@
       "_split_from": "Essuie-tout Sponge Towels Ultra ou mouchoirs de papier Scotties ou papier hygiénique Cashmere",
       "comparable_name": "mouchoir",
       "unit_price": 11.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Papier hygiénique",
@@ -564,7 +570,10 @@
       "normalized_name": "Gâteau Jos Louis",
       "comparable_name": "gateau jos louis",
       "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Gâteaux Ah Caramel! Vachon",
@@ -644,8 +653,8 @@
       "quantity": "2 unité",
       "price": 20.0,
       "category": "Boissons",
-      "normalized_name": "Bière",
-      "comparable_name": "biere",
+      "normalized_name": "Rabais de 20$ à l’achat de 2 caisses de bière séle",
+      "comparable_name": "rabais de 20$ a l'achat de 2 caisses de biere sele",
       "unit_price": 20.0,
       "unit_type": "$/unit"
     },
@@ -1521,7 +1530,10 @@
       "normalized_name": "Bifteck de contre-filet",
       "comparable_name": "bifteck de contre-filet",
       "unit_price": 17.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Bifteck de haut de surlonge vieilli Famille Fontaine",
@@ -1551,7 +1563,10 @@
       "normalized_name": "Bavette de boeuf",
       "comparable_name": "bavette de boeuf",
       "unit_price": 17.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Trempette chaude surgelée Ricardo",
@@ -1579,7 +1594,10 @@
       "normalized_name": "Coffret de hors-d'oeuvre surgelé",
       "comparable_name": "coffret de hors-d'oeuvre surgele",
       "unit_price": 59.34,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Bacon",
@@ -1589,10 +1607,10 @@
       "quantity": "375 g ou 500 g",
       "price": 8.99,
       "regular_price": 10.49,
-      "normalized_name": "Bacon",
+      "normalized_name": "Bacon Lafleur",
       "category": "Viandes et volailles",
       "_split_from": "Bacon Lafleur ou bacon précuit Lafleur",
-      "comparable_name": "bacon",
+      "comparable_name": "bacon lafleur",
       "unit_price": 23.97,
       "unit_type": "$/kg"
     },
@@ -1874,7 +1892,10 @@
       "_split_from": "Pâté au poulet, tourtière, gratin ou quiche St-Hubert",
       "comparable_name": "tourtiere surgelee",
       "unit_price": 0.95,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Porc effiloché",
@@ -2129,7 +2150,10 @@
       "_split_from": "Pâté au poulet, tourtière, gratin ou quiche St-Hubert",
       "comparable_name": "pate au poulet surgele",
       "unit_price": 0.95,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Gratin surgelé",
@@ -2144,7 +2168,10 @@
       "_split_from": "Pâté au poulet, tourtière, gratin ou quiche St-Hubert",
       "comparable_name": "gratin surgele",
       "unit_price": 0.95,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Quiche surgelée",
@@ -2159,7 +2186,11 @@
       "_split_from": "Pâté au poulet, tourtière, gratin ou quiche St-Hubert",
       "comparable_name": "quiche surgelee",
       "unit_price": 0.95,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Bouchées découvertes C'est prêt! (cornichons frits)",
@@ -2318,7 +2349,10 @@
       "normalized_name": "Fromage Oka",
       "comparable_name": "fromage oka",
       "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Tranches de fromage Compliments",
@@ -3079,7 +3113,10 @@
       "_split_from": "Détergent à lessive liquide Tide ou Gain ou Ivory Neige",
       "comparable_name": "detergent a lessive",
       "unit_price": 11.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg_$/L"
+      ]
     },
     {
       "name": "Assouplissant textile",
@@ -3094,7 +3131,10 @@
       "_split_from": "Assouplissant textile Downy ou Gain",
       "comparable_name": "assouplissant textile",
       "unit_price": 11.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Agent de rinçage",
@@ -3210,7 +3250,10 @@
       "normalized_name": "Farine tout usage",
       "comparable_name": "farine tout usage",
       "unit_price": 1.1,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Enduit à cuisson antiadhésif Pam Original",
@@ -4092,7 +4135,10 @@
       "normalized_name": "Capsule de café K-Cup",
       "comparable_name": "capsule de cafe k-cup",
       "unit_price": 10.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Lait frappé Béatrice 3 Fit",
@@ -4130,10 +4176,10 @@
       "quantity": "2L",
       "price": 5.99,
       "regular_price": 8.49,
-      "normalized_name": "Lait sans lactose au chocolat",
+      "normalized_name": "Lait sans lactose au chocolat Natrel",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Lait ou lait au chocolat sans lactose Natrel",
-      "comparable_name": "lait au chocolat",
+      "comparable_name": "lait au chocolat natrel",
       "unit_price": 3.0,
       "unit_type": "$/L"
     },
@@ -4190,8 +4236,8 @@
       "price": 3.99,
       "regular_price": 7.29,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréale Kellogg'",
+      "comparable_name": "cereale kellogg'",
       "unit_price": 17.2,
       "unit_type": "$/kg"
     },
@@ -4280,7 +4326,10 @@
       "normalized_name": "Friandise Ferrero Rocher",
       "comparable_name": "friandise ferrero rocher",
       "unit_price": 100.45,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Friandise Hershey's Kisses",
@@ -4325,7 +4374,10 @@
       "_split_from": "Friandises Lindt Lindor Rose ou friandises Lindt avec peluche",
       "comparable_name": "friandise lindt lindor rose",
       "unit_price": 108.25,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Friandise Lindt",
@@ -4340,7 +4392,10 @@
       "_split_from": "Friandises Lindt Lindor Rose ou friandises Lindt avec peluche",
       "comparable_name": "friandise lindt",
       "unit_price": 108.25,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Friandise Merci",
@@ -4638,10 +4693,10 @@
       "quantity": "17 à 48 g",
       "price": 1.66,
       "regular_price": 2.69,
-      "normalized_name": "Sauce",
+      "normalized_name": "Sauce Knorr",
       "category": "Condiments et sauces",
       "_split_from": "Mélange à sauce Knorr ou sauce Pacini",
-      "comparable_name": "sauce",
+      "comparable_name": "sauce knorr",
       "unit_price": 34.58,
       "unit_type": "$/kg"
     },
@@ -4672,7 +4727,10 @@
       "_split_from": "Bière Budweiser ou Bud Light (caisse de 20 canettes)",
       "comparable_name": "budweiser",
       "unit_price": 28.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Coors Light",
@@ -4687,7 +4745,10 @@
       "_split_from": "Bière Coors Light ou Miller Lite (caisse de 24 canettes)",
       "comparable_name": "coors light",
       "unit_price": 31.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Miller Lite",
@@ -4702,7 +4763,10 @@
       "_split_from": "Bière Coors Light ou Miller Lite (caisse de 24 canettes)",
       "comparable_name": "miller lite",
       "unit_price": 31.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Pamplemousses rouges Compliments",
@@ -4948,7 +5012,10 @@
       "normalized_name": "Pépite de saumon fumé",
       "comparable_name": "pepite de saumon fume",
       "unit_price": 85.64,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Alexander Keith's India Pale Ale",
@@ -5453,7 +5520,10 @@
       "normalized_name": "Sirop",
       "comparable_name": "sirop",
       "unit_price": 61.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Gel d'aloe vera pur Aloex",

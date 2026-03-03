@@ -112,7 +112,10 @@
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
       "unit_price": 3.5,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Pommes Cosmic Crisp",
@@ -236,8 +239,8 @@
       "quantity": "454 g",
       "price": 4.98,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Beurre",
-      "comparable_name": "beurre",
+      "normalized_name": "Beurre Lactantia",
+      "comparable_name": "beurre lactantia",
       "unit_price": 10.97,
       "unit_type": "$/kg"
     },
@@ -249,8 +252,8 @@
       "quantity": "6 unité",
       "price": 6.5,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Muffin",
-      "comparable_name": "muffin",
+      "normalized_name": "Muffin Délices du Marché",
+      "comparable_name": "muffin delices du marche",
       "unit_price": 6.5,
       "unit_type": "$/unit"
     },
@@ -277,10 +280,10 @@
       "origin": "Canada",
       "quantity": "1,54 L",
       "price": 1.25,
-      "normalized_name": "Nectar",
+      "normalized_name": "Nectar Oasis",
       "category": "Boissons",
       "_split_from": "Mélanges de jus 100% Oasis, Nectar Del Monte, Hydrafruit ou thé Arizona",
-      "comparable_name": "nectar",
+      "comparable_name": "nectar oasis",
       "unit_price": 0.81,
       "unit_type": "$/L"
     },
@@ -307,10 +310,10 @@
       "origin": "Canada",
       "quantity": "1,54 L",
       "price": 1.25,
-      "normalized_name": "Thé glacé",
+      "normalized_name": "Thé glacé Oasis",
       "category": "Boissons",
       "_split_from": "Mélanges de jus 100% Oasis, Nectar Del Monte, Hydrafruit ou thé Arizona",
-      "comparable_name": "the glace",
+      "comparable_name": "the glace oasis",
       "unit_price": 0.81,
       "unit_type": "$/L"
     },
@@ -363,10 +366,10 @@
       "page": 1,
       "quantity": "1,41 L ou 6-12 unité ou 300-600 g",
       "price": 4.5,
-      "normalized_name": "Crème glacée",
+      "normalized_name": "Crème glacée PC",
       "category": "Surgelés",
       "_split_from": "Crème glacée style crèmerie Breyers, friandises glacées Popsicle ou fruits surgelés PC",
-      "comparable_name": "creme glacee",
+      "comparable_name": "creme glacee pc",
       "unit_price": 7.5,
       "unit_type": "$/kg"
     },
@@ -626,7 +629,10 @@
       "_split_from": "Tortillas Casa Mendosa ou Wonder",
       "comparable_name": "tortilla",
       "unit_price": 3.75,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Lait sans lactose Natrel",
@@ -636,8 +642,8 @@
       "quantity": "2L",
       "price": 6.25,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Lait sans lactose",
-      "comparable_name": "lait",
+      "normalized_name": "Lait sans lactose Natrel",
+      "comparable_name": "lait natrel",
       "unit_price": 3.12,
       "unit_type": "$/L"
     },
@@ -650,8 +656,8 @@
       "price": 4.0,
       "regular_price": 5.79,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréale General Mill",
+      "comparable_name": "cereale general mill",
       "unit_price": 9.15,
       "unit_type": "$/kg"
     },
@@ -784,8 +790,8 @@
       "quantity": "670-700g",
       "price": 7.5,
       "category": "Collations et confiseries",
-      "normalized_name": "Chocolat",
-      "comparable_name": "chocolat",
+      "normalized_name": "Sacs Hershey’s ou Hershey’s pouch",
+      "comparable_name": "sacs hershey's ou hershey's pouch",
       "unit_price": 10.71,
       "unit_type": "$/kg"
     },
@@ -890,7 +896,7 @@
       "category": "Produits ménagers",
       "normalized_name": "Savon à vaisselle",
       "comparable_name": "savon a vaisselle",
-      "unit_price": 0.0,
+      "unit_price": 2.71,
       "unit_type": "$/L"
     },
     {
@@ -1101,7 +1107,7 @@
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Hummus Fontaine Santé ou Bagel Crisps New York Style",
       "comparable_name": "hummus",
-      "unit_price": 0.06,
+      "unit_price": 13.46,
       "unit_type": "$/kg"
     },
     {
@@ -1115,7 +1121,7 @@
       "category": "Collations et confiseries",
       "_split_from": "Hummus Fontaine Santé ou Bagel Crisps New York Style",
       "comparable_name": "craquelin bagel crisp",
-      "unit_price": 0.06,
+      "unit_price": 13.46,
       "unit_type": "$/kg"
     },
     {
@@ -1306,7 +1312,7 @@
       "category": "Charcuterie et fromages",
       "normalized_name": "Saucisse",
       "comparable_name": "saucisse",
-      "unit_price": 0.04,
+      "unit_price": 14.0,
       "unit_type": "$/kg"
     },
     {
@@ -1318,8 +1324,8 @@
       "quantity": "500g",
       "price": 8.0,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon sans nom",
+      "comparable_name": "bacon sans nom",
       "unit_price": 16.0,
       "unit_type": "$/kg"
     },
@@ -1467,7 +1473,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Pain tranché",
       "comparable_name": "pain tranche",
-      "unit_price": 0.01,
+      "unit_price": 7.5,
       "unit_type": "$/kg"
     },
     {
@@ -1477,10 +1483,10 @@
       "page": 4,
       "origin": "Canada",
       "quantity": "unité",
-      "normalized_name": "Pain",
+      "normalized_name": "Pain d’Italiano",
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Pains ou petits pains d’Italiano",
-      "comparable_name": "pain"
+      "comparable_name": "pain d'italiano"
     },
     {
       "name": "Roulés suisses Quinn’s",
@@ -1557,8 +1563,8 @@
       "quantity": "unité",
       "price": 2.67,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Petit gâteau",
-      "comparable_name": "gateau",
+      "normalized_name": "Petit gâteau Vachon",
+      "comparable_name": "gateau vachon",
       "unit_price": 2.67,
       "unit_type": "$/unit"
     },
@@ -1719,7 +1725,10 @@
       "normalized_name": "Croustille de tortilla Dorito",
       "comparable_name": "croustille tortilla dorito",
       "unit_price": 4.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Croustilles de tortillas aromatisées Doritos",
@@ -1744,7 +1753,7 @@
       "category": "Boissons",
       "normalized_name": "Chocolat chaud",
       "comparable_name": "chocolat chaud",
-      "unit_price": 0.04,
+      "unit_price": 16.67,
       "unit_type": "$/kg"
     },
     {
@@ -1812,7 +1821,10 @@
       "normalized_name": "Céréale Vector",
       "comparable_name": "cereale vector",
       "unit_price": 10.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Biscuit",
@@ -1824,7 +1836,7 @@
       "normalized_name": "Biscuit",
       "category": "Collations et confiseries",
       "_split_from": "Biscuits, barres protéinées ou sucrées et salées Val Nature",
-      "comparable_name": "biscuit",
+      "comparable_name": "biscuits",
       "unit_price": 17.86,
       "unit_type": "$/kg"
     },
@@ -2019,7 +2031,7 @@
       "category": "Collations et confiseries",
       "normalized_name": "Maïs soufflé",
       "comparable_name": "mais souffle",
-      "unit_price": 0.21,
+      "unit_price": 26.67,
       "unit_type": "$/kg"
     },
     {
@@ -2192,10 +2204,10 @@
       "page": 7,
       "quantity": "150g",
       "price": 7.5,
-      "normalized_name": "Café instantané",
+      "normalized_name": "Café instantané Maxwell House",
       "category": "Boissons",
       "_split_from": "Café instantané Maxwell House ou capsules Lavazza",
-      "comparable_name": "cafe instantane",
+      "comparable_name": "cafe instantane maxwell house",
       "unit_price": 50.0,
       "unit_type": "$/kg"
     },
@@ -2544,8 +2556,8 @@
       "quantity": "630 g",
       "price": 5.0,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Yogourt",
-      "comparable_name": "yogourt",
+      "normalized_name": "Yogourt Yoplait",
+      "comparable_name": "yogourt yoplait",
       "unit_price": 7.94,
       "unit_type": "$/kg"
     },
@@ -2767,7 +2779,10 @@
       "_split_from": "Croustilles Ruffles ou croustilles de tortilla Doritos",
       "comparable_name": "croustille tortilla",
       "unit_price": 93.62,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_6.9x"
+      ]
     },
     {
       "name": "Serviettes de table Bounty",

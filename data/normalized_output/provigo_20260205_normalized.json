@@ -68,7 +68,10 @@
       "normalized_name": "Saumon fumé",
       "comparable_name": "saumon fume",
       "unit_price": 2.2,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Crevette avec sauce cocktail",
@@ -162,10 +165,10 @@
       "page": 7,
       "quantity": "300-340g",
       "price": 12.0,
-      "normalized_name": "Café moulu",
+      "normalized_name": "Café moulu K-Cup",
       "category": "Boissons",
       "_split_from": "Café moulu ou K-Cups ou café instantané Starbucks",
-      "comparable_name": "cafe moulu",
+      "comparable_name": "cafe moulu k-cup",
       "unit_price": 35.29,
       "unit_type": "$/kg"
     },
@@ -205,10 +208,10 @@
       "origin": "Canada",
       "quantity": "1.75L",
       "price": 3.5,
-      "normalized_name": "Yogourt",
+      "normalized_name": "Yogourt PC",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Limonade PC ou contenants Astro",
-      "comparable_name": "yogourt",
+      "comparable_name": "yogourt pc",
       "unit_price": 2.0,
       "unit_type": "$/L"
     },
@@ -291,8 +294,8 @@
       "quantity": "177-235g",
       "price": 2.75,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille",
-      "comparable_name": "croustille",
+      "normalized_name": "Croustilles Lay’",
+      "comparable_name": "croustille lay'",
       "unit_price": 11.7,
       "unit_type": "$/kg"
     },
@@ -321,7 +324,10 @@
       "_split_from": "Gros plateau de légumes ou fruits",
       "comparable_name": "plateau de legume",
       "unit_price": 20.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Plateau de fruits",
@@ -335,7 +341,10 @@
       "_split_from": "Gros plateau de légumes ou fruits",
       "comparable_name": "plateau de fruit",
       "unit_price": 20.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Coca-Cola",
@@ -560,7 +569,10 @@
       "_split_from": "Boissons gazeuses PepsiCo ou grignotines Frito-Lay",
       "comparable_name": "grignotine",
       "unit_price": 7.5,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Tartes de 8 pouces PC",
@@ -881,7 +893,10 @@
       "_split_from": "Tide 2X ou Downy ou Bounce",
       "comparable_name": "detergent a lessive",
       "unit_price": 6.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg_$/L"
+      ]
     },
     {
       "name": "Détergent à lessive en capsule",
@@ -928,7 +943,10 @@
       "_split_from": "Papier hygiénique Cashmere ou mouchoirs Scotties",
       "comparable_name": "mouchoir",
       "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Archibald",
@@ -1092,8 +1110,8 @@
       "quantity": "unité",
       "price": 2.67,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Petit gâteau",
-      "comparable_name": "gateau",
+      "normalized_name": "Petit gâteau Vachon",
+      "comparable_name": "gateau vachon",
       "unit_price": 2.67,
       "unit_type": "$/unit"
     },
@@ -1179,7 +1197,10 @@
       "normalized_name": "Bleuet",
       "comparable_name": "bleuet",
       "unit_price": 7.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Tomates beefsteak de serre",
@@ -1221,7 +1242,7 @@
       "normalized_name": "Mangue rouge",
       "category": "Fruits et légumes",
       "_split_from": "Kiwi ou mangues rouges ou grosses limes",
-      "comparable_name": "mangue rouge",
+      "comparable_name": "mangues rouge",
       "unit_price": 1.0,
       "unit_type": "$/unit"
     },
@@ -1268,7 +1289,10 @@
       "_split_from": "Cantaloups ou mini-melons d'eau sans pépins",
       "comparable_name": "melon d'eau",
       "unit_price": 4.5,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pommes de terre Russet Délices du Marché",
@@ -1368,7 +1392,10 @@
       "normalized_name": "Salade",
       "comparable_name": "salade",
       "unit_price": 18.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Vinaigrette réfrigérée Renee's",
@@ -1382,7 +1409,10 @@
       "normalized_name": "Vinaigrette",
       "comparable_name": "vinaigrette",
       "unit_price": 51.43,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Sélection de fromage pour craquelins Inspiration Bergeron",
@@ -1464,7 +1494,10 @@
       "normalized_name": "Trempette",
       "comparable_name": "trempette",
       "unit_price": 3.5,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Viandes de dinde PC ou Menu Bleu Le Choix Naturel (comptoir de service)",
@@ -1689,8 +1722,8 @@
       "page": 4,
       "quantity": "24 unité",
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Biscuit",
-      "comparable_name": "biscuit"
+      "normalized_name": "Mini-biscuits cuits en magasin",
+      "comparable_name": "mini-biscuits cuits en magasin"
     },
     {
       "name": "Gâteaux rectangulaires Délices du Marché",
@@ -1866,7 +1899,10 @@
       "normalized_name": "Baguette",
       "comparable_name": "baguette",
       "unit_price": 4.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Petits pains King's Hawaiian",
@@ -1961,7 +1997,10 @@
       "normalized_name": "Crevettes à la noix de coco",
       "comparable_name": "crevette a la noix de coco",
       "unit_price": 24.23,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Crevettes en papillon PC",
@@ -2173,8 +2212,8 @@
       "quantity": "345g-850g",
       "price": 4.5,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréale Kellogg'",
+      "comparable_name": "cereale kellogg'",
       "unit_price": 13.04,
       "unit_type": "$/kg"
     },
@@ -2338,10 +2377,10 @@
       "page": 7,
       "quantity": "300-340g",
       "price": 12.0,
-      "normalized_name": "Café instantané",
+      "normalized_name": "Café instantané K-Cup",
       "category": "Boissons",
       "_split_from": "Café moulu ou K-Cups ou café instantané Starbucks",
-      "comparable_name": "cafe instantane",
+      "comparable_name": "cafe instantane k-cup",
       "unit_price": 35.29,
       "unit_type": "$/kg"
     },
@@ -2578,7 +2617,10 @@
       "normalized_name": "Biscuit Le Décadent",
       "comparable_name": "biscuit le decadent",
       "unit_price": 5.5,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Café en grains",
@@ -2701,7 +2743,10 @@
       "_split_from": "Vaporisateur désinfectant Lysol, lingettes désinfectantes ou nettoyant tout usage Lysol",
       "comparable_name": "lingette desinfectante",
       "unit_price": 6.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Nettoyant tout usage",
@@ -2715,7 +2760,10 @@
       "_split_from": "Vaporisateur désinfectant Lysol, lingettes désinfectantes ou nettoyant tout usage Lysol",
       "comparable_name": "nettoyant tout usage",
       "unit_price": 6.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Sacs pour l'intérieur Glad",
@@ -3206,10 +3254,10 @@
       "date": "20260205",
       "page": 11,
       "quantity": "unité",
-      "normalized_name": "Pain",
+      "normalized_name": "Pain Country Harvest",
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Pain ou bagels Country Harvest",
-      "comparable_name": "pain"
+      "comparable_name": "pain country harvest"
     },
     {
       "name": "Bagel",
@@ -3383,7 +3431,10 @@
       "normalized_name": "Assaisonnement",
       "comparable_name": "assaisonnement",
       "unit_price": 59.29,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Sauce BBQ",
@@ -3447,10 +3498,10 @@
       "page": 12,
       "quantity": "398 mL",
       "price": 2.0,
-      "normalized_name": "Pâte",
+      "normalized_name": "Pâte Heinz",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Fèves ou pâtes Heinz",
-      "comparable_name": "pate",
+      "comparable_name": "pate heinz",
       "unit_price": 5.03,
       "unit_type": "$/L"
     },
@@ -3494,7 +3545,10 @@
       "_split_from": "Tide 2X ou Downy ou Bounce",
       "comparable_name": "assouplissant textile",
       "unit_price": 6.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Feuille assouplissante",
@@ -3508,7 +3562,10 @@
       "_split_from": "Tide 2X ou Downy ou Bounce",
       "comparable_name": "feuille assouplissante",
       "unit_price": 6.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Liquide vaisselle",

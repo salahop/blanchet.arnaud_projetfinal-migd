@@ -110,7 +110,7 @@
       "price": 0.88,
       "category": "Fruits et légumes",
       "normalized_name": "Mangue rouge",
-      "comparable_name": "mangue rouge",
+      "comparable_name": "mangues rouge",
       "unit_price": 0.88,
       "unit_type": "$/unit"
     },
@@ -163,8 +163,8 @@
       "quantity": "18 unité",
       "price": 6.0,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Biscuit",
-      "comparable_name": "biscuit",
+      "normalized_name": "Biscuits cuits en magasin",
+      "comparable_name": "mini-biscuits cuits en magasin",
       "unit_price": 6.0,
       "unit_type": "$/unit"
     },
@@ -305,8 +305,8 @@
       "quantity": "unité",
       "price": 3.5,
       "category": "Surgelés",
-      "normalized_name": "Crème glacée",
-      "comparable_name": "creme glacee",
+      "normalized_name": "Crème glacée PC",
+      "comparable_name": "creme glacee pc",
       "unit_price": 3.5,
       "unit_type": "$/unit"
     },
@@ -492,8 +492,8 @@
       "quantity": "4 unité",
       "price": 5.5,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Muffin",
-      "comparable_name": "muffin",
+      "normalized_name": "Muffin Délices du Marché",
+      "comparable_name": "muffin delices du marche",
       "unit_price": 5.5,
       "unit_type": "$/unit"
     },
@@ -599,7 +599,7 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Margarine Becel ou bâtonnets de beurre",
       "comparable_name": "margarine becel ou batonnets de beurre",
-      "unit_price": 0.01,
+      "unit_price": 8.24,
       "unit_type": "$/kg"
     },
     {
@@ -704,8 +704,8 @@
       "quantity": "24x500ml",
       "price": 4.99,
       "category": "Boissons",
-      "normalized_name": "Eau",
-      "comparable_name": "eau",
+      "normalized_name": "Eau Eska",
+      "comparable_name": "eau eska",
       "unit_price": 0.42,
       "unit_type": "$/L"
     },
@@ -938,7 +938,10 @@
       "normalized_name": "Chou frisé",
       "comparable_name": "chou frise",
       "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Ananas évidé",
@@ -1047,10 +1050,10 @@
       "origin": "Canada",
       "quantity": "250-350g ou 300ml",
       "price": 6.0,
-      "normalized_name": "Pâte",
+      "normalized_name": "Pâte Olivieri",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Pâtes Olivieri ou sauce Olivieri",
-      "comparable_name": "pate",
+      "comparable_name": "pate olivieri",
       "unit_price": 17.14,
       "unit_type": "$/kg"
     },
@@ -1410,8 +1413,8 @@
       "origin": "Canada",
       "quantity": "6 un., 12 un.",
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Petit gâteau",
-      "comparable_name": "gateau"
+      "normalized_name": "Petit gâteau Délices du Marché",
+      "comparable_name": "gateau delices du marche"
     },
     {
       "name": "Carrés Délices du Marché",
@@ -1471,7 +1474,10 @@
       "normalized_name": "Rose",
       "comparable_name": "rose",
       "unit_price": 32.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Tulipes plus-d’une-douzaine",
@@ -1563,8 +1569,8 @@
       "quantity": "300-437g",
       "price": 2.9,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréale General Mill",
+      "comparable_name": "cereale general mill",
       "unit_price": 6.64,
       "unit_type": "$/kg"
     },
@@ -1732,7 +1738,10 @@
       "normalized_name": "Capsule de café K-Cup",
       "comparable_name": "capsule de cafe k-cup",
       "unit_price": 24.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Capsules de café McCafé",
@@ -1745,7 +1754,10 @@
       "normalized_name": "Capsule de café",
       "comparable_name": "capsule de cafe",
       "unit_price": 24.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Boissons désaltérantes Powerade",
@@ -1924,7 +1936,10 @@
       "normalized_name": "Crevette blanche",
       "comparable_name": "crevette blanche",
       "unit_price": 7.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Médaillons de pétoncles",
@@ -1964,7 +1979,10 @@
       "normalized_name": "Poitrine de poulet",
       "comparable_name": "poitrine de poulet",
       "unit_price": 11.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Cubes pour fondue bourguignonne",
@@ -1992,7 +2010,10 @@
       "normalized_name": "Fraise",
       "comparable_name": "fraise",
       "unit_price": 7.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pommes Fuji ou Gala",
@@ -2060,7 +2081,7 @@
       "category": "Pâtes, riz et céréales",
       "normalized_name": "Pâtes Protein+ ou pâtes sans gluten",
       "comparable_name": "pates protein+ ou pates",
-      "unit_price": 0.03,
+      "unit_price": 10.29,
       "unit_type": "$/kg"
     },
     {
@@ -2165,7 +2186,7 @@
       "category": "Collations et confiseries",
       "normalized_name": "Cœurs ou truffes Lindt",
       "comparable_name": "coeurs ou truffes lindt",
-      "unit_price": 0.88,
+      "unit_price": 95.24,
       "unit_type": "$/kg"
     },
     {
@@ -2190,7 +2211,7 @@
       "price": 5.5,
       "category": "Surgelés",
       "normalized_name": "Plats cuisinés asiatiques ou soupes, bol-o-grains, gnocchi ou risotto",
-      "comparable_name": "plats cuisines asiatiques ou soupes, bol-o-grains, gnocchi ou risotto",
+      "comparable_name": "plats cuisines asiatiques ou soupes bol-o-grains gnocchi ou risotto",
       "unit_price": 11.96,
       "unit_type": "$/kg"
     },
@@ -2205,7 +2226,10 @@
       "normalized_name": "Filet de poisson",
       "comparable_name": "filet de poisson",
       "unit_price": 10.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Gaufres Eggo Kellogg's",
@@ -2218,7 +2242,10 @@
       "normalized_name": "Gaufre Eggo",
       "comparable_name": "gaufre eggo",
       "unit_price": 4.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Fruits Sans Nom",
@@ -2255,8 +2282,8 @@
       "quantity": "12x341ml",
       "price": 8.99,
       "category": "Boissons",
-      "normalized_name": "Thé glacé",
-      "comparable_name": "the glace",
+      "normalized_name": "Thé glacé Nestea",
+      "comparable_name": "the glace nestea",
       "unit_price": 2.2,
       "unit_type": "$/L"
     },
@@ -2352,8 +2379,8 @@
       "quantity": "1 L",
       "price": 2.0,
       "category": "Boissons",
-      "normalized_name": "Jus",
-      "comparable_name": "jus",
+      "normalized_name": "Jus Rubicon",
+      "comparable_name": "jus rubicon",
       "unit_price": 2.0,
       "unit_type": "$/L"
     },
@@ -2525,8 +2552,8 @@
       "quantity": "341-380 ml",
       "price": 4.0,
       "category": "Condiments et sauces",
-      "normalized_name": "Sauces VH",
-      "comparable_name": "sauces vh",
+      "normalized_name": "Sauce VH",
+      "comparable_name": "sauce vh",
       "unit_price": 10.53,
       "unit_type": "$/L"
     },
@@ -2619,8 +2646,8 @@
       "quantity": "454 g",
       "price": 7.0,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Beurre",
-      "comparable_name": "beurre",
+      "normalized_name": "Beurre Lactantia",
+      "comparable_name": "beurre lactantia",
       "unit_price": 15.42,
       "unit_type": "$/kg"
     },
@@ -2714,7 +2741,7 @@
       "category": "Pâtes, riz et céréales",
       "normalized_name": "Sauce et pâte thaï",
       "comparable_name": "sauce et pate thai",
-      "unit_price": 0.05,
+      "unit_price": 12.31,
       "unit_type": "$/L"
     },
     {
@@ -2846,7 +2873,10 @@
       "normalized_name": "Pepsi",
       "comparable_name": "pepsi",
       "unit_price": 22.0,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_7.3x"
+      ]
     },
     {
       "name": "Gain détergent",
@@ -2859,7 +2889,10 @@
       "normalized_name": "Détergent à lessive",
       "comparable_name": "detergent a lessive",
       "unit_price": 16.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Downy",

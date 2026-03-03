@@ -250,7 +250,10 @@
       "_split_from": "Cantaloups ou gros ananas sans couronne ou mini-melon d’eau sans pépins",
       "comparable_name": "melon d'eau",
       "unit_price": 3.5,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Croissants au beurre",
@@ -295,7 +298,7 @@
       "category": "Produits laitiers et oeufs",
       "_split_from": "Contenants de yogourt skyr Siggi’s ou yogourt source Yoplait",
       "comparable_name": "yogourt skyr",
-      "unit_price": 0.01,
+      "unit_price": 8.0,
       "unit_type": "$/kg"
     },
     {
@@ -326,7 +329,10 @@
       "_split_from": "Fromage à la crème ou trempettes Philadelphia",
       "comparable_name": "fromage a la creme",
       "unit_price": 4.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Trempette",
@@ -342,7 +348,10 @@
       "_split_from": "Fromage à la crème ou trempettes Philadelphia",
       "comparable_name": "trempette",
       "unit_price": 4.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Huile d’olive",
@@ -357,7 +366,10 @@
       "_split_from": "Huile d’olive Terra Delyssa ou crème de balsamique Nonna Pia’s",
       "comparable_name": "huile d'olive",
       "unit_price": 40.0,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_5.0x"
+      ]
     },
     {
       "name": "Crème de balsamique",
@@ -648,7 +660,7 @@
       "regular_price": 12.98,
       "category": "Fruits et légumes",
       "normalized_name": "Mangue rouge",
-      "comparable_name": "mangue rouge",
+      "comparable_name": "mangues rouge",
       "unit_price": 2.44,
       "unit_type": "$/kg"
     },
@@ -753,10 +765,10 @@
       "quantity": "1.54L ou 650g",
       "price": 4.5,
       "regular_price": 5.99,
-      "normalized_name": "Jus d'orange",
+      "normalized_name": "Jus d'orange Activia",
       "category": "Boissons",
       "_split_from": "Jus d’orange PC ou contenants Activia Danone",
-      "comparable_name": "jus d'orange",
+      "comparable_name": "jus d'orange activia",
       "unit_price": 6.92,
       "unit_type": "$/kg"
     },
@@ -799,10 +811,10 @@
       "quantity": "280-400g",
       "price": 5.0,
       "regular_price": 7.99,
-      "normalized_name": "Soupe",
+      "normalized_name": "Soupe PC",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Plats cuisinés asiatiques ou soupes, bol-o-grains, gnocchi ou risotto PC",
-      "comparable_name": "soupe",
+      "comparable_name": "soupe pc",
       "unit_price": 12.5,
       "unit_type": "$/kg"
     },
@@ -876,8 +888,8 @@
       "origin": "États-Unis",
       "regular_price": 26.99,
       "category": "Boissons",
-      "normalized_name": "Café moulu",
-      "comparable_name": "cafe moulu",
+      "normalized_name": "Café moulu PC",
+      "comparable_name": "cafe moulu pc",
       "unit_price": 21.51,
       "unit_type": "$/kg"
     },
@@ -923,8 +935,8 @@
       "origin": "États-Unis",
       "regular_price": 8.99,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréale General Mill",
+      "comparable_name": "cereale general mill",
       "unit_price": 7.07,
       "unit_type": "$/kg"
     },
@@ -937,10 +949,10 @@
       "price": 1.35,
       "origin": "États-Unis",
       "regular_price": 2.49,
-      "normalized_name": "Pâté",
+      "normalized_name": "Pâté Swanson",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Pâtés Swanson ou plats cuisinés Michelina’s",
-      "comparable_name": "pate",
+      "comparable_name": "pate swanson",
       "unit_price": 6.75,
       "unit_type": "$/kg"
     },
@@ -1002,7 +1014,7 @@
       "category": "Collations et confiseries",
       "normalized_name": "Biscuit Le Décadent",
       "comparable_name": "biscuit le decadent",
-      "unit_price": 0.06,
+      "unit_price": 16.67,
       "unit_type": "$/kg"
     },
     {
@@ -1019,7 +1031,10 @@
       "_split_from": "Crème glacée premium, yogourt glacé ou sorbet Chapman's ou friandises glacées super 6-2",
       "comparable_name": "creme glacee",
       "unit_price": 88.18,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Yogourt glacé",
@@ -1035,7 +1050,10 @@
       "_split_from": "Crème glacée premium, yogourt glacé ou sorbet Chapman's ou friandises glacées super 6-2",
       "comparable_name": "yogourt glace",
       "unit_price": 88.18,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Sorbet Chapman's",
@@ -1051,7 +1069,10 @@
       "_split_from": "Crème glacée premium, yogourt glacé ou sorbet Chapman's ou friandises glacées super 6-2",
       "comparable_name": "sorbet chapman'",
       "unit_price": 88.18,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Friandise glacée super 6-2",
@@ -1067,7 +1088,10 @@
       "_split_from": "Crème glacée premium, yogourt glacé ou sorbet Chapman's ou friandises glacées super 6-2",
       "comparable_name": "friandise glacee super 6-2",
       "unit_price": 88.18,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Budweiser",
@@ -1083,7 +1107,10 @@
       "_split_from": "Bière Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear",
       "comparable_name": "budweiser",
       "unit_price": 44.29,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Labatt Bleue",
@@ -1099,7 +1126,10 @@
       "_split_from": "Bière Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear",
       "comparable_name": "labatt bleue",
       "unit_price": 44.29,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Bud Light",
@@ -1115,7 +1145,10 @@
       "_split_from": "Bière Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear",
       "comparable_name": "bud light",
       "unit_price": 44.29,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Michelob Ultra",
@@ -1131,7 +1164,10 @@
       "_split_from": "Bière Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear",
       "comparable_name": "michelob ultra",
       "unit_price": 44.29,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Molson Canadian",
@@ -1147,7 +1183,10 @@
       "_split_from": "Bière Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear",
       "comparable_name": "molson canadian",
       "unit_price": 44.29,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Molson Export",
@@ -1163,7 +1202,10 @@
       "_split_from": "Bière Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear",
       "comparable_name": "molson export",
       "unit_price": 44.29,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Molson Dry",
@@ -1179,7 +1221,10 @@
       "_split_from": "Bière Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear",
       "comparable_name": "molson dry",
       "unit_price": 44.29,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Coors Light",
@@ -1195,7 +1240,10 @@
       "_split_from": "Bière Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear",
       "comparable_name": "coors light",
       "unit_price": 44.29,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Molson Ultra",
@@ -1227,7 +1275,10 @@
       "_split_from": "Bière Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear",
       "comparable_name": "sleeman clear",
       "unit_price": 44.29,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Corona",
@@ -1642,7 +1693,10 @@
       "normalized_name": "Salade prête à manger",
       "comparable_name": "salade prete-a-manger",
       "unit_price": 18.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Racine de gingembre ou igname douce japonaise",
@@ -1973,7 +2027,10 @@
       "normalized_name": "Crevette blanche",
       "comparable_name": "crevette blanche",
       "unit_price": 9.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pain français ou italien",
@@ -2032,8 +2089,8 @@
       "price": 6.5,
       "regular_price": 8.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Biscuit",
-      "comparable_name": "biscuit",
+      "normalized_name": "Biscuit délices du marché",
+      "comparable_name": "biscuit delices du marche",
       "unit_price": 6.5,
       "unit_type": "$/unit"
     },
@@ -2357,7 +2414,10 @@
       "normalized_name": "Capsule de café K-Cup",
       "comparable_name": "capsule de cafe k-cup",
       "unit_price": 26.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Barres Fibre 1 ou barres granola ou biscuits de barres protéinées Val Nature",
@@ -2386,7 +2446,7 @@
       "category": "Poissons et fruits de mer",
       "normalized_name": "Thon pâle en conserve",
       "comparable_name": "thon pale en conserve",
-      "unit_price": 0.16,
+      "unit_price": 31.25,
       "unit_type": "$/kg"
     },
     {
@@ -2710,7 +2770,10 @@
       "normalized_name": "Nourriture pour chat",
       "comparable_name": "nourriture pour chat",
       "unit_price": 6.0,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Nettoyants",
@@ -3146,7 +3209,7 @@
       "category": "Produits ménagers",
       "normalized_name": "Liquide vaisselle",
       "comparable_name": "liquide a vaisselle",
-      "unit_price": 0.01,
+      "unit_price": 8.46,
       "unit_type": "$/L"
     },
     {

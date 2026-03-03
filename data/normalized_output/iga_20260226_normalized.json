@@ -111,8 +111,8 @@
       "price": 7.99,
       "regular_price": 9.49,
       "category": "Boissons",
-      "normalized_name": "Café moulu",
-      "comparable_name": "cafe moulu",
+      "normalized_name": "Café moulu Maxwell House",
+      "comparable_name": "cafe moulu maxwell house",
       "unit_price": 38.98,
       "unit_type": "$/kg"
     },
@@ -486,8 +486,8 @@
       "regular_price": 7.99,
       "origin": "Canada",
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Muffin",
-      "comparable_name": "muffin",
+      "normalized_name": "Muffin Compliment",
+      "comparable_name": "muffin compliment",
       "unit_price": 9.98,
       "unit_type": "$/kg"
     },
@@ -820,8 +820,8 @@
       "price": 6.99,
       "regular_price": 8.49,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon Olymel",
+      "comparable_name": "bacon olymel",
       "unit_price": 18.64,
       "unit_type": "$/kg"
     },
@@ -1606,8 +1606,8 @@
       "price": 12.99,
       "regular_price": 15.99,
       "category": "Boissons",
-      "normalized_name": "Vin rouge",
-      "comparable_name": "vin rouge",
+      "normalized_name": "Vin Cata Vento",
+      "comparable_name": "vin cata vento",
       "unit_price": 17.32,
       "unit_type": "$/L"
     },
@@ -1949,7 +1949,10 @@
       "normalized_name": "Poivron rouge",
       "comparable_name": "poivron rouge",
       "unit_price": 6.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Poivrons verts Compliments",
@@ -2149,7 +2152,7 @@
       "quantity": "341 ou 398 mL / 284 mL",
       "price": 1.69,
       "regular_price": 2.79,
-      "category": "Autre",
+      "category": "Fruits et légumes",
       "normalized_name": "Légumes ou champignon",
       "comparable_name": "legumes ou champignon",
       "unit_price": 4.25,
@@ -2180,8 +2183,8 @@
       "regular_price": 5.29,
       "origin": "Canada",
       "category": "Collations et confiseries",
-      "normalized_name": "Biscuit",
-      "comparable_name": "biscuit",
+      "normalized_name": "Biscuit Compliment",
+      "comparable_name": "biscuit compliment",
       "unit_price": 9.4,
       "unit_type": "$/kg"
     },
@@ -2195,8 +2198,8 @@
       "regular_price": 5.79,
       "origin": "Suisse",
       "category": "Collations et confiseries",
-      "normalized_name": "Chocolat",
-      "comparable_name": "chocolat",
+      "normalized_name": "Chocolat Compliment",
+      "comparable_name": "chocolat compliment",
       "unit_price": 34.9,
       "unit_type": "$/kg"
     },
@@ -2270,8 +2273,8 @@
       "regular_price": 1.99,
       "origin": "Canada",
       "category": "Boissons",
-      "normalized_name": "Jus de tomate",
-      "comparable_name": "jus de tomate",
+      "normalized_name": "Jus de tomate Compliment",
+      "comparable_name": "jus de tomate compliment",
       "unit_price": 3.24,
       "unit_type": "$/L"
     },
@@ -2331,7 +2334,11 @@
       "normalized_name": "Épice",
       "comparable_name": "epice",
       "unit_price": 0.56,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Boisson d’avoine Oatly! Barista",
@@ -2471,8 +2478,8 @@
       "regular_price": 7.49,
       "origin": "États-Unis",
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Café instantané",
-      "comparable_name": "cafe instantane",
+      "normalized_name": "Café instantané Compliment",
+      "comparable_name": "cafe instantane compliment",
       "unit_price": 43.27,
       "unit_type": "$/kg"
     },
@@ -2502,7 +2509,10 @@
       "normalized_name": "Tisane",
       "comparable_name": "tisane",
       "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Café Maxwell House dosettes",
@@ -2560,7 +2570,10 @@
       "normalized_name": "Capsule de café K-Cup",
       "comparable_name": "capsule de cafe k-cup",
       "unit_price": 39.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Café Caffitaly capsules aluminium",
@@ -2825,7 +2838,10 @@
       "normalized_name": "Champignon fermenté",
       "comparable_name": "champignon fermente",
       "unit_price": 42.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Fluxobile NutriPur",
@@ -2881,7 +2897,10 @@
       "normalized_name": "Huile essentielle",
       "comparable_name": "huile essentielle",
       "unit_price": 599.67,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     }
   ],
   "_normalization_completed": true

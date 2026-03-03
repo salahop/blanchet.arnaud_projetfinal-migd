@@ -42,7 +42,7 @@
       "regular_price": 5.99,
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Fromage Selection",
-      "comparable_name": "fromage",
+      "comparable_name": "fromage selection",
       "unit_price": 11.17,
       "unit_type": "$/kg"
     },
@@ -98,8 +98,8 @@
       "price": 4.97,
       "regular_price": 6.99,
       "category": "Charcuterie et fromages",
-      "normalized_name": "Bacon",
-      "comparable_name": "bacon",
+      "normalized_name": "Bacon Selection",
+      "comparable_name": "bacon selection",
       "unit_price": 13.25,
       "unit_type": "$/kg"
     },
@@ -201,8 +201,8 @@
       "price": 0.97,
       "regular_price": 1.99,
       "category": "Boissons",
-      "normalized_name": "Jus de tomate",
-      "comparable_name": "jus de tomate",
+      "normalized_name": "Jus de tomate Selection",
+      "comparable_name": "jus de tomate selection",
       "unit_price": 0.51,
       "unit_type": "$/L"
     },
@@ -248,7 +248,10 @@
       "normalized_name": "Cœur de laitue romaine",
       "comparable_name": "coeur de laitue romaine",
       "unit_price": 3.77,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Fromage fondu en tranche",
@@ -276,7 +279,10 @@
       "_split_from": "Préparation de fromage fondu Singles Kraft ou Cheez Whiz Kraft",
       "comparable_name": "fromage a tartiner",
       "unit_price": 3.97,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio)"
+      ]
     },
     {
       "name": "Huile d'olive extra vierge Gallo",
@@ -368,8 +374,8 @@
       "quantity": "6 unités",
       "price": 4.97,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Muffin",
-      "comparable_name": "muffin",
+      "normalized_name": "Muffin Irrésistible",
+      "comparable_name": "muffin irresistible",
       "unit_price": 4.97,
       "unit_type": "$/unit"
     },
@@ -576,7 +582,11 @@
       "normalized_name": "Macaroni au fromage",
       "comparable_name": "macaroni au fromage",
       "unit_price": 0.4,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Capsules de café Tassimo Nabob café crema",
@@ -823,8 +833,8 @@
       "quantity": "1,54L",
       "price": 4.49,
       "category": "Boissons",
-      "normalized_name": "Jus d'orange",
-      "comparable_name": "jus d'orange",
+      "normalized_name": "Jus d'orange Irrésistible",
+      "comparable_name": "jus d'orange irresistible",
       "unit_price": 2.92,
       "unit_type": "$/L"
     },
@@ -861,10 +871,10 @@
       "page": 3,
       "quantity": "1 L",
       "price": 1.99,
-      "normalized_name": "Jus",
+      "normalized_name": "Jus Selection",
       "category": "Boissons",
       "_split_from": "Jus ou nectar Selection",
-      "comparable_name": "jus",
+      "comparable_name": "jus selection",
       "unit_price": 1.99,
       "unit_type": "$/L"
     },
@@ -876,8 +886,8 @@
       "quantity": "1L",
       "price": 1.59,
       "category": "Boissons",
-      "normalized_name": "Nectar",
-      "comparable_name": "nectar",
+      "normalized_name": "Nectar Selection",
+      "comparable_name": "nectar selection",
       "unit_price": 1.59,
       "unit_type": "$/L"
     },
@@ -1091,7 +1101,10 @@
       "normalized_name": "Bleuet",
       "comparable_name": "bleuet",
       "unit_price": 3.97,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pommes de terre grelots The Little Potato Co.",
@@ -1337,7 +1350,10 @@
       "normalized_name": "Pamplemousse rouge",
       "comparable_name": "pamplemousse rouge",
       "unit_price": 5.97,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Avocats",
@@ -1352,7 +1368,10 @@
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
       "unit_price": 4.97,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Pomme de terre Russet",
@@ -1499,7 +1518,10 @@
       "_split_from": "Lanières de boeuf ou de poulet",
       "comparable_name": "laniere de boeuf",
       "unit_price": 2.14,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Lanière de poulet",
@@ -1514,7 +1536,10 @@
       "_split_from": "Lanières de boeuf ou de poulet",
       "comparable_name": "laniere de poulet",
       "unit_price": 2.14,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Filet de morue du Pacifique",
@@ -2012,7 +2037,10 @@
       "normalized_name": "Collation aux fruit",
       "comparable_name": "collation aux fruit",
       "unit_price": 9.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Rondelles d’oignon Cavendish",
@@ -2077,7 +2105,10 @@
       "normalized_name": "Yogourt à boire",
       "comparable_name": "yogourt a boire",
       "unit_price": 14.49,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg_$/L"
+      ]
     },
     {
       "name": "Mélange à soupe Lipton",
@@ -2090,7 +2121,10 @@
       "normalized_name": "Mélange à soupe",
       "comparable_name": "melange a soupe",
       "unit_price": 10.99,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Détergent pour lessive Gain",
@@ -2329,7 +2363,10 @@
       "_split_from": "Pains ultra-moelleux à hot dog ou à hamburger Pom",
       "comparable_name": "pain hamburger",
       "unit_price": 2.97,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Mini beignes Selection",
@@ -2382,10 +2419,13 @@
       "price": 3.97,
       "regular_price": 4.99,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Petit gâteau",
-      "comparable_name": "gateau",
+      "normalized_name": "Petit gâteau Vachon",
+      "comparable_name": "gateau vachon",
       "unit_price": 3.97,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Tortillas Pom",
@@ -2399,7 +2439,10 @@
       "normalized_name": "Tortilla",
       "comparable_name": "tortilla",
       "unit_price": 3.97,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "likely_multipack(price_ratio+reg_price_consistent)"
+      ]
     },
     {
       "name": "Mini éclairs Irrésistible",
@@ -2427,7 +2470,10 @@
       "normalized_name": "Pain belge",
       "comparable_name": "pain belge",
       "unit_price": 3.77,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Anis-fenouil",
@@ -2714,7 +2760,7 @@
       "normalized_name": "Mangue rouge",
       "category": "Fruits et légumes",
       "_split_from": "Mangue rouge ou noix de coco",
-      "comparable_name": "mangue rouge",
+      "comparable_name": "mangues rouge",
       "unit_price": 0.99,
       "unit_type": "$/unit"
     },
@@ -2771,8 +2817,8 @@
       "price": 2.99,
       "regular_price": 3.79,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Riz",
-      "comparable_name": "riz",
+      "normalized_name": "Riz Grace",
+      "comparable_name": "riz grace",
       "unit_price": 17.09,
       "unit_type": "$/kg"
     },
@@ -3027,8 +3073,8 @@
       "quantity": "1kg",
       "price": 9.99,
       "category": "Produits laitiers et oeufs",
-      "normalized_name": "Yogourt",
-      "comparable_name": "yogourt",
+      "normalized_name": "Yogourt iögo",
+      "comparable_name": "yogourt iogo",
       "unit_price": 9.99,
       "unit_type": "$/kg"
     },
@@ -3097,8 +3143,8 @@
       "price": 4.29,
       "regular_price": 5.59,
       "category": "Boissons",
-      "normalized_name": "Thé glacé",
-      "comparable_name": "the glace",
+      "normalized_name": "Thé glacé Pure Leaf",
+      "comparable_name": "the glace pure leaf",
       "unit_price": 2.45,
       "unit_type": "$/L"
     },
@@ -3284,7 +3330,10 @@
       "normalized_name": "Mélange à sauce",
       "comparable_name": "melange a sauce",
       "unit_price": 54.52,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Cocktail de canneberges Ocean Spray",
@@ -3418,8 +3467,8 @@
       "price": 3.99,
       "regular_price": 5.49,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale",
-      "comparable_name": "cereale",
+      "normalized_name": "Céréale Selection",
+      "comparable_name": "cereale selection",
       "unit_price": 6.88,
       "unit_type": "$/kg"
     },
@@ -3434,7 +3483,10 @@
       "normalized_name": "Orange",
       "comparable_name": "orange",
       "unit_price": 19.82,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_5.4x"
+      ]
     },
     {
       "name": "Tomates sur vigne",

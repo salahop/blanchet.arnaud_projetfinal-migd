@@ -672,7 +672,7 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Fromage Babybel",
       "comparable_name": "fromage babybel",
-      "unit_price": 4.0,
+      "unit_price": 0.67,
       "unit_type": "$/unit"
     },
     {
@@ -779,8 +779,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf oméga-3",
       "comparable_name": "oeuf omega",
-      "unit_price": 5.0,
-      "unit_type": "$/unit"
+      "unit_price": 0.42,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Mélange à soupe Lipton ou Knorr",

@@ -749,7 +749,7 @@
       "category": "Autre",
       "normalized_name": "Petite bouchée",
       "comparable_name": "bouchee",
-      "unit_price": 0.99,
+      "unit_price": 0.08,
       "unit_type": "$/unit"
     },
     {
@@ -865,7 +865,7 @@
       "unit_price": 3.99,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
+        "likely_multipack(ratio=10.1x)"
       ]
     },
     {
@@ -1931,8 +1931,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf moyen",
       "comparable_name": "oeuf moyen",
-      "unit_price": 5.77,
-      "unit_type": "$/unit"
+      "unit_price": 0.48,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Gros oeufs Prestige Burnbrae",
@@ -1945,8 +1948,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf gros",
       "comparable_name": "oeuf",
-      "unit_price": 5.77,
-      "unit_type": "$/unit"
+      "unit_price": 0.32,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "fromage triple féta style macédoine",
@@ -3100,7 +3106,7 @@
       "normalized_name": "Pâte phylo",
       "category": "Surgelés",
       "_split_from": "Pâte kataifi ou pâte phylo surgelé Cedar",
-      "comparable_name": "pate phylo",
+      "comparable_name": "pate phyllo",
       "unit_price": 5.48,
       "unit_type": "$/kg"
     },

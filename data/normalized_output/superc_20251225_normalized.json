@@ -588,17 +588,14 @@
       "date": "20251225",
       "page": 2,
       "origin": "Mexique",
-      "quantity": "unité",
+      "quantity": "5 unité",
       "price": 3.97,
       "regular_price": 5.99,
       "category": "Fruits et légumes",
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
-      "unit_price": 3.97,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
-      ]
+      "unit_price": 0.79,
+      "unit_type": "$/unit"
     },
     {
       "name": "Très grosses cerises",
@@ -1103,8 +1100,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf blanc",
       "comparable_name": "oeuf blanc",
-      "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.42,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Soda Poppi",
@@ -1357,7 +1357,7 @@
       "category": "Boissons",
       "normalized_name": "Thé",
       "comparable_name": "the",
-      "unit_price": 8.99,
+      "unit_price": 0.18,
       "unit_type": "$/unit"
     },
     {

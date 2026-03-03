@@ -1443,7 +1443,7 @@
       "category": "Boissons",
       "normalized_name": "Capsule de café",
       "comparable_name": "capsule de cafe",
-      "unit_price": 29.99,
+      "unit_price": 0.42,
       "unit_type": "$/unit"
     },
     {
@@ -1534,8 +1534,11 @@
       "category": "Produits ménagers",
       "normalized_name": "Couche pour bébé",
       "comparable_name": "couche pour bebe",
-      "unit_price": 21.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.31,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Soupe Irrésistible",

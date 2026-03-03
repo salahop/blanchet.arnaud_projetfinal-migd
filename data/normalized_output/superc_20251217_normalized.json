@@ -178,8 +178,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf gros calibre",
       "comparable_name": "oeuf calibre",
-      "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.33,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Oeufs blancs Selection",
@@ -192,8 +195,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf blanc",
       "comparable_name": "oeuf blanc",
-      "unit_price": 2.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.25,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Capsules de café Tassimo",
@@ -221,7 +227,7 @@
       "category": "Boissons",
       "_split_from": "Bière Corona Extra, Stella Artois, Heineken ou Heineken Silver",
       "comparable_name": "corona extra",
-      "unit_price": 29.09,
+      "unit_price": 1.21,
       "unit_type": "$/unit"
     },
     {
@@ -236,7 +242,7 @@
       "category": "Boissons",
       "_split_from": "Bière Corona Extra, Stella Artois, Heineken ou Heineken Silver",
       "comparable_name": "stella artois",
-      "unit_price": 29.09,
+      "unit_price": 1.21,
       "unit_type": "$/unit"
     },
     {
@@ -251,7 +257,7 @@
       "category": "Boissons",
       "_split_from": "Bière Corona Extra, Stella Artois, Heineken ou Heineken Silver",
       "comparable_name": "heineken",
-      "unit_price": 29.09,
+      "unit_price": 1.21,
       "unit_type": "$/unit"
     },
     {
@@ -266,7 +272,7 @@
       "category": "Boissons",
       "_split_from": "Bière Corona Extra, Stella Artois, Heineken ou Heineken Silver",
       "comparable_name": "heineken silver",
-      "unit_price": 29.09,
+      "unit_price": 1.21,
       "unit_type": "$/unit"
     },
     {
@@ -747,17 +753,14 @@
       "date": "20251217",
       "page": 3,
       "origin": "Mexique",
-      "quantity": "unité",
+      "quantity": "5 unité",
       "price": 3.99,
       "regular_price": 5.99,
       "category": "Fruits et légumes",
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
-      "unit_price": 3.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
-      ]
+      "unit_price": 0.8,
+      "unit_type": "$/unit"
     },
     {
       "name": "Raisin rouge",

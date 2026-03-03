@@ -579,8 +579,11 @@
       "category": "Produits laitiers et oeufs",
       "_split_from": "Œufs blancs Compliments Nutri ou Burnbrae",
       "comparable_name": "oeuf blanc",
-      "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.33,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Fondue parmesan surgelée La Paysanne",
@@ -2509,10 +2512,7 @@
       "normalized_name": "Tisane",
       "comparable_name": "tisane",
       "unit_price": 3.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Café Maxwell House dosettes",
@@ -2570,10 +2570,7 @@
       "normalized_name": "Capsule de café K-Cup",
       "comparable_name": "capsule de cafe k-cup",
       "unit_price": 39.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Café Caffitaly capsules aluminium",
@@ -2854,7 +2851,7 @@
       "category": "Soins personnels et santé",
       "normalized_name": "Fibre alimentaire",
       "comparable_name": "fibre alimentaire",
-      "unit_price": 24.99,
+      "unit_price": 2.5,
       "unit_type": "$/unit"
     },
     {

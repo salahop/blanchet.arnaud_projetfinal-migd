@@ -160,7 +160,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Coeur de laitue romaine",
       "comparable_name": "coeur de laitue romaine",
-      "unit_price": 3.88,
+      "unit_price": 1.29,
       "unit_type": "$/unit"
     },
     {
@@ -789,7 +789,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Petit pain Sans nom",
       "comparable_name": "pain sans nom",
-      "unit_price": 3.88,
+      "unit_price": 0.65,
       "unit_type": "$/unit"
     },
     {
@@ -1136,7 +1136,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
-      "unit_price": 3.88,
+      "unit_price": 0.78,
       "unit_type": "$/unit"
     },
     {
@@ -1150,7 +1150,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Poivron doux",
       "comparable_name": "poivron doux",
-      "unit_price": 5.0,
+      "unit_price": 1.25,
       "unit_type": "$/unit"
     },
     {
@@ -1278,7 +1278,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Croissant",
       "comparable_name": "croissant",
-      "unit_price": 5.22,
+      "unit_price": 0.52,
       "unit_type": "$/unit"
     },
     {
@@ -1419,8 +1419,11 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Mini muffin",
       "comparable_name": "mini muffin",
-      "unit_price": 1.0,
-      "unit_type": "$/unit"
+      "unit_price": 0.08,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Roulés suisses Quinna",
@@ -1433,7 +1436,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Roulé suisse",
       "comparable_name": "roule suisse",
-      "unit_price": 5.0,
+      "unit_price": 0.83,
       "unit_type": "$/unit"
     },
     {
@@ -1447,7 +1450,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Crumpet",
       "comparable_name": "crumpet",
-      "unit_price": 3.0,
+      "unit_price": 0.5,
       "unit_type": "$/unit"
     },
     {
@@ -2582,10 +2585,7 @@
       "normalized_name": "Thé",
       "comparable_name": "the",
       "unit_price": 4.0,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Yogourt glacé",
@@ -2639,10 +2639,7 @@
       "normalized_name": "Friandise glacée",
       "comparable_name": "friandise glacee",
       "unit_price": 5.0,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Sandwiches Uncrustables Smucker's",
@@ -3191,7 +3188,7 @@
       "category": "Soins personnels et santé",
       "normalized_name": "Dentifrice de choix ou brosse à dents manuelle 2 unité",
       "comparable_name": "dentifrice de choix ou brosse a dents manuelle 2 unite",
-      "unit_price": 6.0,
+      "unit_price": 3.0,
       "unit_type": "$/unit"
     },
     {

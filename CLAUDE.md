@@ -445,6 +445,18 @@ All 66 flyers (6 retailers x 11 weeks) extracted successfully. Week 20260226 was
 
 ## Development History
 
+### 2026-03-03 - Slash parsing fix, unit-aware false merge detection, compare UI overhaul, suggestions cleanup
+
+- **Slash parsing fix** (`src/helpers.py`, `normalize_outputs.py`): `48/355 ml` was parsed as 0.355L instead of 17.04L. Added ratio heuristic: `val1/val2 >= 0.3` → variant sizes (take max), `< 0.3` → pack × unit (multiply). Fixes Molson Export ($198/L → $4.14/L), pain panini ($92/kg → $2.56/kg). Added multi-pack weight handler for `6/54g` patterns
+- **Unit-aware false merge detection** (`src/api/normalization.py`): `_compute_metrics()` now groups items by `unit_type` before computing price ratios. $/kg and $/L merged as equivalent (`$/mass_vol`, density ≈ 1.0). `has_unit_mismatch` only true when $/unit coexists with $/kg or $/L. Precision estimate improved from 79.5% to 84.8%
+- **Normalization dashboard updated** (`src/templates/normalization.html`): Added "Unités" column to false merges table with orange "mixte" badge and tooltip when units are incompatible
+- **Compare page: show item prices** (`src/templates/compare.html`): Cards now show actual store price in large text, quantity below, and normalized unit price ($/kg, $/L) in a small pill for comparison. Previously showed normalized price in large text which was confusing for consumers (e.g., $35/kg instead of $7.00 for gouda)
+- **Suggestions filtered to current week** (`src/api/routes.py`): `/api/suggestions` now joins with `fact_price` + `latest_per_retailer` CTE to only suggest products available in current flyers. Eliminates stale products like "barre a l'avoine" that have no current prices
+- **"ou" products excluded from suggestions**: Added `NOT LIKE '% ou %'` filter to exclude split product residuals (e.g., "avocats ou orange") from autocomplete
+- **kg↔L unit conversion** (`src/helpers.py`): Added `('kg', 'L'): 1.0` and `('L', 'kg'): 1.0` to `UNIT_CONVERSIONS` for comparing liquid/solid products on a common basis
+- **Post-extraction quantity corrections** (`normalize_outputs.py`): `fix_quantity_mismatches()` corrects quantities when both price ratio (>2x) AND regular price confirm multi-pack hypothesis. `compute_unit_price()` now handles "N unité" counts (e.g., "5 unité" @ $2.99 → $0.60/unit)
+- **New tests** (`tests/test_normalization.py`): 3 new tests for slash pack parsing (volume, weight, unit price). Total: 78 tests passing
+
 ### 2026-03-02 - Extraction Reverted to GPT-5.2, Normalization Improvements & UI Updates
 
 - **Extraction switched back from Mistral to GPT-5.2**: Mistral extraction quality was noticeably lower than GPT-5.2. Changed `orchestrator.py` steps 1-6 from `"mistral"` back to `"openai"`, page classifier also reverted. Updated `config/pipeline_config.yaml` extraction_provider to `openai`

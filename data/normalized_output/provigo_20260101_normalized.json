@@ -276,10 +276,7 @@
       "_split_from": "Friandises glacées Yukon ou collection Chapman’s",
       "comparable_name": "friandise glacee",
       "unit_price": 4.0,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Papier hygiénique",
@@ -336,8 +333,11 @@
       "category": "Surgelés",
       "normalized_name": "Gaufre Eggo",
       "comparable_name": "gaufre eggo",
-      "unit_price": 2.25,
-      "unit_type": "$/unit"
+      "unit_price": 0.28,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Pâte",
@@ -896,7 +896,7 @@
       "category": "Pâtes, riz et céréales",
       "normalized_name": "Tortilla protéinée",
       "comparable_name": "tortilla proteinee",
-      "unit_price": 3.5,
+      "unit_price": 0.58,
       "unit_type": "$/unit"
     },
     {

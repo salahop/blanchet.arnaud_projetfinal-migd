@@ -423,8 +423,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf blanc",
       "comparable_name": "oeuf blanc",
-      "unit_price": 3.49,
-      "unit_type": "$/unit"
+      "unit_price": 0.29,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Fromage à la crème Lactantia",
@@ -470,7 +473,7 @@
       "unit_price": 11.99,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
+        "cross_retailer_outlier_8.0x"
       ]
     },
     {
@@ -655,7 +658,7 @@
       "category": "Boissons",
       "normalized_name": "Rabais de 20$ à l’achat de 2 caisses de bière séle",
       "comparable_name": "rabais de 20$ a l'achat de 2 caisses de biere sele",
-      "unit_price": 20.0,
+      "unit_price": 10.0,
       "unit_type": "$/unit"
     },
     {
@@ -2523,7 +2526,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Bagels ou bagelwich Chef Frankie",
       "comparable_name": "bagels ou bagelwich chef frankie",
-      "unit_price": 4.99,
+      "unit_price": 0.83,
       "unit_type": "$/unit"
     },
     {
@@ -3113,10 +3116,7 @@
       "_split_from": "Détergent à lessive liquide Tide ou Gain ou Ivory Neige",
       "comparable_name": "detergent a lessive",
       "unit_price": 11.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg_$/L"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Assouplissant textile",
@@ -3131,10 +3131,7 @@
       "_split_from": "Assouplissant textile Downy ou Gain",
       "comparable_name": "assouplissant textile",
       "unit_price": 11.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Agent de rinçage",
@@ -4135,10 +4132,7 @@
       "normalized_name": "Capsule de café K-Cup",
       "comparable_name": "capsule de cafe k-cup",
       "unit_price": 10.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Lait frappé Béatrice 3 Fit",
@@ -4729,7 +4723,7 @@
       "unit_price": 28.99,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
+        "cross_retailer_outlier_19.6x"
       ]
     },
     {
@@ -4745,10 +4739,7 @@
       "_split_from": "Bière Coors Light ou Miller Lite (caisse de 24 canettes)",
       "comparable_name": "coors light",
       "unit_price": 31.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Miller Lite",
@@ -4763,10 +4754,7 @@
       "_split_from": "Bière Coors Light ou Miller Lite (caisse de 24 canettes)",
       "comparable_name": "miller lite",
       "unit_price": 31.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Pamplemousses rouges Compliments",

@@ -27,8 +27,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf blanc",
       "comparable_name": "oeuf blanc",
-      "unit_price": 2.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.25,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Boeuf haché mi-maigre halal",
@@ -1316,7 +1319,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Bagel",
       "comparable_name": "bagel",
-      "unit_price": 2.99,
+      "unit_price": 0.5,
       "unit_type": "$/unit"
     },
     {

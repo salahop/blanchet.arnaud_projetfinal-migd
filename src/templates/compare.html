@@ -114,17 +114,17 @@
     color: var(--tertiary);
     margin-top: 0.5rem;
   }
-  .retailer-compare-card .compare-unit-label {
-    font-size: 0.72rem;
+  .retailer-compare-card .compare-quantity {
+    font-size: 0.78rem;
     color: var(--secondary);
     font-weight: 500;
-    margin-top: 0.1rem;
+    margin-top: 0.2rem;
   }
-  .retailer-compare-card .compare-context {
-    font-size: 0.7rem;
+  .retailer-compare-card .compare-unit-price {
+    font-size: 0.68rem;
     color: var(--primary-dark);
-    font-weight: 500;
-    margin-top: 0.35rem;
+    font-weight: 600;
+    margin-top: 0.4rem;
     background: var(--primary-soft);
     padding: 0.15rem 0.55rem;
     border-radius: var(--radius-full);
@@ -306,7 +306,7 @@
         const up = p.unit_price || p.price;
         const isBest = up === bestUnitPrice;
         const retClass = getRetailerClass(p.retailer);
-        const showContext = p.unit_count && p.unit_count > 1;
+        const hasUnitPrice = p.unit_price && p.unit_label && p.unit_price !== p.price;
         const anomalyHtml = p.anomaly_warning
           ? `<div class="compare-meta" style="color: #D97706; font-size: 0.65rem;"><i class="fas fa-exclamation-triangle"></i> Prix unitaire inhabituel</div>`
           : '';
@@ -316,12 +316,11 @@
               <div class="retailer-name">
                 <span class="badge-retailer ${retClass}"><i class="fas fa-store"></i> ${p.retailer}</span>
               </div>
-              <div class="compare-price">${formatPrice(up)}</div>
-              ${p.unit_label ? `<div class="compare-unit-label">${p.unit_label}</div>` : ''}
-              ${showContext ? `<div class="compare-context">${formatPrice(p.price)} / ${p.quantity}</div>` : ''}
+              <div class="compare-price">${formatPrice(p.price)}</div>
+              <div class="compare-quantity">${p.quantity || ''}</div>
               ${p.regular_price ? `<div class="compare-regular">${formatPrice(p.regular_price)}</div>` : ''}
               ${p.discount_pct ? `<div class="compare-discount"><span class="badge-discount">-${p.discount_pct}%</span></div>` : ''}
-              ${!showContext ? `<div class="compare-meta">${p.quantity || ''}</div>` : ''}
+              ${hasUnitPrice ? `<div class="compare-unit-price">${formatPrice(up)} ${p.unit_label}</div>` : ''}
               ${anomalyHtml}
             </div>
           </div>

@@ -147,8 +147,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf blanc",
       "comparable_name": "oeuf blanc",
-      "unit_price": 2.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.25,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Yogourt Liberté Grec",
@@ -211,17 +214,17 @@
       "retailer": "iga",
       "date": "20260108",
       "page": 1,
-      "quantity": "unité",
+      "quantity": "6 unité",
       "price": 1.44,
       "regular_price": 2.99,
       "normalized_name": "Bagel",
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Bagels, muffins anglais, pains à hamburger ou à hot dog ou tortillas",
       "comparable_name": "bagel",
-      "unit_price": 1.44,
+      "unit_price": 0.24,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
+        "implausible_unit_price_low"
       ]
     },
     {
@@ -1571,7 +1574,7 @@
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Bagels ou bagelwich La Boulangerie Frankie's",
       "comparable_name": "bagelwich",
-      "unit_price": 4.99,
+      "unit_price": 0.83,
       "unit_type": "$/unit"
     },
     {
@@ -1599,7 +1602,7 @@
       "category": "Surgelés",
       "normalized_name": "Vol-au-vent",
       "comparable_name": "vol-au-vent",
-      "unit_price": 6.99,
+      "unit_price": 1.17,
       "unit_type": "$/unit"
     },
     {

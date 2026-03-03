@@ -367,7 +367,7 @@
       "regular_price": 14.99,
       "category": "Surgelés",
       "normalized_name": "Portion de poulet panée",
-      "comparable_name": "portions de poulet panee",
+      "comparable_name": "portion de poulet panee",
       "unit_price": 13.22,
       "unit_type": "$/kg"
     },
@@ -571,7 +571,7 @@
       "category": "Autre",
       "normalized_name": "Bière Labatt Michelob Ultra, Molson Miller Lite, Sleeman Clear",
       "comparable_name": "biere labatt michelob ultra, molson miller lite, sleeman clear",
-      "unit_price": 127.58,
+      "unit_price": 4.25,
       "unit_type": "$/L"
     },
     {
@@ -585,7 +585,7 @@
       "category": "Autre",
       "normalized_name": "Bière Archibald, Brasseur de Montréal, Unibroue",
       "comparable_name": "biere archibald, brasseur de montreal ou unibroue",
-      "unit_price": 59.13,
+      "unit_price": 4.93,
       "unit_type": "$/L"
     },
     {
@@ -933,7 +933,7 @@
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Substitut de repas",
       "comparable_name": "substitut de repas",
-      "unit_price": 54.81,
+      "unit_price": 9.14,
       "unit_type": "$/L"
     },
     {
@@ -974,7 +974,7 @@
       "category": "Boissons",
       "normalized_name": "Bière Molson Coors Light ou Miller Light",
       "comparable_name": "biere molson coors light ou miller light",
-      "unit_price": 96.59,
+      "unit_price": 4.02,
       "unit_type": "$/L"
     },
     {
@@ -988,7 +988,7 @@
       "category": "Boissons",
       "normalized_name": "Bière Molson Canadian ou Molson Export",
       "comparable_name": "biere molson canadian ou molson export",
-      "unit_price": 99.41,
+      "unit_price": 4.14,
       "unit_type": "$/L"
     },
     {
@@ -1002,7 +1002,7 @@
       "category": "Boissons",
       "normalized_name": "Boisson de malt Simply Spiked ou Coors Seltzer",
       "comparable_name": "boisson de malt simply spiked ou coors seltzer",
-      "unit_price": 64.76,
+      "unit_price": 5.4,
       "unit_type": "$/L"
     },
     {
@@ -1016,7 +1016,7 @@
       "category": "Boissons",
       "normalized_name": "Heineken",
       "comparable_name": "heineken",
-      "unit_price": 69.67,
+      "unit_price": 5.81,
       "unit_type": "$/L"
     },
     {
@@ -1030,7 +1030,7 @@
       "category": "Boissons",
       "normalized_name": "Bière sans alcool Blue Moon ou Brasseur de Montréal",
       "comparable_name": "biere sans alcool blue moon ou brasseur de montreal",
-      "unit_price": 27.46,
+      "unit_price": 4.58,
       "unit_type": "$/L"
     },
     {
@@ -1044,7 +1044,7 @@
       "category": "Boissons",
       "normalized_name": "Pepsi ou 7Up",
       "comparable_name": "pepsi ou 7up",
-      "unit_price": 7.03,
+      "unit_price": 1.17,
       "unit_type": "$/L"
     },
     {
@@ -1058,7 +1058,7 @@
       "category": "Boissons",
       "normalized_name": "Poppi",
       "comparable_name": "poppi",
-      "unit_price": 28.14,
+      "unit_price": 7.04,
       "unit_type": "$/L"
     },
     {
@@ -2285,7 +2285,7 @@
       "category": "Surgelés",
       "normalized_name": "Aile de poulet",
       "comparable_name": "aile de poulet",
-      "unit_price": 11.99,
+      "unit_price": 1.5,
       "unit_type": "$/unit"
     },
     {
@@ -2719,7 +2719,7 @@
       "category": "Poissons et fruits de mer",
       "normalized_name": "Pain de goberge",
       "comparable_name": "pain de goberge",
-      "unit_price": 9.99,
+      "unit_price": 1.25,
       "unit_type": "$/unit"
     },
     {
@@ -2733,7 +2733,7 @@
       "category": "Poissons et fruits de mer",
       "normalized_name": "Fricadelle de poisson",
       "comparable_name": "fricadelle de poisson",
-      "unit_price": 9.99,
+      "unit_price": 0.83,
       "unit_type": "$/unit"
     },
     {
@@ -3126,11 +3126,8 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Croissant",
       "comparable_name": "croissant",
-      "unit_price": 118.77,
-      "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ]
+      "unit_price": 11.88,
+      "unit_type": "$/kg"
     },
     {
       "name": "Muffins Irrésistible",
@@ -3196,7 +3193,7 @@
       "regular_price": 6.49,
       "category": "Viandes et volailles",
       "normalized_name": "Simili-poulet tranché",
-      "comparable_name": "simili poulet tranche",
+      "comparable_name": "simili-poulet tranche",
       "unit_price": 29.95,
       "unit_type": "$/kg"
     },
@@ -3799,8 +3796,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf blanc",
       "comparable_name": "oeuf blanc",
-      "unit_price": 4.49,
-      "unit_type": "$/unit"
+      "unit_price": 0.37,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Bagels tranchés Pom",
@@ -3812,7 +3812,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Bagel",
       "comparable_name": "bagel",
-      "unit_price": 4.0,
+      "unit_price": 0.67,
       "unit_type": "$/unit"
     },
     {
@@ -4512,10 +4512,7 @@
       "normalized_name": "Pastille pour lave-vaisselle",
       "comparable_name": "pastille pour lave-vaisselle",
       "unit_price": 10.88,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Nouilles Blue Dragon",
@@ -4777,7 +4774,7 @@
       "category": "Collations et confiseries",
       "normalized_name": "Fudge à base d'avoine",
       "comparable_name": "fudge a base d'avoine",
-      "unit_price": 137.76,
+      "unit_price": 22.96,
       "unit_type": "$/L"
     },
     {
@@ -4863,7 +4860,7 @@
       "category": "Boissons",
       "normalized_name": "Eau d’érable pétillante",
       "comparable_name": "eau d'erable petillante",
-      "unit_price": 26.17,
+      "unit_price": 6.54,
       "unit_type": "$/L"
     },
     {
@@ -4892,10 +4889,7 @@
       "normalized_name": "Thé",
       "comparable_name": "the",
       "unit_price": 8.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Bouillon concentré Bovril",
@@ -5025,11 +5019,8 @@
       "category": "Collations et confiseries",
       "normalized_name": "Biscuit et craquelins Snack Pak",
       "comparable_name": "biscuit et craquelins snack pak",
-      "unit_price": 116.33,
-      "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ]
+      "unit_price": 19.39,
+      "unit_type": "$/kg"
     },
     {
       "name": "Lait régulier Québon",

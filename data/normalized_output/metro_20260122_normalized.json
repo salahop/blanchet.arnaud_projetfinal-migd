@@ -132,7 +132,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Poivron doux",
       "comparable_name": "poivron doux",
-      "unit_price": 3.99,
+      "unit_price": 1.0,
       "unit_type": "$/unit"
     },
     {
@@ -230,8 +230,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Pouding",
       "comparable_name": "pouding",
-      "unit_price": 0.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.25,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Courges",
@@ -958,8 +961,11 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Pain à hamburger",
       "comparable_name": "pain hamburger",
-      "unit_price": 2.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.25,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Fromage Alexis de Portneuf",
@@ -1418,7 +1424,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
-      "unit_price": 4.99,
+      "unit_price": 1.0,
       "unit_type": "$/unit"
     },
     {
@@ -2174,7 +2180,7 @@
       "category": "Surgelés",
       "normalized_name": "Taquito poulet et fromage",
       "comparable_name": "taquito poulet et fromage",
-      "unit_price": 14.99,
+      "unit_price": 0.75,
       "unit_type": "$/unit"
     },
     {
@@ -2505,7 +2511,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Croissant au beurre",
       "comparable_name": "croissant au beurre",
-      "unit_price": 6.77,
+      "unit_price": 0.68,
       "unit_type": "$/unit"
     },
     {
@@ -2532,7 +2538,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Danoise",
       "comparable_name": "danoise",
-      "unit_price": 5.99,
+      "unit_price": 1.5,
       "unit_type": "$/unit"
     },
     {
@@ -2627,7 +2633,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Bagel",
       "comparable_name": "bagel",
-      "unit_price": 5.99,
+      "unit_price": 1.0,
       "unit_type": "$/unit"
     },
     {
@@ -2911,10 +2917,7 @@
       "normalized_name": "Pâté au poulet",
       "comparable_name": "pate au poulet",
       "unit_price": 9.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Sauce à spaghetti Metrogo!",
@@ -3047,10 +3050,7 @@
       "_split_from": "Thé en sachets Red Rose ou Salada",
       "comparable_name": "the",
       "unit_price": 5.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Sauce pour pâtes Stefano",
@@ -3300,8 +3300,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf oméga-3",
       "comparable_name": "oeuf omega",
-      "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.42,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Beurre d'arachide Jif",
@@ -3806,7 +3809,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Croûte à tarte",
       "comparable_name": "croute a tarte",
-      "unit_price": 3.49,
+      "unit_price": 1.75,
       "unit_type": "$/unit"
     },
     {
@@ -3943,8 +3946,11 @@
       "category": "Collations et confiseries",
       "normalized_name": "Friandise glacée",
       "comparable_name": "friandise glacee",
-      "unit_price": 4.49,
-      "unit_type": "$/unit"
+      "unit_price": 0.37,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Aliments en purée pour bébés Baby Gourmet",
@@ -3971,8 +3977,11 @@
       "category": "Produits ménagers",
       "normalized_name": "Sac à ordure",
       "comparable_name": "sac a ordure",
-      "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.5,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Pastilles pour lave-vaisselle Finish",
@@ -3985,8 +3994,11 @@
       "category": "Produits ménagers",
       "normalized_name": "Pastille pour lave-vaisselle",
       "comparable_name": "pastille pour lave-vaisselle",
-      "unit_price": 23.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.23,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Cartes-cadeaux Boston Pizza",
@@ -4177,8 +4189,12 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Fromage à tartiner",
       "comparable_name": "fromage a tartiner",
-      "unit_price": 6.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.44,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Fondue au fromage suisse Irrésistible",

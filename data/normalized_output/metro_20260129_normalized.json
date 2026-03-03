@@ -540,7 +540,7 @@
       "unit_price": 2.99,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
+        "likely_multipack(ratio=8.0x)"
       ]
     },
     {
@@ -857,7 +857,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Pain à sous-marin",
       "comparable_name": "pain a sous-marin",
-      "unit_price": 12.5,
+      "unit_price": 3.12,
       "unit_type": "$/kg"
     },
     {
@@ -871,7 +871,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Petit pain panini",
       "comparable_name": "pain panini",
-      "unit_price": 15.37,
+      "unit_price": 2.56,
       "unit_type": "$/kg"
     },
     {
@@ -885,7 +885,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Petit pain viennois",
       "comparable_name": "pain viennois",
-      "unit_price": 23.71,
+      "unit_price": 3.95,
       "unit_type": "$/kg"
     },
     {
@@ -1037,10 +1037,7 @@
       "_split_from": "Bière Budweiser ou bière Bud Light (caisse de 24 canettes) avec boîte de côtes levées La Cage",
       "comparable_name": "budweiser",
       "unit_price": 8.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Miller Lite",
@@ -2570,7 +2567,7 @@
       "category": "Surgelés",
       "normalized_name": "Fricadelle de poisson surgelée",
       "comparable_name": "fricadelle de poisson surgelee",
-      "unit_price": 9.99,
+      "unit_price": 0.83,
       "unit_type": "$/unit"
     },
     {
@@ -2584,7 +2581,7 @@
       "category": "Poissons et fruits de mer",
       "normalized_name": "Pain de goberge",
       "comparable_name": "pain de goberge",
-      "unit_price": 10.99,
+      "unit_price": 1.37,
       "unit_type": "$/unit"
     },
     {
@@ -2891,7 +2888,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Pain hamburger brioché",
       "comparable_name": "pain hamburger brioche",
-      "unit_price": 4.99,
+      "unit_price": 1.25,
       "unit_type": "$/unit"
     },
     {
@@ -3469,8 +3466,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf blanc",
       "comparable_name": "oeuf blanc",
-      "unit_price": 5.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.33,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Sandwich Smucker's Uncrustables",
@@ -4098,10 +4098,7 @@
       "normalized_name": "Carlsberg",
       "comparable_name": "carlsberg",
       "unit_price": 22.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Bud Light",
@@ -4115,10 +4112,7 @@
       "_split_from": "Bière Budweiser ou bière Bud Light (caisse de 24 canettes) avec boîte de côtes levées La Cage",
       "comparable_name": "bud light",
       "unit_price": 8.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Bière Sleeman (caisse de 12 canettes)",
@@ -4132,10 +4126,7 @@
       "normalized_name": "Sleeman",
       "comparable_name": "sleeman",
       "unit_price": 20.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Bière Unibroue (caisse de 12 canettes)",
@@ -4149,10 +4140,7 @@
       "normalized_name": "Unibroue",
       "comparable_name": "unibroue",
       "unit_price": 22.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Bière Archibald (12 canettes)",
@@ -4262,10 +4250,7 @@
       "normalized_name": "Pastille pour lave-vaisselle",
       "comparable_name": "pastille pour lave-vaisselle",
       "unit_price": 19.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Purificateur d’air Febreze",
@@ -4376,7 +4361,7 @@
       "category": "Boissons",
       "normalized_name": "Bière Corona Cero",
       "comparable_name": "biere corona cero",
-      "unit_price": 64.76,
+      "unit_price": 5.4,
       "unit_type": "$/L"
     },
     {
@@ -4418,7 +4403,7 @@
       "category": "Boissons",
       "normalized_name": "Bière La Bitt à Tibi",
       "comparable_name": "biere la bitt a tibi",
-      "unit_price": 59.13,
+      "unit_price": 4.93,
       "unit_type": "$/L"
     },
     {
@@ -4432,7 +4417,7 @@
       "category": "Boissons",
       "normalized_name": "Bière Bavaria",
       "comparable_name": "biere bavaria",
-      "unit_price": 29.98,
+      "unit_price": 3.75,
       "unit_type": "$/L"
     },
     {
@@ -4540,10 +4525,7 @@
       "normalized_name": "Capsule de café",
       "comparable_name": "capsule de cafe",
       "unit_price": 31.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Pâté à sandwich Paris Pâté",

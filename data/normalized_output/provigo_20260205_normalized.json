@@ -98,8 +98,11 @@
       "category": "Fruits et légumes",
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
-      "unit_price": 1.98,
-      "unit_type": "$/unit"
+      "unit_price": 0.4,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Poivrons de serre Délices du Marché",
@@ -112,7 +115,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Poivron",
       "comparable_name": "poivron",
-      "unit_price": 4.5,
+      "unit_price": 1.5,
       "unit_type": "$/unit"
     },
     {
@@ -385,7 +388,7 @@
       "category": "Boissons",
       "_split_from": "Caisse de 30 canettes de bière (Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear)",
       "comparable_name": "budweiser",
-      "unit_price": 44.29,
+      "unit_price": 1.48,
       "unit_type": "$/unit"
     },
     {
@@ -399,7 +402,7 @@
       "category": "Boissons",
       "_split_from": "Caisse de 30 canettes de bière (Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear)",
       "comparable_name": "labatt bleue",
-      "unit_price": 44.29,
+      "unit_price": 1.48,
       "unit_type": "$/unit"
     },
     {
@@ -413,7 +416,7 @@
       "category": "Boissons",
       "_split_from": "Caisse de 30 canettes de bière (Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear)",
       "comparable_name": "bud light",
-      "unit_price": 44.29,
+      "unit_price": 1.48,
       "unit_type": "$/unit"
     },
     {
@@ -427,7 +430,7 @@
       "category": "Boissons",
       "_split_from": "Caisse de 30 canettes de bière (Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear)",
       "comparable_name": "michelob ultra",
-      "unit_price": 44.29,
+      "unit_price": 1.48,
       "unit_type": "$/unit"
     },
     {
@@ -441,7 +444,7 @@
       "category": "Boissons",
       "_split_from": "Caisse de 30 canettes de bière (Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear)",
       "comparable_name": "molson canadian",
-      "unit_price": 44.29,
+      "unit_price": 1.48,
       "unit_type": "$/unit"
     },
     {
@@ -455,7 +458,7 @@
       "category": "Boissons",
       "_split_from": "Caisse de 30 canettes de bière (Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear)",
       "comparable_name": "molson export",
-      "unit_price": 44.29,
+      "unit_price": 1.48,
       "unit_type": "$/unit"
     },
     {
@@ -469,7 +472,7 @@
       "category": "Boissons",
       "_split_from": "Caisse de 30 canettes de bière (Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear)",
       "comparable_name": "molson dry",
-      "unit_price": 44.29,
+      "unit_price": 1.48,
       "unit_type": "$/unit"
     },
     {
@@ -483,8 +486,11 @@
       "category": "Boissons",
       "_split_from": "Caisse de 30 canettes de bière (Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear)",
       "comparable_name": "coors light",
-      "unit_price": 44.29,
-      "unit_type": "$/unit"
+      "unit_price": 1.48,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Molson Ultra",
@@ -497,7 +503,7 @@
       "category": "Boissons",
       "_split_from": "Caisse de 30 canettes de bière (Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear)",
       "comparable_name": "molson ultra",
-      "unit_price": 44.29,
+      "unit_price": 1.48,
       "unit_type": "$/unit"
     },
     {
@@ -511,7 +517,7 @@
       "category": "Boissons",
       "_split_from": "Caisse de 30 canettes de bière (Budweiser, Labatt Bleue, Bud Light, Michelob Ultra, Molson Canadian, Molson Export, Molson Dry, Coors Light, Molson Ultra ou Sleeman Clear)",
       "comparable_name": "sleeman clear",
-      "unit_price": 44.29,
+      "unit_price": 1.48,
       "unit_type": "$/unit"
     },
     {
@@ -895,7 +901,7 @@
       "unit_price": 6.0,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "unit_vs_$/kg_$/L"
+        "unit_vs_$/L_$/kg"
       ]
     },
     {
@@ -943,10 +949,7 @@
       "_split_from": "Papier hygiénique Cashmere ou mouchoirs Scotties",
       "comparable_name": "mouchoir",
       "unit_price": 3.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Archibald",
@@ -1550,7 +1553,7 @@
       "category": "Surgelés",
       "normalized_name": "Aile de poulet et frite surgelée",
       "comparable_name": "aile de poulet et frite surgelee",
-      "unit_price": 20.0,
+      "unit_price": 0.67,
       "unit_type": "$/unit"
     },
     {
@@ -1914,8 +1917,11 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Petit pain King's Hawaiian",
       "comparable_name": "pain king's hawaiian",
-      "unit_price": 3.5,
-      "unit_type": "$/unit"
+      "unit_price": 0.29,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Mini-samosas aux légumes",
@@ -2145,7 +2151,7 @@
       "category": "Autre",
       "normalized_name": "Plat allant au four",
       "comparable_name": "plat allant au four",
-      "unit_price": 20.0,
+      "unit_price": 10.0,
       "unit_type": "$/unit"
     },
     {

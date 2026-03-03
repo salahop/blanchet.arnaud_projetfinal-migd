@@ -183,7 +183,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Coeur de romaine",
       "comparable_name": "coeur de romaine",
-      "unit_price": 2.99,
+      "unit_price": 1.0,
       "unit_type": "$/unit"
     },
     {
@@ -595,8 +595,11 @@
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Muffins anglais ou bagels Sans nom",
       "comparable_name": "muffin anglais",
-      "unit_price": 2.0,
-      "unit_type": "$/unit"
+      "unit_price": 0.33,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Bagel",
@@ -610,8 +613,11 @@
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Muffins anglais ou bagels Sans nom",
       "comparable_name": "bagel",
-      "unit_price": 2.0,
-      "unit_type": "$/unit"
+      "unit_price": 0.33,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Sauce pour pâtes Classico",
@@ -649,7 +655,7 @@
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Bouillon Campbell'",
       "comparable_name": "bouillon campbell'",
-      "unit_price": 1.67,
+      "unit_price": 0.01,
       "unit_type": "$/L"
     },
     {
@@ -869,10 +875,7 @@
       "_split_from": "Rabais sur votre panier d’épicerie (à l’achat d’une caisse de 48 canettes de Coors Light ou Bud Light ou Budweiser ou Michelob Ultra ou Molson Dry ou Export ou Ultra ou Miller Lite)",
       "comparable_name": "coors light",
       "unit_price": 15.0,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Bud Light",
@@ -886,10 +889,7 @@
       "_split_from": "Rabais sur votre panier d’épicerie (à l’achat d’une caisse de 48 canettes de Coors Light ou Bud Light ou Budweiser ou Michelob Ultra ou Molson Dry ou Export ou Ultra ou Miller Lite)",
       "comparable_name": "bud light",
       "unit_price": 15.0,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Budweiser",
@@ -903,10 +903,7 @@
       "_split_from": "Rabais sur votre panier d’épicerie (à l’achat d’une caisse de 48 canettes de Coors Light ou Bud Light ou Budweiser ou Michelob Ultra ou Molson Dry ou Export ou Ultra ou Miller Lite)",
       "comparable_name": "budweiser",
       "unit_price": 15.0,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Michelob Ultra",
@@ -992,10 +989,7 @@
       "_split_from": "Bière Corona ou Heineken ou Silver ou Stella Artois ou Sapporo ou Kronenbourg ou Sol ou Blue Moon ou Modelo",
       "comparable_name": "heineken",
       "unit_price": 4.37,
-      "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+      "unit_type": "$/L"
     },
     {
       "name": "Stella Artois",
@@ -1010,10 +1004,7 @@
       "_split_from": "Bière Corona ou Heineken ou Silver ou Stella Artois ou Sapporo ou Kronenbourg ou Sol ou Blue Moon ou Modelo",
       "comparable_name": "stella artois",
       "unit_price": 4.37,
-      "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.0x"
-      ]
+      "unit_type": "$/L"
     },
     {
       "name": "Sapporo",
@@ -1586,10 +1577,7 @@
       "_split_from": "Poivrons doux ou poireaux",
       "comparable_name": "poireau",
       "unit_price": 4.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Tomates raisins Délices du Marché",
@@ -1616,7 +1604,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Concombre",
       "comparable_name": "concombre",
-      "unit_price": 3.99,
+      "unit_price": 0.67,
       "unit_type": "$/unit"
     },
     {
@@ -1782,7 +1770,7 @@
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Vol-au-vent ou croissants Dumas",
       "comparable_name": "vol-au-vent",
-      "unit_price": 4.0,
+      "unit_price": 0.67,
       "unit_type": "$/unit"
     },
     {
@@ -1796,7 +1784,7 @@
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Vol-au-vent ou croissants Dumas",
       "comparable_name": "croissant",
-      "unit_price": 4.0,
+      "unit_price": 0.67,
       "unit_type": "$/unit"
     },
     {
@@ -2569,10 +2557,7 @@
       "normalized_name": "Thé",
       "comparable_name": "the",
       "unit_price": 4.0,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Café moulu",
@@ -2899,10 +2884,7 @@
       "normalized_name": "Sandwich",
       "comparable_name": "sandwich",
       "unit_price": 4.75,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Bouchée",
@@ -2974,7 +2956,7 @@
       "unit_price": 2.5,
       "unit_type": "$/L",
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.0x"
+        "cross_retailer_outlier_0.1x"
       ]
     },
     {
@@ -3702,10 +3684,7 @@
       "normalized_name": "Chocolat Mar",
       "comparable_name": "chocolat mar",
       "unit_price": 3.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Pizza poche surgelée",

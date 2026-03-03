@@ -251,8 +251,11 @@
       "category": "Fruits et légumes",
       "normalized_name": "Concombre mini sans pépin",
       "comparable_name": "concombre mini",
-      "unit_price": 1.97,
-      "unit_type": "$/unit"
+      "unit_price": 0.33,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Pâtes alimentaires Barilla (Spaghettini)",
@@ -776,10 +779,7 @@
       "_split_from": "Sacs à ordures Glad ou sacs à ordures Biovërt",
       "comparable_name": "sac a ordure",
       "unit_price": 7.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Nettoyant",
@@ -1465,7 +1465,7 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Œuf brun",
       "comparable_name": "oeuf brun",
-      "unit_price": 7.29,
+      "unit_price": 0.61,
       "unit_type": "$/unit"
     },
     {
@@ -1549,7 +1549,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Bagel",
       "comparable_name": "bagel",
-      "unit_price": 2.99,
+      "unit_price": 0.5,
       "unit_type": "$/unit"
     },
     {
@@ -1579,10 +1579,7 @@
       "_split_from": "Thé ou tisane biologiques en sachets Yogi Tea",
       "comparable_name": "the",
       "unit_price": 5.29,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Tisane",
@@ -1640,10 +1637,7 @@
       "_split_from": "Café Nabob, Maxwell House, Carte Noire, Tassimo ou K-Cup",
       "comparable_name": "cafe moulu k-cup",
       "unit_price": 7.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Pâtes alimentaires Alitkane",
@@ -2429,10 +2423,7 @@
       "_split_from": "Muffins anglais, pains à hamburger ou à hot-dog ou tortillas POM",
       "comparable_name": "muffin anglais",
       "unit_price": 2.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Pain hamburger",
@@ -2449,7 +2440,7 @@
       "unit_price": 2.99,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
+        "cross_retailer_outlier_12.0x"
       ]
     },
     {
@@ -2478,8 +2469,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf blanc",
       "comparable_name": "oeuf blanc",
-      "unit_price": 4.49,
-      "unit_type": "$/unit"
+      "unit_price": 0.25,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Tortilla",
@@ -2496,7 +2490,7 @@
       "unit_price": 2.99,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
+        "cross_retailer_outlier_7.5x"
       ]
     },
     {
@@ -2510,8 +2504,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf",
       "comparable_name": "oeuf",
-      "unit_price": 5.49,
-      "unit_type": "$/unit"
+      "unit_price": 0.3,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Tartinade Nutella",
@@ -2540,10 +2537,7 @@
       "_split_from": "Café Nabob, Maxwell House, Carte Noire, Tassimo ou K-Cup",
       "comparable_name": "capsule de cafe tassimo",
       "unit_price": 7.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Capsule de café K-Cup",
@@ -2558,10 +2552,7 @@
       "_split_from": "Café Nabob, Maxwell House, Carte Noire, Tassimo ou K-Cup",
       "comparable_name": "capsule de cafe k-cup",
       "unit_price": 7.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Céréale Kellogg's",
@@ -3181,17 +3172,14 @@
       "date": "20260122",
       "page": 3,
       "origin": "Mexique",
-      "quantity": "unité",
+      "quantity": "5 unité",
       "price": 3.99,
       "regular_price": 4.99,
       "category": "Fruits et légumes",
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
-      "unit_price": 3.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
-      ]
+      "unit_price": 0.8,
+      "unit_type": "$/unit"
     },
     {
       "name": "Poire Anjou",
@@ -3357,7 +3345,7 @@
       "unit_price": 14.99,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
+        "likely_multipack(ratio=12.0x)"
       ]
     },
     {
@@ -5344,10 +5332,7 @@
       "normalized_name": "Bâtonnet de fromage",
       "comparable_name": "batonnet de fromage",
       "unit_price": 4.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Cocktail aux légumes V8",

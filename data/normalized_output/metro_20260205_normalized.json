@@ -60,7 +60,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Poivron de couleur",
       "comparable_name": "poivron de couleur",
-      "unit_price": 2.99,
+      "unit_price": 0.75,
       "unit_type": "$/unit"
     },
     {
@@ -2053,7 +2053,7 @@
       "regular_price": 9.99,
       "category": "Surgelés",
       "normalized_name": "Portion de poulet panée",
-      "comparable_name": "portions de poulet panee",
+      "comparable_name": "portion de poulet panee",
       "unit_price": 19.98,
       "unit_type": "$/kg"
     },
@@ -2559,7 +2559,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Brioche à la cannelle",
       "comparable_name": "brioche a la cannelle",
-      "unit_price": 17.17,
+      "unit_price": 8.59,
       "unit_type": "$/kg"
     },
     {
@@ -2573,7 +2573,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Beigne",
       "comparable_name": "beigne",
-      "unit_price": 26.85,
+      "unit_price": 13.42,
       "unit_type": "$/kg"
     },
     {
@@ -2613,7 +2613,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Croissant",
       "comparable_name": "croissant",
-      "unit_price": 90.27,
+      "unit_price": 9.03,
       "unit_type": "$/kg"
     },
     {
@@ -2881,7 +2881,7 @@
       "regular_price": 5.99,
       "category": "Charcuterie et fromages",
       "normalized_name": "Simili poulet tranché",
-      "comparable_name": "simili poulet tranche",
+      "comparable_name": "simili-poulet tranche",
       "unit_price": 27.45,
       "unit_type": "$/kg"
     },
@@ -3823,10 +3823,7 @@
       "normalized_name": "Heineken",
       "comparable_name": "heineken",
       "unit_price": 22.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Bière Miller Lite",
@@ -4104,8 +4101,11 @@
       "category": "Collations et confiseries",
       "normalized_name": "Maïs à éclater",
       "comparable_name": "mais a eclater",
-      "unit_price": 0.65,
-      "unit_type": "$/unit"
+      "unit_price": 0.07,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Nectarines ou pêches",
@@ -4222,8 +4222,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf",
       "comparable_name": "oeuf",
-      "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.42,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Beurre salé Selection",
@@ -4587,7 +4590,7 @@
       "category": "Boissons",
       "_split_from": "24 bouteilles ou canettes Corona ou Stella Artois",
       "comparable_name": "stella artois",
-      "unit_price": 42.29,
+      "unit_price": 1.76,
       "unit_type": "$/unit"
     },
     {
@@ -5035,7 +5038,7 @@
       "category": "Produits ménagers",
       "normalized_name": "Mouchoir",
       "comparable_name": "mouchoir",
-      "unit_price": 13.99,
+      "unit_price": 1.17,
       "unit_type": "$/unit"
     },
     {
@@ -5077,7 +5080,7 @@
       "category": "Soins personnels et santé",
       "normalized_name": "Coton-tige",
       "comparable_name": "coton-tige",
-      "unit_price": 4.99,
+      "unit_price": 0.01,
       "unit_type": "$/unit"
     },
     {
@@ -5132,7 +5135,7 @@
       "category": "Soins personnels et santé",
       "normalized_name": "Serviette hygiénique",
       "comparable_name": "serviette hygienique",
-      "unit_price": 4.49,
+      "unit_price": 0.19,
       "unit_type": "$/unit"
     },
     {
@@ -5145,8 +5148,11 @@
       "category": "Produits ménagers",
       "normalized_name": "Lingette humide",
       "comparable_name": "lingette humide",
-      "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.07,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Détergent pour la vaisselle Biovert",
@@ -5173,8 +5179,11 @@
       "category": "Produits ménagers",
       "normalized_name": "Sac à ordure",
       "comparable_name": "sac a ordure",
-      "unit_price": 12.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.32,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     }
   ],
   "_normalization_completed": true

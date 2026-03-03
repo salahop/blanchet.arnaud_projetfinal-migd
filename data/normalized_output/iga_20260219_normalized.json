@@ -756,10 +756,7 @@
       "_split_from": "Bière Coors Light ou Sleeman Clear 2.0 ou Budweiser ou Corona Extra ou Heineken ou Sapporo",
       "comparable_name": "budweiser",
       "unit_price": 4.87,
-      "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+      "unit_type": "$/L"
     },
     {
       "name": "Corona Extra",
@@ -774,10 +771,7 @@
       "_split_from": "Bière Coors Light ou Sleeman Clear 2.0 ou Budweiser ou Corona Extra ou Heineken ou Sapporo",
       "comparable_name": "corona extra",
       "unit_price": 4.87,
-      "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.0x"
-      ]
+      "unit_type": "$/L"
     },
     {
       "name": "Heineken",
@@ -792,10 +786,7 @@
       "_split_from": "Bière Coors Light ou Sleeman Clear 2.0 ou Budweiser ou Corona Extra ou Heineken ou Sapporo",
       "comparable_name": "heineken",
       "unit_price": 4.87,
-      "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+      "unit_type": "$/L"
     },
     {
       "name": "Sapporo",
@@ -1265,17 +1256,14 @@
       "date": "20260219",
       "page": 3,
       "origin": "Mexique",
-      "quantity": "unité",
+      "quantity": "6 unité",
       "price": 3.99,
       "regular_price": 4.49,
       "category": "Fruits et légumes",
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
-      "unit_price": 3.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
-      ]
+      "unit_price": 0.67,
+      "unit_type": "$/unit"
     },
     {
       "name": "Tofu biologique Soyganic",
@@ -2826,18 +2814,15 @@
       "retailer": "iga",
       "date": "20260219",
       "page": 7,
-      "quantity": "unité",
+      "quantity": "6 unité",
       "price": 3.99,
       "regular_price": 4.99,
       "normalized_name": "Petit pain kaiser",
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Petits pains kaiser ou panini",
       "comparable_name": "pain kaiser",
-      "unit_price": 3.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
-      ]
+      "unit_price": 0.67,
+      "unit_type": "$/unit"
     },
     {
       "name": "Pain panini",
@@ -3469,8 +3454,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Fromage en bâtonnet Ficello",
       "comparable_name": "fromage en batonnet ficello",
-      "unit_price": 3.79,
-      "unit_type": "$/unit"
+      "unit_price": 0.24,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Coulis de tomates",
@@ -3836,7 +3824,7 @@
       "category": "Boissons",
       "normalized_name": "Thé vert ou tisane biologique en sachets Celestial Organic",
       "comparable_name": "the vert ou tisane en sachets celestial organic",
-      "unit_price": 4.99,
+      "unit_price": 0.28,
       "unit_type": "$/unit"
     },
     {

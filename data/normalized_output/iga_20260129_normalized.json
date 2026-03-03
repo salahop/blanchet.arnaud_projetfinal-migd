@@ -1177,10 +1177,7 @@
       "_split_from": "Bière sans alcool Corona Cero ou Heineken 0.0",
       "comparable_name": "corona cero",
       "unit_price": 5.4,
-      "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+      "unit_type": "$/L"
     },
     {
       "name": "Heineken 0.0",
@@ -1381,7 +1378,7 @@
       "category": "Boissons",
       "normalized_name": "Bière désalcoolisée Archibald",
       "comparable_name": "biere desalcoolisee archibald",
-      "unit_price": 20.99,
+      "unit_price": 1.75,
       "unit_type": "$/unit"
     },
     {
@@ -1877,7 +1874,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
-      "unit_price": 4.49,
+      "unit_price": 0.9,
       "unit_type": "$/unit"
     },
     {
@@ -2555,10 +2552,7 @@
       "_split_from": "Détergent à lessive Tide ou Gain",
       "comparable_name": "detergent a lessive",
       "unit_price": 13.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Raviolis surgelés Kim Phat",
@@ -2686,8 +2680,11 @@
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Feuille d'algue grillée",
       "comparable_name": "feuille d'algue grillee",
-      "unit_price": 4.28,
-      "unit_type": "$/unit"
+      "unit_price": 0.43,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Vinaigre de riz Marukan",
@@ -2714,8 +2711,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf blanc",
       "comparable_name": "oeuf blanc",
-      "unit_price": 5.49,
-      "unit_type": "$/unit"
+      "unit_price": 0.46,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Oranges Cara Cara",

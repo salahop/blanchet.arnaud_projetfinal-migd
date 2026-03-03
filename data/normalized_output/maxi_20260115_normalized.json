@@ -1485,7 +1485,7 @@
       "unit_price": 4.88,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
+        "likely_multipack(ratio=3.9x)"
       ]
     },
     {
@@ -1597,7 +1597,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Bagel",
       "comparable_name": "bagel",
-      "unit_price": 4.0,
+      "unit_price": 0.67,
       "unit_type": "$/unit"
     },
     {
@@ -1635,7 +1635,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Tomate beefsteak",
       "comparable_name": "tomate beefsteak",
-      "unit_price": 4.0,
+      "unit_price": 1.0,
       "unit_type": "$/unit"
     },
     {
@@ -1678,9 +1678,10 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Mini muffin",
       "comparable_name": "mini muffin",
-      "unit_price": 1.0,
+      "unit_price": 0.08,
       "unit_type": "$/unit",
       "_anomaly_flags": [
+        "implausible_unit_price_low",
         "cross_retailer_outlier_0.2x"
       ]
     },
@@ -2702,8 +2703,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf oméga 3",
       "comparable_name": "oeuf omega",
-      "unit_price": 5.0,
-      "unit_type": "$/unit"
+      "unit_price": 0.42,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Yogourt nano iögo (certaines variétés)",
@@ -2807,7 +2811,7 @@
       "category": "Collations et confiseries",
       "normalized_name": "Barre énergétique",
       "comparable_name": "barre energetique",
-      "unit_price": 8.0,
+      "unit_price": 1.6,
       "unit_type": "$/unit"
     },
     {
@@ -3237,7 +3241,7 @@
       "category": "Collations et confiseries",
       "_split_from": "Collations de craquelins, bretzels ou bâtonnets et fromage sans nom",
       "comparable_name": "craquelins",
-      "unit_price": 1.5,
+      "unit_price": 0.5,
       "unit_type": "$/unit"
     },
     {
@@ -3251,7 +3255,7 @@
       "category": "Collations et confiseries",
       "_split_from": "Collations de craquelins, bretzels ou bâtonnets et fromage sans nom",
       "comparable_name": "bretzel",
-      "unit_price": 1.5,
+      "unit_price": 0.5,
       "unit_type": "$/unit"
     },
     {
@@ -3265,7 +3269,7 @@
       "category": "Collations et confiseries",
       "_split_from": "Collations de craquelins, bretzels ou bâtonnets et fromage sans nom",
       "comparable_name": "batonnet et fromage",
-      "unit_price": 1.5,
+      "unit_price": 0.5,
       "unit_type": "$/unit"
     },
     {

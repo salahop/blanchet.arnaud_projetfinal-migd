@@ -248,10 +248,7 @@
       "normalized_name": "Cœur de laitue romaine",
       "comparable_name": "coeur de laitue romaine",
       "unit_price": 3.77,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Fromage fondu en tranche",
@@ -281,7 +278,7 @@
       "unit_price": 3.97,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
+        "likely_multipack(ratio=9.1x)"
       ]
     },
     {
@@ -376,7 +373,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Muffin Irrésistible",
       "comparable_name": "muffin irresistible",
-      "unit_price": 4.97,
+      "unit_price": 0.83,
       "unit_type": "$/unit"
     },
     {
@@ -599,8 +596,11 @@
       "category": "Boissons",
       "normalized_name": "Capsule de café Tassimo",
       "comparable_name": "capsule de cafe tassimo",
-      "unit_price": 6.97,
-      "unit_type": "$/unit"
+      "unit_price": 0.5,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Café moulu Santo Domingo",
@@ -1361,17 +1361,14 @@
       "date": "20260122",
       "page": 4,
       "origin": "Mexique",
-      "quantity": "unité",
+      "quantity": "5 unité",
       "price": 4.97,
       "regular_price": 5.99,
       "category": "Fruits et légumes",
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
-      "unit_price": 4.97,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
-      ]
+      "unit_price": 0.99,
+      "unit_type": "$/unit"
     },
     {
       "name": "Pomme de terre Russet",
@@ -2037,10 +2034,7 @@
       "normalized_name": "Collation aux fruit",
       "comparable_name": "collation aux fruit",
       "unit_price": 9.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Rondelles d’oignon Cavendish",
@@ -2105,10 +2099,7 @@
       "normalized_name": "Yogourt à boire",
       "comparable_name": "yogourt a boire",
       "unit_price": 14.49,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg_$/L"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Mélange à soupe Lipton",
@@ -2121,10 +2112,7 @@
       "normalized_name": "Mélange à soupe",
       "comparable_name": "melange a soupe",
       "unit_price": 10.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Détergent pour lessive Gain",
@@ -2355,17 +2343,17 @@
       "retailer": "superc",
       "date": "20260122",
       "page": 8,
-      "quantity": "unité",
+      "quantity": "12 unité",
       "price": 2.97,
       "regular_price": 3.79,
       "normalized_name": "Pain à hamburger",
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Pains ultra-moelleux à hot dog ou à hamburger Pom",
       "comparable_name": "pain hamburger",
-      "unit_price": 2.97,
+      "unit_price": 0.25,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
+        "implausible_unit_price_low"
       ]
     },
     {
@@ -2432,16 +2420,16 @@
       "retailer": "superc",
       "date": "20260122",
       "page": 8,
-      "quantity": "unité",
+      "quantity": "10 unité",
       "price": 3.97,
       "regular_price": 4.59,
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Tortilla",
       "comparable_name": "tortilla",
-      "unit_price": 3.97,
+      "unit_price": 0.4,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
+        "implausible_unit_price_low"
       ]
     },
     {
@@ -3388,8 +3376,11 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Muffin anglais",
       "comparable_name": "muffin anglais",
-      "unit_price": 2.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.5,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Poulet cuit halal",

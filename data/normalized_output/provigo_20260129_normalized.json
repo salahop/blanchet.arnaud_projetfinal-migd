@@ -1294,7 +1294,7 @@
       "unit_price": 4.0,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
+        "likely_multipack(ratio=5.0x)"
       ]
     },
     {
@@ -1630,7 +1630,7 @@
       "category": "Surgelés",
       "_split_from": "Seau de morceaux d’ailes de poulet et frites en quartiers",
       "comparable_name": "frite en quartier",
-      "unit_price": 20.0,
+      "unit_price": 0.67,
       "unit_type": "$/unit"
     },
     {
@@ -2264,10 +2264,7 @@
       "normalized_name": "Baguette",
       "comparable_name": "baguette",
       "unit_price": 4.0,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Thon blanc Wild Planet",
@@ -2403,10 +2400,7 @@
       "_split_from": "K-Cups Van Houtte ou McCafé",
       "comparable_name": "capsule de cafe",
       "unit_price": 6.5,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Biscuits Celebration Leclerc",
@@ -3865,7 +3859,7 @@
       "unit_price": 7.0,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "unit_vs_$/kg_$/L"
+        "unit_vs_$/L_$/kg"
       ]
     },
     {
@@ -3935,7 +3929,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Petit gâteau Délices du Marché",
       "comparable_name": "gateau delices du marche",
-      "unit_price": 7.0,
+      "unit_price": 0.58,
       "unit_type": "$/unit"
     },
     {
@@ -3948,8 +3942,11 @@
       "category": "Produits ménagers",
       "normalized_name": "Serviette de table",
       "comparable_name": "serviette de table",
-      "unit_price": 11.0,
-      "unit_type": "$/unit"
+      "unit_price": 0.03,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Forfaits Mobile",

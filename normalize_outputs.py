@@ -1479,16 +1479,21 @@ def parse_weight_kg(quantity_str):
         return None
     q = quantity_str.lower().strip().replace(',', '.')
 
-    # Handle slash-separated variant sizes: "637/850 g" → take the max
+    # Slash-separated: distinguish variant sizes from pack formats
+    # "637/850 g" (ratio 0.75) → variant sizes → take max
+    # "6/54 g" (ratio 0.11) → pack × unit → treat as multiplier
     slash_match = re.match(r'([\d.]+)\s*/\s*([\d.]+)', q)
     if slash_match:
         val1 = float(slash_match.group(1))
         val2 = float(slash_match.group(2))
-        q = str(max(val1, val2)) + q[slash_match.end():]
+        if val2 > 0 and val1 / val2 >= 0.3:
+            # Similar magnitude → variant sizes, take max
+            q = str(max(val1, val2)) + q[slash_match.end():]
+        # else: pack format → skip, multiplier regex below handles it
 
-    # Handle multiplier formats: "2x700g", "3 x 500 g"
+    # Handle multiplier formats: "2x700g", "3 x 500 g", "6/54 g" (pack format)
     multiplier = 1.0
-    mult_match = re.match(r'(\d+)\s*[x×]\s*', q)
+    mult_match = re.match(r'(\d+)\s*[x×/]\s*', q)
     if mult_match:
         multiplier = float(mult_match.group(1))
         q = q[mult_match.end():]
@@ -1522,16 +1527,21 @@ def parse_volume_litre(quantity_str):
         return None
     q = quantity_str.lower().strip().replace(',', '.')
 
-    # Handle slash-separated variant sizes: "750/890 mL" → take the max
+    # Slash-separated: distinguish variant sizes from pack formats
+    # "750/890 mL" (ratio 0.84) → variant sizes → take max
+    # "48/355 ml" (ratio 0.14) → pack × unit → treat as multiplier
     slash_match = re.match(r'([\d.]+)\s*/\s*([\d.]+)', q)
     if slash_match:
         val1 = float(slash_match.group(1))
         val2 = float(slash_match.group(2))
-        q = str(max(val1, val2)) + q[slash_match.end():]
+        if val2 > 0 and val1 / val2 >= 0.3:
+            # Similar magnitude → variant sizes, take max
+            q = str(max(val1, val2)) + q[slash_match.end():]
+        # else: pack format → skip, multiplier regex below handles it
 
-    # Handle multiplier
+    # Handle multiplier: "2x700ml", "3 x 500 ml", "48/355 ml" (pack format)
     multiplier = 1.0
-    mult_match = re.match(r'(\d+)\s*[x×]\s*', q)
+    mult_match = re.match(r'(\d+)\s*[x×/]\s*', q)
     if mult_match:
         multiplier = float(mult_match.group(1))
         q = q[mult_match.end():]
@@ -1570,7 +1580,14 @@ def compute_unit_price(product):
     if litres and litres > 0:
         return round(price / litres, 2), '$/L'
 
-    # Count or unknown: use raw price
+    # Count-based: parse "N unité" pattern
+    m = re.match(r'(\d+)\s*unit', qty.lower())
+    if m:
+        count = int(m.group(1))
+        if count > 0:
+            return round(price / count, 2), '$/unit'
+
+    # Default: raw price
     return price, '$/unit'
 
 
@@ -1668,17 +1685,17 @@ def flag_cross_retailer_anomalies(all_products):
     return n_flagged
 
 
-def flag_quantity_mismatches(all_products):
-    """Flag unit-priced products that are likely multi-packs.
+def fix_quantity_mismatches(all_products):
+    """Correct unit-priced products that are likely multi-packs.
 
-    Uses 3 heuristics:
-    1. Price ratio: if product at $/unit is >2x the per-unit price of
-       multi-pack versions at other retailers → flag
-    2. Regular price: if regular_price / typical_multi_count is consistent
-       with multi-pack per-unit prices → flag
-    3. Unit incompatibility: if $/unit coexists with $/kg or $/L → flag
+    When a product at "unité" is >2x the per-unit price of multi-pack
+    versions at other retailers, and the regular price confirms the pattern,
+    the quantity is corrected to match the typical multi-pack count.
 
-    Returns count of flagged products.
+    Products that are suspicious but lack reg_price confirmation are
+    only flagged (not corrected).
+
+    Returns (n_corrected, n_flagged).
     """
     groups = defaultdict(list)
     for p in all_products:
@@ -1687,6 +1704,7 @@ def flag_quantity_mismatches(all_products):
         if cn and date:
             groups[(cn, date)].append(p)
 
+    n_corrected = 0
     n_flagged = 0
     for key, items in groups.items():
         if len(items) < 2:
@@ -1699,23 +1717,26 @@ def flag_quantity_mismatches(all_products):
         for p in items:
             ut = p.get('unit_type', '')
             qty_str = (p.get('quantity') or '').lower().strip()
-            price = p.get('price') or 0
 
             if ut in ('$/kg', '$/L'):
                 measured.append(p)
             elif ut == '$/unit':
-                # Determine if multi-unit by parsing quantity
                 m = re.match(r'(\d+)\s*unit', qty_str)
-                count = float(m.group(1)) if m else 1
-                if count > 1:
-                    multi_unit.append((p, count))
+                if m and int(m.group(1)) > 1:
+                    multi_unit.append((p, int(m.group(1))))
                 else:
-                    single_unit.append(p)
+                    # Check if qty already has a specific count (e.g., "20 canettes",
+                    # "12 tiges", "6 un.") — these should NOT be treated as single unit
+                    m2 = re.match(r'(\d+)\b', qty_str)
+                    if m2 and int(m2.group(1)) > 1:
+                        pass  # Skip — already has a numeric count
+                    else:
+                        single_unit.append(p)
 
         if not single_unit:
             continue
 
-        # Heuristic 1+2: compare single-unit prices with multi-pack per-unit prices
+        # Compare single-unit prices with multi-pack per-unit prices
         if multi_unit:
             per_unit_prices = []
             for mp, count in multi_unit:
@@ -1725,34 +1746,44 @@ def flag_quantity_mismatches(all_products):
 
             if per_unit_prices:
                 median_per_unit = sorted(per_unit_prices)[len(per_unit_prices) // 2]
-                typical_count = sorted(c for _, c in multi_unit)[len(multi_unit) // 2]
+                typical_count = int(sorted(c for _, c in multi_unit)[len(multi_unit) // 2])
 
                 for p in single_unit:
                     price = p.get('price') or 0
-                    if price <= 0:
+                    if price <= 0 or median_per_unit <= 0:
+                        continue
+                    ratio = price / median_per_unit
+                    if ratio <= 2.0:
                         continue
 
-                    reasons = []
+                    has_price_ratio = True
+                    reg_confirmed = False
 
-                    # Heuristic 1: price ratio
-                    if median_per_unit > 0 and price / median_per_unit > 2.0:
-                        reasons.append('price_ratio')
-
-                    # Heuristic 2: regular price consistency
+                    # Check if regular price confirms multi-pack hypothesis
                     reg = p.get('regular_price')
                     if reg and reg > 0 and typical_count > 1:
                         reg_per_unit_if_multi = reg / typical_count
-                        if median_per_unit > 0:
-                            reg_ratio = reg_per_unit_if_multi / median_per_unit
-                            if 0.3 < reg_ratio < 3.0:
-                                reasons.append('reg_price_consistent')
+                        reg_ratio = reg_per_unit_if_multi / median_per_unit
+                        if 0.3 < reg_ratio < 3.0:
+                            reg_confirmed = True
 
-                    if reasons:
+                    if has_price_ratio and reg_confirmed:
+                        # CORRECT: strong evidence — fix quantity
+                        old_qty = p.get('quantity', 'unité')
+                        p['_original_quantity'] = old_qty
+                        p['quantity'] = f'{typical_count} unité'
+                        p['_quantity_corrected'] = f'{old_qty} → {p["quantity"]}'
+                        # Recalculate unit price
+                        p['unit_price'] = round(price / typical_count, 2)
+                        p['unit_type'] = '$/unit'
+                        n_corrected += 1
+                    elif has_price_ratio and ratio > 3.0:
+                        # FLAG: suspicious but no reg_price confirmation
                         flags = p.setdefault('_anomaly_flags', [])
-                        flags.append(f'likely_multipack({"+".join(reasons)})')
+                        flags.append(f'likely_multipack(ratio={ratio:.1f}x)')
                         n_flagged += 1
 
-        # Heuristic 3: unit vs measured incompatibility
+        # Unit vs measured incompatibility
         if measured and not multi_unit:
             measured_types = set(m.get('unit_type') for m in measured)
             for p in single_unit:
@@ -1762,7 +1793,7 @@ def flag_quantity_mismatches(all_products):
                     flags.append(f'unit_vs_{"_".join(measured_types)}')
                     n_flagged += 1
 
-    return n_flagged
+    return n_corrected, n_flagged
 
 
 def _apply_cross_category_merges(canonical_map, all_products, threshold=0.95):
@@ -1998,17 +2029,24 @@ def reprocess_local(retailer_filter=None, use_llm_validation=False, use_embeddin
     all_deduped = [p for _, data, _ in file_data for p in data['products']]
     for p in all_deduped:
         p.pop('_anomaly_flags', None)
+        # Restore original quantity if previously corrected (allows re-evaluation)
+        orig_qty = p.pop('_original_quantity', None)
+        if p.pop('_quantity_corrected', None) and orig_qty:
+            p['quantity'] = orig_qty
 
     n_plausibility = flag_unit_price_anomalies(all_deduped)
     n_cross = flag_cross_retailer_anomalies(all_deduped)
-    n_qty = flag_quantity_mismatches(all_deduped)
+    n_corrected, n_qty_flagged = fix_quantity_mismatches(all_deduped)
     total_flagged = sum(1 for p in all_deduped if p.get('_anomaly_flags'))
+    total_corrected = sum(1 for p in all_deduped if p.get('_quantity_corrected'))
 
     print(f"Anomaly validation:")
     print(f"  Unit price plausibility: {n_plausibility} flagged")
     print(f"  Cross-retailer outliers: {n_cross} flagged")
-    print(f"  Quantity mismatches:     {n_qty} flagged")
+    print(f"  Quantity corrected:      {n_corrected} (strong evidence)")
+    print(f"  Quantity flagged:        {n_qty_flagged} (suspicious only)")
     print(f"  Total products flagged:  {total_flagged}")
+    print(f"  Total qty corrected:     {total_corrected}")
     print()
 
     # Write all files (with anomaly flags)

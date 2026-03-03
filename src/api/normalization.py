@@ -129,34 +129,56 @@ def _compute_metrics(products, files_loaded):
     false_merge_candidates = []
 
     for cn, items in groups.items():
-        # Get prices per retailer (use unit_price if available, else price)
-        retailer_prices = defaultdict(list)
+        # Group prices by (unit_type, retailer) for fair comparison.
+        # Treat $/kg and $/L as equivalent (density ≈ 1.0 for most grocery items).
+        by_unit_type = defaultdict(lambda: defaultdict(list))
+        all_unit_types = set()
         for p in items:
             price = p.get('unit_price') or p.get('price')
+            ut = p.get('unit_type', '$/unit')
             retailer = p.get('retailer', '')
             if price and price > 0 and retailer:
-                retailer_prices[retailer].append(price)
+                # Merge $/kg and $/L into one comparable group
+                compare_ut = '$/mass_vol' if ut in ('$/kg', '$/L') else ut
+                by_unit_type[compare_ut][retailer].append(price)
+                all_unit_types.add(ut)
 
-        if len(retailer_prices) < 2:
+        # Unit mismatch = has $/unit alongside $/kg or $/L (truly incompatible)
+        has_measurable = any(ut in ('$/kg', '$/L') for ut in all_unit_types)
+        has_unit = '$/unit' in all_unit_types
+        has_unit_mismatch = has_measurable and has_unit
+
+        # Compute ratio within EACH unit_type, take the worst
+        best_ratio = 1.0
+        best_min_p = 0
+        best_max_p = 0
+        best_retailer_count = 0
+
+        for ut, retailer_prices in by_unit_type.items():
+            if len(retailer_prices) < 2:
+                continue
+
+            median_prices = []
+            for r, prices in retailer_prices.items():
+                prices.sort()
+                median_prices.append(prices[len(prices) // 2])
+
+            min_p = min(median_prices)
+            max_p = max(median_prices)
+            if min_p <= 0 or min_p < _MIN_PRICE_FOR_RATIO:
+                continue
+
+            r = max_p / min_p
+            if r > best_ratio:
+                best_ratio = r
+                best_min_p = min_p
+                best_max_p = max_p
+                best_retailer_count = len(retailer_prices)
+
+        if best_ratio <= 1.0:
             continue
 
-        # Use median price per retailer for ratio
-        median_prices = []
-        for r, prices in retailer_prices.items():
-            prices.sort()
-            mid = len(prices) // 2
-            median_prices.append(prices[mid])
-
-        min_p = min(median_prices)
-        max_p = max(median_prices)
-        if min_p <= 0:
-            continue
-
-        # Skip low-priced groups from precision calculation
-        if min_p < _MIN_PRICE_FOR_RATIO:
-            continue
-
-        ratio = max_p / min_p
+        ratio = best_ratio
 
         if ratio <= 2:
             ratio_buckets['le_2x'] += 1
@@ -175,13 +197,15 @@ def _compute_metrics(products, files_loaded):
                 p.get('normalized_name', p.get('name', ''))
                 for p in items
             ))
-            price_range = f"${min_p:.2f} - ${max_p:.2f}"
+            price_range = f"${best_min_p:.2f} - ${best_max_p:.2f}"
             false_merge_candidates.append({
                 'comparable_name': cn,
                 'ratio': round(ratio, 1),
-                'retailer_count': len(retailer_prices),
+                'retailer_count': best_retailer_count,
                 'distinct_names': distinct_names[:5],
                 'price_range': price_range,
+                'unit_types': sorted(all_unit_types),
+                'has_unit_mismatch': has_unit_mismatch,
             })
 
     # Sort false merges by ratio descending, take top 15

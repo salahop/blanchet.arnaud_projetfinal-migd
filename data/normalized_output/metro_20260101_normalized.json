@@ -711,7 +711,7 @@
       "category": "Boissons",
       "normalized_name": "Tisane",
       "comparable_name": "tisane",
-      "unit_price": 5.29,
+      "unit_price": 0.26,
       "unit_type": "$/unit"
     },
     {
@@ -1660,7 +1660,7 @@
       "regular_price": 6.49,
       "category": "Charcuterie et fromages",
       "normalized_name": "Simili poulet tranché",
-      "comparable_name": "simili poulet tranche",
+      "comparable_name": "simili-poulet tranche",
       "unit_price": 29.95,
       "unit_type": "$/kg"
     },
@@ -1896,8 +1896,12 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf",
       "comparable_name": "oeuf",
-      "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.42,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Jus réfrigéré Oasis",

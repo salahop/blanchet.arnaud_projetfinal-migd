@@ -81,19 +81,31 @@ def parse_quantity(qty_str):
     if m:
         return (float(m.group(1)), 'unité')
 
-    # Slash-separated variant sizes: "637/850 g", "750/890 ml" → take the max
+    # Slash-separated: distinguish variant sizes from pack formats
+    # "637/850 g" (ratio 0.75) → variant sizes → take max
+    # "48/355 ml" (ratio 0.14) → pack × unit → leave for multi-pack regex
     slash_m = re.match(r'([\d.]+)\s*/\s*([\d.]+)(\s*(?:g|kg|ml|l)\b)', s)
     if slash_m:
         val1 = float(slash_m.group(1))
         val2 = float(slash_m.group(2))
-        s = str(max(val1, val2)) + slash_m.group(3) + s[slash_m.end():]
+        if val2 > 0 and val1 / val2 >= 0.3:
+            # Similar magnitude → variant sizes, take max
+            s = str(max(val1, val2)) + slash_m.group(3) + s[slash_m.end():]
+        # else: pack format (e.g. 48/355ml) → skip, multi-pack regex below handles it
 
-    # Multi-pack: "NxNNNml", "N x NNN ml", "12x330-355ml", "12x330/355ml", "24/341-355 ml" — total volume in L
+    # Multi-pack volume: "NxNNNml", "N x NNN ml", "12x330-355ml", "48/355ml" — total volume in L
     m = re.match(r'(\d+)\s*[x/]\s*([\d.]+)(?:[-/][\d.]+)?\s*m[lL]', s)
     if m:
         packs = float(m.group(1))
         ml_per = float(m.group(2))
         return (round(packs * ml_per / 1000, 4), 'L')
+
+    # Multi-pack weight: "6/54g", "2x700g", "3x500 g" — total weight in kg
+    m = re.match(r'(\d+)\s*[x/]\s*([\d.]+)\s*g(?:\b|$)', s)
+    if m:
+        packs = float(m.group(1))
+        g_per = float(m.group(2))
+        return (round(packs * g_per / 1000, 4), 'kg')
 
     # Pounds: "Nlb" or "N lb" or "N.Nlb"
     m = re.match(r'(\d+(?:\.\d+)?)\s*lb', s)
@@ -135,10 +147,13 @@ UNIT_LABELS = {
     'L': 'le L',
 }
 
-# Compatible unit conversions: multiply count by factor to convert
+# Compatible unit conversions: multiply count by factor to convert.
+# kg↔L uses density ≈ 1.0 (valid for most grocery items: sauces, dairy, juice).
 UNIT_CONVERSIONS = {
     ('lb', 'kg'): 0.453592,
     ('kg', 'lb'): 2.20462,
+    ('kg', 'L'): 1.0,
+    ('L', 'kg'): 1.0,
 }
 
 
@@ -179,7 +194,7 @@ def enrich_with_unit_prices(prices):
             p['unit_type'] = unit_type
             continue
 
-        # Convert compatible units to dominant (lb↔kg)
+        # Convert compatible units to dominant (lb↔kg, kg↔L)
         original_unit = unit_type
         if unit_type != dominant:
             conversion = UNIT_CONVERSIONS.get((unit_type, dominant))

@@ -1037,3 +1037,69 @@ JOURNAL.md                        # Ce journal
 1. **L'architecture du pipeline compte plus que le modèle** : GPT-5.2 reste supérieur à Mistral pour l'extraction VLM (images complexes), mais Mistral est suffisant pour la normalisation (texte seul). Le choix du modèle devrait être adapté à chaque tâche
 2. **Les marques sont des différenciateurs importants** : Pour les pains et jus, la marque est la seule façon de distinguer des produits visuellement identiques. Garder la marque améliore la qualité de l'information même si ça réduit les correspondances cross-retailer
 3. **Les erreurs 429 persistantes indiquent un problème de facturation, pas de rate limiting** : Un vrai rate limit se résout en 1-2 retries. Des 429 systématiques après 6+ tentatives pointent vers un quota épuisé
+
+---
+
+## Phase 13 : Corrections de prix unitaires, parsing et UX du comparateur (3 mars 2026)
+
+### Correction du parsing slash (packs vs variantes)
+
+Un bug important dans le parsing des quantités a été découvert en analysant le tableau des fusions suspectes dans `/normalization`. Des produits comme Molson Export (`48/355 ml`) étaient parsés comme 0.355L au lieu de 17.04L, ce qui donnait des prix unitaires absurdes ($198/L au lieu de $4.14/L). Le problème venait du fait que le handler de variantes slash (`max(48, 355) = 355 ml`) s'exécutait avant le regex de multi-pack et détruisait l'information de pack.
+
+La solution utilise une heuristique basée sur le ratio des deux nombres :
+- Si `val1 / val2 < 0.3` (ex: 48/355 = 0.14) → c'est un pack `val1 × val2` → on laisse le regex multi-pack gérer
+- Si `val1 / val2 >= 0.3` (ex: 637/850 = 0.75) → c'est une variante de taille → on prend le max (comportement existant)
+
+Cette correction a été appliquée dans les trois fonctions : `parse_quantity()` (helpers.py), `parse_weight_kg()` et `parse_volume_litre()` (normalize_outputs.py). Un handler dédié pour les multi-packs en poids (`6/54 g` → 0.324 kg) a aussi été ajouté à `parse_quantity()`.
+
+### Détection de fusions suspectes par unité commune
+
+Le tableau des fusions suspectes montrait des ratios de prix absurdes (79x, 54x, 48x) parce qu'il comparait directement $/kg vs $/L vs $/unit pour le même `comparable_name`. Par exemple, le salami à $2.39/unité (paquet) vs $189.80/kg (charcuterie en vrac) donnait un ratio de 79x — ce n'est pas une fausse fusion, c'est une comparaison d'unités incompatibles.
+
+La correction modifie `_compute_metrics()` pour :
+1. Sous-grouper les items par `unit_type` avant de calculer les ratios
+2. Fusionner $/kg et $/L en un groupe `$/mass_vol` (densité ≈ 1.0 pour la plupart des produits d'épicerie)
+3. Ne signaler `has_unit_mismatch` que quand $/unit coexiste avec $/kg ou $/L (vraiment incompatible)
+4. Ajouter une colonne "Unités" au tableau avec un badge orange "mixte" pour les cas d'unités incompatibles
+
+La précision estimée est passée de 79.5% à 84.8%.
+
+### Refonte de l'affichage du comparateur
+
+Le comparateur affichait le prix unitaire normalisé ($/kg) en gros comme prix principal, ce qui n'avait pas de sens pour le consommateur. Par exemple, pour le fromage gouda, on voyait "$35.00" (prix au kg) au lieu de "$7.00" (prix en magasin pour 200g).
+
+L'affichage a été corrigé pour montrer :
+1. **Prix en magasin** en gros (ce que le consommateur paie à la caisse)
+2. **Quantité** en dessous (ex: "170-200 g")
+3. **Prix unitaire normalisé** en petit dans un pill coloré (ex: "$35.00 le kg") pour la comparaison
+4. Le tri reste basé sur le prix unitaire pour identifier le meilleur rapport qualité-prix
+
+### Filtrage des suggestions par semaine courante
+
+Les suggestions d'autocomplétion proposaient des produits qui n'existaient plus dans les circulaires actuelles (ex: "barre a l'avoine" d'une ancienne semaine). L'API a été modifiée pour joindre `dim_product` avec `fact_price` et un CTE `latest_per_retailer` qui ne retient que la date la plus récente par détaillant. Les produits avec " ou " dans le nom (résidus de produits splittés) sont aussi exclus.
+
+### Corrections de quantités post-extraction
+
+La fonction `fix_quantity_mismatches()` a été finalisée pour corriger automatiquement les quantités quand deux indices concordent : un ratio de prix > 2x entre produits identiques ET une confirmation par le prix régulier. `compute_unit_price()` a été amélioré pour diviser par le nombre d'unités quand la quantité est "N unité" (ex: "5 unité" à $2.99 → $0.60/unité).
+
+### Fichiers modifiés
+
+```
+src/helpers.py                    # parse_quantity() slash fix, multi-pack weight, kg↔L conversion
+normalize_outputs.py              # parse_weight_kg/volume slash fix, fix_quantity_mismatches, compute_unit_price
+src/api/normalization.py          # Unit-aware false merge detection, $/mass_vol grouping
+src/api/routes.py                 # Suggestions filtered to current week, "ou" exclusion
+src/templates/compare.html        # Item price in large, unit price in small pill
+src/templates/normalization.html  # "Unités" column with "mixte" badge
+tests/test_normalization.py       # 3 new slash pack tests (78 total)
+data/normalized_output/*          # All 66 files reprocessed with corrected parsing
+CLAUDE.md                         # Documentation mise à jour
+docs/JOURNAL.md                   # Ce journal
+```
+
+### Leçons apprises
+
+1. **Les ratios entre unités différentes ne sont pas des fusions suspectes** : Comparer $/kg vs $/unit produit des ratios artificiellement élevés qui polluent les métriques. Il faut toujours comparer sur une base commune
+2. **Le consommateur veut voir le prix en magasin** : Le prix unitaire normalisé est utile pour la comparaison, mais le prix principal affiché doit être celui que le consommateur paie à la caisse
+3. **Les suggestions doivent refléter l'état actuel des données** : Proposer des produits d'anciennes semaines sans résultats crée de la friction. Filtrer par semaine courante élimine les faux positifs
+4. **Le ratio val1/val2 distingue packs et variantes** : `48/355 ml` (ratio 0.14 → pack) vs `637/850 g` (ratio 0.75 → variante). Le seuil de 0.3 sépare proprement les deux cas

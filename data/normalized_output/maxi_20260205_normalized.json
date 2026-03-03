@@ -59,8 +59,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf",
       "comparable_name": "oeuf",
-      "unit_price": 2.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.25,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Mangue rouge",
@@ -90,10 +93,7 @@
       "_split_from": "Mangues rouges ou avocats",
       "comparable_name": "avocat",
       "unit_price": 0.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Pommes Red Delicious",
@@ -383,8 +383,11 @@
       "category": "Surgelés",
       "normalized_name": "Pogo surgelé",
       "comparable_name": "pogo surgele",
-      "unit_price": 9.0,
-      "unit_type": "$/unit"
+      "unit_price": 0.45,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Eau de source",
@@ -411,7 +414,7 @@
       "category": "Boissons",
       "_split_from": "Bière Budweiser ou Michelob Ultra ou Bud Light",
       "comparable_name": "budweiser",
-      "unit_price": 29.09,
+      "unit_price": 0.61,
       "unit_type": "$/unit"
     },
     {
@@ -425,7 +428,7 @@
       "category": "Boissons",
       "_split_from": "Bière Budweiser ou Michelob Ultra ou Bud Light",
       "comparable_name": "michelob ultra",
-      "unit_price": 29.09,
+      "unit_price": 0.61,
       "unit_type": "$/unit"
     },
     {
@@ -439,7 +442,7 @@
       "category": "Boissons",
       "_split_from": "Bière Budweiser ou Michelob Ultra ou Bud Light",
       "comparable_name": "bud light",
-      "unit_price": 29.09,
+      "unit_price": 0.61,
       "unit_type": "$/unit"
     },
     {
@@ -1834,7 +1837,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Pain à sous-marin",
       "comparable_name": "pain a sous-marin",
-      "unit_price": 5.0,
+      "unit_price": 0.83,
       "unit_type": "$/unit"
     },
     {
@@ -3124,7 +3127,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Sandwich sans croûte",
       "comparable_name": "sandwich sans croute",
-      "unit_price": 4.75,
+      "unit_price": 1.19,
       "unit_type": "$/unit"
     },
     {
@@ -4166,8 +4169,11 @@
       "category": "Surgelés",
       "normalized_name": "Gaufre surgelée",
       "comparable_name": "gaufre surgelee",
-      "unit_price": 2.75,
-      "unit_type": "$/unit"
+      "unit_price": 0.34,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Thon en conserve",
@@ -4940,11 +4946,7 @@
       "normalized_name": "Sac à ordure",
       "comparable_name": "sac a ordure",
       "unit_price": 1.0,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x",
-        "likely_multipack(price_ratio)"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Eau pétillante Calamondin et fraise PC Menu bleu",
@@ -5154,11 +5156,8 @@
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Plat allant au four",
       "comparable_name": "plat allant au four",
-      "unit_price": 49.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ]
+      "unit_price": 25.0,
+      "unit_type": "$/unit"
     }
   ],
   "_normalization_completed": true

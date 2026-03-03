@@ -21,7 +21,7 @@ from normalize_outputs import (
     parse_weight_kg, parse_volume_litre, compute_unit_price,
     strip_brands_from_name, degeneralize_name, classify_unit,
     flag_unit_price_anomalies, flag_cross_retailer_anomalies,
-    flag_quantity_mismatches,
+    fix_quantity_mismatches,
 )
 
 
@@ -164,6 +164,13 @@ class TestComputeUnitPrice(unittest.TestCase):
         up, ut = compute_unit_price(product)
         self.assertEqual(ut, '$/unit')
         self.assertAlmostEqual(up, 2.99, places=2)
+
+    def test_multi_unit_count(self):
+        """5 unité at $2.99 should give $0.60/unit."""
+        product = {'price': 2.99, 'quantity': '5 unité'}
+        up, ut = compute_unit_price(product)
+        self.assertEqual(ut, '$/unit')
+        self.assertAlmostEqual(up, 0.60, places=2)
 
     def test_no_price(self):
         product = {'price': None, 'quantity': '500g'}
@@ -370,6 +377,23 @@ class TestSlashQuantityParsing(unittest.TestCase):
         self.assertGreater(up, 5.0)
         self.assertLess(up, 15.0)
 
+    def test_slash_pack_volume(self):
+        """48/355 ml = 48 packs × 355ml = 17.04 L (not variant 355ml)."""
+        self.assertAlmostEqual(parse_volume_litre("48/355 ml"), 17.04, places=2)
+        self.assertAlmostEqual(parse_volume_litre("48/355ml"), 17.04, places=2)
+
+    def test_slash_pack_weight(self):
+        """6/54 g = 6 packs × 54g = 324g = 0.324 kg (not variant 54g)."""
+        self.assertAlmostEqual(parse_weight_kg("6/54 g"), 0.324, places=3)
+        self.assertAlmostEqual(parse_weight_kg("6/54g"), 0.324, places=3)
+
+    def test_slash_pack_unit_price(self):
+        """Molson Export 48/355 ml at $70.49 should be ~$4.14/L, not $198/L."""
+        p = {'price': 70.49, 'quantity': '48/355 ml'}
+        up, ut = compute_unit_price(p)
+        self.assertEqual(ut, '$/L')
+        self.assertAlmostEqual(up, 4.14, places=1)
+
 
 class TestUnitPricePlausibility(unittest.TestCase):
     """Test per-category unit price plausibility checking."""
@@ -429,9 +453,10 @@ class TestCrossRetailerAnomalies(unittest.TestCase):
 
 
 class TestQuantityMismatches(unittest.TestCase):
-    """Test quantity-price heuristic for detecting likely multi-packs."""
+    """Test quantity correction and flagging for likely multi-packs."""
 
-    def test_avocado_pattern_flagged(self):
+    def test_avocado_pattern_corrected(self):
+        """Adonis and Super C avocats with reg_price should be CORRECTED to 5 unité."""
         products = [
             {'comparable_name': 'avocat', 'date': '20260226', 'unit_type': '$/unit',
              'price': 2.99, 'regular_price': 5.99, 'quantity': 'unité', 'retailer': 'adonis'},
@@ -440,32 +465,55 @@ class TestQuantityMismatches(unittest.TestCase):
             {'comparable_name': 'avocat', 'date': '20260226', 'unit_type': '$/unit',
              'price': 4.99, 'regular_price': 6.99, 'quantity': 'unité', 'retailer': 'superc'},
         ]
-        n = flag_quantity_mismatches(products)
-        self.assertGreater(n, 0)
+        n_corrected, n_flagged = fix_quantity_mismatches(products)
+        self.assertGreater(n_corrected, 0)
+        # Adonis should be corrected (has reg_price)
+        self.assertEqual(products[0]['quantity'], '5 unité')
+        self.assertIn('_quantity_corrected', products[0])
+        self.assertAlmostEqual(products[0]['unit_price'], 2.99 / 5, places=2)
+        # Super C should be corrected (has reg_price)
+        self.assertEqual(products[2]['quantity'], '5 unité')
+        self.assertIn('_quantity_corrected', products[2])
+        # Maxi (already multi-pack) should be unchanged
+        self.assertEqual(products[1]['quantity'], '5 unité')
+        self.assertNotIn('_quantity_corrected', products[1])
+
+    def test_flagged_without_reg_price(self):
+        """Without reg_price, suspicious products are flagged, not corrected."""
+        products = [
+            {'comparable_name': 'avocat', 'date': '20260226', 'unit_type': '$/unit',
+             'price': 2.99, 'quantity': 'unité', 'retailer': 'adonis'},
+            {'comparable_name': 'avocat', 'date': '20260226', 'unit_type': '$/unit',
+             'price': 2.88, 'quantity': '5 unité', 'retailer': 'maxi'},
+        ]
+        n_corrected, n_flagged = fix_quantity_mismatches(products)
+        self.assertEqual(n_corrected, 0)
+        self.assertGreater(n_flagged, 0)
+        self.assertNotIn('_quantity_corrected', products[0])
         adonis_flags = products[0].get('_anomaly_flags', [])
         self.assertTrue(any('likely_multipack' in f for f in adonis_flags))
-        superc_flags = products[2].get('_anomaly_flags', [])
-        self.assertTrue(any('likely_multipack' in f for f in superc_flags))
 
-    def test_all_single_unit_not_flagged(self):
+    def test_all_single_unit_not_touched(self):
         products = [
             {'comparable_name': 'pomme', 'date': '20260226', 'unit_type': '$/unit',
              'price': 1.50, 'quantity': 'unité', 'retailer': 'a'},
             {'comparable_name': 'pomme', 'date': '20260226', 'unit_type': '$/unit',
              'price': 1.80, 'quantity': 'unité', 'retailer': 'b'},
         ]
-        n = flag_quantity_mismatches(products)
-        self.assertEqual(n, 0)
+        n_corrected, n_flagged = fix_quantity_mismatches(products)
+        self.assertEqual(n_corrected, 0)
+        self.assertEqual(n_flagged, 0)
 
-    def test_multipack_itself_not_flagged(self):
+    def test_multipack_itself_not_touched(self):
         products = [
             {'comparable_name': 'avocat', 'date': '20260226', 'unit_type': '$/unit',
              'price': 2.88, 'quantity': '5 unité', 'retailer': 'maxi'},
             {'comparable_name': 'avocat', 'date': '20260226', 'unit_type': '$/unit',
              'price': 4.50, 'quantity': '5 unité', 'retailer': 'provigo'},
         ]
-        n = flag_quantity_mismatches(products)
-        self.assertEqual(n, 0)
+        n_corrected, n_flagged = fix_quantity_mismatches(products)
+        self.assertEqual(n_corrected, 0)
+        self.assertEqual(n_flagged, 0)
 
 
 if __name__ == "__main__":

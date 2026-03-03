@@ -14,8 +14,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf",
       "comparable_name": "oeuf",
-      "unit_price": 2.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.25,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Poitrine de poulet avec os",
@@ -681,7 +684,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Cœur de laitue romaine",
       "comparable_name": "coeur de laitue romaine",
-      "unit_price": 6.0,
+      "unit_price": 2.0,
       "unit_type": "$/unit"
     },
     {
@@ -945,10 +948,7 @@
       "normalized_name": "Roulé suisse",
       "comparable_name": "roule suisse",
       "unit_price": 5.0,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Biscuit Pattes d’ours",
@@ -1375,10 +1375,7 @@
       "_split_from": "Friandises glacées Chapman's Collection ou Lolly",
       "comparable_name": "friandise glacee",
       "unit_price": 3.5,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Yogourt méditerranéen",

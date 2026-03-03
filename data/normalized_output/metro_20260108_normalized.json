@@ -312,8 +312,11 @@
       "category": "Collations et confiseries",
       "normalized_name": "Amande enrobée de chocolat",
       "comparable_name": "amande enrobee de chocolat",
-      "unit_price": 3.33,
-      "unit_type": "$/unit"
+      "unit_price": 0.11,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Pâté impérial",
@@ -744,7 +747,8 @@
       "unit_price": 4.99,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
+        "cross_retailer_outlier_8.3x",
+        "likely_multipack(ratio=8.3x)"
       ]
     },
     {
@@ -1249,7 +1253,7 @@
       "regular_price": 17.99,
       "category": "Viandes et volailles",
       "normalized_name": "Portions de poulet panée",
-      "comparable_name": "portions de poulet panee",
+      "comparable_name": "portion de poulet panee",
       "unit_price": 18.56,
       "unit_type": "$/kg"
     },
@@ -1277,7 +1281,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Muffin Isabelle Huot",
       "comparable_name": "muffin isabelle huot",
-      "unit_price": 4.99,
+      "unit_price": 1.25,
       "unit_type": "$/unit"
     },
     {
@@ -1291,7 +1295,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Petit pain",
       "comparable_name": "pain",
-      "unit_price": 3.49,
+      "unit_price": 0.87,
       "unit_type": "$/unit"
     },
     {
@@ -1305,7 +1309,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Pain à sous-marin",
       "comparable_name": "pain a sous-marin",
-      "unit_price": 4.99,
+      "unit_price": 0.83,
       "unit_type": "$/unit"
     },
     {
@@ -1331,7 +1335,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Croissant",
       "comparable_name": "croissant",
-      "unit_price": 6.77,
+      "unit_price": 0.68,
       "unit_type": "$/unit"
     },
     {
@@ -1400,7 +1404,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Danoise",
       "comparable_name": "danoise",
-      "unit_price": 5.99,
+      "unit_price": 1.5,
       "unit_type": "$/unit"
     },
     {
@@ -1414,7 +1418,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Bagel",
       "comparable_name": "bagel",
-      "unit_price": 3.49,
+      "unit_price": 0.58,
       "unit_type": "$/unit"
     },
     {
@@ -1776,8 +1780,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf blanc",
       "comparable_name": "oeuf blanc",
-      "unit_price": 9.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.33,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Crème à fouetter Sélection",

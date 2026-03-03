@@ -541,7 +541,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Avocat Hass",
       "comparable_name": "avocat hass",
-      "unit_price": 3.99,
+      "unit_price": 0.8,
       "unit_type": "$/unit"
     },
     {
@@ -753,7 +753,7 @@
       "unit_price": 4.49,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
+        "likely_multipack(ratio=10.8x)"
       ]
     },
     {
@@ -1297,7 +1297,7 @@
       "category": "Charcuterie et fromages",
       "normalized_name": "Jambon fumé",
       "comparable_name": "jambon fume",
-      "unit_price": 24.9,
+      "unit_price": 4.98,
       "unit_type": "$/kg"
     },
     {
@@ -1551,7 +1551,7 @@
       "category": "Viandes et volailles",
       "normalized_name": "Dinde rôtie",
       "comparable_name": "dinde rotie",
-      "unit_price": 38.9,
+      "unit_price": 7.78,
       "unit_type": "$/kg"
     },
     {
@@ -1565,8 +1565,11 @@
       "category": "Charcuterie et fromages",
       "normalized_name": "Jambon cuit",
       "comparable_name": "jambon cuit",
-      "unit_price": 19.9,
-      "unit_type": "$/kg"
+      "unit_price": 3.98,
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Salamis tranché Compliments",
@@ -1660,7 +1663,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Muffin Compliment",
       "comparable_name": "muffin compliment",
-      "unit_price": 5.99,
+      "unit_price": 1.5,
       "unit_type": "$/unit"
     },
     {
@@ -1847,8 +1850,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf blanc",
       "comparable_name": "oeuf blanc",
-      "unit_price": 5.49,
-      "unit_type": "$/unit"
+      "unit_price": 0.46,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Mayonnaise Hellmann's",

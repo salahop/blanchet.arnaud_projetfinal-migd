@@ -220,17 +220,14 @@
       "retailer": "superc",
       "date": "20260205",
       "page": 1,
-      "quantity": "unité",
+      "quantity": "12 unité",
       "price": 6.97,
       "regular_price": 13.99,
       "category": "Produits ménagers",
       "normalized_name": "Mouchoir",
       "comparable_name": "mouchoir",
-      "unit_price": 6.97,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
-      ]
+      "unit_price": 0.58,
+      "unit_type": "$/unit"
     },
     {
       "name": "Pain hot-dog",
@@ -562,8 +559,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Bâtonnet de fromage",
       "comparable_name": "batonnet de fromage",
-      "unit_price": 5.97,
-      "unit_type": "$/unit"
+      "unit_price": 0.37,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Croustilles tortilla Takis",
@@ -957,7 +957,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Cœur de laitue romaine",
       "comparable_name": "coeur de laitue romaine",
-      "unit_price": 5.49,
+      "unit_price": 1.83,
       "unit_type": "$/unit"
     },
     {
@@ -1063,7 +1063,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Concombre mini",
       "comparable_name": "concombre mini",
-      "unit_price": 3.49,
+      "unit_price": 0.58,
       "unit_type": "$/unit"
     },
     {
@@ -1127,7 +1127,7 @@
       "category": "Fruits et légumes",
       "_split_from": "Poivrons 3 couleurs ou verts",
       "comparable_name": "poivron colore",
-      "unit_price": 4.99,
+      "unit_price": 2.5,
       "unit_type": "$/unit"
     },
     {
@@ -1143,7 +1143,7 @@
       "category": "Fruits et légumes",
       "_split_from": "Poivrons 3 couleurs ou verts",
       "comparable_name": "poivron vert",
-      "unit_price": 4.99,
+      "unit_price": 2.5,
       "unit_type": "$/unit"
     },
     {
@@ -2110,7 +2110,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Bagel style Montréal",
       "comparable_name": "bagel montreal",
-      "unit_price": 3.49,
+      "unit_price": 0.58,
       "unit_type": "$/unit"
     },
     {
@@ -2153,7 +2153,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Tortilla",
       "comparable_name": "tortilla",
-      "unit_price": 3.99,
+      "unit_price": 0.5,
       "unit_type": "$/unit"
     },
     {
@@ -2195,7 +2195,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Pain à sous-marin",
       "comparable_name": "pain a sous-marin",
-      "unit_price": 3.99,
+      "unit_price": 0.67,
       "unit_type": "$/unit"
     },
     {
@@ -3096,7 +3096,7 @@
       "unit_price": 3.99,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
+        "likely_multipack(ratio=10.1x)"
       ]
     },
     {
@@ -3655,8 +3655,11 @@
       "category": "Surgelés",
       "normalized_name": "Rouleau de printemps aux légumes surgelé",
       "comparable_name": "rouleau de printemps aux legumes surgele",
-      "unit_price": 8.88,
-      "unit_type": "$/unit"
+      "unit_price": 0.44,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Nouilles asiatiques Lucky Koi",

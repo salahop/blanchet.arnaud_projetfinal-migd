@@ -449,7 +449,7 @@
       "category": "Boissons",
       "_split_from": "Enveloppes de chocolat chaud Carnation ou thé Tazo",
       "comparable_name": "chocolat chaud",
-      "unit_price": 6.0,
+      "unit_price": 0.6,
       "unit_type": "$/unit"
     },
     {
@@ -653,10 +653,7 @@
       "normalized_name": "Détergent à lessive",
       "comparable_name": "detergent a lessive",
       "unit_price": 21.0,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg_$/L"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Budweiser",
@@ -967,7 +964,7 @@
       "unit_price": 4.5,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "unit_vs_$/kg_$/L"
+        "unit_vs_$/L_$/kg"
       ]
     },
     {
@@ -985,7 +982,7 @@
       "unit_price": 4.5,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
+        "likely_multipack(ratio=13.7x)"
       ]
     },
     {
@@ -1280,7 +1277,7 @@
       "category": "Surgelés",
       "_split_from": "Seau de 30 morceaux d’ailes de poulet et frites en quartiers",
       "comparable_name": "frite en quartier",
-      "unit_price": 20.0,
+      "unit_price": 0.67,
       "unit_type": "$/unit"
     },
     {
@@ -1470,7 +1467,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Petit gâteau Délices du Marché",
       "comparable_name": "gateau delices du marche",
-      "unit_price": 7.0,
+      "unit_price": 0.58,
       "unit_type": "$/unit"
     },
     {
@@ -1497,8 +1494,11 @@
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Tortillas biologiques ou protéines PC Menu Bleu",
       "comparable_name": "tortilla",
-      "unit_price": 3.5,
-      "unit_type": "$/unit"
+      "unit_price": 0.35,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Protéine végétalienne",
@@ -1511,8 +1511,11 @@
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Tortillas biologiques ou protéines PC Menu Bleu",
       "comparable_name": "proteine vegetalienne",
-      "unit_price": 3.5,
-      "unit_type": "$/unit"
+      "unit_price": 0.35,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "8 tulipes sur tige",
@@ -1524,8 +1527,11 @@
       "category": "Autre",
       "normalized_name": "Tulipe",
       "comparable_name": "tulipe",
-      "unit_price": 10.0,
-      "unit_type": "$/unit"
+      "unit_price": 1.25,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Douzaine de roses de l’Équateur",
@@ -1538,7 +1544,7 @@
       "category": "Autre",
       "normalized_name": "Rose",
       "comparable_name": "rose",
-      "unit_price": 25.0,
+      "unit_price": 2.08,
       "unit_type": "$/unit"
     },
     {
@@ -2114,8 +2120,11 @@
       "category": "Boissons",
       "_split_from": "Enveloppes de chocolat chaud Carnation ou thé Tazo",
       "comparable_name": "the",
-      "unit_price": 6.0,
-      "unit_type": "$/unit"
+      "unit_price": 0.6,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Œufs blancs cocon’md Burnbrae",
@@ -2127,8 +2136,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf blanc",
       "comparable_name": "oeuf blanc",
-      "unit_price": 5.5,
-      "unit_type": "$/unit"
+      "unit_price": 0.46,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Farine Sans nom",
@@ -2195,7 +2207,7 @@
       "category": "Animaux",
       "normalized_name": "Nourriture humide pour chien",
       "comparable_name": "nourriture humide pour chien",
-      "unit_price": 17.0,
+      "unit_price": 1.42,
       "unit_type": "$/unit"
     },
     {
@@ -2248,8 +2260,11 @@
       "category": "Surgelés",
       "normalized_name": "Gaufre surgelée",
       "comparable_name": "gaufre surgelee",
-      "unit_price": 2.25,
-      "unit_type": "$/unit"
+      "unit_price": 0.28,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Pâte de blé entier",
@@ -2849,8 +2864,11 @@
       "category": "Produits ménagers",
       "normalized_name": "Serviette de table",
       "comparable_name": "serviette de table",
-      "unit_price": 11.0,
-      "unit_type": "$/unit"
+      "unit_price": 0.03,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Scotties Ultra Doux papier-mouchoir",

@@ -372,9 +372,20 @@ def get_suggestions():
 
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
             cur.execute("""
-                SELECT DISTINCT comparable_name
-                FROM dim_product
-                WHERE comparable_name ILIKE %s
+                WITH latest_per_retailer AS (
+                    SELECT fp.retailer_id, MAX(d.date) as max_date
+                    FROM fact_price fp
+                    JOIN dim_date d ON fp.date_id = d.date_id
+                    GROUP BY fp.retailer_id
+                )
+                SELECT DISTINCT p.comparable_name
+                FROM dim_product p
+                JOIN fact_price fp ON p.product_id = fp.product_id
+                JOIN dim_date d ON fp.date_id = d.date_id
+                JOIN latest_per_retailer lpr
+                  ON fp.retailer_id = lpr.retailer_id AND d.date = lpr.max_date
+                WHERE p.comparable_name ILIKE %s
+                  AND p.comparable_name NOT LIKE '%% ou %%'
                 LIMIT 10
             """, (f'%{query_text}%',))
             suggestions = [row['comparable_name'] for row in cur.fetchall()]

@@ -338,11 +338,8 @@
       "category": "Boissons",
       "_split_from": "Boisson gazeuse Pepsi ou 7Up",
       "comparable_name": "pepsi",
-      "unit_price": 35.18,
-      "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_11.7x"
-      ]
+      "unit_price": 1.47,
+      "unit_type": "$/L"
     },
     {
       "name": "7Up",
@@ -356,7 +353,7 @@
       "category": "Boissons",
       "_split_from": "Boisson gazeuse Pepsi ou 7Up",
       "comparable_name": "7up",
-      "unit_price": 35.18,
+      "unit_price": 1.47,
       "unit_type": "$/L"
     },
     {
@@ -371,11 +368,8 @@
       "category": "Boissons",
       "_split_from": "Bière Labatt, Molson ou Sleeman",
       "comparable_name": "labatt",
-      "unit_price": 59.13,
-      "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_13.9x"
-      ]
+      "unit_price": 2.46,
+      "unit_type": "$/L"
     },
     {
       "name": "Molson",
@@ -389,7 +383,7 @@
       "category": "Boissons",
       "_split_from": "Bière Labatt, Molson ou Sleeman",
       "comparable_name": "molson",
-      "unit_price": 59.13,
+      "unit_price": 2.46,
       "unit_type": "$/L"
     },
     {
@@ -404,7 +398,7 @@
       "category": "Boissons",
       "_split_from": "Bière Labatt, Molson ou Sleeman",
       "comparable_name": "sleeman",
-      "unit_price": 59.13,
+      "unit_price": 2.46,
       "unit_type": "$/L"
     },
     {
@@ -743,7 +737,7 @@
       "category": "Boissons",
       "_split_from": "Bière Modelo ou Madri Exceptionnal",
       "comparable_name": "modelo",
-      "unit_price": 64.76,
+      "unit_price": 5.4,
       "unit_type": "$/L"
     },
     {
@@ -758,7 +752,7 @@
       "category": "Boissons",
       "_split_from": "Bière Modelo ou Madri Exceptionnal",
       "comparable_name": "madri",
-      "unit_price": 64.76,
+      "unit_price": 5.4,
       "unit_type": "$/L"
     },
     {
@@ -772,11 +766,8 @@
       "category": "Boissons",
       "_split_from": "Bière Labatt ou Budweiser ou Molson Export",
       "comparable_name": "budweiser",
-      "unit_price": 198.54,
-      "unit_type": "$/L",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ]
+      "unit_price": 4.14,
+      "unit_type": "$/L"
     },
     {
       "name": "Molson Export",
@@ -789,11 +780,8 @@
       "category": "Boissons",
       "_split_from": "Bière Labatt ou Budweiser ou Molson Export",
       "comparable_name": "molson export",
-      "unit_price": 198.54,
-      "unit_type": "$/L",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ]
+      "unit_price": 4.14,
+      "unit_type": "$/L"
     },
     {
       "name": "Poires Rocha",
@@ -1144,8 +1132,11 @@
       "category": "Fruits et légumes",
       "normalized_name": "Concombre mini",
       "comparable_name": "concombre mini",
-      "unit_price": 3.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.67,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Pêches ou nectarines",
@@ -1726,7 +1717,7 @@
       "category": "Boissons",
       "normalized_name": "Bière désalcoolisée",
       "comparable_name": "biere desalcoolisee",
-      "unit_price": 25.32,
+      "unit_price": 2.11,
       "unit_type": "$/L"
     },
     {
@@ -1740,7 +1731,7 @@
       "category": "Boissons",
       "normalized_name": "Corona Cero",
       "comparable_name": "corona cero",
-      "unit_price": 64.76,
+      "unit_price": 5.4,
       "unit_type": "$/L"
     },
     {
@@ -1754,7 +1745,7 @@
       "category": "Boissons",
       "normalized_name": "Budweiser Zero",
       "comparable_name": "budweiser zero",
-      "unit_price": 56.31,
+      "unit_price": 4.69,
       "unit_type": "$/L"
     },
     {
@@ -1768,7 +1759,7 @@
       "category": "Boissons",
       "normalized_name": "Heineken 0.0",
       "comparable_name": "heineken 0.0",
-      "unit_price": 69.67,
+      "unit_price": 5.81,
       "unit_type": "$/L"
     },
     {
@@ -1782,7 +1773,7 @@
       "category": "Boissons",
       "normalized_name": "Cocktail sans alcool",
       "comparable_name": "cocktail sans alcool",
-      "unit_price": 19.69,
+      "unit_price": 4.92,
       "unit_type": "$/L"
     },
     {
@@ -1796,7 +1787,7 @@
       "category": "Boissons",
       "normalized_name": "Guinness 0.0",
       "comparable_name": "guinness 0.0",
-      "unit_price": 30.66,
+      "unit_price": 7.66,
       "unit_type": "$/L"
     },
     {
@@ -1810,7 +1801,7 @@
       "category": "Boissons",
       "normalized_name": "Cooler léger",
       "comparable_name": "cooler leger",
-      "unit_price": 49.82,
+      "unit_price": 4.15,
       "unit_type": "$/L"
     },
     {
@@ -1935,7 +1926,7 @@
       "category": "Boissons",
       "normalized_name": "Boisson sportive",
       "comparable_name": "boisson sportive",
-      "unit_price": 11.83,
+      "unit_price": 1.97,
       "unit_type": "$/L"
     },
     {
@@ -1977,8 +1968,12 @@
       "category": "Produits ménagers",
       "normalized_name": "Couche pour bébé",
       "comparable_name": "couche pour bebe",
-      "unit_price": 26.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.47,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Pain hot-dog",
@@ -2153,11 +2148,8 @@
       "category": "Collations et confiseries",
       "normalized_name": "Collation aux fruit",
       "comparable_name": "collation aux fruit",
-      "unit_price": 111.0,
-      "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ]
+      "unit_price": 5.55,
+      "unit_type": "$/kg"
     },
     {
       "name": "Jus",
@@ -2197,7 +2189,7 @@
       "category": "Boissons",
       "normalized_name": "Boisson gazeuse Selection",
       "comparable_name": "boisson gazeuse selection",
-      "unit_price": 33.77,
+      "unit_price": 1.41,
       "unit_type": "$/L"
     },
     {
@@ -2223,7 +2215,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Fruit en coupe",
       "comparable_name": "fruit en coupe",
-      "unit_price": 9.25,
+      "unit_price": 0.46,
       "unit_type": "$/L"
     },
     {
@@ -3147,7 +3139,7 @@
       "category": "Pâtes, riz et céréales",
       "normalized_name": "Nouille instantanée sautée",
       "comparable_name": "nouille instantanee sautee",
-      "unit_price": 35.06,
+      "unit_price": 7.01,
       "unit_type": "$/kg"
     },
     {
@@ -3390,10 +3382,7 @@
       "normalized_name": "Yogourt skyr",
       "comparable_name": "yogourt skyr",
       "unit_price": 8.22,
-      "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+      "unit_type": "$/kg"
     },
     {
       "name": "Barres de céréales Nutri Grain Kellogg's",
@@ -3462,11 +3451,8 @@
       "category": "Boissons",
       "normalized_name": "Corona",
       "comparable_name": "corona",
-      "unit_price": 102.23,
-      "unit_type": "$/L",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ]
+      "unit_price": 4.26,
+      "unit_type": "$/L"
     },
     {
       "name": "Bière Michelob Ultra",
@@ -3479,11 +3465,8 @@
       "category": "Boissons",
       "normalized_name": "Michelob Ultra",
       "comparable_name": "michelob ultra",
-      "unit_price": 99.41,
-      "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_23.4x"
-      ]
+      "unit_price": 4.14,
+      "unit_type": "$/L"
     },
     {
       "name": "Bière Heineken",
@@ -3496,12 +3479,8 @@
       "category": "Boissons",
       "normalized_name": "Heineken",
       "comparable_name": "heineken",
-      "unit_price": 109.97,
-      "unit_type": "$/L",
-      "_anomaly_flags": [
-        "implausible_unit_price_high",
-        "cross_retailer_outlier_18.9x"
-      ]
+      "unit_price": 4.58,
+      "unit_type": "$/L"
     },
     {
       "name": "Bière sans alcool Brasseur de Montréal",
@@ -3514,7 +3493,7 @@
       "category": "Boissons",
       "normalized_name": "Bière sans alcool",
       "comparable_name": "biere sans alcool",
-      "unit_price": 27.46,
+      "unit_price": 6.87,
       "unit_type": "$/L"
     },
     {
@@ -3528,7 +3507,7 @@
       "category": "Boissons",
       "normalized_name": "Molson Canadian",
       "comparable_name": "molson canadian",
-      "unit_price": 99.41,
+      "unit_price": 4.14,
       "unit_type": "$/L"
     },
     {

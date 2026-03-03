@@ -533,11 +533,8 @@
       "category": "Surgelés",
       "normalized_name": "Sandwich surgelé",
       "comparable_name": "sandwich surgele",
-      "unit_price": 86.03,
-      "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ]
+      "unit_price": 21.51,
+      "unit_type": "$/kg"
     },
     {
       "name": "Boisson gazeuse Pepsi ou Coke",
@@ -550,7 +547,7 @@
       "category": "Boissons",
       "normalized_name": "Boisson gazeuse Pepsi ou Coke",
       "comparable_name": "boisson gazeuse pepsi ou coke",
-      "unit_price": 36.59,
+      "unit_price": 1.52,
       "unit_type": "$/L"
     },
     {
@@ -579,7 +576,7 @@
       "category": "Autre",
       "normalized_name": "Bière Labatt, Molson ou Sleeman",
       "comparable_name": "biere labatt, molson ou sleeman",
-      "unit_price": 99.97,
+      "unit_price": 4.17,
       "unit_type": "$/L"
     },
     {
@@ -608,7 +605,7 @@
       "category": "Autre",
       "normalized_name": "Bière Corona Extra, Stella Artois, Heineken ou Sapporo",
       "comparable_name": "biere corona extra, stella artois, heineken ou sapporo",
-      "unit_price": 96.56,
+      "unit_price": 4.02,
       "unit_type": "$/L"
     },
     {
@@ -830,17 +827,14 @@
       "date": "20260226",
       "page": 4,
       "origin": "Mexique",
-      "quantity": "unité",
+      "quantity": "5 unité",
       "price": 4.99,
       "regular_price": 6.99,
       "category": "Fruits et légumes",
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
-      "unit_price": 4.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
-      ]
+      "unit_price": 1.0,
+      "unit_type": "$/unit"
     },
     {
       "name": "Carottes",
@@ -1454,8 +1448,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf blanc",
       "comparable_name": "oeuf blanc",
-      "unit_price": 4.49,
-      "unit_type": "$/unit"
+      "unit_price": 0.37,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Sauce chinoise VH",
@@ -2043,7 +2040,7 @@
       "category": "Collations et confiseries",
       "normalized_name": "Collation aux pomme",
       "comparable_name": "collation aux pomme",
-      "unit_price": 17.61,
+      "unit_price": 2.94,
       "unit_type": "$/kg"
     },
     {
@@ -2226,8 +2223,11 @@
       "category": "Boissons",
       "normalized_name": "Tisane",
       "comparable_name": "tisane",
-      "unit_price": 4.29,
-      "unit_type": "$/unit"
+      "unit_price": 0.21,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Tortilla Selection",
@@ -2374,8 +2374,11 @@
       "category": "Boissons",
       "normalized_name": "Thé orange pekoe",
       "comparable_name": "the orange pekoe",
-      "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.07,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Riz basmati Ben’s Original",
@@ -3131,7 +3134,7 @@
       "category": "Boissons",
       "normalized_name": "Capsule de café Nespresso",
       "comparable_name": "capsule de cafe nespresso",
-      "unit_price": 7.49,
+      "unit_price": 0.75,
       "unit_type": "$/unit"
     },
     {
@@ -3159,7 +3162,7 @@
       "category": "Boissons",
       "normalized_name": "Powerade",
       "comparable_name": "powerade",
-      "unit_price": 33.82,
+      "unit_price": 1.41,
       "unit_type": "$/L"
     },
     {
@@ -3174,7 +3177,7 @@
       "category": "Boissons",
       "_split_from": "Thé glacé Fuze ou Peace Tea",
       "comparable_name": "the glace fuze",
-      "unit_price": 21.96,
+      "unit_price": 1.83,
       "unit_type": "$/L"
     },
     {
@@ -3189,7 +3192,7 @@
       "category": "Boissons",
       "_split_from": "Thé glacé Fuze ou Peace Tea",
       "comparable_name": "peace tea",
-      "unit_price": 21.96,
+      "unit_price": 1.83,
       "unit_type": "$/L"
     },
     {
@@ -3503,7 +3506,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Churro",
       "comparable_name": "churro",
-      "unit_price": 9.99,
+      "unit_price": 1.0,
       "unit_type": "$/unit"
     },
     {
@@ -3651,7 +3654,7 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Tofu extra ferme",
       "comparable_name": "tofu extra-ferme",
-      "unit_price": 24.26,
+      "unit_price": 8.09,
       "unit_type": "$/kg"
     },
     {

@@ -114,7 +114,7 @@
       "unit_price": 3.5,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
+        "likely_multipack(ratio=5.3x)"
       ]
     },
     {
@@ -254,7 +254,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Muffin Délices du Marché",
       "comparable_name": "muffin delices du marche",
-      "unit_price": 6.5,
+      "unit_price": 1.08,
       "unit_type": "$/unit"
     },
     {
@@ -966,7 +966,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Laitue romaine",
       "comparable_name": "laitue romaine",
-      "unit_price": 5.0,
+      "unit_price": 1.67,
       "unit_type": "$/unit"
     },
     {
@@ -1176,7 +1176,7 @@
       "category": "Produits laitiers et oeufs",
       "_split_from": "Babybel ou La Vache qui rit",
       "comparable_name": "fromage babybel",
-      "unit_price": 9.0,
+      "unit_price": 0.75,
       "unit_type": "$/unit"
     },
     {
@@ -1190,7 +1190,7 @@
       "category": "Produits laitiers et oeufs",
       "_split_from": "Babybel ou La Vache qui rit",
       "comparable_name": "fromage la vache qui rit",
-      "unit_price": 9.0,
+      "unit_price": 0.75,
       "unit_type": "$/unit"
     },
     {
@@ -1459,8 +1459,11 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Biscuit cuit en magasin",
       "comparable_name": "biscuit cuit en magasin",
-      "unit_price": 7.0,
-      "unit_type": "$/unit"
+      "unit_price": 0.39,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Miche tranchée La Baguetterie",
@@ -1499,7 +1502,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Roulé suisse",
       "comparable_name": "roule suisse",
-      "unit_price": 7.0,
+      "unit_price": 1.17,
       "unit_type": "$/unit"
     },
     {
@@ -2794,8 +2797,11 @@
       "category": "Produits ménagers",
       "normalized_name": "Serviette de table",
       "comparable_name": "serviette de table",
-      "unit_price": 11.0,
-      "unit_type": "$/unit"
+      "unit_price": 0.03,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     }
   ],
   "_normalization_completed": true

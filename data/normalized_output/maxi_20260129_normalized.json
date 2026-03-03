@@ -1057,7 +1057,7 @@
       "category": "Surgelés",
       "normalized_name": "Plat allant au four surgelé",
       "comparable_name": "plat allant au four surgele",
-      "unit_price": 49.0,
+      "unit_price": 24.5,
       "unit_type": "$/unit"
     },
     {
@@ -1289,7 +1289,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
-      "unit_price": 3.99,
+      "unit_price": 0.8,
       "unit_type": "$/unit"
     },
     {
@@ -1491,7 +1491,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Vol-au-vent ou croissants Duma",
       "comparable_name": "vol-au-vent ou croissants duma",
-      "unit_price": 4.0,
+      "unit_price": 0.67,
       "unit_type": "$/unit"
     },
     {
@@ -1505,7 +1505,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Pain à sous-marin",
       "comparable_name": "pain a sous-marin",
-      "unit_price": 5.0,
+      "unit_price": 0.83,
       "unit_type": "$/unit"
     },
     {
@@ -1560,7 +1560,7 @@
       "category": "Viandes et volailles",
       "normalized_name": "Poitrine de poulet",
       "comparable_name": "poitrine de poulet",
-      "unit_price": 15.0,
+      "unit_price": 3.75,
       "unit_type": "$/unit"
     },
     {
@@ -1726,10 +1726,7 @@
       "normalized_name": "Fromage Babybel",
       "comparable_name": "fromage babybel",
       "unit_price": 11.0,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Tofu Unisoya",
@@ -2116,8 +2113,12 @@
       "category": "Surgelés",
       "_split_from": "Gaufres Eggo ou Pogo ou Kellogg’s",
       "comparable_name": "gaufre eggo",
-      "unit_price": 6.0,
-      "unit_type": "$/unit"
+      "unit_price": 0.38,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Pogo",
@@ -2130,8 +2131,11 @@
       "category": "Surgelés",
       "_split_from": "Gaufres Eggo ou Pogo ou Kellogg’s",
       "comparable_name": "pogo",
-      "unit_price": 6.0,
-      "unit_type": "$/unit"
+      "unit_price": 0.38,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Gaufre Kellogg's",
@@ -2144,8 +2148,11 @@
       "category": "Surgelés",
       "_split_from": "Gaufres Eggo ou Pogo ou Kellogg’s",
       "comparable_name": "gaufre",
-      "unit_price": 6.0,
-      "unit_type": "$/unit"
+      "unit_price": 0.38,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Gaufre protéinée Kellogg's",
@@ -2158,8 +2165,11 @@
       "category": "Surgelés",
       "_split_from": "Gaufres Eggo 16 un ou Protéines 8 un Kellogg's",
       "comparable_name": "gaufre proteinee",
-      "unit_price": 6.0,
-      "unit_type": "$/unit"
+      "unit_price": 0.38,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Confiture",
@@ -2431,8 +2441,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf",
       "comparable_name": "oeuf",
-      "unit_price": 5.0,
-      "unit_type": "$/unit"
+      "unit_price": 0.42,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Snack Pack chocolat",
@@ -2636,7 +2649,7 @@
       "category": "Collations et confiseries",
       "normalized_name": "Barre énergétique",
       "comparable_name": "barre energetique",
-      "unit_price": 8.0,
+      "unit_price": 1.6,
       "unit_type": "$/unit"
     },
     {
@@ -3345,8 +3358,11 @@
       "category": "Produits ménagers",
       "normalized_name": "Couche",
       "comparable_name": "couche",
-      "unit_price": 7.0,
-      "unit_type": "$/unit"
+      "unit_price": 0.05,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Lingettes pour bébés PC",
@@ -3697,7 +3713,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Poivron doux",
       "comparable_name": "poivron doux",
-      "unit_price": 5.49,
+      "unit_price": 1.37,
       "unit_type": "$/unit"
     },
     {
@@ -3920,7 +3936,7 @@
       "category": "Collations et confiseries",
       "normalized_name": "Barre énergétique protéinée",
       "comparable_name": "barre energetique proteinee",
-      "unit_price": 14.0,
+      "unit_price": 2.33,
       "unit_type": "$/unit"
     },
     {

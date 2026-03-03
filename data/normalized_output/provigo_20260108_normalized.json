@@ -81,7 +81,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
-      "unit_price": 3.0,
+      "unit_price": 0.6,
       "unit_type": "$/unit"
     },
     {
@@ -671,7 +671,7 @@
       "category": "Viandes et volailles",
       "_split_from": "Seau de 30 morceaux d’ailes et pommes de terre en quartiers",
       "comparable_name": "aile de poulet",
-      "unit_price": 20.0,
+      "unit_price": 0.67,
       "unit_type": "$/unit"
     },
     {
@@ -685,7 +685,7 @@
       "category": "Fruits et légumes",
       "_split_from": "Seau de 30 morceaux d’ailes et pommes de terre en quartiers",
       "comparable_name": "pomme de terre en quartier",
-      "unit_price": 20.0,
+      "unit_price": 0.67,
       "unit_type": "$/unit"
     },
     {
@@ -823,7 +823,7 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf",
       "comparable_name": "oeuf",
-      "unit_price": 6.5,
+      "unit_price": 0.54,
       "unit_type": "$/unit"
     },
     {
@@ -893,7 +893,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Muffin anglais blé entier",
       "comparable_name": "muffin anglais ble entier",
-      "unit_price": 3.0,
+      "unit_price": 0.5,
       "unit_type": "$/unit"
     },
     {
@@ -1278,8 +1278,11 @@
       "category": "Viandes et volailles",
       "normalized_name": "Aile de poulet et pomme de terre en quartier",
       "comparable_name": "aile de poulet et pomme de terre en quartier",
-      "unit_price": 7.0,
-      "unit_type": "$/unit"
+      "unit_price": 0.23,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Croustille",
@@ -1305,7 +1308,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Petit gâteau Délices du Marché",
       "comparable_name": "gateau delices du marche",
-      "unit_price": 7.0,
+      "unit_price": 0.58,
       "unit_type": "$/unit"
     },
     {

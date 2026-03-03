@@ -165,8 +165,11 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Biscuits cuits en magasin",
       "comparable_name": "mini-biscuits cuits en magasin",
-      "unit_price": 6.0,
-      "unit_type": "$/unit"
+      "unit_price": 0.33,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Sirop d’érable 100% pur Bernard",
@@ -379,7 +382,7 @@
       "category": "Collations et confiseries",
       "_split_from": "Cœur Collection ou rocher Ferrero",
       "comparable_name": "chocolat",
-      "unit_price": 12.0,
+      "unit_price": 0.75,
       "unit_type": "$/unit"
     },
     {
@@ -494,7 +497,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Muffin Délices du Marché",
       "comparable_name": "muffin delices du marche",
-      "unit_price": 5.5,
+      "unit_price": 1.38,
       "unit_type": "$/unit"
     },
     {
@@ -1080,7 +1083,7 @@
       "category": "Surgelés",
       "normalized_name": "Aile de poulet et frite surgelée",
       "comparable_name": "aile de poulet et frite surgelee",
-      "unit_price": 20.0,
+      "unit_price": 0.67,
       "unit_type": "$/unit"
     },
     {
@@ -1476,7 +1479,7 @@
       "unit_price": 32.0,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
+        "likely_multipack(ratio=18.8x)"
       ]
     },
     {
@@ -1738,10 +1741,7 @@
       "normalized_name": "Capsule de café K-Cup",
       "comparable_name": "capsule de cafe k-cup",
       "unit_price": 24.0,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Capsules de café McCafé",
@@ -1754,10 +1754,7 @@
       "normalized_name": "Capsule de café",
       "comparable_name": "capsule de cafe",
       "unit_price": 24.0,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Boissons désaltérantes Powerade",
@@ -1838,7 +1835,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Poivron doux",
       "comparable_name": "poivron doux",
-      "unit_price": 6.0,
+      "unit_price": 2.0,
       "unit_type": "$/unit"
     },
     {
@@ -2875,7 +2872,7 @@
       "unit_price": 22.0,
       "unit_type": "$/L",
       "_anomaly_flags": [
-        "cross_retailer_outlier_7.3x"
+        "cross_retailer_outlier_8.8x"
       ]
     },
     {
@@ -2889,10 +2886,7 @@
       "normalized_name": "Détergent à lessive",
       "comparable_name": "detergent a lessive",
       "unit_price": 16.0,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Downy",

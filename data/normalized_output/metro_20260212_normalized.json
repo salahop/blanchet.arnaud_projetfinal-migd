@@ -16,7 +16,7 @@
       "unit_price": 29.99,
       "unit_type": "$/unit",
       "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
+        "likely_multipack(ratio=17.6x)"
       ]
     },
     {
@@ -191,7 +191,7 @@
       "category": "Produits laitiers et oeufs",
       "_split_from": "Yogourt Iögo ou yogourt Siggi's skyr",
       "comparable_name": "yogourt",
-      "unit_price": 64.7,
+      "unit_price": 4.04,
       "unit_type": "$/kg"
     },
     {
@@ -206,7 +206,7 @@
       "category": "Produits laitiers et oeufs",
       "_split_from": "Yogourt Iögo ou yogourt Siggi's skyr",
       "comparable_name": "yogourt skyr",
-      "unit_price": 64.7,
+      "unit_price": 4.04,
       "unit_type": "$/kg"
     },
     {
@@ -851,7 +851,10 @@
       "_split_from": "Bière Modelo ou Hoegaarden ou Moretti ou Sapporo",
       "comparable_name": "modelo",
       "unit_price": 64.06,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_11.9x"
+      ]
     },
     {
       "name": "Hoegaarden",
@@ -1202,8 +1205,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf blanc",
       "comparable_name": "oeuf blanc",
-      "unit_price": 4.09,
-      "unit_type": "$/unit"
+      "unit_price": 0.34,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Eau de source naturelle Sélection",
@@ -1243,10 +1249,7 @@
       "normalized_name": "Couche pour bébé",
       "comparable_name": "couche pour bebe",
       "unit_price": 32.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio)"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Café moulu Melitta",
@@ -1288,7 +1291,7 @@
       "category": "Boissons",
       "_split_from": "Bière Michelob Ultra Zero ou Corona Cero",
       "comparable_name": "michelob ultra zero",
-      "unit_price": 64.76,
+      "unit_price": 5.4,
       "unit_type": "$/L"
     },
     {
@@ -1303,7 +1306,7 @@
       "category": "Boissons",
       "_split_from": "Bière Michelob Ultra Zero ou Corona Cero",
       "comparable_name": "corona cero",
-      "unit_price": 64.76,
+      "unit_price": 5.4,
       "unit_type": "$/L"
     },
     {
@@ -1318,7 +1321,7 @@
       "category": "Boissons",
       "_split_from": "Bière Labatt Bud Light ou Budweiser",
       "comparable_name": "bud light",
-      "unit_price": 59.13,
+      "unit_price": 4.93,
       "unit_type": "$/L"
     },
     {
@@ -1333,7 +1336,7 @@
       "category": "Boissons",
       "_split_from": "Bière Labatt Bud Light ou Budweiser",
       "comparable_name": "budweiser",
-      "unit_price": 59.13,
+      "unit_price": 4.93,
       "unit_type": "$/L"
     },
     {
@@ -1348,7 +1351,7 @@
       "category": "Boissons",
       "_split_from": "Bière Corona Extra ou Stella Artois",
       "comparable_name": "corona",
-      "unit_price": 64.76,
+      "unit_price": 5.4,
       "unit_type": "$/L"
     },
     {
@@ -1363,7 +1366,7 @@
       "category": "Boissons",
       "_split_from": "Bière Corona Extra ou Stella Artois",
       "comparable_name": "stella artois",
-      "unit_price": 64.76,
+      "unit_price": 5.4,
       "unit_type": "$/L"
     },
     {
@@ -1377,7 +1380,7 @@
       "category": "Boissons",
       "normalized_name": "Boisson de malt",
       "comparable_name": "boisson de malt",
-      "unit_price": 64.76,
+      "unit_price": 5.4,
       "unit_type": "$/L"
     },
     {
@@ -1392,8 +1395,11 @@
       "category": "Boissons",
       "_split_from": "Bière Archibald ou Goose Island",
       "comparable_name": "archibald",
-      "unit_price": 59.13,
-      "unit_type": "$/L"
+      "unit_price": 4.93,
+      "unit_type": "$/L",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Goose Island",
@@ -1407,7 +1413,7 @@
       "category": "Boissons",
       "_split_from": "Bière Archibald ou Goose Island",
       "comparable_name": "goose island",
-      "unit_price": 59.13,
+      "unit_price": 4.93,
       "unit_type": "$/L"
     },
     {
@@ -1464,7 +1470,7 @@
       "category": "Boissons",
       "_split_from": "Coke ou Sprite mini canettes",
       "comparable_name": "coke",
-      "unit_price": 20.23,
+      "unit_price": 3.37,
       "unit_type": "$/L"
     },
     {
@@ -1479,7 +1485,7 @@
       "category": "Boissons",
       "_split_from": "Coke ou Sprite mini canettes",
       "comparable_name": "sprite",
-      "unit_price": 20.23,
+      "unit_price": 3.37,
       "unit_type": "$/L"
     },
     {
@@ -1947,7 +1953,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Poivron",
       "comparable_name": "poivron",
-      "unit_price": 5.99,
+      "unit_price": 1.5,
       "unit_type": "$/unit"
     },
     {
@@ -2036,7 +2042,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Mini concombre",
       "comparable_name": "mini concombre",
-      "unit_price": 3.99,
+      "unit_price": 0.67,
       "unit_type": "$/unit"
     },
     {
@@ -2186,7 +2192,7 @@
       "category": "Fruits et légumes",
       "normalized_name": "Ail",
       "comparable_name": "ail",
-      "unit_price": 0.88,
+      "unit_price": 0.29,
       "unit_type": "$/unit"
     },
     {
@@ -3283,11 +3289,8 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Biscuits",
       "comparable_name": "biscuits",
-      "unit_price": 144.47,
-      "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ]
+      "unit_price": 18.06,
+      "unit_type": "$/kg"
     },
     {
       "name": "Pain le carré",
@@ -3300,7 +3303,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Pain carré",
       "comparable_name": "pain carre",
-      "unit_price": 34.9,
+      "unit_price": 8.72,
       "unit_type": "$/kg"
     },
     {
@@ -3328,7 +3331,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Danoise",
       "comparable_name": "danoise",
-      "unit_price": 70.47,
+      "unit_price": 17.62,
       "unit_type": "$/kg"
     },
     {
@@ -4091,8 +4094,11 @@
       "category": "Boissons",
       "normalized_name": "Capsule de café K-Cup",
       "comparable_name": "capsule de cafe k-cup",
-      "unit_price": 7.49,
-      "unit_type": "$/unit"
+      "unit_price": 0.62,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Coeurs de palmier Irrésistible",
@@ -4402,11 +4408,8 @@
       "category": "Collations et confiseries",
       "normalized_name": "Pouding",
       "comparable_name": "pouding",
-      "unit_price": 42.39,
-      "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_7.1x"
-      ]
+      "unit_price": 7.06,
+      "unit_type": "$/kg"
     },
     {
       "name": "Fruits Del Monte",
@@ -4462,7 +4465,7 @@
       "category": "Poissons et fruits de mer",
       "normalized_name": "Thon en conserve",
       "comparable_name": "thon en conserve",
-      "unit_price": 93.62,
+      "unit_price": 31.21,
       "unit_type": "$/kg"
     },
     {
@@ -4533,7 +4536,7 @@
       "category": "Boissons",
       "normalized_name": "Gatorade",
       "comparable_name": "gatorade",
-      "unit_price": 11.83,
+      "unit_price": 1.97,
       "unit_type": "$/L"
     },
     {

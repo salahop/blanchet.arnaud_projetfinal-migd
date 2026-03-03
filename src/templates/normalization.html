@@ -267,7 +267,7 @@
         <span class="section-icon" style="background: #FEE2E2; color: #991B1B;"><i class="fas fa-exclamation-triangle"></i></span>
         Fusions suspectes (ratio de prix eleve)
       </h6>
-      <p class="text-muted mb-0 mt-1" style="font-size: 0.7rem;">Produits partageant le meme comparable_name mais avec des prix tres differents entre detaillants.</p>
+      <p class="text-muted mb-0 mt-1" style="font-size: 0.7rem;">Produits partageant le meme comparable_name mais avec des prix tres differents entre detaillants. Comparaison par unite commune ($/kg, $/L ou $/unite).</p>
     </div>
     <div class="card-body p-0">
       <div class="table-responsive">
@@ -276,13 +276,14 @@
             <tr>
               <th>Nom comparable</th>
               <th>Ratio</th>
+              <th>Unites</th>
               <th>Detaillants</th>
               <th>Noms distincts</th>
               <th>Fourchette de prix</th>
             </tr>
           </thead>
           <tbody id="falseMergesBody">
-            <tr><td colspan="5" class="text-center text-muted py-3">Chargement...</td></tr>
+            <tr><td colspan="6" class="text-center text-muted py-3">Chargement...</td></tr>
           </tbody>
         </table>
       </div>
@@ -472,16 +473,21 @@ function renderFalseMerges(data) {
   const merges = data.top_false_merges;
 
   if (!merges || merges.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-3">Aucune fusion suspecte detectee</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-3">Aucune fusion suspecte detectee</td></tr>';
     return;
   }
 
   tbody.innerHTML = merges.map(m => {
     const ratioClass = m.ratio > 10 ? 'ratio-high' : 'ratio-medium';
     const names = m.distinct_names.join(', ');
+    const unitTypes = (m.unit_types || []).join(', ');
+    const mismatchBadge = m.has_unit_mismatch
+      ? ' <span class="ratio-badge" style="background:#FEF3C7;color:#92400E;font-size:0.6rem;" title="Ce produit est vendu dans des formats differents selon les detaillants">mixte</span>'
+      : '';
     return `<tr>
       <td><strong>${escapeHtml(m.comparable_name)}</strong></td>
       <td><span class="ratio-badge ${ratioClass}">${m.ratio}x</span></td>
+      <td style="font-size: 0.72rem;">${escapeHtml(unitTypes)}${mismatchBadge}</td>
       <td>${m.retailer_count}</td>
       <td style="font-size: 0.72rem; color: var(--secondary);">${escapeHtml(names)}</td>
       <td style="font-family: 'Plus Jakarta Sans'; font-weight: 600;">${m.price_range}</td>

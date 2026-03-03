@@ -149,10 +149,7 @@
       "_split_from": "La laitue Boston, croquante ou salanova verte et rouge de serre ou pommes de terre grelots",
       "comparable_name": "laitue boston",
       "unit_price": 1.97,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(reg_price_consistent)"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Laitue Salanova verte",
@@ -967,10 +964,7 @@
       "_split_from": "Bière Budweiser, Coors Light, Sleeman Clear 2.0, Corona Extra, Heineken ou Sapporo",
       "comparable_name": "budweiser",
       "unit_price": 3.9,
-      "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+      "unit_type": "$/L"
     },
     {
       "name": "Coors Light",
@@ -3051,7 +3045,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Palmier",
       "comparable_name": "palmier",
-      "unit_price": 5.99,
+      "unit_price": 1.0,
       "unit_type": "$/unit"
     },
     {
@@ -3193,8 +3187,11 @@
       "category": "Produits laitiers et oeufs",
       "_split_from": "Oeufs blancs ou oeufs blancs oméga-3 Compliments",
       "comparable_name": "oeuf blanc",
-      "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.42,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Oeuf blanc oméga-3",
@@ -3208,8 +3205,11 @@
       "category": "Produits laitiers et oeufs",
       "_split_from": "Oeufs blancs ou oeufs blancs oméga-3 Compliments",
       "comparable_name": "oeuf blanc omega-3",
-      "unit_price": 4.99,
-      "unit_type": "$/unit"
+      "unit_price": 0.42,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Lait au chocolat Québon",
@@ -3817,10 +3817,7 @@
       "normalized_name": "Bâtonnet de fromage",
       "comparable_name": "batonnet de fromage",
       "unit_price": 5.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Chaudrée",
@@ -4493,10 +4490,7 @@
       "normalized_name": "Couche pour bébé",
       "comparable_name": "couche pour bebe",
       "unit_price": 25.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Sauce Ranch épicée MAG",
@@ -4666,17 +4660,14 @@
       "date": "20260212",
       "page": 11,
       "origin": "Mexique, États-Unis",
-      "quantity": "unité",
+      "quantity": "4 unité",
       "price": 5.99,
       "regular_price": 7.99,
       "category": "Fruits et légumes",
       "normalized_name": "Poivron",
       "comparable_name": "poivron",
-      "unit_price": 5.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
-      ]
+      "unit_price": 1.5,
+      "unit_type": "$/unit"
     },
     {
       "name": "Couronne de brocoli",

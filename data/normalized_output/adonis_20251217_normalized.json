@@ -1602,7 +1602,7 @@
       "category": "Poissons et fruits de mer",
       "normalized_name": "Huître Malpeque",
       "comparable_name": "huitre malpeque",
-      "unit_price": 14.99,
+      "unit_price": 0.6,
       "unit_type": "$/unit"
     },
     {
@@ -1645,8 +1645,11 @@
       "category": "Produits laitiers et oeufs",
       "_split_from": "Oeuf gros naturel ou oméga 3 Burnbrae",
       "comparable_name": "oeuf naturel",
-      "unit_price": 4.49,
-      "unit_type": "$/unit"
+      "unit_price": 0.37,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Oeuf gros oméga 3",
@@ -1660,8 +1663,11 @@
       "category": "Produits laitiers et oeufs",
       "_split_from": "Oeuf gros naturel ou oméga 3 Burnbrae",
       "comparable_name": "oeuf omega",
-      "unit_price": 4.49,
-      "unit_type": "$/unit"
+      "unit_price": 0.37,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Fromage bocconcini",
@@ -2150,7 +2156,7 @@
       "category": "Autre",
       "normalized_name": "Bouchée",
       "comparable_name": "bouchee",
-      "unit_price": 4.99,
+      "unit_price": 0.83,
       "unit_type": "$/unit"
     },
     {
@@ -2220,7 +2226,7 @@
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Feuille de vigne végétarienne",
       "comparable_name": "feuille de vigne vegetarienne",
-      "unit_price": 12.0,
+      "unit_price": 1.0,
       "unit_type": "$/unit"
     },
     {
@@ -2293,7 +2299,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Pain au chocolat",
       "comparable_name": "pain au chocolat",
-      "unit_price": 5.99,
+      "unit_price": 1.0,
       "unit_type": "$/unit"
     },
     {
@@ -2306,7 +2312,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Croissant au beurre",
       "comparable_name": "croissant au beurre",
-      "unit_price": 3.99,
+      "unit_price": 0.67,
       "unit_type": "$/unit"
     },
     {

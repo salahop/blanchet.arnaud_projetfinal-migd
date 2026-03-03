@@ -214,8 +214,11 @@
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Oeuf blanc",
       "comparable_name": "oeuf blanc",
-      "unit_price": 8.75,
-      "unit_type": "$/unit"
+      "unit_price": 0.29,
+      "unit_type": "$/unit",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Rôti de palette de veau de grain",
@@ -736,17 +739,14 @@
       "date": "20260122",
       "page": 2,
       "origin": "Mexique",
-      "quantity": "unité",
+      "quantity": "5 unité",
       "price": 3.99,
       "regular_price": 5.99,
       "category": "Fruits et légumes",
       "normalized_name": "Avocat",
       "comparable_name": "avocat",
-      "unit_price": 3.99,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
-      ]
+      "unit_price": 0.8,
+      "unit_type": "$/unit"
     },
     {
       "name": "Oignons jaunes",
@@ -2176,7 +2176,7 @@
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Bouchée halal",
       "comparable_name": "bouchee halal",
-      "unit_price": 7.5,
+      "unit_price": 1.25,
       "unit_type": "$/unit"
     },
     {
@@ -2260,7 +2260,7 @@
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Bagel",
       "comparable_name": "bagel",
-      "unit_price": 3.99,
+      "unit_price": 0.67,
       "unit_type": "$/unit"
     },
     {
@@ -2814,10 +2814,7 @@
       "normalized_name": "Thé",
       "comparable_name": "the",
       "unit_price": 4.49,
-      "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(price_ratio+reg_price_consistent)"
-      ]
+      "unit_type": "$/unit"
     },
     {
       "name": "Olives vertes Cedar",

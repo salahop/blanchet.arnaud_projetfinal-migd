@@ -147,7 +147,6 @@
   /* ===== FILTERS ===== */
   .filters-bar {
     display: flex;
-    flex-wrap: wrap;
     gap: 0.5rem;
     align-items: center;
     margin-bottom: 1.5rem;
@@ -156,17 +155,20 @@
     border-radius: var(--radius-lg);
     border: 1px solid var(--border);
     box-shadow: var(--shadow-xs);
+    overflow-x: auto;
   }
   .filters-label {
     font-weight: 600;
     color: var(--dark);
     font-size: 0.82rem;
-    margin-right: 0.25rem;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .filters-bar .form-select {
     font-size: 0.78rem;
     padding: 0.35rem 2rem 0.35rem 0.65rem;
     border-radius: var(--radius-full);
+    flex-shrink: 0;
   }
 
   /* ===== DEALS GRID ===== */
@@ -379,6 +381,46 @@
     box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
   }
 
+  /* ===== RECORD LOW BADGE ===== */
+  .record-low-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 5;
+    font-size: 0.58rem;
+    font-weight: 700;
+    padding: 0.15rem 0.45rem;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, #6366F1, #8B5CF6);
+    color: white;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    box-shadow: 0 2px 6px rgba(99, 102, 241, 0.3);
+  }
+
+  /* ===== ADD TO BASKET BUTTON ===== */
+  .deal-add-basket {
+    border: none;
+    background: var(--primary-soft);
+    color: var(--primary);
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.68rem;
+    transition: all 150ms;
+    flex-shrink: 0;
+  }
+  .deal-add-basket:hover {
+    background: var(--primary);
+    color: white;
+  }
+
   /* ===== UNIT PRICE ===== */
   .unit-price-tag {
     font-size: 0.65rem;
@@ -541,7 +583,7 @@
 
   <!-- Filters -->
   <div class="filters-bar">
-    <span class="filters-label"><i class="fas fa-sliders me-1" style="font-size: 0.72rem; opacity: 0.6;"></i>Filtrer</span>
+    <span class="filters-label"><i class="fas fa-sliders me-1" style="font-size: 0.72rem; opacity: 0.6;"></i>Filtres</span>
     <div class="search-wrapper-inline autocomplete-wrapper">
       <i class="fas fa-search search-inline-icon"></i>
       <input type="text" class="form-control form-control-sm" id="dealsSearch"
@@ -549,8 +591,18 @@
              autocomplete="off" />
       <div class="autocomplete-dropdown" id="dealsDropdown"></div>
     </div>
+    <select class="form-select form-select-sm" id="sortFilter" style="width: auto;" onchange="loadDeals()">
+      <option value="discount">Plus gros rabais</option>
+      <option value="record_low">Prix le plus bas historique</option>
+      <option value="market">Meilleur vs marche</option>
+      <option value="unit_price">Meilleur prix unitaire</option>
+      <option value="worst">Faux rabais</option>
+    </select>
     <select class="form-select form-select-sm" id="categoryFilter" style="width: auto;" onchange="filterCategory()">
       <option value="">Toutes les categories</option>
+    </select>
+    <select class="form-select form-select-sm" id="retailerFilter" style="width: auto;" onchange="loadDeals()">
+      <option value="">Tous les detaillants</option>
     </select>
     <select class="form-select form-select-sm" id="originFilter" style="width: auto;" onchange="loadDeals()">
       <option value="">Toute provenance</option>
@@ -558,17 +610,6 @@
       <option value="imported">Importes</option>
       <option value="has_origin">Avec provenance</option>
     </select>
-    <div class="ms-auto d-flex gap-2">
-      <select class="form-select form-select-sm" id="sortFilter" style="width: auto;" onchange="loadDeals()">
-        <option value="discount">Plus gros rabais</option>
-        <option value="market">Meilleur vs marche</option>
-        <option value="unit_price">Meilleur prix unitaire</option>
-        <option value="worst">Faux rabais</option>
-      </select>
-      <select class="form-select form-select-sm" id="retailerFilter" style="width: auto;" onchange="loadDeals()">
-        <option value="">Tous les detaillants</option>
-      </select>
-    </div>
   </div>
 
   <!-- Deals Count -->
@@ -765,9 +806,11 @@
         const savings = (deal.regular_price && deal.price) ? (deal.regular_price - deal.price).toFixed(2).replace('.', ',') : null;
         const isFauxRabais = deal.vs_market_pct != null && deal.vs_market_pct < -5;
 
+        const esc = (deal.comparable_name || deal.name || '').replace(/'/g, "\\'").toLowerCase();
         grid.innerHTML += `
           <div class="deal-card">
             ${isFauxRabais ? `<div class="faux-rabais-ribbon" title="Ce produit coute ${Math.abs(deal.vs_market_pct)}% plus cher que la mediane du marche${deal.fair_price ? ' (' + formatPrice(deal.fair_price) + ')' : ''}">Faux rabais</div>` : ''}
+            ${deal.is_record_low ? '<div class="record-low-badge"><i class="fas fa-trophy"></i> Plus bas prix</div>' : ''}
             <div class="card-header-visual" style="background: linear-gradient(135deg, ${visual.gradient[0]}, ${visual.gradient[1]});">
               <span class="product-visual-text">${visual.label}</span>
             </div>
@@ -780,7 +823,12 @@
               </div>
             ` : ''}
             <div class="card-body">
-              <div class="product-name">${deal.name}</div>
+              <div class="d-flex align-items-start gap-1">
+                <div class="product-name" style="flex:1;">${deal.name}</div>
+                <button class="deal-add-basket" onclick="event.stopPropagation(); addToBasketGlobal('${esc}')" title="Ajouter au panier">
+                  <i class="fas fa-cart-plus"></i>
+                </button>
+              </div>
               <div class="product-meta">
                 ${deal.quantity || ''} ${getOriginBadge(deal.origin)}
               </div>

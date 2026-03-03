@@ -104,6 +104,12 @@ def calendrier():
     return render_template('calendrier.html', active_page='calendrier')
 
 
+@frontend_bp.route('/changements')
+def changements():
+    """Price changes page — week-over-week price changes"""
+    return render_template('changements.html', active_page='changements')
+
+
 @frontend_bp.route('/normalization')
 def normalization():
     """Normalization quality dashboard"""

@@ -108,6 +108,32 @@
     color: var(--danger);
   }
 
+  /* ===== TOOLBAR BUTTONS ===== */
+  .basket-toolbar {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+  }
+  .toolbar-btn {
+    border: none;
+    background: var(--surface-dim);
+    color: var(--secondary);
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.3rem 0.65rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 150ms;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .toolbar-btn:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .toolbar-btn i { font-size: 0.65rem; }
+
   /* ===== RETAILER GROUP HEADER ===== */
   .retailer-group-header {
     font-size: 0.78rem;
@@ -233,6 +259,30 @@
     transition: width 400ms var(--ease-out);
   }
 
+  /* ===== SAVINGS CARD ===== */
+  .savings-card {
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    margin-top: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .savings-card.positive {
+    background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
+    border: 1.5px solid #A7F3D0;
+  }
+  .savings-card .savings-amount {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--success);
+  }
+  .savings-card .savings-detail {
+    font-size: 0.75rem;
+    color: var(--secondary);
+  }
+
   /* ===== EMPTY STATE ===== */
   .empty-basket-msg {
     text-align: center;
@@ -282,9 +332,17 @@
               <button class="active" data-sort="order" onclick="setSortMode('order', this)">Ordre d'ajout</button>
               <button data-sort="retailer" onclick="setSortMode('retailer', this)">Par magasin</button>
             </div>
-            <button class="btn-clear" onclick="clearBasket()">
-              <i class="fas fa-trash-alt me-1"></i>Vider
-            </button>
+            <div class="basket-toolbar">
+              <button class="toolbar-btn" onclick="shareBasket()" title="Partager le panier">
+                <i class="fas fa-share-nodes"></i>Partager
+              </button>
+              <button class="toolbar-btn" onclick="exportCSV()" title="Exporter en CSV">
+                <i class="fas fa-file-csv"></i>CSV
+              </button>
+              <button class="btn-clear" onclick="clearBasket()">
+                <i class="fas fa-trash-alt me-1"></i>Vider
+              </button>
+            </div>
           </div>
         </div>
 
@@ -312,6 +370,9 @@
         </div>
       </div>
     </div>
+
+    <!-- Savings vs most expensive -->
+    <div id="savingsCard" style="display: none;"></div>
   </div>
 {% endblock %}
 
@@ -319,6 +380,7 @@
 <script>
   let basketItems = [];
   let sortMode = 'order';
+  let allPriceData = {}; // stores all retailer prices for savings calc
 
   document.addEventListener('DOMContentLoaded', () => {
     initAutocomplete({
@@ -327,7 +389,37 @@
       onSelect: (val) => { addItem(val); document.getElementById('basketSearch').value = ''; },
       onSubmit: (val) => { addCurrentInput(); }
     });
+
+    // Load from localStorage
+    loadFromStorage();
+
+    // Load from URL params (shared basket)
+    const params = new URLSearchParams(window.location.search);
+    const shared = params.get('items');
+    if (shared) {
+      const names = shared.split(',').map(n => decodeURIComponent(n.trim())).filter(n => n);
+      names.forEach(n => addItem(n));
+      // Clean URL
+      window.history.replaceState({}, '', '/basket');
+    }
   });
+
+  function loadFromStorage() {
+    const stored = getBasketItems();
+    if (stored.length > 0) {
+      stored.forEach(s => {
+        const item = { name: s.name, bestPrice: null, retailer: null, unitLabel: null, checked: false, loading: true };
+        basketItems.push(item);
+        fetchBestPrice(item);
+      });
+      renderBasket();
+    }
+  }
+
+  function persistToStorage() {
+    const items = basketItems.map(i => ({ name: i.name, addedAt: Date.now() }));
+    saveBasketItems(items);
+  }
 
   function addCurrentInput() {
     const input = document.getElementById('basketSearch');
@@ -344,6 +436,7 @@
 
     const item = { name, bestPrice: null, retailer: null, unitLabel: null, checked: false, loading: true };
     basketItems.push(item);
+    persistToStorage();
     renderBasket();
     fetchBestPrice(item);
   }
@@ -355,6 +448,8 @@
 
       if (data.current_prices && data.current_prices.length > 0) {
         const prices = data.current_prices.filter(p => p.price != null && !p.unit_mismatch);
+        // Store all retailer prices for savings calculation
+        allPriceData[item.name] = prices;
         if (prices.length > 0) {
           prices.sort((a, b) => (a.unit_price || a.price) - (b.unit_price || b.price));
           const best = prices[0];
@@ -373,6 +468,8 @@
 
   function removeItem(name) {
     basketItems = basketItems.filter(i => i.name !== name);
+    delete allPriceData[name];
+    persistToStorage();
     renderBasket();
   }
 
@@ -386,10 +483,12 @@
 
   function clearBasket() {
     basketItems = [];
+    allPriceData = {};
     sortMode = 'order';
     document.querySelectorAll('.sort-toggle button').forEach(b => {
       b.classList.toggle('active', b.dataset.sort === 'order');
     });
+    persistToStorage();
     renderBasket();
   }
 
@@ -398,6 +497,34 @@
     document.querySelectorAll('.sort-toggle button').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     renderBasket();
+  }
+
+  // ===== SHARE =====
+  function shareBasket() {
+    if (basketItems.length === 0) return;
+    const names = basketItems.map(i => encodeURIComponent(i.name)).join(',');
+    const url = `${window.location.origin}/basket?items=${names}`;
+    navigator.clipboard.writeText(url).then(() => {
+      showToast('Lien copie dans le presse-papier!');
+    }).catch(() => {
+      prompt('Copiez ce lien:', url);
+    });
+  }
+
+  // ===== CSV EXPORT =====
+  function exportCSV() {
+    if (basketItems.length === 0) return;
+    let csv = 'Produit,Prix,Detaillant\n';
+    basketItems.forEach(item => {
+      const price = item.bestPrice != null ? item.bestPrice.toFixed(2) : '';
+      const retailer = item.retailer || '';
+      csv += `"${item.name}",${price},"${retailer}"\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'panier_nutriprix.csv';
+    link.click();
   }
 
   function renderBasket() {
@@ -410,6 +537,7 @@
       el.innerHTML = '<div class="empty-basket-msg"><i class="fas fa-basket-shopping"></i><p>Votre panier est vide.<br>Recherchez des produits pour commencer.</p></div>';
       controls.style.display = 'none';
       summary.style.display = 'none';
+      document.getElementById('savingsCard').style.display = 'none';
       return;
     }
 
@@ -465,6 +593,57 @@
       `${checkedCount}/${basketItems.length} achete${checkedCount !== 1 ? 's' : ''}`;
     document.getElementById('progressFill').style.width =
       `${basketItems.length > 0 ? Math.round(checkedCount / basketItems.length * 100) : 0}%`;
+
+    // Calculate savings vs most expensive store
+    renderSavings(total);
+  }
+
+  function renderSavings(smartTotal) {
+    const card = document.getElementById('savingsCard');
+    const itemsWithPrices = basketItems.filter(i => !i.loading && allPriceData[i.name]);
+    if (itemsWithPrices.length < 2) { card.style.display = 'none'; return; }
+
+    // Find the most expensive single-store total
+    const storeSet = new Set();
+    itemsWithPrices.forEach(i => {
+      (allPriceData[i.name] || []).forEach(p => storeSet.add(p.retailer));
+    });
+
+    let worstTotal = 0;
+    let worstStore = '';
+    storeSet.forEach(store => {
+      let total = 0;
+      let hasAll = true;
+      itemsWithPrices.forEach(item => {
+        const storePrice = (allPriceData[item.name] || []).find(p => p.retailer === store);
+        if (storePrice) {
+          total += storePrice.unit_price || storePrice.price;
+        } else {
+          hasAll = false;
+          total += item.bestPrice || 0;
+        }
+      });
+      if (total > worstTotal) {
+        worstTotal = total;
+        worstStore = store;
+      }
+    });
+
+    const savings = worstTotal - smartTotal;
+    if (savings > 0.5) {
+      card.innerHTML = `
+        <div class="savings-card positive">
+          <div><i class="fas fa-piggy-bank" style="font-size: 1.5rem; color: var(--success);"></i></div>
+          <div style="flex: 1;">
+            <div class="savings-amount">${formatPrice(savings)} d'economies</div>
+            <div class="savings-detail">vs tout acheter chez ${worstStore} (${formatPrice(worstTotal)})</div>
+          </div>
+        </div>
+      `;
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
   }
 
   function renderItemRow(item, showRetailer) {

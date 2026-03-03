@@ -143,6 +143,12 @@
 
   <!-- Good Deal Indicator (hidden until search) -->
   <div id="goodDealCard" style="display: none;"></div>
+  <div id="histAddBasket" style="display: none; text-align: center; margin-bottom: 1rem;">
+    <button class="btn-search-external" style="margin: 0 auto; padding: 0.5rem 1.25rem; font-size: 0.8rem;"
+            onclick="addHistToBasket()">
+      <i class="fas fa-cart-plus"></i>Ajouter au panier
+    </button>
+  </div>
 
   <!-- Product Price History Chart -->
   <div class="card border-0 shadow-sm mb-4" id="productHistoryCard" style="display: none;">
@@ -176,6 +182,7 @@
 <script>
   const chartColors = ['#0D9488', '#6366F1', '#F59E0B', '#DC2626', '#8B5CF6', '#EC4899'];
   let productChart = null;
+  let currentHistProduct = '';
 
   document.addEventListener('DOMContentLoaded', () => {
     loadCategoryTrends();
@@ -195,8 +202,11 @@
         document.getElementById('goodDealCard').innerHTML = '<div class="alert alert-secondary text-center">Aucun historique trouve pour ce produit.</div>';
         document.getElementById('goodDealCard').style.display = 'block';
         document.getElementById('productHistoryCard').style.display = 'none';
+        document.getElementById('histAddBasket').style.display = 'none';
         return;
       }
+      currentHistProduct = name;
+      document.getElementById('histAddBasket').style.display = 'block';
       renderGoodDeal(data);
       renderProductChart(data);
     } catch(e) {
@@ -310,6 +320,10 @@
   function renderInflation(trends) {
     const container = document.getElementById('inflationContainer');
     const maxAbs = Math.max(...trends.map(t => Math.abs(t.pct_change)), 1);
+
+  function addHistToBasket() {
+    if (currentHistProduct) addToBasketGlobal(currentHistProduct);
+  }
 
     container.innerHTML = trends.map(t => {
       const isPos = t.pct_change > 0;

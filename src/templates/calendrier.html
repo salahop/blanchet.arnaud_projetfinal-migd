@@ -36,8 +36,57 @@
     display: flex;
     align-items: center;
     gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Recommendation card */
+  .reco-card {
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
     margin-bottom: 1.5rem;
   }
+  .reco-card.buy { background: linear-gradient(135deg, #ECFDF5, #D1FAE5); border: 1.5px solid #A7F3D0; }
+  .reco-card.wait { background: linear-gradient(135deg, #FFFBEB, #FEF3C7); border: 1.5px solid #FDE68A; }
+  .reco-card.neutral { background: linear-gradient(135deg, #F8FAFC, #F1F5F9); border: 1.5px solid #E2E8F0; }
+  .reco-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .reco-card.buy .reco-icon { background: var(--success); color: white; }
+  .reco-card.wait .reco-icon { background: var(--warning); color: white; }
+  .reco-card.neutral .reco-icon { background: var(--secondary); color: white; }
+  .reco-text {
+    font-size: 0.88rem;
+    color: var(--dark);
+    line-height: 1.45;
+    flex: 1;
+  }
+  .reco-action-btn {
+    border: none;
+    background: var(--success);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 200ms;
+  }
+  .reco-action-btn:hover { filter: brightness(1.1); }
   .prediction-icon {
     width: 48px;
     height: 48px;
@@ -164,6 +213,9 @@
 
   <!-- Results (hidden until search) -->
   <div id="calResults" style="display: none;">
+    <!-- Recommendation -->
+    <div id="recommendationCard"></div>
+
     <!-- Prediction -->
     <div id="predictionCard"></div>
 
@@ -206,6 +258,8 @@
     });
   });
 
+  let currentCalProduct = '';
+
   async function loadCalendar(name) {
     try {
       const res = await fetch(`/api/calendrier/product/${encodeURIComponent(name)}`);
@@ -214,18 +268,48 @@
 
       if (!data.dates || data.dates.length === 0) {
         results.style.display = 'block';
+        document.getElementById('recommendationCard').innerHTML = '';
         document.getElementById('predictionCard').innerHTML = '<div class="alert alert-secondary text-center">Aucune donnee trouvee pour ce produit.</div>';
         document.getElementById('calendarGrid').innerHTML = '';
         return;
       }
 
+      currentCalProduct = name;
       results.style.display = 'block';
       document.getElementById('gridTitle').textContent = `Historique des promotions — ${data.product_name}`;
+      renderRecommendation(data);
       renderPrediction(data.prediction);
       renderGrid(data);
     } catch(e) {
       console.error('Error loading calendar:', e);
     }
+  }
+
+  function renderRecommendation(data) {
+    const card = document.getElementById('recommendationCard');
+    const reco = data.recommendation;
+    if (!reco) { card.innerHTML = ''; return; }
+
+    const actionClass = reco.action === 'buy' ? 'buy' : reco.action === 'wait' ? 'wait' : 'neutral';
+    const esc = (currentCalProduct || '').replace(/'/g, "\\'");
+    const addBtn = reco.action === 'buy'
+      ? `<button class="reco-action-btn" onclick="addToBasketGlobal('${esc}')"><i class="fas fa-cart-plus"></i>Ajouter</button>`
+      : '';
+
+    let extraInfo = '';
+    if (data.best_price_ever) extraInfo += `<span style="font-size:0.72rem; color:var(--secondary);">Plus bas prix: ${formatPrice(data.best_price_ever)}</span>`;
+    if (data.avg_discount_when_on_promo) extraInfo += `<span style="font-size:0.72rem; color:var(--secondary); margin-left:0.75rem;">Rabais moyen en promo: -${data.avg_discount_when_on_promo}%</span>`;
+
+    card.innerHTML = `
+      <div class="reco-card ${actionClass}">
+        <div class="reco-icon"><i class="fas fa-${reco.icon}"></i></div>
+        <div class="reco-text">
+          <strong>${reco.text}</strong>
+          ${extraInfo ? '<br>' + extraInfo : ''}
+        </div>
+        ${addBtn}
+      </div>
+    `;
   }
 
   function renderPrediction(pred) {

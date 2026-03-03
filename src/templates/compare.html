@@ -207,11 +207,15 @@
 
   <!-- Results -->
   <div id="compareResults">
-    <div class="results-header">
-      <h4>
+    <div class="results-header d-flex align-items-center justify-content-between">
+      <h4 style="margin: 0;">
         <span id="resultProductName"></span>
         <span class="results-subtitle" id="resultRetailerCount"></span>
       </h4>
+      <button class="btn-search-external" id="compareAddBasket" style="padding: 0.5rem 1rem; font-size: 0.78rem; display: none;"
+              onclick="addCompareToBasket()">
+        <i class="fas fa-cart-plus"></i>Ajouter au panier
+      </button>
     </div>
 
     <!-- Retailer comparison cards -->
@@ -221,6 +225,10 @@
     <div class="card border-0 shadow-sm mb-4">
       <div class="card-header d-flex justify-content-between align-items-center">
         <h6 class="card-title mb-0"><i class="fas fa-chart-line me-2" style="color: var(--primary);"></i>Historique des prix</h6>
+        <label style="font-size: 0.75rem; color: var(--secondary); cursor: pointer; display: flex; align-items: center; gap: 0.35rem;">
+          <input type="checkbox" id="showRegularPrice" onchange="toggleRegularPrices()" style="accent-color: var(--primary);">
+          Prix regulier
+        </label>
       </div>
       <div class="card-body">
         <div class="chart-container" style="height: 320px;">
@@ -240,6 +248,8 @@
 {% block scripts %}
 <script>
   let historyChart = null;
+  let lastHistoryData = null;
+  let currentCompareName = '';
   const chartColors = ['#0D9488', '#6366F1', '#F59E0B', '#DC2626', '#8B5CF6', '#EC4899'];
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -282,6 +292,8 @@
       prices.sort((a, b) => (a.unit_price || a.price) - (b.unit_price || b.price));
       const bestUnitPrice = prices.length > 0 ? (prices[0].unit_price || prices[0].price) : 0;
 
+      currentCompareName = productName;
+      document.getElementById('compareAddBasket').style.display = 'flex';
       document.getElementById('resultProductName').textContent =
         (prices[0] || mismatchPrices[0] || {}).name || productName;
       const totalCount = prices.length + mismatchPrices.length;
@@ -347,14 +359,23 @@
   }
 
   function renderHistoryChart(history) {
+    lastHistoryData = history;
+    document.getElementById('showRegularPrice').checked = false;
+    buildChart(history, false);
+  }
+
+  function buildChart(history, showRegular) {
     const ctx = document.getElementById('priceHistoryChart').getContext('2d');
     if (historyChart) historyChart.destroy();
 
     const retailers = {};
+    const regularPrices = {};
     const allDates = new Set();
     history.forEach(h => {
       if (!retailers[h.retailer]) retailers[h.retailer] = {};
+      if (!regularPrices[h.retailer]) regularPrices[h.retailer] = {};
       retailers[h.retailer][h.date] = h.avg_price;
+      if (h.avg_regular_price) regularPrices[h.retailer][h.date] = h.avg_regular_price;
       allDates.add(h.date);
     });
     const sortedDates = Array.from(allDates).sort();
@@ -374,6 +395,24 @@
       pointBorderColor: chartColors[idx % chartColors.length],
       spanGaps: true
     }));
+
+    if (showRegular) {
+      Object.keys(regularPrices).forEach((ret, idx) => {
+        const hasData = sortedDates.some(d => regularPrices[ret][d]);
+        if (!hasData) return;
+        datasets.push({
+          label: `${ret} (reg.)`,
+          data: sortedDates.map(d => regularPrices[ret][d] || null),
+          borderColor: chartColors[idx % chartColors.length] + '55',
+          borderWidth: 1.5,
+          borderDash: [5, 3],
+          tension: 0.35,
+          fill: false,
+          pointRadius: 0,
+          spanGaps: true
+        });
+      });
+    }
 
     historyChart = new Chart(ctx, {
       type: 'line',
@@ -412,6 +451,16 @@
         }
       }
     });
+  }
+
+  function toggleRegularPrices() {
+    if (!lastHistoryData) return;
+    const show = document.getElementById('showRegularPrice').checked;
+    buildChart(lastHistoryData, show);
+  }
+
+  function addCompareToBasket() {
+    if (currentCompareName) addToBasketGlobal(currentCompareName);
   }
 </script>
 {% endblock %}

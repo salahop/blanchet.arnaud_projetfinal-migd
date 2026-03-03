@@ -280,6 +280,43 @@
         letter-spacing: -0.01em;
       }
 
+      /* ===== BASKET HEADER BUTTON ===== */
+      .basket-header-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius-md);
+        background: var(--primary-soft);
+        color: var(--primary);
+        font-size: 0.88rem;
+        text-decoration: none;
+        transition: all 200ms var(--ease-in-out);
+      }
+      .basket-header-btn:hover {
+        background: var(--primary);
+        color: white;
+      }
+      .basket-badge {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        background: var(--danger);
+        color: white;
+        font-size: 0.55rem;
+        font-weight: 800;
+        min-width: 16px;
+        height: 16px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 3px;
+        line-height: 1;
+      }
+
       .header-date-chip {
         display: inline-flex;
         align-items: center;
@@ -791,6 +828,12 @@
                 <span>Quand acheter?</span>
               </a>
             </li>
+            <li class="nav-item">
+              <a href="/changements" class="nav-link {% if active_page == 'changements' %}active{% endif %}">
+                <i class="fas fa-arrow-right-arrow-left"></i>
+                <span>Changements</span>
+              </a>
+            </li>
           </ul>
 
           <div class="sidebar-divider"></div>
@@ -842,6 +885,10 @@
           </div>
           <div class="d-flex align-items-center gap-2">
             {% block header_right %}
+            <a href="/basket" class="basket-header-btn" id="basketHeaderBtn" title="Mon panier" style="display: none;">
+              <i class="fas fa-cart-shopping"></i>
+              <span class="basket-badge" id="basketBadge">0</span>
+            </a>
             <div class="header-date-chip">
               <i class="far fa-calendar-alt"></i>
               <span id="currentDateDisplay"></span>
@@ -922,6 +969,76 @@
         }
         requestAnimationFrame(update);
       }
+    </script>
+
+    <script>
+      // ===== GLOBAL BASKET (localStorage) =====
+      const BASKET_KEY = 'nutriprix_basket';
+
+      function getBasketItems() {
+        try { return JSON.parse(localStorage.getItem(BASKET_KEY)) || []; }
+        catch { return []; }
+      }
+
+      function saveBasketItems(items) {
+        localStorage.setItem(BASKET_KEY, JSON.stringify(items));
+        updateBasketBadge();
+      }
+
+      function addToBasketGlobal(name) {
+        name = name.toLowerCase().trim();
+        if (!name) return;
+        const items = getBasketItems();
+        if (items.some(i => i.name === name)) {
+          showToast(`"${name}" est deja dans le panier`);
+          return;
+        }
+        items.push({ name, addedAt: Date.now() });
+        saveBasketItems(items);
+        showToast(`"${name}" ajoute au panier`);
+      }
+
+      function removeFromBasketGlobal(name) {
+        const items = getBasketItems().filter(i => i.name !== name);
+        saveBasketItems(items);
+      }
+
+      function updateBasketBadge() {
+        const btn = document.getElementById('basketHeaderBtn');
+        const badge = document.getElementById('basketBadge');
+        if (!btn || !badge) return;
+        const count = getBasketItems().length;
+        if (count > 0) {
+          btn.style.display = 'inline-flex';
+          badge.textContent = count;
+        } else {
+          btn.style.display = 'none';
+        }
+      }
+
+      // Toast notification
+      function showToast(message) {
+        let container = document.getElementById('toastContainer');
+        if (!container) {
+          container = document.createElement('div');
+          container.id = 'toastContainer';
+          container.style.cssText = 'position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.5rem;';
+          document.body.appendChild(container);
+        }
+        const toast = document.createElement('div');
+        toast.style.cssText = 'background: var(--dark); color: white; padding: 0.65rem 1.25rem; border-radius: var(--radius-md); font-size: 0.82rem; font-weight: 500; box-shadow: var(--shadow-lg); animation: fadeInUp 300ms var(--ease-out); display: flex; align-items: center; gap: 0.5rem;';
+        toast.innerHTML = `<i class="fas fa-cart-plus" style="color: var(--primary-light);"></i>${message}`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          toast.style.transition = 'all 300ms';
+          setTimeout(() => toast.remove(), 300);
+        }, 2500);
+      }
+
+      // Update badge on load
+      document.addEventListener('DOMContentLoaded', updateBasketBadge);
     </script>
 
     <script>

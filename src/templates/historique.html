@@ -127,11 +127,16 @@
     <h2><i class="fas fa-clock-rotate-left"></i> Historique des prix</h2>
     <p>Recherchez un produit pour voir son evolution de prix et savoir si c'est un bon moment pour acheter</p>
     <div class="search-wrapper">
-      <div class="input-group">
-        <span class="input-group-text" style="background: var(--surface); border-color: var(--border);"><i class="fas fa-search text-muted"></i></span>
-        <input type="text" class="form-control" id="histSearch" placeholder="Ex: poulet, avocat, lait..."
-               list="histSuggestions" autocomplete="off" />
-        <datalist id="histSuggestions"></datalist>
+      <div class="search-row">
+        <div class="search-hero autocomplete-wrapper">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" class="form-control" id="histSearch" placeholder="Ex: poulet, avocat, lait..."
+                 autocomplete="off" />
+          <div class="autocomplete-dropdown" id="histDropdown"></div>
+        </div>
+        <button class="btn-search-external" onclick="loadProduct(document.getElementById('histSearch').value.trim())">
+          <i class="fas fa-search"></i>Rechercher
+        </button>
       </div>
     </div>
   </div>
@@ -175,35 +180,12 @@
   document.addEventListener('DOMContentLoaded', () => {
     loadCategoryTrends();
 
-    const searchInput = document.getElementById('histSearch');
-    let debounce = null;
-    searchInput.addEventListener('input', () => {
-      clearTimeout(debounce);
-      const q = searchInput.value.trim();
-      if (q.length >= 2) {
-        debounce = setTimeout(() => loadSuggestions(q), 200);
-      }
-    });
-    searchInput.addEventListener('change', () => {
-      const q = searchInput.value.trim();
-      if (q.length >= 2) loadProduct(q);
-    });
-    searchInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        const q = searchInput.value.trim();
-        if (q.length >= 2) loadProduct(q);
-      }
+    initAutocomplete({
+      inputId: 'histSearch',
+      dropdownId: 'histDropdown',
+      onSubmit: (val) => { if (val.length >= 2) loadProduct(val); }
     });
   });
-
-  async function loadSuggestions(q) {
-    try {
-      const res = await fetch(`/api/suggestions?q=${encodeURIComponent(q)}`);
-      const data = await res.json();
-      const dl = document.getElementById('histSuggestions');
-      dl.innerHTML = (data.suggestions || []).map(s => `<option value="${s}">`).join('');
-    } catch(e) {}
-  }
 
   async function loadProduct(name) {
     try {

@@ -262,12 +262,12 @@
       <div class="card-body p-3">
         <!-- Search + Add button -->
         <div class="basket-input-row">
-          <div class="search-hero">
+          <div class="search-hero autocomplete-wrapper" style="flex: 1;">
             <i class="fas fa-plus search-icon" style="color: var(--primary); font-size: 0.88rem;"></i>
             <input type="text" class="form-control" id="basketSearch"
-                   placeholder="Ajouter un produit..." list="basketSuggestions" autocomplete="off"
+                   placeholder="Ajouter un produit..." autocomplete="off"
                    style="font-size: 0.88rem; padding-left: 2.8rem;" />
-            <datalist id="basketSuggestions"></datalist>
+            <div class="autocomplete-dropdown" id="basketDropdown"></div>
           </div>
           <button class="btn-add" onclick="addCurrentInput()">
             <i class="fas fa-plus"></i>Ajouter
@@ -319,24 +319,13 @@
 <script>
   let basketItems = [];
   let sortMode = 'order';
-  let debounce;
 
   document.addEventListener('DOMContentLoaded', () => {
-    const input = document.getElementById('basketSearch');
-
-    input.addEventListener('input', () => {
-      const q = input.value;
-      if (q.length >= 2) {
-        clearTimeout(debounce);
-        debounce = setTimeout(() => loadSuggestions(q), 200);
-      }
-    });
-
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && input.value.length >= 2) {
-        e.preventDefault();
-        addCurrentInput();
-      }
+    initAutocomplete({
+      inputId: 'basketSearch',
+      dropdownId: 'basketDropdown',
+      onSelect: (val) => { addItem(val); document.getElementById('basketSearch').value = ''; },
+      onSubmit: (val) => { addCurrentInput(); }
     });
   });
 
@@ -345,23 +334,8 @@
     if (input.value.trim().length >= 2) {
       addItem(input.value);
       input.value = '';
-      document.getElementById('basketSuggestions').innerHTML = '';
       input.focus();
     }
-  }
-
-  async function loadSuggestions(q) {
-    try {
-      const res = await fetch(`/api/suggestions?q=${encodeURIComponent(q)}`);
-      const data = await res.json();
-      const dl = document.getElementById('basketSuggestions');
-      dl.innerHTML = '';
-      data.suggestions.forEach(s => {
-        const opt = document.createElement('option');
-        opt.value = s;
-        dl.appendChild(opt);
-      });
-    } catch (e) { console.error(e); }
   }
 
   function addItem(name) {

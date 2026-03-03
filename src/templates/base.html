@@ -154,14 +154,13 @@
         width: 36px;
         height: 36px;
         border-radius: 10px;
-        background: linear-gradient(135deg, #0D9488, #14B8A6);
+        background: var(--primary);
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 0.95rem;
         color: white;
         flex-shrink: 0;
-        box-shadow: 0 4px 14px rgba(13, 148, 136, 0.35);
       }
 
       .sidebar-section-label {
@@ -327,9 +326,8 @@
       .card:hover { box-shadow: var(--shadow-sm); }
 
       .card-hover:hover {
-        box-shadow: var(--shadow-lg);
-        transform: translateY(-3px);
-        transition: all 250ms var(--ease-out);
+        box-shadow: var(--shadow-md);
+        transform: translateY(-1px);
       }
 
       .card-header {
@@ -349,31 +347,11 @@
 
       /* ===== HERO GRADIENT ===== */
       .hero-gradient {
-        background: linear-gradient(135deg, #0F766E 0%, #0D9488 30%, #14B8A6 60%, #2DD4BF 100%);
+        background: linear-gradient(135deg, #0F766E 0%, #0D9488 100%);
         color: white;
-        border-radius: var(--radius-xl);
+        border-radius: var(--radius-lg);
         position: relative;
         overflow: hidden;
-      }
-      .hero-gradient::before {
-        content: '';
-        position: absolute;
-        top: -60%;
-        right: -25%;
-        width: 65%;
-        height: 280%;
-        background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 55%);
-        pointer-events: none;
-      }
-      .hero-gradient::after {
-        content: '';
-        position: absolute;
-        bottom: -30%;
-        left: -10%;
-        width: 45%;
-        height: 160%;
-        background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 50%);
-        pointer-events: none;
       }
 
       /* ===== BADGES ===== */
@@ -412,14 +390,13 @@
         width: 48px;
         height: 48px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #059669, #10B981);
+        background: #059669;
         color: white;
         font-weight: 800;
         font-size: 0.75rem;
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 4px 14px rgba(5, 150, 105, 0.3);
       }
 
       /* Retailer brand colors */
@@ -439,7 +416,7 @@
         box-shadow: var(--shadow-xs);
         transition: all 250ms var(--ease-out);
       }
-      .stat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+      .stat-card:hover { box-shadow: var(--shadow-sm); }
 
       .stat-card-icon {
         width: 40px;
@@ -519,6 +496,87 @@
         transform: translateY(-50%);
         color: var(--tertiary);
         font-size: 1rem;
+      }
+
+      /* ===== CUSTOM AUTOCOMPLETE DROPDOWN ===== */
+      .autocomplete-wrapper {
+        position: relative;
+      }
+      .autocomplete-wrapper .form-control {
+        padding-right: 3rem;
+      }
+      /* Search row: input + external button side by side */
+      .search-row {
+        display: flex;
+        gap: 0.5rem;
+        align-items: stretch;
+      }
+      .search-row .search-hero,
+      .search-row .autocomplete-wrapper {
+        flex: 1;
+        min-width: 0;
+      }
+      .btn-search-external {
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: var(--radius-lg);
+        padding: 0 1.25rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: all 200ms var(--ease-in-out);
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        flex-shrink: 0;
+      }
+      .btn-search-external:hover {
+        background: var(--primary-hover);
+        box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+        transform: translateY(-1px);
+      }
+      .btn-search-external:active { transform: translateY(0); }
+      .autocomplete-dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: none;
+        border-radius: 0 0 var(--radius-md) var(--radius-md);
+        box-shadow: var(--shadow-md);
+        max-height: 260px;
+        overflow-y: auto;
+        display: none;
+      }
+      .autocomplete-dropdown.open { display: block; }
+      .autocomplete-option {
+        padding: 0.55rem 1rem;
+        font-size: 0.85rem;
+        color: var(--dark);
+        cursor: pointer;
+        border-bottom: 1px solid var(--border-light);
+        transition: background 100ms;
+      }
+      .autocomplete-option:last-child { border-bottom: none; }
+      .autocomplete-option:hover,
+      .autocomplete-option.highlighted {
+        background: var(--primary-soft);
+        color: var(--primary-dark);
+      }
+      .autocomplete-option .match-highlight {
+        font-weight: 700;
+        color: var(--primary);
+      }
+      .autocomplete-no-results {
+        padding: 0.75rem 1rem;
+        font-size: 0.8rem;
+        color: var(--tertiary);
+        text-align: center;
       }
 
       /* ===== FILTER PILLS (M3 Chips) ===== */
@@ -628,7 +686,7 @@
         font-size: 0.8rem;
         transition: transform 150ms var(--ease-out);
       }
-      .heatmap-cell:hover { transform: scale(1.06); }
+      .heatmap-cell:hover { box-shadow: var(--shadow-xs); }
 
       /* ===== MOBILE ===== */
       .sidebar-overlay {
@@ -863,6 +921,121 @@
           if (progress < 1) requestAnimationFrame(update);
         }
         requestAnimationFrame(update);
+      }
+    </script>
+
+    <script>
+      /**
+       * Custom autocomplete component — replaces native <datalist>.
+       * Usage: initAutocomplete({ inputId, dropdownId, onSelect, onSubmit })
+       */
+      function initAutocomplete({ inputId, dropdownId, onSelect, onSubmit, minChars = 2 }) {
+        const input = document.getElementById(inputId);
+        const dropdown = document.getElementById(dropdownId);
+        if (!input || !dropdown) return;
+        let suggestions = [];
+        let highlightIdx = -1;
+        let debounceTimer;
+
+        function renderDropdown() {
+          if (suggestions.length === 0) {
+            if (input.value.trim().length >= minChars) {
+              dropdown.innerHTML = '<div class="autocomplete-no-results">Aucun resultat</div>';
+              dropdown.classList.add('open');
+            } else {
+              dropdown.classList.remove('open');
+            }
+            return;
+          }
+          const q = input.value.trim().toLowerCase();
+          dropdown.innerHTML = suggestions.map((s, i) => {
+            const cls = i === highlightIdx ? ' highlighted' : '';
+            // Highlight matching substring
+            const lower = s.toLowerCase();
+            const idx = lower.indexOf(q);
+            let display = s;
+            if (idx >= 0 && q.length > 0) {
+              display = s.substring(0, idx) +
+                '<span class="match-highlight">' + s.substring(idx, idx + q.length) + '</span>' +
+                s.substring(idx + q.length);
+            }
+            return `<div class="autocomplete-option${cls}" data-index="${i}">${display}</div>`;
+          }).join('');
+          dropdown.classList.add('open');
+        }
+
+        async function fetchSuggestions(q) {
+          try {
+            const res = await fetch(`/api/suggestions?q=${encodeURIComponent(q)}`);
+            const data = await res.json();
+            suggestions = data.suggestions || [];
+            highlightIdx = -1;
+            renderDropdown();
+          } catch (e) { console.error(e); }
+        }
+
+        input.addEventListener('input', () => {
+          const q = input.value.trim();
+          clearTimeout(debounceTimer);
+          if (q.length >= minChars) {
+            debounceTimer = setTimeout(() => fetchSuggestions(q), 200);
+          } else {
+            suggestions = [];
+            dropdown.classList.remove('open');
+          }
+        });
+
+        input.addEventListener('keydown', (e) => {
+          if (!dropdown.classList.contains('open') || suggestions.length === 0) {
+            if (e.key === 'Enter' && input.value.trim().length >= minChars) {
+              e.preventDefault();
+              dropdown.classList.remove('open');
+              if (onSubmit) onSubmit(input.value.trim());
+            }
+            return;
+          }
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            highlightIdx = Math.min(highlightIdx + 1, suggestions.length - 1);
+            renderDropdown();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            highlightIdx = Math.max(highlightIdx - 1, 0);
+            renderDropdown();
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            if (highlightIdx >= 0 && highlightIdx < suggestions.length) {
+              input.value = suggestions[highlightIdx];
+            }
+            dropdown.classList.remove('open');
+            if (onSubmit) onSubmit(input.value.trim());
+          } else if (e.key === 'Escape') {
+            dropdown.classList.remove('open');
+          }
+        });
+
+        dropdown.addEventListener('click', (e) => {
+          const option = e.target.closest('.autocomplete-option');
+          if (option) {
+            const idx = parseInt(option.dataset.index);
+            input.value = suggestions[idx];
+            dropdown.classList.remove('open');
+            if (onSelect) onSelect(suggestions[idx]);
+            else if (onSubmit) onSubmit(suggestions[idx]);
+          }
+        });
+
+        // Close dropdown on outside click
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('.autocomplete-wrapper')) {
+            dropdown.classList.remove('open');
+          }
+        });
+
+        // Close on focus out
+        input.addEventListener('blur', () => {
+          setTimeout(() => dropdown.classList.remove('open'), 200);
+        });
       }
     </script>
 

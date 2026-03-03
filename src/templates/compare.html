@@ -185,12 +185,17 @@
     <h2><i class="fas fa-scale-balanced me-2"></i>Trouvez le meilleur prix</h2>
     <p>Comparez les prix d'un produit dans les 6 grandes chaines d'epicerie du Quebec</p>
     <div class="search-wrapper">
-      <div class="search-hero">
-        <i class="fas fa-search search-icon"></i>
-        <input type="text" class="form-control" id="compareSearch"
-               placeholder="Rechercher un produit (ex: avocat, lait, poulet...)"
-               list="compareSuggestions" autocomplete="off" />
-        <datalist id="compareSuggestions"></datalist>
+      <div class="search-row">
+        <div class="search-hero autocomplete-wrapper">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" class="form-control" id="compareSearch"
+                 placeholder="Rechercher un produit (ex: avocat, lait, poulet...)"
+                 autocomplete="off" />
+          <div class="autocomplete-dropdown" id="compareDropdown"></div>
+        </div>
+        <button class="btn-search-external" onclick="doCompare(document.getElementById('compareSearch').value)">
+          <i class="fas fa-search"></i>Rechercher
+        </button>
       </div>
     </div>
   </div>
@@ -238,45 +243,18 @@
   const chartColors = ['#0D9488', '#6366F1', '#F59E0B', '#DC2626', '#8B5CF6', '#EC4899'];
 
   document.addEventListener('DOMContentLoaded', () => {
-    const input = document.getElementById('compareSearch');
-    let debounce;
-
-    input.addEventListener('input', (e) => {
-      const q = e.target.value;
-      if (q.length >= 2) {
-        clearTimeout(debounce);
-        debounce = setTimeout(() => loadSuggestions(q), 200);
-      }
-    });
-
-    input.addEventListener('change', () => {
-      if (input.value.length >= 2) doCompare(input.value);
-    });
-
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && input.value.length >= 2) doCompare(input.value);
+    initAutocomplete({
+      inputId: 'compareSearch',
+      dropdownId: 'compareDropdown',
+      onSubmit: (val) => { if (val.length >= 2) doCompare(val); }
     });
 
     const params = new URLSearchParams(window.location.search);
     if (params.get('q')) {
-      input.value = params.get('q');
+      document.getElementById('compareSearch').value = params.get('q');
       doCompare(params.get('q'));
     }
   });
-
-  async function loadSuggestions(q) {
-    try {
-      const res = await fetch(`/api/suggestions?q=${encodeURIComponent(q)}`);
-      const data = await res.json();
-      const dl = document.getElementById('compareSuggestions');
-      dl.innerHTML = '';
-      data.suggestions.forEach(s => {
-        const opt = document.createElement('option');
-        opt.value = s;
-        dl.appendChild(opt);
-      });
-    } catch (e) { console.error(e); }
-  }
 
   async function doCompare(productName) {
     const loading = document.getElementById('compareLoading');

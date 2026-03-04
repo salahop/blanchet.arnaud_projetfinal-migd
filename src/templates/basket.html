@@ -214,6 +214,15 @@
     color: var(--tertiary);
     white-space: nowrap;
   }
+  .basket-item .item-better-price {
+    grid-column: 1 / -1;
+    font-size: 0.65rem;
+    color: var(--primary);
+    padding: 0.1rem 0 0 20px;
+    cursor: pointer;
+    margin-left: 0.35rem;
+  }
+  .basket-item .item-better-price:hover { text-decoration: underline; }
   .basket-item .item-status {
     grid-column: 3 / 6;
     text-align: right;
@@ -966,6 +975,21 @@
       priceHtml = '';
     }
 
+    // Better price indicator: check if a cheaper option exists at another retailer
+    let betterPriceHtml = '';
+    if (!item.loading && item.bestPrice != null && item.retailer) {
+      const prices = allPriceData[item.name] || [];
+      const validPrices = prices.filter(p => p.price != null && !p.unit_mismatch);
+      if (validPrices.length > 1) {
+        validPrices.sort((a, b) => (a.unit_price || a.price) - (b.unit_price || b.price));
+        const cheapest = validPrices[0];
+        if (cheapest.retailer !== item.retailer && cheapest.price < item.bestPrice) {
+          const savings = (item.bestPrice - cheapest.price).toFixed(2);
+          betterPriceHtml = `<div class="item-better-price" onclick="event.stopPropagation(); changeRetailer('${esc}')" title="Cliquer pour changer"><i class="fas fa-arrow-down"></i> ${formatPrice(cheapest.price)} chez ${cheapest.retailer} (-${formatPrice(parseFloat(savings))})</div>`;
+        }
+      }
+    }
+
     return `
       <div class="basket-item-wrapper">
         <div class="basket-item${checkedClass}">
@@ -973,6 +997,7 @@
           <span class="item-name">${displayName}</span>
           ${retailerHtml}${qtyHtml}${priceHtml}
           <button class="remove-btn" onclick="removeItem('${esc}')"><i class="fas fa-xmark"></i></button>
+          ${betterPriceHtml}
         </div>
         <div class="item-picker-slot" id="picker-${esc.replace(/[^a-z0-9]/g, '_')}"></div>
       </div>

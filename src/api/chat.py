@@ -108,8 +108,10 @@ Regles:
 - Sois concis et utile. Pas de paragraphes inutiles.
 - Formate les prix en style quebecois: 3,99$.
 - Quand tu ajoutes des produits au panier, confirme chaque produit avec son prix et detaillant.
-- IMPORTANT: Avant d'utiliser add_to_basket, appelle TOUJOURS search_products d'abord pour trouver le comparable_name exact. N'invente jamais de nom toi-meme.
 - Pour ajouter au panier, utilise EXACTEMENT le champ "comparable_name" retourne par search_products ou get_deals. N'utilise PAS le champ "name". N'utilise PAS de tirets (-) dans les noms.
+- IMPORTANT: Si tu as DEJA les comparable_name d'un appel precedent (get_deals, search_products, get_price), utilise-les directement dans add_to_basket SANS rappeler search_products.
+- IMPORTANT: Quand l'utilisateur demande d'ajouter des produits provenant des deals/aubaines, passe AUSSI le champ "retailer" de chaque deal dans add_to_basket. Le detaillant fait partie du deal — ne le remplace pas par un autre.
+- Appelle search_products UNIQUEMENT quand tu n'as pas deja le comparable_name (ex: l'utilisateur tape un nom de produit a la main).
 - Dans tes reponses textuelles, utilise le champ "name" qui est plus lisible pour l'utilisateur.
 - Quand un produit n'est pas trouve exactement, cherche des alternatives similaires avec search_products.
 - Ne dis pas "je vais chercher" — fais-le directement avec les outils.
@@ -304,10 +306,29 @@ def _resolve_product_name(cur, raw_name):
         if row:
             return row['comparable_name'], None
 
-    # 3. Try individual words (longest first) — prefer shorter names
-    if ' ' in normalized:
-        words = sorted([w for w in normalized.split() if len(w) > 2], key=len, reverse=True)
-        for w in words[:2]:
+    # 3. Multi-word AND: match products containing ALL significant words (handles extra/missing words)
+    words = [w for w in singular.split() if len(w) > 2]
+    if len(words) >= 2:
+        # Try all words first, then drop one word at a time
+        for drop in range(min(len(words), 3)):
+            combos = [words] if drop == 0 else [words[:i] + words[i+1:] for i in range(len(words))]
+            for combo in combos:
+                if len(combo) < 2:
+                    continue
+                where_clauses = " AND ".join(["comparable_name ILIKE %s"] * len(combo))
+                params = [f'%{w}%' for w in combo]
+                cur.execute(f"""
+                    SELECT comparable_name FROM dim_product
+                    WHERE {where_clauses} AND comparable_name NOT LIKE '%% ou %%'
+                    ORDER BY LENGTH(comparable_name), comparable_name LIMIT 1
+                """, params)
+                row = cur.fetchone()
+                if row:
+                    return row['comparable_name'], None
+
+    # 4. Try individual words (longest first) — last resort
+    if words:
+        for w in sorted(words, key=len, reverse=True)[:2]:
             cur.execute("""
                 SELECT comparable_name FROM dim_product
                 WHERE comparable_name ILIKE %s AND comparable_name NOT LIKE '%% ou %%'
@@ -384,9 +405,36 @@ def _tool_search(args):
                 if results:
                     break
 
-            # Fallback: try individual words
-            if not results and ' ' in normalized:
-                words = sorted([w for w in normalized.split() if len(w) > 2], key=len, reverse=True)
+            # Fallback: multi-word AND (handles queries with extra words not in DB)
+            if not results:
+                words = [w for w in singular.split() if len(w) > 2]
+                if len(words) >= 2:
+                    for drop in range(min(len(words), 3)):
+                        if results:
+                            break
+                        combos = [words] if drop == 0 else [words[:i] + words[i+1:] for i in range(len(words))]
+                        for combo in combos:
+                            if len(combo) < 2:
+                                continue
+                            where_clauses = " AND ".join(["p.comparable_name ILIKE %s"] * len(combo))
+                            params = [f'%{w}%' for w in combo]
+                            cur.execute(f"""
+                                SELECT DISTINCT ON (p.comparable_name)
+                                    p.comparable_name, p.category, fp.normalized_name as name
+                                FROM dim_product p
+                                JOIN fact_price fp ON fp.product_id = p.product_id
+                                WHERE {where_clauses}
+                                  AND p.comparable_name NOT LIKE '%% ou %%'
+                                ORDER BY p.comparable_name, fp.date_id DESC
+                                LIMIT 15
+                            """, params)
+                            results = [dict(r) for r in cur.fetchall()]
+                            if results:
+                                break
+
+            # Last resort: individual words
+            if not results:
+                words = sorted([w for w in singular.split() if len(w) > 2], key=len, reverse=True)
                 for w in words[:2]:
                     cur.execute("""
                         SELECT DISTINCT ON (p.comparable_name)
@@ -570,7 +618,7 @@ def _tool_get_deals(args):
         return {
             "deals": deals,
             "count": len(deals),
-            "_hint": "Pour add_to_basket, utilise le champ 'comparable_name' de chaque deal, PAS le champ 'name'."
+            "_hint": "Pour add_to_basket, utilise 'comparable_name' ET 'retailer' de chaque deal. Le detaillant fait partie du deal, ne le change pas."
         }
     finally:
         conn.close()

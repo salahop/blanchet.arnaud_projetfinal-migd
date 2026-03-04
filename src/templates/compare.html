@@ -234,16 +234,24 @@
   @keyframes spin { to { transform: rotate(360deg); } }
 
   @media (max-width: 576px) {
-    .compare-search-section { padding: 1.5rem 0.5rem 1rem; }
-    .compare-search-section h2 { font-size: 1.2rem; }
-    .compare-search-section p { font-size: 0.78rem; }
-    .results-header { flex-direction: column; align-items: flex-start !important; gap: 0.5rem; }
-    .results-header h4 { font-size: 1rem; }
-    .retailer-compare-card .compare-price { font-size: 1.4rem; }
-    .retailer-compare-card .retailer-name { font-size: 0.75rem; margin-bottom: 0.5rem; }
-    .retailer-compare-card { padding: 1rem 0.6rem; }
-    .chart-container { height: 220px !important; }
-    .related-item { font-size: 0.7rem; padding: 0.25rem 0.5rem; }
+    .compare-search-section { padding: 1rem 0.5rem 0.75rem; }
+    .compare-search-section h2 { font-size: 1.05rem; }
+    .compare-search-section p { font-size: 0.72rem; margin-bottom: 1rem; }
+    .results-header { flex-direction: column; align-items: flex-start !important; gap: 0.35rem; }
+    .results-header h4 { font-size: 0.9rem; }
+    .retailer-compare-card .compare-price { font-size: 1.15rem; }
+    .retailer-compare-card .compare-regular { font-size: 0.68rem; }
+    .retailer-compare-card .retailer-name { font-size: 0.65rem; margin-bottom: 0.3rem; }
+    .retailer-compare-card { padding: 0.7rem 0.4rem; }
+    .chart-container { height: 200px !important; }
+    .related-item { font-size: 0.65rem; padding: 0.2rem 0.4rem; }
+    .retailer-compare-card .compare-quantity { font-size: 0.6rem; }
+    .retailer-compare-card .compare-discount { margin-top: 0.15rem; }
+    .retailer-compare-card .compare-unit-price { font-size: 0.52rem; padding: 0.08rem 0.3rem; }
+    .retailer-compare-card .card-check { width: 16px; height: 16px; top: 0.25rem; right: 0.25rem; }
+    .retailer-compare-card.best-price::after { font-size: 0.45rem; padding: 0.08rem 0.35rem; top: -0.5rem; }
+    .badge-estimated { font-size: 0.45rem; padding: 0.06rem 0.3rem; }
+    .row.g-3 { --bs-gutter-x: 0.5rem; --bs-gutter-y: 0.5rem; }
   }
 {% endblock %}
 

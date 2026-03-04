@@ -519,12 +519,12 @@
   /* ===== RESPONSIVE ===== */
   @media (max-width: 576px) {
     .deals-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-    .deal-card .card-header-visual { height: 60px; }
-    .deal-card .card-header-visual .product-visual-text { font-size: 0.85rem; }
-    .deal-card .discount-badge-circle { width: 40px; height: 40px; top: 6px; right: 6px; }
-    .discount-badge-circle .discount-text { font-size: 0.7rem; }
-    .deal-card .market-badge { top: 60px; font-size: 0.55rem; padding: 0.12rem 0.35rem; }
-    .deal-card .card-body { padding: 0.6rem 0.75rem 0.75rem; }
+    .deal-card .card-header-visual { height: 80px; align-items: flex-end; padding-bottom: 8px; }
+    .deal-card .card-header-visual .product-visual-text { font-size: 0.72rem; }
+    .deal-card .discount-badge-circle { width: 34px; height: 34px; top: 4px; right: 4px; }
+    .discount-badge-circle .discount-text { font-size: 0.62rem; }
+    .deal-card .market-badge { top: 80px; font-size: 0.55rem; padding: 0.12rem 0.35rem; }
+    .deal-card .card-body { padding: 1.4rem 0.75rem 0.75rem; }
     .deal-card .product-name { font-size: 0.8rem; }
     .deal-card .sale-price-split .dollars { font-size: 1.5rem; }
     .deal-card .sale-price-split .cents { font-size: 0.8rem; }
@@ -540,6 +540,13 @@
     .filters-bar { flex-direction: column; align-items: stretch !important; gap: 0.4rem; }
     .filters-bar .ms-auto { margin-left: 0 !important; flex-direction: column; }
     .filters-bar .form-select, .search-wrapper-inline { width: 100% !important; max-width: none !important; }
+    .hero-subtitle { font-size: 0.75rem; }
+    .deal-card .card-footer-row { gap: 0.25rem; }
+    .deal-card .card-footer-row .badge-category { font-size: 0.58rem; }
+    .deal-card .card-footer-row .badge-retailer { font-size: 0.58rem; }
+    .deal-card .product-meta { font-size: 0.65rem; }
+    .unit-price-tag { font-size: 0.58rem; }
+    .record-low-badge { font-size: 0.48rem; padding: 0.08rem 0.3rem; top: 4px; left: 4px; }
   }
   @media (max-width: 400px) {
     .deals-grid { grid-template-columns: 1fr; }
@@ -698,11 +705,34 @@
     return categoryConfig['Autre'];
   }
 
+  const countryFlags = {
+    'mexique':'🇲🇽','états-unis':'🇺🇸','etats-unis':'🇺🇸','usa':'🇺🇸',
+    'chili':'🇨🇱','pérou':'🇵🇪','perou':'🇵🇪','argentine':'🇦🇷',
+    'colombie':'🇨🇴','costa rica':'🇨🇷','équateur':'🇪🇨','equateur':'🇪🇨',
+    'guatemala':'🇬🇹','honduras':'🇭🇳','brésil':'🇧🇷','bresil':'🇧🇷',
+    'maroc':'🇲🇦','espagne':'🇪🇸','france':'🇫🇷','italie':'🇮🇹',
+    'grèce':'🇬🇷','grece':'🇬🇷','chine':'🇨🇳','thaïlande':'🇹🇭',
+    'thailande':'🇹🇭','inde':'🇮🇳','nouvelle-zélande':'🇳🇿',
+    'nouvelle-zelande':'🇳🇿','australie':'🇦🇺','afrique du sud':'🇿🇦',
+    'israel':'🇮🇱','israël':'🇮🇱','turquie':'🇹🇷','vietnam':'🇻🇳',
+    'philippines':'🇵🇭','pologne':'🇵🇱','belgique':'🇧🇪','portugal':'🇵🇹',
+    'république dominicaine':'🇩🇴','republique dominicaine':'🇩🇴',
+    'jamaïque':'🇯🇲','jamaique':'🇯🇲','cuba':'🇨🇺','panama':'🇵🇦',
+    'nicaragua':'🇳🇮','el salvador':'🇸🇻','kenya':'🇰🇪',
+    'égypte':'🇪🇬','egypte':'🇪🇬','tunisie':'🇹🇳',
+  };
+
   function getOriginBadge(origin) {
     if (!origin) return '';
     const lower = origin.toLowerCase();
     const isLocal = lower.includes('canada') || lower.includes('québec') || lower.includes('quebec');
     if (isLocal) return '<span class="origin-badge local"><i class="fas fa-leaf" style="font-size: 0.5rem;"></i> Local</span>';
+    // Try to find a flag emoji for the country
+    const norm = lower.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    for (const [country, flag] of Object.entries(countryFlags)) {
+      const cNorm = country.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      if (norm.includes(cNorm)) return `<span class="origin-badge imported">${flag}</span>`;
+    }
     return `<span class="origin-badge imported">${origin}</span>`;
   }
 

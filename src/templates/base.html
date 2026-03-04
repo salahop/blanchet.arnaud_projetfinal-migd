@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NutriPrix - L'épicerie à rabais - {% block title %}{% endblock %}</title>
+    <title>NutriPrix - L'épicerie à rabais</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='22' width='100' height='100' fill='%230D9488'/><path d='M68 28c-8 2-16 8-22 16-6 8-10 18-10 28 0 0 6-4 14-10 8-6 16-14 20-24 2-4 2-8-2-10z' fill='white'/><path d='M36 72c2-10 6-20 12-28' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round'/></svg>" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
@@ -788,15 +788,22 @@
         .search-row { flex-direction: column; }
         .btn-search-external { justify-content: center; padding: 0.55rem; font-size: 0.8rem; }
 
-        /* Flex rows wrap on mobile */
-        .d-flex { flex-wrap: wrap; }
-
         /* Tables */
         table { font-size: 0.72rem; }
         table th, table td { padding: 0.3rem 0.45rem; }
 
         /* Chart containers */
         canvas { max-width: 100%; }
+
+        /* Header right block: stack vertically on mobile */
+        .header-right { gap: 0.3rem !important; }
+        .header-right .stat-card { font-size: 0.65rem !important; padding: 0.2rem 0.4rem !important; }
+
+        /* Chatbot FAB smaller on mobile */
+        .chat-fab { width: 48px; height: 48px; font-size: 1.2rem; bottom: 1rem; right: 1rem; }
+
+        /* Chat panel full-width on mobile */
+        .chat-panel { width: calc(100vw - 1rem); right: 0.5rem; bottom: 0.5rem; max-height: calc(100dvh - 1rem); }
       }
 
       /* ===== CHATBOT OVERLAY ===== */
@@ -1465,7 +1472,7 @@
         chatOpen = !chatOpen;
         document.getElementById('chatFab').classList.toggle('hidden', chatOpen);
         document.getElementById('chatPanel').classList.toggle('open', chatOpen);
-        if (chatOpen) document.getElementById('chatInput').focus();
+        if (chatOpen) setTimeout(() => document.getElementById('chatInput').focus(), 100);
       }
 
       function sendQuickAction(text) {

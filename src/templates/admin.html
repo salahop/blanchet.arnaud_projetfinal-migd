@@ -66,6 +66,13 @@
     border: 1px solid rgba(5, 150, 105, 0.15);
     white-space: nowrap;
   }
+
+  @media (max-width: 576px) {
+    .admin-table th, .admin-table td { font-size: 0.6rem; padding: 0.3rem 0.25rem; }
+    .admin-table .retailer-badge,
+    .admin-table .category-badge,
+    .admin-table .origin-badge { font-size: 0.55rem; padding: 0.1rem 0.3rem; }
+  }
 {% endblock %}
 
 {% block content %}

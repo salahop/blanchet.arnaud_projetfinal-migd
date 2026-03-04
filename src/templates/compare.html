@@ -232,6 +232,19 @@
     margin: 0 auto;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 576px) {
+    .compare-search-section { padding: 1.5rem 0.5rem 1rem; }
+    .compare-search-section h2 { font-size: 1.2rem; }
+    .compare-search-section p { font-size: 0.78rem; }
+    .results-header { flex-direction: column; align-items: flex-start !important; gap: 0.5rem; }
+    .results-header h4 { font-size: 1rem; }
+    .retailer-compare-card .compare-price { font-size: 1.4rem; }
+    .retailer-compare-card .retailer-name { font-size: 0.75rem; margin-bottom: 0.5rem; }
+    .retailer-compare-card { padding: 1rem 0.6rem; }
+    .chart-container { height: 220px !important; }
+    .related-item { font-size: 0.7rem; padding: 0.25rem 0.5rem; }
+  }
 {% endblock %}
 
 {% block content %}

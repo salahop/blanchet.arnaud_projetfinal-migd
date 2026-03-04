@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NutriPrix - {% block title %}{% endblock %}</title>
+    <title>NutriPrix - L'épicerie à rabais - {% block title %}{% endblock %}</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='22' width='100' height='100' fill='%230D9488'/><path d='M68 28c-8 2-16 8-22 16-6 8-10 18-10 28 0 0 6-4 14-10 8-6 16-14 20-24 2-4 2-8-2-10z' fill='white'/><path d='M36 72c2-10 6-20 12-28' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round'/></svg>" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
@@ -771,7 +771,32 @@
       @media (max-width: 576px) {
         .stat-value { font-size: 1.25rem; }
         .hero-gradient { padding: 1.25rem !important; }
-        .page-content { padding: 1rem; }
+        .page-content { padding: 0.75rem; }
+
+        /* Header: shrink date chip, prevent overlap */
+        .top-header { padding: 0.6rem 0.75rem; gap: 0.4rem; }
+        .page-title { font-size: 0.88rem; }
+        .header-date-chip { font-size: 0.65rem; padding: 0.2rem 0.55rem; display: none; }
+        .basket-header-btn { width: 32px; height: 32px; font-size: 0.78rem; }
+
+        /* Cards never overflow viewport */
+        .card-body { overflow-x: auto; }
+
+        /* Search sections (compare, historique, calendrier) */
+        .search-hero { font-size: 0.82rem; }
+        .search-hero input { font-size: 0.82rem !important; }
+        .search-row { flex-direction: column; }
+        .btn-search-external { justify-content: center; padding: 0.55rem; font-size: 0.8rem; }
+
+        /* Flex rows wrap on mobile */
+        .d-flex { flex-wrap: wrap; }
+
+        /* Tables */
+        table { font-size: 0.72rem; }
+        table th, table td { padding: 0.3rem 0.45rem; }
+
+        /* Chart containers */
+        canvas { max-width: 100%; }
       }
 
       /* ===== CHATBOT OVERLAY ===== */

@@ -179,6 +179,20 @@
     text-align: center;
     margin-bottom: 0.5rem;
   }
+
+  @media (max-width: 576px) {
+    .changes-hero h2 { font-size: 1.2rem; }
+    .changes-hero p { font-size: 0.75rem; }
+    .changes-summary { gap: 0.4rem; }
+    .changes-pill { padding: 0.4rem 0.75rem; font-size: 0.7rem; }
+    .changes-pill .pill-value { font-size: 1rem; }
+    .tab-toggle { gap: 0; }
+    .tab-toggle button { padding: 0.4rem 0.8rem; font-size: 0.72rem; }
+    .change-row { gap: 0.5rem; padding: 0.6rem 0.5rem; flex-wrap: wrap; }
+    .change-info { min-width: 0; flex: 1 1 100%; }
+    .change-prices { text-align: left; flex: 1; }
+    .change-add-btn { width: 28px; height: 28px; }
+  }
 {% endblock %}
 
 {% block content %}

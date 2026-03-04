@@ -371,24 +371,20 @@ def get_suggestions():
             return jsonify({'suggestions': []})
 
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
+            # Search ALL products in DB (not just current week) so users
+            # can find items at regular price that aren't on sale this week.
+            # Return normalized_name for display and comparable_name for lookups.
             cur.execute("""
-                WITH latest_per_retailer AS (
-                    SELECT fp.retailer_id, MAX(d.date) as max_date
-                    FROM fact_price fp
-                    JOIN dim_date d ON fp.date_id = d.date_id
-                    GROUP BY fp.retailer_id
-                )
-                SELECT DISTINCT p.comparable_name
+                SELECT DISTINCT ON (p.comparable_name)
+                    p.comparable_name, fp.normalized_name
                 FROM dim_product p
-                JOIN fact_price fp ON p.product_id = fp.product_id
-                JOIN dim_date d ON fp.date_id = d.date_id
-                JOIN latest_per_retailer lpr
-                  ON fp.retailer_id = lpr.retailer_id AND d.date = lpr.max_date
+                JOIN fact_price fp ON fp.product_id = p.product_id
                 WHERE p.comparable_name ILIKE %s
                   AND p.comparable_name NOT LIKE '%% ou %%'
+                ORDER BY p.comparable_name, fp.date_id DESC
                 LIMIT 10
             """, (f'%{query_text}%',))
-            suggestions = [row['comparable_name'] for row in cur.fetchall()]
+            suggestions = [{'value': row['comparable_name'], 'label': row['normalized_name'] or row['comparable_name']} for row in cur.fetchall()]
 
         return jsonify({'suggestions': suggestions})
     except Exception as e:
@@ -849,6 +845,32 @@ def compare_product(product_name):
 
     try:
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
+            # Normalize: hyphens/underscores → spaces
+            import re as _re
+            product_name = product_name.replace('-', ' ').replace('_', ' ')
+            product_name = _re.sub(r'\s+', ' ', product_name).strip()
+
+            # Resolve product_name to a valid comparable_name if needed
+            cur.execute("SELECT 1 FROM dim_product WHERE comparable_name = %s LIMIT 1", (product_name,))
+            if not cur.fetchone():
+                # Try basic French singularization
+                singular = product_name
+                if singular.endswith('es') and len(singular) > 3:
+                    singular = singular[:-1]
+                elif singular.endswith('s') and not singular.endswith('ss'):
+                    singular = singular[:-1]
+
+                for attempt in [product_name, singular]:
+                    cur.execute("""
+                        SELECT comparable_name FROM dim_product
+                        WHERE comparable_name ILIKE %s AND comparable_name NOT LIKE '%% ou %%'
+                        ORDER BY comparable_name LIMIT 1
+                    """, (f'%{attempt}%',))
+                    match = cur.fetchone()
+                    if match:
+                        product_name = match['comparable_name']
+                        break
+
             # Current prices (only from each retailer's latest flyer)
             cur.execute("""
                 WITH latest_per_retailer AS (
@@ -886,11 +908,74 @@ def compare_product(product_name):
                         p[f] = float(p[f])
                 if p.get('discount_pct') is not None:
                     p['discount_pct'] = int(p['discount_pct'])
+                p['is_estimated'] = False
 
-            # Enrich with unit prices for fair cross-retailer comparison
-            enrich_with_unit_prices(current)
-            for p in current:
+            # Estimated regular prices for retailers NOT in current flyers
+            current_retailers = {p['retailer'] for p in current}
+            if current_retailers:
+                placeholders = ','.join(['%s'] * len(current_retailers))
+                cur.execute(f"""
+                    SELECT DISTINCT ON (r.name)
+                        r.name as retailer,
+                        fp.normalized_name as name,
+                        p.category,
+                        COALESCE(fp.regular_price, fp.price) as price,
+                        fp.regular_price,
+                        fp.quantity,
+                        fp.origin,
+                        d.date,
+                        NULL as discount_pct
+                    FROM fact_price fp
+                    JOIN dim_product p ON fp.product_id = p.product_id
+                    JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                    JOIN dim_date d ON fp.date_id = d.date_id
+                    WHERE p.comparable_name = %s
+                      AND r.name NOT IN ({placeholders})
+                      AND fp.price IS NOT NULL
+                    ORDER BY r.name, d.date DESC
+                """, (product_name, *current_retailers))
+            else:
+                # No current prices at all — get last known for every retailer
+                cur.execute("""
+                    SELECT DISTINCT ON (r.name)
+                        r.name as retailer,
+                        fp.normalized_name as name,
+                        p.category,
+                        COALESCE(fp.regular_price, fp.price) as price,
+                        fp.regular_price,
+                        fp.quantity,
+                        fp.origin,
+                        d.date,
+                        NULL as discount_pct
+                    FROM fact_price fp
+                    JOIN dim_product p ON fp.product_id = p.product_id
+                    JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                    JOIN dim_date d ON fp.date_id = d.date_id
+                    WHERE p.comparable_name = %s
+                      AND fp.price IS NOT NULL
+                    ORDER BY r.name, d.date DESC
+                """, (product_name,))
+
+            estimated = cur.fetchall()
+            for p in estimated:
+                p['date'] = str(p['date'])
+                p['last_seen_date'] = p['date']
+                for f in ('price', 'regular_price'):
+                    if p.get(f) is not None:
+                        p[f] = float(p[f])
+                p['discount_pct'] = None
+                p['is_estimated'] = True
+
+            # Merge current + estimated, then enrich with unit prices together
+            all_prices = current + estimated
+            enrich_with_unit_prices(all_prices)
+            for p in all_prices:
                 check_unit_price_plausibility(p)
+
+            # Drop estimated prices that are unreliable (unit mismatch or anomaly)
+            all_prices = [p for p in all_prices
+                          if not p.get('is_estimated')
+                          or (not p.get('unit_mismatch') and not p.get('anomaly_warning'))]
 
             # Price history (all dates, all retailers)
             cur.execute("""
@@ -930,7 +1015,7 @@ def compare_product(product_name):
 
         return jsonify({
             'product_name': product_name,
-            'current_prices': current,
+            'current_prices': all_prices,
             'price_history': history,
             'related': related
         })
@@ -1590,6 +1675,15 @@ def historique_product(product_name):
 
     try:
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
+            # Fetch normalized_name for display
+            cur.execute("""
+                SELECT fp.normalized_name FROM fact_price fp
+                JOIN dim_product p ON fp.product_id = p.product_id
+                WHERE p.comparable_name = %s LIMIT 1
+            """, (product_name,))
+            dn = cur.fetchone()
+            display_name = dn['normalized_name'] if dn else product_name
+
             # Full price history
             cur.execute("""
                 SELECT r.name as retailer, d.date, fp.price, fp.regular_price
@@ -1603,7 +1697,7 @@ def historique_product(product_name):
             rows = cur.fetchall()
 
             if not rows:
-                return jsonify({'product_name': product_name, 'history': [], 'current': None, 'good_deal': None, 'avg_all_weeks': None})
+                return jsonify({'product_name': product_name, 'display_name': display_name, 'history': [], 'current': None, 'good_deal': None, 'avg_all_weeks': None})
 
             # Compute overall average
             all_prices = [float(r['price']) for r in rows]
@@ -1652,6 +1746,7 @@ def historique_product(product_name):
 
         return jsonify({
             'product_name': product_name,
+            'display_name': display_name,
             'history': history,
             'avg_all_weeks': avg_all,
             'current': {
@@ -1729,6 +1824,15 @@ def calendrier_product(product_name):
 
     try:
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
+            # Fetch normalized_name for display
+            cur.execute("""
+                SELECT fp.normalized_name FROM fact_price fp
+                JOIN dim_product p ON fp.product_id = p.product_id
+                WHERE p.comparable_name = %s LIMIT 1
+            """, (product_name,))
+            dn = cur.fetchone()
+            display_name = dn['normalized_name'] if dn else product_name
+
             cur.execute("""
                 SELECT r.name as retailer, d.date, fp.price, fp.regular_price,
                        CASE WHEN fp.regular_price IS NOT NULL AND fp.regular_price > fp.price
@@ -1746,7 +1850,7 @@ def calendrier_product(product_name):
             rows = cur.fetchall()
 
             if not rows:
-                return jsonify({'product_name': product_name, 'dates': [], 'retailers': [], 'grid': {}, 'prediction': None})
+                return jsonify({'product_name': product_name, 'display_name': display_name, 'dates': [], 'retailers': [], 'grid': {}, 'prediction': None})
 
             grid = {}
             dates = set()
@@ -1827,6 +1931,7 @@ def calendrier_product(product_name):
 
         return jsonify({
             'product_name': product_name,
+            'display_name': display_name,
             'dates': sorted_dates,
             'retailers': sorted(grid.keys()),
             'grid': grid,

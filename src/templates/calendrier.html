@@ -276,7 +276,7 @@
 
       currentCalProduct = name;
       results.style.display = 'block';
-      document.getElementById('gridTitle').textContent = `Historique des promotions — ${data.product_name}`;
+      document.getElementById('gridTitle').textContent = `Historique des promotions — ${data.display_name || data.product_name}`;
       renderRecommendation(data);
       renderPrediction(data.prediction);
       renderGrid(data);

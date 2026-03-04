@@ -167,6 +167,26 @@
     color: white;
   }
 
+  /* ===== ESTIMATED PRICE CARD ===== */
+  .retailer-compare-card.estimated {
+    border-style: dashed;
+    border-color: var(--border);
+    opacity: 0.8;
+  }
+  .retailer-compare-card.estimated:hover {
+    opacity: 0.95;
+  }
+  .badge-estimated {
+    font-size: 0.58rem;
+    color: #92400E;
+    background: #FEF3C7;
+    border: 1px solid #FCD34D;
+    padding: 0.1rem 0.4rem;
+    border-radius: var(--radius-full);
+    display: inline-block;
+    margin-top: 0.2rem;
+  }
+
   /* ===== RELATED PRODUCTS ===== */
   .related-section h6 {
     font-size: 0.82rem;
@@ -322,49 +342,64 @@
         return;
       }
 
-      const prices = data.current_prices.filter(p => p.price != null && !p.unit_mismatch);
+      // Split into current, estimated, and mismatch
+      const currentPrices = data.current_prices.filter(p => p.price != null && !p.unit_mismatch && !p.is_estimated);
+      const estimatedPrices = data.current_prices.filter(p => p.price != null && !p.unit_mismatch && p.is_estimated);
       const mismatchPrices = data.current_prices.filter(p => p.price != null && p.unit_mismatch);
+      const prices = [...currentPrices, ...estimatedPrices]; // all non-mismatch
 
       prices.sort((a, b) => (a.unit_price || a.price) - (b.unit_price || b.price));
       const bestUnitPrice = prices.length > 0 ? (prices[0].unit_price || prices[0].price) : 0;
 
       currentCompareName = productName;
-      selectedRetailer = null; // Reset selection
+      selectedRetailer = null;
       document.getElementById('compareAddBasket').style.display = 'flex';
       document.getElementById('resultProductName').textContent =
         (prices[0] || mismatchPrices[0] || {}).name || productName;
       const totalCount = prices.length + mismatchPrices.length;
-      document.getElementById('resultRetailerCount').textContent =
-        `- Disponible chez ${totalCount} detaillant${totalCount > 1 ? 's' : ''}`;
+      const estCount = estimatedPrices.length;
+      let countText = `- Disponible chez ${totalCount} detaillant${totalCount > 1 ? 's' : ''}`;
+      if (estCount > 0) countText += ` (${estCount} prix estime${estCount > 1 ? 's' : ''})`;
+      document.getElementById('resultRetailerCount').textContent = countText;
 
       const cardsEl = document.getElementById('retailerCards');
       cardsEl.innerHTML = '';
-      prices.forEach((p, idx) => {
+
+      function renderCard(p) {
         const up = p.unit_price || p.price;
-        const isBest = up === bestUnitPrice;
+        const isBest = !p.is_estimated && up === bestUnitPrice;
         const retClass = getRetailerClass(p.retailer);
         const hasUnitPrice = p.unit_price && p.unit_label;
+        const isEst = p.is_estimated;
         const anomalyHtml = p.anomaly_warning
           ? `<div class="compare-meta" style="color: #D97706; font-size: 0.65rem;"><i class="fas fa-exclamation-triangle"></i> Prix unitaire inhabituel</div>`
           : '';
-        cardsEl.innerHTML += `
+        const estimatedBadge = isEst
+          ? `<div><span class="badge-estimated" title="Dernier prix observe le ${p.last_seen_date || p.date}"><i class="fas fa-clock"></i> Prix estime</span></div>`
+          : '';
+        return `
           <div class="col-lg-2 col-md-4 col-6">
-            <div class="retailer-compare-card selectable ${isBest ? 'best-price' : ''}" ${p.anomaly_warning ? 'style="border-color: #FBBF24;"' : ''}
+            <div class="retailer-compare-card selectable ${isBest ? 'best-price' : ''} ${isEst ? 'estimated' : ''}"
+                 ${p.anomaly_warning ? 'style="border-color: #FBBF24;"' : ''}
                  data-retailer="${p.retailer}">
               <div class="card-check"><i class="fas fa-check"></i></div>
               <div class="retailer-name">
                 <span class="badge-retailer ${retClass}"><i class="fas fa-store"></i> ${p.retailer}</span>
               </div>
+              ${estimatedBadge}
               <div class="compare-price">${formatPrice(p.price)}</div>
               <div class="compare-quantity">${p.quantity || ''}</div>
-              ${p.regular_price ? `<div class="compare-regular">${formatPrice(p.regular_price)}</div>` : ''}
+              ${!isEst && p.regular_price ? `<div class="compare-regular">${formatPrice(p.regular_price)}</div>` : ''}
               ${p.discount_pct ? `<div class="compare-discount"><span class="badge-discount">-${p.discount_pct}%</span></div>` : ''}
               ${hasUnitPrice ? `<div class="compare-unit-price">${formatPrice(up)} ${p.unit_label}</div>` : ''}
               ${anomalyHtml}
             </div>
           </div>
         `;
-      });
+      }
+
+      prices.forEach(p => { cardsEl.innerHTML += renderCard(p); });
+
       const unitLabelsMap = {'unité': "l'unité", 'lb': 'la lb', 'kg': 'le kg', 'L': 'le L'};
       const dominantUnit = prices.length > 0 ? (prices[0].unit_label || null) : null;
       mismatchPrices.forEach(p => {
@@ -373,14 +408,19 @@
         const mismatchText = dominantUnit
           ? `Format different (${itemUnit} vs ${dominantUnit})`
           : 'Format different';
+        const isEst = p.is_estimated;
+        const estimatedBadge = isEst
+          ? `<div><span class="badge-estimated" title="Dernier prix observe le ${p.last_seen_date || p.date}"><i class="fas fa-clock"></i> Prix estime</span></div>`
+          : '';
         cardsEl.innerHTML += `
           <div class="col-lg-2 col-md-4 col-6">
-            <div class="retailer-compare-card selectable" style="opacity: 0.65;"
+            <div class="retailer-compare-card selectable ${isEst ? 'estimated' : ''}" style="opacity: 0.65;"
                  data-retailer="${p.retailer}">
               <div class="card-check"><i class="fas fa-check"></i></div>
               <div class="retailer-name">
                 <span class="badge-retailer ${retClass}"><i class="fas fa-store"></i> ${p.retailer}</span>
               </div>
+              ${estimatedBadge}
               <div class="compare-price">${formatPrice(p.price)}</div>
               <div class="compare-meta">${p.quantity || ''}</div>
               <div class="compare-meta" style="color: var(--warning-dark); font-style: italic;">

@@ -138,8 +138,8 @@ projetfinal-migd/
 | Page | URL | Description |
 |------|-----|-------------|
 | Aubaines | `/deals` | Deal cards with emoji headers, discount badges, market/faux-rabais badges, origin badges, sorting (discount/market/unit price/faux rabais), category, retailer & origin filters, search |
-| Comparateur | `/compare` | Search a product, see prices at all 6 retailers, price history chart, related products |
-| Mon Panier | `/basket` | Build a shopping list, compare total cost across retailers, smart split optimization |
+| Comparateur | `/compare` | Search a product, see current + estimated regular prices at all 6 retailers, selectable cards, price history chart, related products |
+| Mon Panier | `/basket` | Build a shopping list with retailer choice, estimated regular prices for non-sale items, savings vs regular price, per-store grouping |
 | Tendances | `/trends` | Category x retailer heatmap, retailer ranking (overall & by category), 14+ auto-generated insights |
 | Historique | `/historique` | Search a product, see 11-week price history chart, good-deal indicator vs average, category inflation trends |
 | Quand acheter? | `/calendrier` | Search a product, see promotion calendar grid (retailers x weeks), promotion frequency prediction |
@@ -153,8 +153,8 @@ projetfinal-migd/
 |----------|-------------|
 | `/api/deals?page=&limit=&category=&retailer=&sort=&search=&origin=` | Paginated deals with fair_price, vs_market_pct, unit_price, origin filter |
 | `/api/deals/stats` | Hero stats, category, retailer & origin breakdowns |
-| `/api/compare/<product_name>` | Cross-retailer prices, history, related products |
-| `/api/suggestions?q=` | Autocomplete suggestions for product search |
+| `/api/compare/<product_name>` | Cross-retailer prices (current + estimated regular), history, related products. `is_estimated` flag on estimated prices |
+| `/api/suggestions?q=` | Autocomplete suggestions across ALL products in DB (not just current week) |
 | `/api/basket/compare` (POST) | Compare basket cost, smart split |
 | `/api/trends/heatmap` | Category x retailer avg prices |
 | `/api/trends/ranking?category=` | Retailer ranking |
@@ -444,6 +444,15 @@ All 66 flyers (6 retailers x 11 weeks) extracted successfully. Week 20260226 was
 | **Total** | **66** | **~15,300** |
 
 ## Development History
+
+### 2026-03-04 - Estimated regular prices, retailer choice in basket/compare, savings calculator, bakery unit fix
+
+- **Estimated regular prices for all products** (`src/api/routes.py`, `src/templates/compare.html`, `src/templates/basket.html`): DB has 5,780 unique products but only ~1,233 in current flyers. Now shows **estimated regular prices** for products not in current circulaires using last known `COALESCE(regular_price, price)`. Suggestions search all 5,780 products. Compare endpoint returns both current + estimated prices with `is_estimated` flag and `last_seen_date`. UI shows dashed-border cards with "Prix estimé" badge for estimated prices. Basket shows clock icon for estimated items and count in summary
+- **Retailer choice in basket** (`src/templates/basket.html`, `src/templates/base.html`): When adding a product from search, inline retailer picker shows all available prices sorted by unit price. User picks their store. `addToBasketGlobal(name, retailer)` with localStorage persistence. Change retailer button on each basket item. Dedup on name only (one entry per product, updates retailer if different)
+- **Selectable cards in compare** (`src/templates/compare.html`): Click to select a card (visual check circle), then "Ajouter au panier" adds the selected retailer. Auto-selects best price card
+- **Savings calculator** (`src/templates/basket.html`): Green savings card shows estimated savings vs regular price using `regular_price` from API response
+- **Bakery per-unit pricing** (`src/helpers.py`): Added `PER_UNIT_CATEGORIES` set — forces "Boulangerie et pâtisserie" products to use $/unit comparison instead of $/kg (bread is compared per loaf, not per kilogram)
+- **Always show unit price** (`src/templates/compare.html`, `src/templates/basket.html`): Unit price parenthetical shown even when equal to item price (e.g., bread: "2,00$ (2,00$ / l'unité)")
 
 ### 2026-03-03 - Slash parsing fix, unit-aware false merge detection, compare UI overhaul, suggestions cleanup
 

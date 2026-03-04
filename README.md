@@ -17,9 +17,12 @@ Un système complet pour collecter automatiquement les circulaires d'épiceries 
 
 - **Téléchargement automatique** des circulaires PDF depuis les sites web des détaillants
 - **Extraction par VLM** (GPT-5.2) en 6 étapes : noms, origines, quantités, prix de vente, prix réguliers, validation
-- **Tableau de bord Flask** avec visualisation des prix et indicateurs économiques (IPC, inflation)
+- **Normalisation cross-détaillants** (Mistral Large 3) : catégorisation, noms normalisés, prix unitaires, correspondance inter-magasins
+- **Tableau de bord Flask** avec 9 pages : aubaines, comparateur, panier d'épicerie, tendances, historique, calendrier des promotions, qualité de normalisation, admin, indicateurs économiques
+- **Panier d'épicerie intelligent** : choix du détaillant, prix réguliers estimés pour les produits hors circulaire, calcul d'économies vs prix régulier
 - **Benchmarking** automatisé avec comparaison floue contre des fichiers de vérité terrain
-- **Stockage MongoDB** des données extraites
+- **Pipeline hebdomadaire automatisé** avec Docker, qualité gates, notifications, et tracking de coûts
+- **Stockage PostgreSQL** en schéma étoile (dim_product, dim_retailer, dim_date, fact_price)
 
 ## Architecture du pipeline d'extraction
 

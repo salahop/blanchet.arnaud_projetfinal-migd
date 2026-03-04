@@ -153,15 +153,24 @@
   }
 
   /* ===== BASKET ITEM ===== */
+  /* checkbox | name | retailer | qty | price | delete */
   .basket-item {
-    display: flex;
+    display: grid;
+    grid-template-columns: 20px 1fr 110px 58px 70px 24px;
     align-items: center;
-    gap: 0.6rem;
-    padding: 0.65rem 0.85rem;
+    column-gap: 0.35rem;
+    padding: 0.55rem 0.75rem;
     border-bottom: 1px solid var(--border-light);
     font-size: 0.85rem;
     animation: fadeInUp 300ms var(--ease-out);
     transition: all 250ms var(--ease-out);
+  }
+  @media (max-width: 576px) {
+    .basket-item {
+      grid-template-columns: 20px 1fr 90px 48px 58px 20px;
+      column-gap: 0.25rem;
+      padding: 0.5rem 0.5rem;
+    }
   }
   .basket-item:last-child { border-bottom: none; }
   .basket-item:hover { background: var(--surface-dim); }
@@ -172,10 +181,8 @@
     height: 18px;
     accent-color: var(--primary);
     cursor: pointer;
-    flex-shrink: 0;
   }
   .basket-item .item-name {
-    flex: 1;
     font-weight: 500;
     color: var(--dark);
     min-width: 0;
@@ -183,17 +190,33 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .basket-item .item-retailer {
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .basket-item .item-qty-cell {
+    text-align: center;
+  }
+  .basket-item .item-price-col {
+    text-align: right;
+  }
   .basket-item .item-price {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-weight: 700;
     color: var(--dark);
     font-size: 0.88rem;
     white-space: nowrap;
+    display: block;
   }
   .basket-item .item-detail {
     font-size: 0.68rem;
     color: var(--tertiary);
     white-space: nowrap;
+  }
+  .basket-item .item-status {
+    grid-column: 3 / 6;
+    text-align: right;
   }
   .basket-item .remove-btn {
     background: none;
@@ -201,12 +224,11 @@
     color: var(--muted);
     font-size: 0.75rem;
     cursor: pointer;
-    padding: 0.25rem 0.4rem;
+    padding: 0.2rem;
     border-radius: var(--radius-sm);
-    transition: all 150ms;
-    flex-shrink: 0;
     opacity: 0;
     transition: all 200ms;
+    text-align: center;
   }
   .basket-item:hover .remove-btn { opacity: 1; }
   .basket-item .remove-btn:hover {
@@ -521,7 +543,7 @@
     const stored = getBasketItems();
     if (stored.length > 0) {
       stored.forEach(s => {
-        const item = { name: s.name, bestPrice: null, retailer: s.retailer || null, unitLabel: null, checked: false, loading: true };
+        const item = { name: s.name, displayName: s.displayName || null, bestPrice: null, retailer: s.retailer || null, unitLabel: null, checked: false, loading: true };
         basketItems.push(item);
         fetchBestPrice(item);
       });
@@ -530,7 +552,7 @@
   }
 
   function persistToStorage() {
-    const items = basketItems.map(i => ({ name: i.name, retailer: i.retailer || null, addedAt: Date.now() }));
+    const items = basketItems.map(i => ({ name: i.name, displayName: i.displayName || null, retailer: i.retailer || null, addedAt: Date.now() }));
     saveBasketItems(items);
   }
 
@@ -543,7 +565,7 @@
   }
 
   function addItem(name, retailer) {
-    name = name.toLowerCase().trim();
+    name = name.toLowerCase().trim().replace(/-/g, ' ').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
     retailer = retailer || null;
     if (!name) return;
     const existing = basketItems.find(i => i.name === name);
@@ -558,7 +580,7 @@
       return;
     }
 
-    const item = { name, bestPrice: null, retailer, unitLabel: null, checked: false, loading: true };
+    const item = { name, displayName: null, bestPrice: null, retailer, unitLabel: null, checked: false, loading: true };
     basketItems.push(item);
     persistToStorage();
     renderBasket();
@@ -580,6 +602,13 @@
       if (prices.length === 0) {
         container.innerHTML = `<div class="retailer-picker"><div class="retailer-picker-loading" style="color: var(--warning);">Aucun prix trouve pour "${name}"</div></div>`;
         setTimeout(() => { container.innerHTML = ''; }, 2000);
+        return;
+      }
+
+      // Auto-add if only one retailer available
+      if (prices.length === 1) {
+        container.innerHTML = '';
+        addItem(name, prices[0].retailer);
         return;
       }
 
@@ -624,6 +653,10 @@
       if (data.current_prices && data.current_prices.length > 0) {
         const allPrices = data.current_prices.filter(p => p.price != null);
         allPriceData[item.name] = allPrices;
+        // Grab normalized_name from API for display
+        if (!item.displayName && allPrices.length > 0 && allPrices[0].name) {
+          item.displayName = allPrices[0].name;
+        }
         const hasMismatch = allPrices.some(p => p.unit_mismatch);
         if (allPrices.length > 0) {
           let chosen;
@@ -769,7 +802,7 @@
       const price = item.bestPrice != null ? item.bestPrice.toFixed(2) : '';
       const qty = item.quantity || '';
       const retailer = item.retailer || '';
-      csv += `"${item.name}","${qty}",${price},"${retailer}"\n`;
+      csv += `"${item.displayName || item.name}","${qty}",${price},"${retailer}"\n`;
     });
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
@@ -890,40 +923,55 @@
 
   function renderItemRow(item, showRetailer) {
     const esc = item.name.replace(/'/g, "\\'");
+    const displayName = item.displayName || item.name;
     const checkedClass = item.checked ? ' checked' : '';
     const checkedAttr = item.checked ? ' checked' : '';
 
-    let rightHtml;
+    // 6-column grid: checkbox | name | retailer | qty | price | delete
+    let retailerHtml = '';
+    let qtyHtml = '';
+    let priceHtml = '';
+
     if (item.loading) {
-      rightHtml = '<span class="item-detail"><i class="fas fa-spinner fa-spin me-1"></i>Recherche...</span>';
+      // Span columns 3-5 for loading state
+      retailerHtml = `<div class="item-status"><i class="fas fa-spinner fa-spin me-1"></i>Recherche...</div>`;
+      qtyHtml = '';
+      priceHtml = '';
     } else if (item.bestPrice != null) {
+      // Col 3: retailer badge + change btn + warning icons
       const retBadge = item.retailer
         ? `<span class="badge-retailer ${getRetailerClass(item.retailer)}" style="font-size: 0.62rem; padding: 0.08rem 0.3rem;"><i class="fas fa-store"></i> ${item.retailer}</span>`
         : '';
       const changeBtn = item.retailer
         ? `<button class="btn-change-retailer" onclick="event.stopPropagation(); changeRetailer('${esc}')" title="Changer de magasin"><i class="fas fa-arrows-rotate"></i></button>`
         : '';
-      const qtyHtml = item.quantity ? `<span class="item-qty">${item.quantity}</span>` : '';
+      const icons = [
+        item.hasMismatch ? `<span style="color: #D97706;" title="Formats differents"><i class="fas fa-triangle-exclamation"></i></span>` : '',
+        item.isEstimated ? `<span style="color: #92400E; font-size: 0.6rem;" title="Prix regulier estime"><i class="fas fa-clock"></i></span>` : ''
+      ].filter(Boolean).join('');
+      retailerHtml = `<div class="item-retailer">${retBadge}${changeBtn}${icons}</div>`;
+
+      // Col 4: quantity
+      qtyHtml = `<div class="item-qty-cell">${item.quantity ? `<span class="item-qty">${item.quantity}</span>` : ''}</div>`;
+
+      // Col 5: price + unit price
       const unitHtml = (item.unitPrice && item.unitLabel)
-        ? `<span class="item-unit-info">(${formatPrice(item.unitPrice)} / ${item.unitLabel})</span>`
+        ? `<span class="item-unit-info">${formatPrice(item.unitPrice)} / ${item.unitLabel}</span>`
         : '';
-      const mismatchIcon = item.hasMismatch
-        ? `<span class="item-detail" style="color: #D97706;" title="Formats differents entre detaillants"><i class="fas fa-triangle-exclamation"></i></span>`
-        : '';
-      const estimatedIcon = item.isEstimated
-        ? `<span class="item-detail" style="color: #92400E; font-size: 0.6rem;" title="Prix regulier estime (sujet a changement)"><i class="fas fa-clock"></i></span>`
-        : '';
-      rightHtml = `${retBadge}${changeBtn} ${qtyHtml} ${mismatchIcon} ${estimatedIcon} <span class="item-price">${formatPrice(item.bestPrice)}</span> ${unitHtml}`;
+      priceHtml = `<div class="item-price-col"><span class="item-price">${formatPrice(item.bestPrice)}</span>${unitHtml}</div>`;
     } else {
-      rightHtml = '<span class="item-detail" style="color: var(--warning);">Non trouve</span>';
+      // Not found — span columns 3-5
+      retailerHtml = `<div class="item-status"><span style="color: var(--warning);">Non trouve</span></div>`;
+      qtyHtml = '';
+      priceHtml = '';
     }
 
     return `
       <div class="basket-item-wrapper">
         <div class="basket-item${checkedClass}">
           <input type="checkbox" class="item-check"${checkedAttr} onchange="toggleCheck('${esc}')">
-          <span class="item-name">${item.name}</span>
-          ${rightHtml}
+          <span class="item-name">${displayName}</span>
+          ${retailerHtml}${qtyHtml}${priceHtml}
           <button class="remove-btn" onclick="removeItem('${esc}')"><i class="fas fa-xmark"></i></button>
         </div>
         <div class="item-picker-slot" id="picker-${esc.replace(/[^a-z0-9]/g, '_')}"></div>

@@ -772,6 +772,223 @@
         .page-content { padding: 1rem; }
       }
 
+      /* ===== CHATBOT OVERLAY ===== */
+      .chat-fab {
+        position: fixed;
+        bottom: 1.5rem;
+        right: 1.5rem;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+        color: white;
+        border: none;
+        box-shadow: 0 4px 20px rgba(13, 148, 136, 0.35);
+        cursor: pointer;
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        transition: all 250ms var(--ease-out);
+      }
+      .chat-fab:hover {
+        transform: scale(1.08);
+        box-shadow: 0 8px 32px rgba(13, 148, 136, 0.4);
+      }
+      .chat-fab.hidden { display: none; }
+
+      .chat-panel {
+        position: fixed;
+        bottom: 1.5rem;
+        right: 1.5rem;
+        width: 380px;
+        max-height: 560px;
+        background: var(--surface);
+        border-radius: 1rem;
+        box-shadow: 0 12px 48px rgba(0,0,0,0.18);
+        border: 1px solid var(--border);
+        display: none;
+        flex-direction: column;
+        z-index: 10001;
+        overflow: hidden;
+        animation: chatSlideUp 300ms var(--ease-out);
+      }
+      .chat-panel.open { display: flex; }
+      @keyframes chatSlideUp {
+        from { opacity: 0; transform: translateY(16px) scale(0.96); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
+      .chat-header {
+        background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+        color: white;
+        padding: 0.85rem 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-shrink: 0;
+      }
+      .chat-header-title {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        font-weight: 700;
+        font-size: 0.9rem;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+      }
+      .chat-avatar {
+        width: 30px;
+        height: 30px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+      }
+      .chat-close-btn {
+        background: rgba(255,255,255,0.15);
+        border: none;
+        color: white;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 150ms;
+      }
+      .chat-close-btn:hover { background: rgba(255,255,255,0.3); }
+
+      .chat-messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        min-height: 200px;
+        max-height: 380px;
+      }
+      .chat-msg {
+        max-width: 85%;
+        padding: 0.65rem 0.9rem;
+        border-radius: var(--radius-md);
+        font-size: 0.82rem;
+        line-height: 1.5;
+        animation: fadeInUp 200ms var(--ease-out);
+        word-wrap: break-word;
+      }
+      .chat-msg.user {
+        align-self: flex-end;
+        background: var(--primary);
+        color: white;
+        border-bottom-right-radius: 4px;
+      }
+      .chat-msg.bot {
+        align-self: flex-start;
+        background: var(--surface-dim);
+        color: var(--dark);
+        border-bottom-left-radius: 4px;
+      }
+      .chat-msg .msg-price {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 700;
+        color: var(--primary-dark);
+      }
+
+      .chat-typing {
+        align-self: flex-start;
+        padding: 0.5rem 0.9rem;
+        background: var(--surface-dim);
+        border-radius: var(--radius-md);
+        font-size: 0.78rem;
+        color: var(--secondary);
+      }
+      .chat-typing .dots span {
+        animation: typingDot 1.4s infinite;
+        display: inline-block;
+      }
+      .chat-typing .dots span:nth-child(2) { animation-delay: 0.2s; }
+      .chat-typing .dots span:nth-child(3) { animation-delay: 0.4s; }
+      @keyframes typingDot {
+        0%, 60%, 100% { opacity: 0.2; }
+        30% { opacity: 1; }
+      }
+
+      .chat-quick-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        padding: 0 1rem 0.75rem;
+      }
+      .chat-chip {
+        padding: 0.3rem 0.65rem;
+        border-radius: var(--radius-full);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--secondary);
+        font-size: 0.7rem;
+        cursor: pointer;
+        transition: all 150ms;
+        white-space: nowrap;
+      }
+      .chat-chip:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+        background: var(--primary-soft);
+      }
+
+      .chat-input-area {
+        padding: 0.75rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        gap: 0.5rem;
+        flex-shrink: 0;
+      }
+      .chat-input {
+        flex: 1;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 0.55rem 0.75rem;
+        font-size: 0.82rem;
+        color: var(--dark);
+        background: var(--surface);
+        outline: none;
+        transition: border-color 200ms;
+        font-family: inherit;
+      }
+      .chat-input:focus { border-color: var(--primary); }
+      .chat-send-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: var(--radius-md);
+        background: var(--primary);
+        color: white;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        transition: all 200ms;
+        flex-shrink: 0;
+      }
+      .chat-send-btn:hover { background: var(--primary-hover); }
+      .chat-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+      @media (max-width: 576px) {
+        .chat-panel {
+          width: calc(100vw - 1rem);
+          right: 0.5rem;
+          bottom: 0.5rem;
+          max-height: calc(100vh - 4rem);
+        }
+      }
+
       {% block extra_styles %}{% endblock %}
     </style>
   </head>
@@ -985,25 +1202,28 @@
         updateBasketBadge();
       }
 
-      function addToBasketGlobal(name, retailer) {
-        name = name.toLowerCase().trim();
+      function addToBasketGlobal(name, retailer, displayName) {
+        name = name.toLowerCase().trim().replace(/-/g, ' ').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
         retailer = retailer || null;
+        displayName = displayName || null;
         if (!name) return;
         const items = getBasketItems();
         const existing = items.find(i => i.name === name);
         if (existing) {
+          if (displayName && !existing.displayName) existing.displayName = displayName;
           if (retailer && existing.retailer !== retailer) {
             existing.retailer = retailer;
             saveBasketItems(items);
-            showToast(`"${name}" mis a jour → ${retailer}`);
+            showToast(`"${existing.displayName || name}" mis a jour → ${retailer}`);
           } else {
-            showToast(`"${name}" est deja dans le panier`);
+            showToast(`"${existing.displayName || name}" est deja dans le panier`);
           }
           return;
         }
-        items.push({ name, retailer, addedAt: Date.now() });
+        items.push({ name, retailer, displayName, addedAt: Date.now() });
         saveBasketItems(items);
-        const label = retailer ? `${name} (${retailer})` : name;
+        const show = displayName || name;
+        const label = retailer ? `${show} (${retailer})` : show;
         showToast(`"${label}" ajoute au panier`);
       }
 
@@ -1031,7 +1251,7 @@
         if (!container) {
           container = document.createElement('div');
           container.id = 'toastContainer';
-          container.style.cssText = 'position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.5rem;';
+          container.style.cssText = 'position: fixed; bottom: 5.5rem; right: 1.5rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.5rem;';
           document.body.appendChild(container);
         }
         const toast = document.createElement('div');
@@ -1053,15 +1273,20 @@
     <script>
       /**
        * Custom autocomplete component — replaces native <datalist>.
+       * Suggestions are objects {value, label}. Callbacks receive value (comparable_name).
        * Usage: initAutocomplete({ inputId, dropdownId, onSelect, onSubmit })
        */
       function initAutocomplete({ inputId, dropdownId, onSelect, onSubmit, minChars = 2 }) {
         const input = document.getElementById(inputId);
         const dropdown = document.getElementById(dropdownId);
         if (!input || !dropdown) return;
-        let suggestions = [];
+        let suggestions = []; // [{value, label}]
         let highlightIdx = -1;
         let debounceTimer;
+
+        // Helper: get display label and lookup value from suggestion
+        function getLabel(s) { return (typeof s === 'object') ? (s.label || s.value) : s; }
+        function getValue(s) { return (typeof s === 'object') ? s.value : s; }
 
         function renderDropdown() {
           if (suggestions.length === 0) {
@@ -1076,14 +1301,16 @@
           const q = input.value.trim().toLowerCase();
           dropdown.innerHTML = suggestions.map((s, i) => {
             const cls = i === highlightIdx ? ' highlighted' : '';
-            // Highlight matching substring
-            const lower = s.toLowerCase();
-            const idx = lower.indexOf(q);
-            let display = s;
+            const label = getLabel(s);
+            // Highlight matching substring (accent-insensitive)
+            const lower = label.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            const qNorm = q.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            const idx = lower.indexOf(qNorm);
+            let display = label;
             if (idx >= 0 && q.length > 0) {
-              display = s.substring(0, idx) +
-                '<span class="match-highlight">' + s.substring(idx, idx + q.length) + '</span>' +
-                s.substring(idx + q.length);
+              display = label.substring(0, idx) +
+                '<span class="match-highlight">' + label.substring(idx, idx + q.length) + '</span>' +
+                label.substring(idx + q.length);
             }
             return `<div class="autocomplete-option${cls}" data-index="${i}">${display}</div>`;
           }).join('');
@@ -1131,10 +1358,16 @@
           } else if (e.key === 'Enter') {
             e.preventDefault();
             if (highlightIdx >= 0 && highlightIdx < suggestions.length) {
-              input.value = suggestions[highlightIdx];
+              input.value = getLabel(suggestions[highlightIdx]);
             }
             dropdown.classList.remove('open');
-            if (onSubmit) onSubmit(input.value.trim());
+            const selected = (highlightIdx >= 0 && highlightIdx < suggestions.length) ? suggestions[highlightIdx] : null;
+            if (selected) {
+              if (onSelect) onSelect(getValue(selected));
+              else if (onSubmit) onSubmit(getValue(selected));
+            } else {
+              if (onSubmit) onSubmit(input.value.trim());
+            }
           } else if (e.key === 'Escape') {
             dropdown.classList.remove('open');
           }
@@ -1144,10 +1377,10 @@
           const option = e.target.closest('.autocomplete-option');
           if (option) {
             const idx = parseInt(option.dataset.index);
-            input.value = suggestions[idx];
+            input.value = getLabel(suggestions[idx]);
             dropdown.classList.remove('open');
-            if (onSelect) onSelect(suggestions[idx]);
-            else if (onSubmit) onSubmit(suggestions[idx]);
+            if (onSelect) onSelect(getValue(suggestions[idx]));
+            else if (onSubmit) onSubmit(getValue(suggestions[idx]));
           }
         });
 
@@ -1162,6 +1395,153 @@
         input.addEventListener('blur', () => {
           setTimeout(() => dropdown.classList.remove('open'), 200);
         });
+      }
+    </script>
+
+    <!-- ===== CHATBOT WIDGET ===== -->
+    <button class="chat-fab" id="chatFab" onclick="toggleChat()" title="Assistant NutriPrix">
+      <i class="fas fa-comment-dots"></i>
+    </button>
+
+    <div class="chat-panel" id="chatPanel">
+      <div class="chat-header">
+        <div class="chat-header-title">
+          <div class="chat-avatar"><i class="fas fa-leaf"></i></div>
+          <span>Assistant NutriPrix</span>
+        </div>
+        <button class="chat-close-btn" onclick="toggleChat()"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-msg bot">
+          Bonjour! Je suis l'assistant NutriPrix. Je peux vous aider a trouver les meilleurs prix, comparer des produits ou construire votre liste d'epicerie. Que cherchez-vous?
+        </div>
+      </div>
+      <div class="chat-quick-actions" id="chatQuickActions">
+        <button class="chat-chip" onclick="sendQuickAction('Quelles sont les meilleures aubaines cette semaine?')"><i class="fas fa-tag me-1"></i>Meilleures aubaines</button>
+        <button class="chat-chip" onclick="sendQuickAction('Quel est le magasin le moins cher?')"><i class="fas fa-trophy me-1"></i>Moins cher</button>
+        <button class="chat-chip" onclick="sendQuickAction('Ajoute du lait, du pain et des oeufs a mon panier')"><i class="fas fa-cart-plus me-1"></i>Remplir le panier</button>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" class="chat-input" id="chatInput"
+               placeholder="Posez une question..." autocomplete="off"
+               onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat();}">
+        <button class="chat-send-btn" id="chatSendBtn" onclick="sendChat()">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // ===== CHATBOT =====
+      let chatHistory = [];
+      let chatOpen = false;
+
+      function toggleChat() {
+        chatOpen = !chatOpen;
+        document.getElementById('chatFab').classList.toggle('hidden', chatOpen);
+        document.getElementById('chatPanel').classList.toggle('open', chatOpen);
+        if (chatOpen) document.getElementById('chatInput').focus();
+      }
+
+      function sendQuickAction(text) {
+        document.getElementById('chatInput').value = text;
+        sendChat();
+        document.getElementById('chatQuickActions').style.display = 'none';
+      }
+
+      function appendChatMessage(role, content) {
+        const container = document.getElementById('chatMessages');
+        const div = document.createElement('div');
+        div.className = `chat-msg ${role === 'user' ? 'user' : 'bot'}`;
+
+        if (role === 'assistant') {
+          content = content
+            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+            .replace(/(\d+[.,]\d{2})\s*\$/g, '<span class="msg-price">$1$</span>')
+            .replace(/\n/g, '<br>');
+          div.innerHTML = content;
+        } else {
+          div.textContent = content;
+        }
+
+        container.appendChild(div);
+        container.scrollTop = container.scrollHeight;
+      }
+
+      function setChatTyping(show) {
+        let typing = document.getElementById('chatTyping');
+        if (!typing && show) {
+          typing = document.createElement('div');
+          typing.id = 'chatTyping';
+          typing.className = 'chat-typing';
+          typing.innerHTML = '<span class="dots"><span>.</span><span>.</span><span>.</span></span> Reflexion...';
+          document.getElementById('chatMessages').appendChild(typing);
+          document.getElementById('chatMessages').scrollTop =
+            document.getElementById('chatMessages').scrollHeight;
+        } else if (typing && !show) {
+          typing.remove();
+        }
+      }
+
+      async function sendChat() {
+        const input = document.getElementById('chatInput');
+        const text = input.value.trim();
+        if (!text) return;
+
+        input.value = '';
+        appendChatMessage('user', text);
+        chatHistory.push({ role: 'user', content: text });
+
+        const sendBtn = document.getElementById('chatSendBtn');
+        sendBtn.disabled = true;
+        setChatTyping(true);
+
+        try {
+          const res = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ messages: chatHistory })
+          });
+
+          const data = await res.json();
+          setChatTyping(false);
+
+          if (data.error) {
+            appendChatMessage('assistant', 'Desole, une erreur est survenue: ' + data.error);
+          } else {
+            appendChatMessage('assistant', data.reply);
+            chatHistory.push({ role: 'assistant', content: data.reply });
+
+            // Execute frontend actions
+            if (data.actions && data.actions.length > 0) {
+              executeChatActions(data.actions);
+            }
+          }
+
+          // Keep history manageable
+          if (chatHistory.length > 20) {
+            chatHistory = chatHistory.slice(-20);
+          }
+        } catch (err) {
+          setChatTyping(false);
+          appendChatMessage('assistant', 'Desole, impossible de contacter le serveur.');
+          console.error('Chat error:', err);
+        }
+
+        sendBtn.disabled = false;
+      }
+
+      function executeChatActions(actions) {
+        for (const action of actions) {
+          switch (action.action) {
+            case 'add_to_basket':
+              addToBasketGlobal(action.name, action.retailer || null, action.displayName || null);
+              break;
+            case 'navigate':
+              setTimeout(() => { window.location.href = action.url; }, 800);
+              break;
+          }
+        }
       }
     </script>
 

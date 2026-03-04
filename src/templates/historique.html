@@ -237,7 +237,7 @@
   function renderProductChart(data) {
     const card = document.getElementById('productHistoryCard');
     const title = document.getElementById('chartTitle');
-    title.textContent = `Evolution des prix — ${data.product_name}`;
+    title.textContent = `Evolution des prix — ${data.display_name || data.product_name}`;
     card.style.display = 'block';
 
     // Group by retailer

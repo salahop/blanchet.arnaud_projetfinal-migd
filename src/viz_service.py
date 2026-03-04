@@ -21,10 +21,12 @@ app = Flask(__name__)
 # Register blueprints
 from src.api.routes import api_bp
 from src.api.normalization import normalization_bp
+from src.api.chat import chat_bp
 from src.frontend.routes import frontend_bp
 
 app.register_blueprint(api_bp)
 app.register_blueprint(normalization_bp)
+app.register_blueprint(chat_bp)
 app.register_blueprint(frontend_bp)
 
 if __name__ == '__main__':

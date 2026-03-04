@@ -14,7 +14,8 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-# Configuration
+# Configuration — Railway/Render provide DATABASE_URL; Docker local uses individual vars
+DATABASE_URL = os.getenv("DATABASE_URL")
 DB_HOST = os.getenv("POSTGRES_HOST", "localhost")
 DB_PORT = os.getenv("POSTGRES_PORT", "5432")
 DB_NAME = os.getenv("POSTGRES_DB", "app_db")
@@ -23,15 +24,19 @@ DB_PASSWORD = os.getenv("POSTGRES_PASSWORD", "app_password")
 
 
 def get_db_connection():
-    """Get Database connection"""
+    """Get Database connection. Uses DATABASE_URL if available (Railway/Render),
+    otherwise falls back to individual POSTGRES_* env vars (Docker local)."""
     try:
-        conn = psycopg2.connect(
-            host=DB_HOST,
-            port=DB_PORT,
-            dbname=DB_NAME,
-            user=DB_USER,
-            password=DB_PASSWORD
-        )
+        if DATABASE_URL:
+            conn = psycopg2.connect(DATABASE_URL)
+        else:
+            conn = psycopg2.connect(
+                host=DB_HOST,
+                port=DB_PORT,
+                dbname=DB_NAME,
+                user=DB_USER,
+                password=DB_PASSWORD
+            )
         return conn
     except Exception as e:
         logger.error(f"Postgres connection failed: {e}")

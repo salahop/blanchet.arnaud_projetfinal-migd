@@ -158,6 +158,10 @@ DROP TABLE IF EXISTS dim_retailer CASCADE;
 
 
 def get_connection():
+    """Connect using DATABASE_URL if available (Railway/Render), else individual vars."""
+    database_url = os.getenv("DATABASE_URL")
+    if database_url:
+        return psycopg2.connect(database_url)
     return psycopg2.connect(
         host=os.getenv("POSTGRES_HOST", "localhost"),
         port=os.getenv("POSTGRES_PORT", "5432"),
@@ -165,6 +169,18 @@ def get_connection():
         user=os.getenv("POSTGRES_USER", "app_user"),
         password=os.getenv("POSTGRES_PASSWORD", "app_password"),
     )
+
+
+def get_production_connection():
+    """Connect to production DB (Railway/Render). Returns None if not configured."""
+    url = os.getenv("PRODUCTION_DATABASE_URL")
+    if not url:
+        return None
+    try:
+        return psycopg2.connect(url)
+    except Exception as e:
+        logger.error(f"Production DB connection failed: {e}")
+        return None
 
 
 def create_schema(conn, reset=False):
@@ -483,10 +499,40 @@ def main():
         print(f"  Price records: {n_products}")
         print(f"  Economic indicators: {n_indicators}")
         print()
-        print("Done.")
+        print("Done (local).")
 
     finally:
         conn.close()
+
+    # Also load into production DB if configured
+    prod_conn = get_production_connection()
+    if prod_conn:
+        try:
+            print()
+            print("=" * 50)
+            print("  PRODUCTION DATABASE LOADER")
+            print("=" * 50)
+            print()
+
+            create_schema(prod_conn, reset=args.reset)
+
+            print("Loading products into production...")
+            n_products, n_new, n_updated = load_products(prod_conn)
+            print(f"  -> {n_products} product rows loaded ({n_new} new files, {n_updated} updated)")
+
+            print("Loading economic indicators into production...")
+            n_indicators = load_economic_indicators(prod_conn)
+            print(f"  -> {n_indicators} indicator rows loaded")
+
+            print()
+            print("Done (production).")
+        except Exception as e:
+            logger.error(f"Production load failed: {e}")
+            print(f"  ERROR: Production load failed: {e}")
+        finally:
+            prod_conn.close()
+    else:
+        logger.info("No PRODUCTION_DATABASE_URL set — skipping production load.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,32 @@
+# Virtual environment
+.venv/
+venv/
+
+# Data files (not needed in production — data is in PostgreSQL)
+data/
+
+# Documentation and scripts (not needed for web service)
+docs/
+scripts/
+tests/
+
+# Config files not needed in production
+config/
+
+# Extraction and normalization (runs locally only)
+run_batch_extraction.py
+run_weekly_pipeline.py
+normalize_outputs.py
+
+# Git
+.git/
+
+# IDE
+.idea/
+.vscode/
+.claude/
+
+# Cache
+__pycache__/
+*.pyc
+.pytest_cache/

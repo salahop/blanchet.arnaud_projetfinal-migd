@@ -130,6 +130,12 @@ projetfinal-migd/
 │   └── benchmark/
 │       ├── ground_truth/          # Manually verified GT files (*_gt.json)
 │       └── Results/               # Extraction results for benchmark pages
+├── Dockerfile                     # Production Docker image for Railway (slim, requirements-web.txt)
+├── railway.json                   # Railway config (DOCKERFILE builder)
+├── .railwayignore                 # Excludes data/, .venv/, docs/, scripts/, tests/ from upload
+├── requirements-web.txt           # Slim web deps for production (no torch)
+├── Procfile                       # Fallback start command for PaaS platforms
+├── DEPLOYMENT.md                  # Production deployment guide
 └── CLAUDE.md                      # This file
 ```
 
@@ -448,6 +454,17 @@ All 66 flyers (6 retailers x 11 weeks) extracted successfully. Week 20260226 was
 
 ## Development History
 
+### 2026-03-04 - Production deployment on Railway, responsive fixes, favicon, custom domain
+
+- **Railway deployment**: Deployed Flask viz-service to Railway (https://nutriprix-production.up.railway.app). Slim Docker image (~50MB) using `requirements-web.txt` (6 deps, no torch/sentence_transformers). Dockerfile at project root uses `${PORT:-5000}` for Railway port injection
+- **Dual database loading** (`src/load_db.py`): `main()` now loads into both local Docker DB and Railway production DB simultaneously. `get_production_connection()` reads `PRODUCTION_DATABASE_URL` from environment. Incremental loading (SHA-256 hashes) works independently on each DB
+- **DATABASE_URL support** (`src/helpers.py`): `get_db_connection()` now supports single `DATABASE_URL` env var (Railway/Render pattern) with fallback to individual `POSTGRES_*` vars (Docker local)
+- **Home redirects to deals** (`src/frontend/routes.py`): `/` now redirects to `/deals`. Dashboard moved to `/dashboard`
+- **Responsive CSS fixes** (`src/templates/base.html`, `src/templates/deals.html`): Removed `overflow-x: hidden` from body, added it to `.main-content` with `min-width: 0`. Filters bar uses `flex-wrap: wrap` instead of `overflow-x: auto`. Search box flexible (`flex-shrink: 1`, `min-width: 140px`). Deals grid uses `minmax(min(270px, 100%), 1fr)`. Hero stats use `flex: 1 1 120px`
+- **Favicon**: SVG inline favicon (teal rounded square with cart emoji) added to `base.html` and `analysis.html`
+- **Custom domain**: `www.nutriprix.ca` configured as Railway custom domain with CNAME via Squarespace DNS
+- **Deployment files**: `Dockerfile` (root), `railway.json`, `.railwayignore`, `requirements-web.txt`, `Procfile`, `DEPLOYMENT.md`
+
 ### 2026-03-04 - NutriPrix Chatbot, basket alignment & better-price indicator, robust product search
 
 - **NutriPrix Chatbot** (`src/api/chat.py`, `src/templates/base.html`): New overlay chatbot (bottom-right FAB) powered by OpenAI GPT-4.1-mini with function calling. 10 tools: `search_products`, `get_price`, `add_to_basket`, `get_deals`, `get_price_history`, `get_promotion_calendar`, `compare_basket`, `get_trends`, `get_retailer_ranking`, `navigate_to`. Conversation history (20 messages) managed client-side. Quick action chips for common tasks. Max 5 tool-call rounds per request. Cost ~$0.002-0.005 per turn
@@ -693,5 +710,10 @@ All 66 flyers (6 retailers x 11 weeks) extracted successfully. Week 20260226 was
 - **Chatbot name resolution**: All tools use shared `_resolve_product_name(cur, raw_name)` which normalizes (lowercase, hyphens→spaces, accents, singularization) then tries 4 strategies: exact match → ILIKE → multi-word AND with word dropout → individual words. `_tool_search` uses the same multi-word AND fallback
 - **Chatbot cost control**: GPT-4.1-mini (~$0.40/M input, ~$1.60/M output), max_tokens 1024, 20-message history client-side, tool results truncated (max 10 deals, 15 search results). Cost ~$0.002-0.005 per conversation turn
 - **Chatbot frontend actions**: `/api/chat` returns `{reply, actions[]}`. Frontend `executeChatActions()` handles `add_to_basket` (calls `addToBasketGlobal`) and `navigate` (sets `window.location.href`). Chat widget in `base.html` (FAB z-index 10000, panel z-index 10001)
+- **Railway deployment**: Production at https://nutriprix-production.up.railway.app (and www.nutriprix.ca). Project ID `695651b0-ccc3-4a9f-9590-220dc35f49ba`, service `nutriprix`. Deploy with `railway up --detach`. See `DEPLOYMENT.md` for full guide
+- **Dual DB loading**: `load_db.py` loads local + production when `PRODUCTION_DATABASE_URL` is set. Must `export $(grep PRODUCTION_DATABASE_URL .env | xargs)` before running since load_db.py doesn't load dotenv
+- **Railway Dockerfile**: Root `Dockerfile` uses `requirements-web.txt` (slim, no torch). `${PORT:-5000}` for Railway port injection. Shell form CMD required for variable expansion
+- **Custom domain**: `www.nutriprix.ca` CNAME → `pxutkt34.up.railway.app`. Railway free plan limits to 1 custom domain per service. Root domain requires A record or Cloudflare CNAME flattening (Squarespace doesn't support CNAME on `@`)
+- **Home redirect**: `/` redirects to `/deals`. Dashboard at `/dashboard`. Sidebar link updated in `base.html`
 - **Basket better-price indicator**: When `allPriceData[item.name]` has a cheaper retailer than the selected one, `renderItemRow` shows a clickable green line with savings. Uses the same `allPriceData` populated by `fetchBestPrice()`
 - **Product name hierarchy in chatbot**: Tools return `name` (normalized_name for display) and `comparable_name` (for DB lookups/basket). System prompt instructs LLM to use `comparable_name` for `add_to_basket` and `name` for user-facing text

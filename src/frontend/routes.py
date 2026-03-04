@@ -7,7 +7,7 @@ the database for economic indicators; all other pages are static
 template renders that fetch data client-side via the API.
 """
 
-from flask import Blueprint, render_template
+from flask import Blueprint, render_template, redirect, url_for
 from psycopg2.extras import RealDictCursor
 from src.helpers import get_db_connection
 import logging
@@ -18,8 +18,14 @@ frontend_bp = Blueprint('frontend', __name__)
 
 
 @frontend_bp.route('/')
+def home():
+    """Redirect home to deals page"""
+    return redirect(url_for('frontend.deals'))
+
+
+@frontend_bp.route('/dashboard')
 def dashboard():
-    """Main dashboard with economic indicators"""
+    """Dashboard with economic indicators"""
     conn = get_db_connection()
     indicators = []
     if conn:

@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NutriPrix - {% block title %}{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%230D9488'/><text x='50' y='68' text-anchor='middle' font-size='55'>🛒</text></svg>" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -91,7 +92,6 @@
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         background-color: var(--background);
         color: var(--dark);
-        overflow-x: hidden;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
         line-height: 1.5;
@@ -253,6 +253,8 @@
         margin-left: var(--sidebar-width);
         background-color: var(--background);
         min-height: 100vh;
+        min-width: 0;
+        overflow-x: hidden;
         transition: margin-left 300ms var(--ease-out);
       }
 
@@ -1057,7 +1059,7 @@
           <div class="sidebar-section-label">Administration</div>
           <ul class="list-unstyled">
             <li class="nav-item">
-              <a href="/" class="nav-link {% if active_page == 'dashboard' %}active{% endif %}">
+              <a href="/dashboard" class="nav-link {% if active_page == 'dashboard' %}active{% endif %}">
                 <i class="fas fa-gauge-high"></i>
                 <span>Tableau de Bord</span>
               </a>

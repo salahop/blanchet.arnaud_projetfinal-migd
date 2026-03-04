@@ -21,8 +21,10 @@ Un système complet pour collecter automatiquement les circulaires d'épiceries 
 - **Tableau de bord Flask** avec 9 pages : aubaines, comparateur, panier d'épicerie, tendances, historique, calendrier des promotions, qualité de normalisation, admin, indicateurs économiques
 - **Panier d'épicerie intelligent** : choix du détaillant, prix réguliers estimés pour les produits hors circulaire, calcul d'économies vs prix régulier
 - **Benchmarking** automatisé avec comparaison floue contre des fichiers de vérité terrain
+- **Chatbot IA** intégré (GPT-4.1-mini, function calling, 10 outils) pour naviguer et interagir en langage naturel
 - **Pipeline hebdomadaire automatisé** avec Docker, qualité gates, notifications, et tracking de coûts
 - **Stockage PostgreSQL** en schéma étoile (dim_product, dim_retailer, dim_date, fact_price)
+- **Déploiement production** sur Railway avec domaine custom (www.nutriprix.ca)
 
 ## Architecture du pipeline d'extraction
 
@@ -45,7 +47,8 @@ Les images sont divisées en sections superposées pour réduire la confusion su
 - Clé API OpenAI (GPT-5.2)
 - Clé API Anthropic (Claude Sonnet, pour la vérification par ensemble)
 - poppler (pour pdf2image)
-- Docker et Docker Compose (optionnel, pour le déploiement)
+- Clé API Mistral (Mistral Large 3, pour la normalisation)
+- Docker et Docker Compose (optionnel, pour le déploiement local)
 
 ## Installation
 
@@ -97,13 +100,18 @@ python3 src/viz_service.py
 # Ouvrir http://localhost:5000
 ```
 
-### Avec Docker
+### Avec Docker (local)
 
 ```bash
-docker-compose build
-docker-compose up -d
-# Ouvrir http://localhost:5000
+docker compose -f config/docker-compose.yml up -d
+# Ouvrir http://localhost:5001
 ```
+
+### En production (Railway)
+
+Le site est déployé sur Railway : [www.nutriprix.ca](https://www.nutriprix.ca)
+
+Voir [DEPLOYMENT.md](DEPLOYMENT.md) pour les instructions complètes de déploiement et de mise à jour.
 
 ### Exécuter le benchmark
 
@@ -192,16 +200,22 @@ projetfinal-migd/
 │   │   └── step6_validate.py
 │   ├── ocr_llm.py                 # Interface VLM (OpenAI, Anthropic, Mistral)
 │   ├── download_flyers.py         # Téléchargeur de circulaires
-│   ├── viz_service.py             # Tableau de bord Flask
-│   └── load_db.py                 # Chargeur PostgreSQL
+│   ├── helpers.py                 # Utilitaires partagés (connexion BD, prix unitaires)
+│   ├── viz_service.py             # App factory Flask (blueprints: api, frontend, chat)
+│   ├── load_db.py                 # Chargeur PostgreSQL (dual: local + production)
+│   ├── api/                       # Blueprint API (routes.py, chat.py, normalization.py)
+│   └── frontend/                  # Blueprint Frontend (routes.py)
 ├── data/
 │   ├── flyers/                    # Circulaires PDF
 │   ├── output/                    # Extractions JSON
 │   ├── normalized_output/         # Produits normalisés
 │   └── benchmark/                 # Vérité terrain et résultats
 ├── config/
-│   └── docker-compose.yml         # Docker: PostgreSQL + Airflow + viz-service
-└── airflow/                       # DAG Airflow (pipeline hebdomadaire)
+│   └── docker-compose.yml         # Docker: PostgreSQL + viz-service + pipeline
+├── Dockerfile                     # Image Docker slim pour Railway (production)
+├── railway.json                   # Config Railway (builder DOCKERFILE)
+├── DEPLOYMENT.md                  # Guide de déploiement production
+└── CLAUDE.md                      # Contexte technique et historique
 ```
 
 ## Documentation
@@ -214,4 +228,4 @@ projetfinal-migd/
 
 Arnaud Blanchet — UQAM, cours MIGD Session 7
 
-Projet académique — Février 2026
+Projet académique — Décembre 2025 – Mars 2026

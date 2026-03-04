@@ -1,0 +1,14 @@
+# Web dashboard dependencies only (for Railway/Render production deployment)
+# Does NOT include extraction/normalization deps (torch, sentence_transformers, etc.)
+
+# Database
+psycopg2-binary==2.9.9
+
+# Web framework
+flask==2.2.5
+flask-cors==4.0.0
+gunicorn==21.2.0
+
+# Utilities
+python-dotenv==1.0.0
+requests==2.31.0

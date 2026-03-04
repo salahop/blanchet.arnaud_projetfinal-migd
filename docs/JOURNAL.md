@@ -1257,3 +1257,75 @@ Le chatbot utilise GPT-4.1-mini (~$0.40/M tokens input, ~$1.60/M output) avec un
 4. **Les colonnes `auto` en CSS Grid ne s'alignent pas entre conteneurs** : Chaque `.basket-item` est un conteneur de grille indépendant. Les colonnes `auto` se dimensionnent par rapport au contenu de CETTE ligne, pas des autres. Des largeurs fixes sont nécessaires
 5. **Le flow conversationnel doit être cohérent** : Quand le chatbot montre des deals chez Metro et que l'utilisateur dit « ajoute-les au panier », il faut garder Metro comme détaillant, même si un prix plus bas existe ailleurs. Sinon la conversation perd son sens
 4. **`COALESCE(regular_price, price)` est la bonne heuristique** : Si un produit était en solde, son `regular_price` est le prix tablette. S'il n'était pas en solde, `price` est déjà le prix régulier. Les deux cas donnent le bon prix estimé
+
+## Phase 16 : Déploiement en production sur Railway (4 mars 2026)
+
+### Choix de la plateforme
+
+Après comparaison de Railway, Render et Fly.io, Railway a été choisi pour sa simplicité (CLI + Dockerfile), l'add-on PostgreSQL intégré, l'absence de cold starts, et un coût raisonnable (~5$/mois).
+
+### Image Docker slim
+
+Le premier déploiement a échoué : le `requirements.txt` complet inclut `sentence_transformers` qui tire `torch` (~2 Go). Or ces dépendances ne servent que pour la normalisation locale, pas pour le dashboard web. Solution : créer `requirements-web.txt` avec seulement 6 dépendances (Flask, gunicorn, psycopg2, requests, dotenv, flask-cors) et un `Dockerfile` dédié à la racine du projet. L'image finale fait ~50 Mo au lieu de 2 Go+.
+
+### Support DATABASE_URL
+
+Railway fournit une variable `DATABASE_URL` unique (au lieu de `POSTGRES_HOST`, `POSTGRES_PORT`, etc.). `get_db_connection()` dans `helpers.py` a été modifié pour supporter les deux patterns avec fallback.
+
+### Chargement dual (local + production)
+
+`load_db.py` charge maintenant dans les deux BD simultanément. `get_production_connection()` lit `PRODUCTION_DATABASE_URL` depuis l'environnement. Le chargement incrémental (hashes SHA-256) fonctionne indépendamment sur chaque BD. Premier seed : 16 355 produits + 85 indicateurs économiques en ~2 minutes.
+
+### Injection de port Railway
+
+Le Dockerfile utilise `${PORT:-5000}` en shell form pour que Railway puisse injecter son propre port. La première version codait en dur le port 5000, ce qui causait un 502.
+
+### Corrections responsive
+
+En production (fenêtre non maximisée), des éléments étaient coupés sur la page Aubaines. Causes identifiées :
+- `overflow-x: hidden` sur `body` masquait silencieusement le débordement
+- La barre de filtres utilisait `flex-shrink: 0` empêchant les éléments de rétrécir
+- Le champ de recherche avait une largeur fixe de 220px
+- La grille de deals utilisait `minmax(270px, 1fr)` sans `min()` pour les petits écrans
+
+Corrections : `overflow-x: hidden` déplacé sur `.main-content` uniquement, filtres en `flex-wrap: wrap`, recherche flexible (`min-width: 140px`), grille avec `minmax(min(270px, 100%), 1fr)`.
+
+### Domaine custom
+
+Achat de `nutriprix.ca` sur Squarespace. Configuration : CNAME `www` → `pxutkt34.up.railway.app`. Le domaine racine nécessite un A record (Squarespace ne supporte pas CNAME sur `@`). Railway émet automatiquement un certificat SSL via Let's Encrypt.
+
+### Favicon et page d'accueil
+
+Ajout d'un favicon SVG inline (carré teal avec icône panier). La route `/` redirige maintenant vers `/deals` (la page principale). Le dashboard est accessible à `/dashboard`.
+
+### Fichiers créés
+
+| Fichier | Rôle |
+|---------|------|
+| `Dockerfile` | Image Docker slim pour Railway |
+| `railway.json` | Config Railway (builder DOCKERFILE) |
+| `.railwayignore` | Exclut data/, .venv/, docs/, scripts/, tests/ |
+| `requirements-web.txt` | 6 dépendances web (pas de torch) |
+| `Procfile` | Fallback pour plateformes PaaS |
+| `DEPLOYMENT.md` | Guide de déploiement complet |
+
+### Fichiers modifiés
+
+| Fichier | Changement |
+|---------|------------|
+| `src/helpers.py` | Support `DATABASE_URL` dans `get_db_connection()` |
+| `src/load_db.py` | `get_production_connection()`, chargement dual dans `main()` |
+| `src/frontend/routes.py` | `/` redirige vers `/deals`, dashboard à `/dashboard` |
+| `src/templates/base.html` | Favicon SVG, lien sidebar `/dashboard`, `overflow-x` corrigé |
+| `src/templates/deals.html` | Filtres `flex-wrap`, recherche flexible, grille responsive |
+| `src/templates/analysis.html` | Favicon SVG |
+| `config/Dockerfile.viz` | CMD gunicorn |
+| `requirements.txt` | Ajout gunicorn |
+
+### Leçons apprises
+
+1. **Nixpacks ignore buildCommand** : Railway Nixpacks auto-détecte `requirements.txt` et l'installe, peu importe la config `buildCommand`. Utiliser un Dockerfile explicite est plus fiable
+2. **Railway injecte `$PORT`** : Ne jamais coder en dur le port dans le Dockerfile. Utiliser la shell form du CMD pour l'expansion de variable
+3. **`overflow-x: hidden` sur body est un piège** : Ça masque les problèmes au lieu de les résoudre. Mieux vaut le mettre sur le conteneur de contenu uniquement
+4. **CNAME sur domaine racine** : Impossible en DNS standard. Squarespace ne supporte pas ALIAS/ANAME. Options : A record (fragile), Cloudflare CNAME flattening (robuste), ou utiliser `www.` comme domaine principal
+5. **Le chargement dual simplifie le workflow** : Pas besoin de script séparé pour la production. Un seul `python src/load_db.py` met à jour local + production

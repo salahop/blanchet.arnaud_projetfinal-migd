@@ -23,10 +23,11 @@ This file documents the project context, architecture decisions, and development
 3. **Normalization** (`normalize_outputs.py`) - Mistral Large 3 LLM + extensive local post-processing for cross-retailer product matching
 3b. **Normalization Evaluation** (`scripts/evaluate_normalization.py`, `scripts/evaluate_advanced.py`, `tests/test_normalization.py`) - Gold standard evaluation, ablation study, baselines, bootstrap CIs, unit tests
 4. **Database Loader** (`src/load_db.py`) - Incremental loader with file hash tracking into PostgreSQL star schema
-5. **Visualization Service** (`src/viz_service.py`) - Flask web dashboard with 9 pages (Blueprint architecture: api, frontend, normalization)
-6. **Weekly Pipeline Orchestrator** (`run_weekly_pipeline.py`) - Automated end-to-end pipeline with quality gates, retry, cost tracking, and notifications
-7. **Benchmarking** (`scripts/benchmark_accuracy_gpt52.py`, `scripts/benchmark_mistral_5step.py`) - Accuracy comparison against ground truth
-8. **PostgreSQL** - Star schema (dim_product, dim_retailer, dim_date, fact_price)
+5. **Visualization Service** (`src/viz_service.py`) - Flask web dashboard with 9 pages (Blueprint architecture: api, frontend, normalization, chat)
+6. **Chatbot** (`src/api/chat.py`) - NutriPrix assistant overlay using OpenAI GPT-4.1-mini with function calling (10 tools)
+7. **Weekly Pipeline Orchestrator** (`run_weekly_pipeline.py`) - Automated end-to-end pipeline with quality gates, retry, cost tracking, and notifications
+8. **Benchmarking** (`scripts/benchmark_accuracy_gpt52.py`, `scripts/benchmark_mistral_5step.py`) - Accuracy comparison against ground truth
+9. **PostgreSQL** - Star schema (dim_product, dim_retailer, dim_date, fact_price)
 
 ### VLM Extraction Pipeline (6 Steps)
 
@@ -104,6 +105,7 @@ projetfinal-migd/
 │   ├── api/                       # API Blueprint
 │   │   ├── __init__.py
 │   │   ├── routes.py              # All /api/* JSON endpoints (deals, compare, trends, etc.)
+│   │   ├── chat.py                # Chatbot blueprint /api/chat (OpenAI function calling, 10 tools)
 │   │   └── normalization.py       # /api/normalization/metrics (quality dashboard data)
 │   ├── frontend/                  # Frontend Blueprint
 │   │   ├── __init__.py
@@ -139,7 +141,7 @@ projetfinal-migd/
 |------|-----|-------------|
 | Aubaines | `/deals` | Deal cards with emoji headers, discount badges, market/faux-rabais badges, origin badges, sorting (discount/market/unit price/faux rabais), category, retailer & origin filters, search |
 | Comparateur | `/compare` | Search a product, see current + estimated regular prices at all 6 retailers, selectable cards, price history chart, related products |
-| Mon Panier | `/basket` | Build a shopping list with retailer choice, estimated regular prices for non-sale items, savings vs regular price, per-store grouping |
+| Mon Panier | `/basket` | Build a shopping list with retailer choice, estimated regular prices for non-sale items, savings vs regular price, better-price indicator |
 | Tendances | `/trends` | Category x retailer heatmap, retailer ranking (overall & by category), 14+ auto-generated insights |
 | Historique | `/historique` | Search a product, see 11-week price history chart, good-deal indicator vs average, category inflation trends |
 | Quand acheter? | `/calendrier` | Search a product, see promotion calendar grid (retailers x weeks), promotion frequency prediction |
@@ -164,6 +166,7 @@ projetfinal-migd/
 | `/api/calendrier/product/<name>` | Promotion calendar grid (retailers x dates), frequency prediction |
 | `/api/normalization/metrics` | Normalization quality metrics (cross-retailer, precision, false merges) |
 | `/api/admin/products?page=&limit=&search=&category=&retailer=&date=` | Product browser |
+| `/api/chat` (POST) | Chatbot endpoint — OpenAI GPT-4.1-mini with 10 function calling tools |
 
 ### Cross-Retailer Fair Price (Layer 1)
 
@@ -445,6 +448,18 @@ All 66 flyers (6 retailers x 11 weeks) extracted successfully. Week 20260226 was
 
 ## Development History
 
+### 2026-03-04 - NutriPrix Chatbot, basket alignment & better-price indicator, robust product search
+
+- **NutriPrix Chatbot** (`src/api/chat.py`, `src/templates/base.html`): New overlay chatbot (bottom-right FAB) powered by OpenAI GPT-4.1-mini with function calling. 10 tools: `search_products`, `get_price`, `add_to_basket`, `get_deals`, `get_price_history`, `get_promotion_calendar`, `compare_basket`, `get_trends`, `get_retailer_ranking`, `navigate_to`. Conversation history (20 messages) managed client-side. Quick action chips for common tasks. Max 5 tool-call rounds per request. Cost ~$0.002-0.005 per turn
+- **Robust product name resolution** (`src/api/chat.py`): Shared `_resolve_product_name()` used by all 10 tools. 4-step resolution: exact match → ILIKE substring → multi-word AND (with word dropout) → individual words. `_normalize_name()` handles lowercase, hyphens→spaces, accent stripping, French singularization
+- **Multi-word AND search** (`src/api/chat.py`): Long queries like "Pain tranché biologique Première Moisson" now work even if some words are absent from `comparable_name`. Tries all words with AND, then drops one word at a time. Applied to both `_resolve_product_name` and `_tool_search`
+- **Deal→basket retailer preservation**: System prompt updated to pass `comparable_name` AND `retailer` from deals directly to `add_to_basket` without redundant `search_products` calls. `_hint` fields in tool results reinforce this
+- **Suggestions return displayName** (`src/api/routes.py`): `/api/suggestions` now returns `{value: comparable_name, label: normalized_name}` for proper casing in autocomplete and basket
+- **Hyphen normalization everywhere**: `addToBasketGlobal()`, `addItem()`, `/api/compare/<name>` all normalize hyphens→spaces and collapse whitespace
+- **Basket 6-column grid alignment** (`src/templates/basket.html`): Replaced grouped meta+price columns with 6 individual fixed-width columns (checkbox 20px | name 1fr | retailer 110px | qty 58px | price 70px | delete 24px). Each element in its own grid cell for vertical alignment across rows
+- **Better-price indicator** (`src/templates/basket.html`): When a cheaper retailer exists, shows "↓ X$ chez Y (-Z$)" below the item row, clickable to open retailer picker
+- **displayName support** (`src/templates/basket.html`, `historique.html`, `calendrier.html`): Products show `normalized_name` (proper casing) instead of `comparable_name` (lowercase)
+
 ### 2026-03-04 - Estimated regular prices, retailer choice in basket/compare, savings calculator, bakery unit fix
 
 - **Estimated regular prices for all products** (`src/api/routes.py`, `src/templates/compare.html`, `src/templates/basket.html`): DB has 5,780 unique products but only ~1,233 in current flyers. Now shows **estimated regular prices** for products not in current circulaires using last known `COALESCE(regular_price, price)`. Suggestions search all 5,780 products. Compare endpoint returns both current + estimated prices with `is_estimated` flag and `last_seen_date`. UI shows dashed-border cards with "Prix estimé" badge for estimated prices. Basket shows clock icon for estimated items and count in summary
@@ -625,6 +640,7 @@ All 66 flyers (6 retailers x 11 weeks) extracted successfully. Week 20260226 was
 
 - Python 3.12
 - OpenAI GPT-5.2 for VLM extraction (primary, steps 1-6)
+- OpenAI GPT-4.1-mini for chatbot (function calling, cheap)
 - Anthropic Claude Sonnet for Step 6 cross-verification / fallback (blind ensemble)
 - Mistral Large 3 (`mistral-large-2512`) for normalization (text-only, cheaper)
 - PIL/Pillow for image processing
@@ -673,3 +689,9 @@ All 66 flyers (6 retailers x 11 weeks) extracted successfully. Week 20260226 was
 - **Good deal indicator**: `/api/historique/product/<name>` compares current cheapest price to all-weeks average. Verdict thresholds: excellent (≥15% below), good (≥5%), average (±5%), bad (>5% above)
 - **Promotion frequency**: `/api/calendrier/product/<name>` counts observations where `regular_price > price` as promotions. `promo_pct = round(promo_count / total_observations * 100)`
 - **Normalization metrics cache**: `/api/normalization/metrics` uses a global dict with 5-min TTL. Clear by restarting the viz-service
+- **Chatbot architecture**: `src/api/chat.py` registers as `chat_bp` blueprint at `/api/chat`. Uses OpenAI GPT-4.1-mini with function calling (10 tools). System prompt in `SYSTEM_PROMPT` variable. Tool definitions in `TOOLS` list. Each tool function (`_tool_*`) queries DB directly via `get_db_connection()`. Max 5 tool-call rounds per request
+- **Chatbot name resolution**: All tools use shared `_resolve_product_name(cur, raw_name)` which normalizes (lowercase, hyphens→spaces, accents, singularization) then tries 4 strategies: exact match → ILIKE → multi-word AND with word dropout → individual words. `_tool_search` uses the same multi-word AND fallback
+- **Chatbot cost control**: GPT-4.1-mini (~$0.40/M input, ~$1.60/M output), max_tokens 1024, 20-message history client-side, tool results truncated (max 10 deals, 15 search results). Cost ~$0.002-0.005 per conversation turn
+- **Chatbot frontend actions**: `/api/chat` returns `{reply, actions[]}`. Frontend `executeChatActions()` handles `add_to_basket` (calls `addToBasketGlobal`) and `navigate` (sets `window.location.href`). Chat widget in `base.html` (FAB z-index 10000, panel z-index 10001)
+- **Basket better-price indicator**: When `allPriceData[item.name]` has a cheaper retailer than the selected one, `renderItemRow` shows a clickable green line with savings. Uses the same `allPriceData` populated by `fetchBestPrice()`
+- **Product name hierarchy in chatbot**: Tools return `name` (normalized_name for display) and `comparable_name` (for DB lookups/basket). System prompt instructs LLM to use `comparable_name` for `add_to_basket` and `name` for user-facing text

@@ -1157,4 +1157,103 @@ Les produits de la catégorie "Boulangerie et pâtisserie" utilisaient le poids 
 1. **5 780 produits vs 1 233 en circulaire** : La majorité des produits alimentaires ne sont pas en promotion dans une semaine donnée. Sans prix réguliers estimés, le panier est inutile pour l'estimation du coût réel
 2. **Le consommateur veut choisir son magasin** : L'optimisation automatique multi-magasin est théoriquement meilleure, mais peu de gens veulent visiter 5 épiceries. Le choix du détaillant est essentiel
 3. **Le pain se compare à l'unité** : Même si les quantités en grammes sont extraites des circulaires, la base de comparaison naturelle pour le pain est le prix par miche, pas par kilogramme
+
+## Phase 15 : Chatbot NutriPrix et améliorations du panier (4 mars 2026)
+
+### Le chatbot : pourquoi et comment
+
+L'idée d'un chatbot est venue du constat que le site offre beaucoup de fonctionnalités (aubaines, comparaison, panier, historique, calendrier, tendances), mais que la navigation entre elles demande plusieurs clics. Un assistant en langage naturel permet à l'utilisateur de poser une question et d'obtenir une réponse en une seule interaction, en combinant potentiellement plusieurs outils du site.
+
+### Architecture : OpenAI Function Calling
+
+J'ai choisi l'approche « function calling » d'OpenAI plutôt qu'un simple prompt engineering. Le modèle GPT-4.1-mini reçoit la conversation + les définitions de 10 outils, décide lesquels appeler, et le backend exécute les requêtes DB correspondantes. Le résultat est renvoyé au modèle qui formule la réponse finale.
+
+**Les 10 outils du chatbot** :
+
+| Outil | Description | Action frontend |
+|-------|-------------|-----------------|
+| `search_products` | Cherche des produits par nom dans la BD | — |
+| `get_price` | Prix d'un produit chez tous les détaillants | — |
+| `add_to_basket` | Ajoute des produits au panier | `addToBasketGlobal()` |
+| `get_deals` | Meilleures aubaines (catégorie, détaillant, tri) | — |
+| `get_price_history` | Historique de prix sur 11 semaines | — |
+| `get_promotion_calendar` | Calendrier des promotions | — |
+| `compare_basket` | Compare le coût du panier par détaillant | — |
+| `get_trends` | Insights et tendances de prix | — |
+| `get_retailer_ranking` | Classement des détaillants par prix | — |
+| `navigate_to` | Navigation vers une page du site | `window.location.href` |
+
+Chaque outil est une fonction Python qui exécute directement des requêtes SQL sur la BD PostgreSQL, sans passer par les endpoints API existants. C'est plus direct et évite les problèmes de sérialisation.
+
+Le endpoint `/api/chat` (POST) reçoit `{messages: [{role, content}, ...]}`, exécute une boucle de max 5 rounds de tool calls, et retourne `{reply: "...", actions: [{action, name, retailer}, ...]}`. Les actions sont exécutées côté frontend (ajout au panier, navigation).
+
+### Widget UI
+
+Le chatbot apparaît comme un bouton flottant vert (FAB) en bas à droite de toutes les pages. Un clic ouvre un panneau de 380px de large avec :
+- Un header vert avec avatar et titre « Assistant NutriPrix »
+- Une zone de messages scrollable (bulles vertes pour l'utilisateur, grises pour le bot)
+- Des chips d'actions rapides : « Meilleures aubaines », « Magasin le moins cher », « Remplir mon panier »
+- Un input avec bouton d'envoi
+
+L'historique de conversation (20 derniers messages) est géré côté client et envoyé à chaque requête.
+
+### Le défi de la résolution de noms
+
+Le plus gros défi technique n'a pas été l'intégration d'OpenAI, mais la résolution robuste des noms de produits. Le problème : le LLM reçoit des noms en langage naturel (« avocats hass », « pain tranché biologique Première Moisson ») et doit les mapper vers des `comparable_name` dans la BD (« avocat hass », « pain tranche premiere moisson »).
+
+**Problèmes rencontrés** :
+1. **Tirets vs espaces** : Le LLM envoyait parfois « pomme-granny-smith » au lieu de « pomme granny smith »
+2. **Pluriels** : « Avocats Hass » ne matchait pas « avocat hass » (singulier dans la BD)
+3. **Mots en trop** : « Pain tranché biologique Première Moisson » échouait car « biologique » n'est pas dans le `comparable_name`
+4. **Hallucinations** : Le LLM inventait des noms au lieu d'utiliser les `comparable_name` retournés par les outils
+
+**Solution : `_resolve_product_name()`** — Un résolveur partagé utilisé par les 10 outils :
+1. Normalisation : minuscules, tirets→espaces, suppression des accents, singularisation française
+2. Match exact sur `comparable_name`
+3. ILIKE substring (préfère les noms courts)
+4. Multi-word AND avec dropout : cherche les produits contenant TOUS les mots significatifs, puis essaie en retirant un mot à la fois. C'est ce qui résout « pain tranche biologique premiere moisson » → « pain tranche premiere moisson »
+5. Mots individuels en dernier recours
+
+**Instructions au LLM** : Le system prompt a été affiné pour :
+- Utiliser `comparable_name` (pas `name`) pour `add_to_basket`
+- Passer le `retailer` des deals directement sans rappeler `search_products`
+- Ne jamais inventer de noms — toujours utiliser ceux retournés par les outils
+
+### Alignement du panier en grille CSS
+
+Le panier utilisait une grille CSS à 5 colonnes avec des colonnes `auto` qui se dimensionnaient indépendamment par ligne, causant un désalignement visible. Migration vers une grille à 6 colonnes avec largeurs fixes :
+
+```
+checkbox (20px) | nom (1fr) | détaillant (110px) | quantité (58px) | prix (70px) | supprimer (24px)
+```
+
+Chaque élément (badge détaillant, quantité, prix) est dans sa propre cellule de grille, garantissant l'alignement vertical parfait entre toutes les lignes.
+
+### Indicateur de meilleur prix
+
+Quand l'utilisateur choisit un détaillant qui n'est pas le moins cher, le panier affiche maintenant « ↓ X$ chez Y (-Z$) » sous l'item. Ce texte vert est cliquable et ouvre le sélecteur de détaillants pour faciliter le changement. L'information est déjà disponible dans `allPriceData` (tous les prix sont chargés lors du `fetchBestPrice`).
+
+### Contrôle des coûts
+
+Le chatbot utilise GPT-4.1-mini (~$0.40/M tokens input, ~$1.60/M output) avec un max de 1024 tokens par réponse. L'historique est limité à 20 messages côté client. Les résultats des outils sont tronqués (max 10 deals, 15 produits). Coût estimé : ~$0.002-0.005 par tour de conversation.
+
+### Fichiers modifiés
+
+| Fichier | Changement |
+|---------|------------|
+| `src/api/chat.py` | **NOUVEAU** — Blueprint chatbot avec 10 outils OpenAI, résolution de noms robuste |
+| `src/viz_service.py` | Enregistrement du blueprint `chat_bp` |
+| `src/templates/base.html` | Widget chat overlay (CSS + HTML + JS), `addToBasketGlobal` avec normalisation |
+| `src/templates/basket.html` | Grille 6 colonnes, indicateur meilleur prix, normalisation tirets |
+| `src/api/routes.py` | Suggestions avec `normalized_name`, compare avec normalisation tirets |
+| `src/templates/historique.html` | Support `displayName` |
+| `src/templates/calendrier.html` | Support `displayName` |
+
+### Leçons apprises
+
+1. **La résolution de noms est le vrai défi** : L'intégration LLM est simple; mapper des noms en langage naturel vers des clés de BD est le problème difficile. Chaque étape de normalisation (tirets, accents, pluriels, mots en trop) est un cas limite qui fait échouer silencieusement des requêtes
+2. **Le LLM a besoin de contraintes explicites** : Sans `_hint` dans les résultats d'outils et instructions précises dans le system prompt, le LLM invente des noms ou ignore le champ `comparable_name`. Les exemples concrets dans le prompt sont essentiels
+3. **Le multi-word AND avec dropout est robuste** : Chercher `comparable_name ILIKE %mot1% AND ILIKE %mot2% AND ...` puis retirer un mot à la fois couvre les cas où le `comparable_name` diffère de la requête utilisateur
+4. **Les colonnes `auto` en CSS Grid ne s'alignent pas entre conteneurs** : Chaque `.basket-item` est un conteneur de grille indépendant. Les colonnes `auto` se dimensionnent par rapport au contenu de CETTE ligne, pas des autres. Des largeurs fixes sont nécessaires
+5. **Le flow conversationnel doit être cohérent** : Quand le chatbot montre des deals chez Metro et que l'utilisateur dit « ajoute-les au panier », il faut garder Metro comme détaillant, même si un prix plus bas existe ailleurs. Sinon la conversation perd son sens
 4. **`COALESCE(regular_price, price)` est la bonne heuristique** : Si un produit était en solde, son `regular_price` est le prix tablette. S'il n'était pas en solde, `price` est déjà le prix régulier. Les deux cas donnent le bon prix estimé

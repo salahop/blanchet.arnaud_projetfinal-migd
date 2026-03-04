@@ -1594,57 +1594,95 @@ def price_changes():
             latest_date = date_rows[0]['date']
             previous_date = date_rows[1]['date']
 
+            # Fetch all prices + quantities for both weeks
             cur.execute("""
-                WITH latest_prices AS (
-                    SELECT p.comparable_name, p.category,
-                           MIN(fp.price) as best_price,
-                           MIN(fp.normalized_name) as name,
-                           array_agg(DISTINCT r.name) as retailers
-                    FROM fact_price fp
-                    JOIN dim_product p ON fp.product_id = p.product_id
-                    JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
-                    JOIN dim_date d ON fp.date_id = d.date_id
-                    WHERE d.date = %s AND fp.price IS NOT NULL AND p.category != 'Autre'
-                    GROUP BY p.comparable_name, p.category
-                ),
-                prev_prices AS (
-                    SELECT p.comparable_name,
-                           MIN(fp.price) as best_price
-                    FROM fact_price fp
-                    JOIN dim_product p ON fp.product_id = p.product_id
-                    JOIN dim_date d ON fp.date_id = d.date_id
-                    WHERE d.date = %s AND fp.price IS NOT NULL AND p.category != 'Autre'
-                    GROUP BY p.comparable_name
-                )
-                SELECT lp.comparable_name, lp.category, lp.name, lp.retailers,
-                       ROUND(lp.best_price::numeric, 2) as latest_price,
-                       ROUND(pp.best_price::numeric, 2) as previous_price,
-                       ROUND(((lp.best_price - pp.best_price) / pp.best_price * 100)::numeric, 1) as pct_change,
-                       ROUND((lp.best_price - pp.best_price)::numeric, 2) as abs_change
-                FROM latest_prices lp
-                JOIN prev_prices pp ON lp.comparable_name = pp.comparable_name
-                WHERE pp.best_price > 0.5
-                  AND ABS(lp.best_price - pp.best_price) > 0.01
-                ORDER BY pct_change ASC
+                SELECT p.comparable_name, p.category,
+                       fp.normalized_name as name,
+                       fp.price, fp.quantity,
+                       r.name as retailer,
+                       d.date
+                FROM fact_price fp
+                JOIN dim_product p ON fp.product_id = p.product_id
+                JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                JOIN dim_date d ON fp.date_id = d.date_id
+                WHERE d.date IN (%s, %s) AND fp.price IS NOT NULL AND p.category != 'Autre'
             """, (latest_date, previous_date))
             rows = cur.fetchall()
 
+            # Group by comparable_name, then by week
+            from collections import defaultdict
+            by_product = defaultdict(lambda: {'latest': [], 'previous': [], 'category': '', 'name': ''})
+            for r in rows:
+                cn = r['comparable_name']
+                entry = {
+                    'price': float(r['price']),
+                    'quantity': r['quantity'],
+                    'category': r['category'],
+                    'retailer': r['retailer'],
+                }
+                by_product[cn]['category'] = r['category']
+                by_product[cn]['name'] = r['name']
+                if r['date'] == latest_date:
+                    by_product[cn]['latest'].append(entry)
+                else:
+                    by_product[cn]['previous'].append(entry)
+
             baisses = []
             hausses = []
-            for r in rows:
+            for cn, data in by_product.items():
+                if not data['latest'] or not data['previous']:
+                    continue
+
+                # Tag each entry with its week before enriching together
+                all_items = []
+                for p in data['latest']:
+                    p['_week'] = 'latest'
+                    all_items.append(p)
+                for p in data['previous']:
+                    p['_week'] = 'previous'
+                    all_items.append(p)
+
+                # Enrich ALL items together so they share the same dominant unit
+                enriched = enrich_with_unit_prices(list(all_items))
+
+                # Split back by week, exclude mismatches
+                latest_valid = [p for p in enriched if p['_week'] == 'latest' and not p.get('unit_mismatch') and p.get('unit_price')]
+                prev_valid = [p for p in enriched if p['_week'] == 'previous' and not p.get('unit_mismatch') and p.get('unit_price')]
+                if not latest_valid or not prev_valid:
+                    continue
+
+                best_latest = min(latest_valid, key=lambda x: x['unit_price'])
+                best_prev = min(prev_valid, key=lambda x: x['unit_price'])
+
+                up_latest = best_latest['unit_price']
+                up_prev = best_prev['unit_price']
+                if up_prev < 0.30:
+                    continue
+
+                pct = round((up_latest - up_prev) / up_prev * 100, 1)
+                if abs(pct) <= 1 or abs(pct) > 60:
+                    continue
+
+                unit_label = best_latest.get('unit_label', '')
+
                 item = {
-                    'comparable_name': r['comparable_name'],
-                    'name': r['name'],
-                    'category': r['category'],
-                    'retailers': r['retailers'],
-                    'latest_price': float(r['latest_price']),
-                    'previous_price': float(r['previous_price']),
-                    'pct_change': float(r['pct_change']),
-                    'abs_change': float(r['abs_change'])
+                    'comparable_name': cn,
+                    'name': data['name'],
+                    'category': data['category'],
+                    'retailers': list(set(p['retailer'] for p in data['latest'])),
+                    'latest_price': round(best_latest['price'], 2),
+                    'previous_price': round(best_prev['price'], 2),
+                    'latest_unit_price': round(up_latest, 2),
+                    'previous_unit_price': round(up_prev, 2),
+                    'unit_label': unit_label,
+                    'latest_quantity': best_latest.get('quantity', ''),
+                    'previous_quantity': best_prev.get('quantity', ''),
+                    'pct_change': pct,
+                    'abs_change': round(best_latest['price'] - best_prev['price'], 2)
                 }
-                if item['pct_change'] < -1:
+                if pct < -1:
                     baisses.append(item)
-                elif item['pct_change'] > 1:
+                elif pct > 1:
                     hausses.append(item)
 
             baisses.sort(key=lambda x: x['pct_change'])

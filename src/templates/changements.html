@@ -272,6 +272,10 @@
       const pctClass = isDown ? 'down' : 'up';
       const arrow = isDown ? '↓' : '↑';
       const esc = (item.comparable_name || '').replace(/'/g, "\\'");
+      const unitLabel = item.unit_label || '';
+      const showUnit = unitLabel && (item.latest_quantity !== item.previous_quantity);
+      const unitInfo = unitLabel ? `<span style="color:var(--tertiary); font-size:0.65rem; margin-left:0.3rem;">${item.latest_unit_price ? formatPrice(item.latest_unit_price) + ' / ' + unitLabel.replace("l'", '').replace('le ', '').replace('la ', '') : ''}</span>` : '';
+      const prevUnitInfo = unitLabel ? `<span style="font-size:0.65rem;">${item.previous_unit_price ? formatPrice(item.previous_unit_price) + ' / ' + unitLabel.replace("l'", '').replace('le ', '').replace('la ', '') : ''}</span>` : '';
       return `
         <div class="change-row">
           <div class="change-rank">${idx + 1}</div>
@@ -284,8 +288,8 @@
             </div>
           </div>
           <div class="change-prices">
-            <div class="new-price">${formatPrice(item.latest_price)}</div>
-            <div class="old-price">${formatPrice(item.previous_price)}</div>
+            <div class="new-price">${formatPrice(item.latest_price)}${unitInfo}</div>
+            <div class="old-price">${formatPrice(item.previous_price)} ${prevUnitInfo}</div>
           </div>
           <button class="change-add-btn" onclick="addToBasketGlobal('${esc}')" title="Ajouter au panier">
             <i class="fas fa-cart-plus"></i>

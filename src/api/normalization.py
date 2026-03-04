@@ -10,6 +10,8 @@ Results are cached for 5 minutes.
 from flask import Blueprint, jsonify, request
 from pathlib import Path
 from collections import Counter, defaultdict
+from psycopg2.extras import RealDictCursor
+from src.helpers import get_db_connection, parse_quantity
 import json
 import re
 import time
@@ -23,27 +25,35 @@ normalization_bp = Blueprint('normalization', __name__)
 _cache = {}
 _CACHE_TTL = 300  # seconds
 
-# Path to normalized output files
+# Path to normalized output files (local only)
 _NORMALIZED_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "normalized_output"
 
 
 def _load_all_products(date_filter=None):
-    """Load all products from normalized JSON files.
+    """Load all products from normalized JSON files or database.
 
+    Falls back to database if normalized files directory doesn't exist (production).
     Args:
-        date_filter: Optional date string (e.g. '20260226') to load only that week's files.
+        date_filter: Optional date string (e.g. '20260226') to load only that week's data.
     """
+    # Try local files first
+    norm_dir = _NORMALIZED_DIR
+    if norm_dir.exists() and any(norm_dir.glob("*_normalized.json")):
+        return _load_from_files(date_filter)
+
+    # Fallback: load from database (production)
+    return _load_from_db(date_filter)
+
+
+def _load_from_files(date_filter=None):
+    """Load products from local normalized JSON files."""
     products = []
     files_loaded = 0
     norm_dir = _NORMALIZED_DIR
-    if not norm_dir.exists():
-        return products, files_loaded
 
     for f in sorted(norm_dir.glob("*_normalized.json")):
-        # If date filter is set, only load files matching the date
-        if date_filter:
-            if date_filter not in f.name:
-                continue
+        if date_filter and date_filter not in f.name:
+            continue
         try:
             with open(f, encoding="utf-8") as fh:
                 data = json.load(fh)
@@ -57,20 +67,108 @@ def _load_all_products(date_filter=None):
     return products, files_loaded
 
 
+def _load_from_db(date_filter=None):
+    """Load products from PostgreSQL database (production fallback)."""
+    conn = get_db_connection()
+    if not conn:
+        return [], 0
+
+    try:
+        with conn.cursor(cursor_factory=RealDictCursor) as cur:
+            if date_filter:
+                cur.execute("""
+                    SELECT fp.name, fp.normalized_name, fp.quantity, fp.price,
+                           fp.regular_price, fp.origin,
+                           p.comparable_name, p.category,
+                           r.name as retailer,
+                           TO_CHAR(d.date, 'YYYYMMDD') as date_str
+                    FROM fact_price fp
+                    JOIN dim_product p ON fp.product_id = p.product_id
+                    JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                    JOIN dim_date d ON fp.date_id = d.date_id
+                    WHERE TO_CHAR(d.date, 'YYYYMMDD') = %s
+                """, (date_filter,))
+            else:
+                cur.execute("""
+                    SELECT fp.name, fp.normalized_name, fp.quantity, fp.price,
+                           fp.regular_price, fp.origin,
+                           p.comparable_name, p.category,
+                           r.name as retailer,
+                           TO_CHAR(d.date, 'YYYYMMDD') as date_str
+                    FROM fact_price fp
+                    JOIN dim_product p ON fp.product_id = p.product_id
+                    JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                    JOIN dim_date d ON fp.date_id = d.date_id
+                """)
+            rows = cur.fetchall()
+
+        products = []
+        for r in rows:
+            # Compute unit price from quantity
+            qty_parsed = parse_quantity(r.get('quantity'))
+            unit_price = None
+            unit_type = '$/unit'
+            if r.get('price'):
+                price = float(r['price'])
+                if qty_parsed and qty_parsed[0] and qty_parsed[0] > 0:
+                    unit_price = price / qty_parsed[0]
+                    unit_map = {'kg': '$/kg', 'lb': '$/kg', 'L': '$/L', 'unité': '$/unit'}
+                    unit_type = unit_map.get(qty_parsed[1], '$/unit')
+                else:
+                    unit_price = price
+
+            products.append({
+                'name': r['name'],
+                'normalized_name': r['normalized_name'],
+                'comparable_name': r['comparable_name'],
+                'category': r['category'],
+                'retailer': r['retailer'],
+                'price': float(r['price']) if r.get('price') else None,
+                'regular_price': float(r['regular_price']) if r.get('regular_price') else None,
+                'unit_price': unit_price,
+                'unit_type': unit_type,
+                'quantity': r.get('quantity'),
+                'origin': r.get('origin'),
+            })
+
+        # Count unique retailer-date combos as "files loaded"
+        file_combos = set()
+        for r in rows:
+            file_combos.add(f"{r['retailer']}_{r['date_str']}")
+
+        return products, len(file_combos)
+    except Exception as e:
+        logger.error(f"Error loading from DB: {e}")
+        return [], 0
+    finally:
+        conn.close()
+
+
 def _get_available_dates():
-    """Get list of available dates from normalized files."""
-    dates = set()
+    """Get list of available dates from normalized files or database."""
+    # Try local files first
     norm_dir = _NORMALIZED_DIR
-    if not norm_dir.exists():
+    if norm_dir.exists() and any(norm_dir.glob("*_normalized.json")):
+        dates = set()
+        for f in norm_dir.glob("*_normalized.json"):
+            match = re.search(r'_(\d{8})_normalized\.json$', f.name)
+            if match:
+                dates.add(match.group(1))
         return sorted(dates, reverse=True)
 
-    for f in norm_dir.glob("*_normalized.json"):
-        # Extract date from filename like "adonis_20260226_normalized.json"
-        match = re.search(r'_(\d{8})_normalized\.json$', f.name)
-        if match:
-            dates.add(match.group(1))
-
-    return sorted(dates, reverse=True)
+    # Fallback: database
+    conn = get_db_connection()
+    if not conn:
+        return []
+    try:
+        with conn.cursor() as cur:
+            cur.execute("SELECT DISTINCT TO_CHAR(date, 'YYYYMMDD') as d FROM dim_date JOIN fact_price fp ON dim_date.date_id = fp.date_id ORDER BY d DESC")
+            return [row[0] for row in cur.fetchall()]
+    except Exception as e:
+        logger.error(f"Error fetching dates from DB: {e}")
+        return []
+    finally:
+        conn.close()
 
 
 def _compute_metrics(products, files_loaded):

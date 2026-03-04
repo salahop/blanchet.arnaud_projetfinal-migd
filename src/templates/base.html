@@ -985,17 +985,26 @@
         updateBasketBadge();
       }
 
-      function addToBasketGlobal(name) {
+      function addToBasketGlobal(name, retailer) {
         name = name.toLowerCase().trim();
+        retailer = retailer || null;
         if (!name) return;
         const items = getBasketItems();
-        if (items.some(i => i.name === name)) {
-          showToast(`"${name}" est deja dans le panier`);
+        const existing = items.find(i => i.name === name);
+        if (existing) {
+          if (retailer && existing.retailer !== retailer) {
+            existing.retailer = retailer;
+            saveBasketItems(items);
+            showToast(`"${name}" mis a jour → ${retailer}`);
+          } else {
+            showToast(`"${name}" est deja dans le panier`);
+          }
           return;
         }
-        items.push({ name, addedAt: Date.now() });
+        items.push({ name, retailer, addedAt: Date.now() });
         saveBasketItems(items);
-        showToast(`"${name}" ajoute au panier`);
+        const label = retailer ? `${name} (${retailer})` : name;
+        showToast(`"${label}" ajoute au panier`);
       }
 
       function removeFromBasketGlobal(name) {

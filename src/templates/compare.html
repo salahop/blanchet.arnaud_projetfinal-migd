@@ -131,6 +131,41 @@
     display: inline-block;
     border: 1px solid rgba(13, 148, 136, 0.1);
   }
+  .retailer-compare-card.selectable {
+    cursor: pointer;
+  }
+  .retailer-compare-card.selectable:hover {
+    border-color: var(--primary);
+  }
+  .retailer-compare-card.selected {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18), var(--shadow-md);
+    transform: translateY(-3px);
+  }
+  .retailer-compare-card .card-check {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 200ms var(--ease-out);
+    font-size: 0;
+  }
+  .retailer-compare-card.selectable:hover .card-check {
+    border-color: var(--primary);
+  }
+  .retailer-compare-card.selected .card-check {
+    background: var(--primary);
+    border-color: var(--primary);
+    font-size: 0.6rem;
+    color: white;
+  }
 
   /* ===== RELATED PRODUCTS ===== */
   .related-section h6 {
@@ -250,6 +285,7 @@
   let historyChart = null;
   let lastHistoryData = null;
   let currentCompareName = '';
+  let selectedRetailer = null;
   const chartColors = ['#0D9488', '#6366F1', '#F59E0B', '#DC2626', '#8B5CF6', '#EC4899'];
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -293,6 +329,7 @@
       const bestUnitPrice = prices.length > 0 ? (prices[0].unit_price || prices[0].price) : 0;
 
       currentCompareName = productName;
+      selectedRetailer = null; // Reset selection
       document.getElementById('compareAddBasket').style.display = 'flex';
       document.getElementById('resultProductName').textContent =
         (prices[0] || mismatchPrices[0] || {}).name || productName;
@@ -312,7 +349,9 @@
           : '';
         cardsEl.innerHTML += `
           <div class="col-lg-2 col-md-4 col-6">
-            <div class="retailer-compare-card ${isBest ? 'best-price' : ''}" ${p.anomaly_warning ? 'style="border-color: #FBBF24;"' : ''}>
+            <div class="retailer-compare-card selectable ${isBest ? 'best-price' : ''}" ${p.anomaly_warning ? 'style="border-color: #FBBF24;"' : ''}
+                 data-retailer="${p.retailer}">
+              <div class="card-check"><i class="fas fa-check"></i></div>
               <div class="retailer-name">
                 <span class="badge-retailer ${retClass}"><i class="fas fa-store"></i> ${p.retailer}</span>
               </div>
@@ -336,7 +375,9 @@
           : 'Format different';
         cardsEl.innerHTML += `
           <div class="col-lg-2 col-md-4 col-6">
-            <div class="retailer-compare-card" style="opacity: 0.65;">
+            <div class="retailer-compare-card selectable" style="opacity: 0.65;"
+                 data-retailer="${p.retailer}">
+              <div class="card-check"><i class="fas fa-check"></i></div>
               <div class="retailer-name">
                 <span class="badge-retailer ${retClass}"><i class="fas fa-store"></i> ${p.retailer}</span>
               </div>
@@ -349,6 +390,17 @@
           </div>
         `;
       });
+      // Click to SELECT a card (not add to basket)
+      cardsEl.querySelectorAll('.retailer-compare-card.selectable').forEach(card => {
+        card.addEventListener('click', () => {
+          cardsEl.querySelectorAll('.retailer-compare-card.selected').forEach(c => c.classList.remove('selected'));
+          card.classList.add('selected');
+          selectedRetailer = card.dataset.retailer;
+        });
+      });
+      // Auto-select best price card
+      const firstCard = cardsEl.querySelector('.retailer-compare-card.selectable');
+      if (firstCard) firstCard.click();
 
       renderHistoryChart(data.price_history);
 
@@ -471,7 +523,9 @@
   }
 
   function addCompareToBasket() {
-    if (currentCompareName) addToBasketGlobal(currentCompareName);
+    if (currentCompareName) {
+      addToBasketGlobal(currentCompareName, selectedRetailer);
+    }
   }
 </script>
 {% endblock %}

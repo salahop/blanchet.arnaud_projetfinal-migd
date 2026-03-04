@@ -282,7 +282,6 @@
     font-size: 0.75rem;
     color: var(--secondary);
   }
-
   /* ===== MISMATCH WARNING ===== */
   .basket-mismatch-warning {
     font-size: 0.72rem;
@@ -310,6 +309,90 @@
     white-space: nowrap;
   }
 
+  /* ===== RETAILER PICKER ===== */
+  .retailer-picker {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    margin-top: 0.5rem;
+    overflow: hidden;
+    animation: fadeInUp 200ms var(--ease-out);
+  }
+  .retailer-picker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    background: var(--surface-dim);
+    border-bottom: 1px solid var(--border-light);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--dark);
+  }
+  .retailer-picker-close {
+    background: none;
+    border: none;
+    color: var(--tertiary);
+    cursor: pointer;
+    font-size: 0.8rem;
+    padding: 0.15rem 0.35rem;
+    border-radius: var(--radius-sm);
+  }
+  .retailer-picker-close:hover { color: var(--danger); background: var(--danger-soft); }
+  .retailer-picker-option {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid var(--border-light);
+    cursor: pointer;
+    transition: background 150ms;
+    font-size: 0.82rem;
+  }
+  .retailer-picker-option:last-child { border-bottom: none; }
+  .retailer-picker-option:hover { background: var(--primary-soft); }
+  .retailer-picker-option.best { background: rgba(209, 250, 229, 0.3); }
+  .retailer-picker-option .picker-price {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--dark);
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .retailer-picker-option .picker-qty {
+    font-size: 0.68rem;
+    color: var(--tertiary);
+    white-space: nowrap;
+  }
+  .retailer-picker-option .picker-unit {
+    font-size: 0.62rem;
+    color: var(--primary-dark);
+    background: var(--primary-soft);
+    padding: 0.1rem 0.35rem;
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+  }
+  .retailer-picker-loading {
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--tertiary);
+    font-size: 0.8rem;
+  }
+  .btn-change-retailer {
+    background: none;
+    border: none;
+    color: var(--tertiary);
+    font-size: 0.6rem;
+    cursor: pointer;
+    padding: 0.1rem 0.25rem;
+    border-radius: var(--radius-sm);
+    transition: all 150ms;
+    opacity: 0;
+  }
+  .basket-item:hover .btn-change-retailer { opacity: 1; }
+  .btn-change-retailer:hover { color: var(--primary); background: var(--primary-soft); }
+
   /* ===== EMPTY STATE ===== */
   .empty-basket-msg {
     text-align: center;
@@ -331,7 +414,7 @@
 {% block content %}
   <div class="basket-hero">
     <h2><i class="fas fa-cart-shopping me-2"></i>Ma liste d'epicerie</h2>
-    <p>Ajoutez des produits — le meilleur prix de la semaine est trouve automatiquement</p>
+    <p>Ajoutez des produits et choisissez votre magasin</p>
   </div>
 
   <div class="basket-container">
@@ -350,6 +433,9 @@
             <i class="fas fa-plus"></i>Ajouter
           </button>
         </div>
+
+        <!-- Retailer picker (inline, shown after search) -->
+        <div id="retailerPicker"></div>
 
         <!-- Controls -->
         <div class="basket-controls" id="basketControls" style="display: none;">
@@ -398,7 +484,7 @@
       </div>
     </div>
 
-    <!-- Savings vs most expensive -->
+    <!-- Savings vs regular price -->
     <div id="savingsCard" style="display: none;"></div>
   </div>
 {% endblock %}
@@ -413,8 +499,8 @@
     initAutocomplete({
       inputId: 'basketSearch',
       dropdownId: 'basketDropdown',
-      onSelect: (val) => { addItem(val); document.getElementById('basketSearch').value = ''; },
-      onSubmit: (val) => { addCurrentInput(); }
+      onSelect: (val) => { showRetailerPicker(val); document.getElementById('basketSearch').value = ''; },
+      onSubmit: (val) => { showRetailerPicker(document.getElementById('basketSearch').value.trim()); document.getElementById('basketSearch').value = ''; }
     });
 
     // Load from localStorage
@@ -425,7 +511,7 @@
     const shared = params.get('items');
     if (shared) {
       const names = shared.split(',').map(n => decodeURIComponent(n.trim())).filter(n => n);
-      names.forEach(n => addItem(n));
+      names.forEach(n => addItem(n, null));
       // Clean URL
       window.history.replaceState({}, '', '/basket');
     }
@@ -435,7 +521,7 @@
     const stored = getBasketItems();
     if (stored.length > 0) {
       stored.forEach(s => {
-        const item = { name: s.name, bestPrice: null, retailer: null, unitLabel: null, checked: false, loading: true };
+        const item = { name: s.name, bestPrice: null, retailer: s.retailer || null, unitLabel: null, checked: false, loading: true };
         basketItems.push(item);
         fetchBestPrice(item);
       });
@@ -444,28 +530,89 @@
   }
 
   function persistToStorage() {
-    const items = basketItems.map(i => ({ name: i.name, addedAt: Date.now() }));
+    const items = basketItems.map(i => ({ name: i.name, retailer: i.retailer || null, addedAt: Date.now() }));
     saveBasketItems(items);
   }
 
   function addCurrentInput() {
     const input = document.getElementById('basketSearch');
     if (input.value.trim().length >= 2) {
-      addItem(input.value);
+      showRetailerPicker(input.value.trim());
       input.value = '';
-      input.focus();
     }
   }
 
-  function addItem(name) {
+  function addItem(name, retailer) {
     name = name.toLowerCase().trim();
-    if (!name || basketItems.some(i => i.name === name)) return;
+    retailer = retailer || null;
+    if (!name) return;
+    const existing = basketItems.find(i => i.name === name);
+    if (existing) {
+      if (retailer && existing.retailer !== retailer) {
+        existing.retailer = retailer;
+        existing.loading = true;
+        persistToStorage();
+        renderBasket();
+        fetchBestPrice(existing);
+      }
+      return;
+    }
 
-    const item = { name, bestPrice: null, retailer: null, unitLabel: null, checked: false, loading: true };
+    const item = { name, bestPrice: null, retailer, unitLabel: null, checked: false, loading: true };
     basketItems.push(item);
     persistToStorage();
     renderBasket();
     fetchBestPrice(item);
+  }
+
+  async function showRetailerPicker(name, targetEl) {
+    name = name.toLowerCase().trim();
+    if (!name) return;
+    const container = targetEl || document.getElementById('retailerPicker');
+    container.innerHTML = `<div class="retailer-picker"><div class="retailer-picker-loading"><i class="fas fa-spinner fa-spin me-1"></i>Recherche des prix pour "${name}"...</div></div>`;
+
+    try {
+      const res = await fetch(`/api/compare/${encodeURIComponent(name)}`);
+      const data = await res.json();
+      const prices = (data.current_prices || []).filter(p => p.price != null && !p.unit_mismatch);
+      prices.sort((a, b) => (a.unit_price || a.price) - (b.unit_price || b.price));
+
+      if (prices.length === 0) {
+        container.innerHTML = `<div class="retailer-picker"><div class="retailer-picker-loading" style="color: var(--warning);">Aucun prix trouve pour "${name}"</div></div>`;
+        setTimeout(() => { container.innerHTML = ''; }, 2000);
+        return;
+      }
+
+      const bestUp = prices[0].unit_price || prices[0].price;
+      let html = `<div class="retailer-picker">
+        <div class="retailer-picker-header">
+          <span><i class="fas fa-store me-1"></i>Choisir le magasin pour "${name}"</span>
+          <button class="retailer-picker-close" onclick="this.closest('.retailer-picker').parentElement.innerHTML=''"><i class="fas fa-xmark"></i></button>
+        </div>`;
+
+      prices.forEach((p, idx) => {
+        const up = p.unit_price || p.price;
+        const isBest = idx === 0;
+        const retClass = getRetailerClass(p.retailer);
+        const hasUnitPrice = p.unit_price && p.unit_label && Math.abs(p.unit_price - p.price) > 0.01;
+        const esc = name.replace(/'/g, "\\'");
+        const retEsc = p.retailer.replace(/'/g, "\\'");
+        html += `
+          <div class="retailer-picker-option ${isBest ? 'best' : ''}" onclick="addItem('${esc}', '${retEsc}'); document.getElementById('retailerPicker').innerHTML=''; ${targetEl ? "this.closest('.retailer-picker').parentElement.innerHTML='';" : ''}">
+            <span class="badge-retailer ${retClass}" style="font-size: 0.68rem; padding: 0.1rem 0.4rem;"><i class="fas fa-store"></i> ${p.retailer}</span>
+            <span class="picker-qty">${p.quantity || ''}</span>
+            ${hasUnitPrice ? `<span class="picker-unit">${formatPrice(up)} ${p.unit_label}</span>` : ''}
+            <span class="picker-price">${formatPrice(p.price)}</span>
+            ${isBest ? '<span style="font-size: 0.6rem; color: var(--success); font-weight: 600;">Meilleur prix</span>' : ''}
+          </div>`;
+      });
+
+      html += '</div>';
+      container.innerHTML = html;
+    } catch (e) {
+      container.innerHTML = '';
+      console.error('Error fetching prices:', e);
+    }
   }
 
   async function fetchBestPrice(item) {
@@ -475,19 +622,25 @@
 
       if (data.current_prices && data.current_prices.length > 0) {
         const allPrices = data.current_prices.filter(p => p.price != null);
-        // Store all retailer prices for savings calculation (use real prices)
         allPriceData[item.name] = allPrices;
-        // Check for format mismatches across retailers
         const hasMismatch = allPrices.some(p => p.unit_mismatch);
         if (allPrices.length > 0) {
-          // Sort by real price (cheapest package)
-          allPrices.sort((a, b) => a.price - b.price);
-          const best = allPrices[0];
-          item.bestPrice = best.price;              // Real package price for totals
-          item.unitPrice = best.unit_price || null;  // Supplementary $/unit info
-          item.retailer = best.retailer;
-          item.unitLabel = best.unit_label || null;
-          item.quantity = best.quantity || null;
+          let chosen;
+          if (item.retailer) {
+            // User chose a specific retailer — find it
+            chosen = allPrices.find(p => p.retailer === item.retailer);
+          }
+          if (!chosen) {
+            // Fallback: cheapest by unit price
+            allPrices.sort((a, b) => (a.unit_price || a.price) - (b.unit_price || b.price));
+            chosen = allPrices[0];
+            item.retailer = chosen.retailer;
+          }
+          item.bestPrice = chosen.price;
+          item.regularPrice = chosen.regular_price || null;
+          item.unitPrice = chosen.unit_price || null;
+          item.unitLabel = chosen.unit_label || null;
+          item.quantity = chosen.quantity || null;
           item.hasMismatch = hasMismatch;
         }
       }
@@ -496,6 +649,7 @@
     }
 
     item.loading = false;
+    persistToStorage();
     renderBasket();
   }
 
@@ -512,6 +666,66 @@
       item.checked = !item.checked;
       renderBasket();
     }
+  }
+
+  function changeRetailer(name) {
+    const item = basketItems.find(i => i.name === name);
+    if (!item) return;
+    const slotId = 'picker-' + name.replace(/'/g, "\\'").replace(/[^a-z0-9]/g, '_');
+    const slot = document.getElementById(slotId);
+    if (!slot) return;
+    // If picker already open, close it
+    if (slot.innerHTML) { slot.innerHTML = ''; return; }
+    showRetailerPickerForChange(name, item, slot);
+  }
+
+  async function showRetailerPickerForChange(name, currentItem, container) {
+    container.innerHTML = `<div class="retailer-picker"><div class="retailer-picker-loading"><i class="fas fa-spinner fa-spin me-1"></i>Chargement...</div></div>`;
+    try {
+      const res = await fetch(`/api/compare/${encodeURIComponent(name)}`);
+      const data = await res.json();
+      const prices = (data.current_prices || []).filter(p => p.price != null && !p.unit_mismatch);
+      prices.sort((a, b) => (a.unit_price || a.price) - (b.unit_price || b.price));
+
+      if (prices.length === 0) { container.innerHTML = ''; return; }
+
+      let html = `<div class="retailer-picker">
+        <div class="retailer-picker-header">
+          <span><i class="fas fa-arrows-rotate me-1"></i>Changer de magasin</span>
+          <button class="retailer-picker-close" onclick="this.closest('.retailer-picker').parentElement.innerHTML=''"><i class="fas fa-xmark"></i></button>
+        </div>`;
+
+      prices.forEach((p, idx) => {
+        const isCurrent = p.retailer === currentItem.retailer;
+        const retClass = getRetailerClass(p.retailer);
+        const hasUnitPrice = p.unit_price && p.unit_label && Math.abs(p.unit_price - p.price) > 0.01;
+        const esc = name.replace(/'/g, "\\'");
+        const retEsc = p.retailer.replace(/'/g, "\\'");
+        html += `
+          <div class="retailer-picker-option ${isCurrent ? 'best' : ''}" onclick="switchRetailer('${esc}', '${retEsc}')">
+            <span class="badge-retailer ${retClass}" style="font-size: 0.68rem; padding: 0.1rem 0.4rem;"><i class="fas fa-store"></i> ${p.retailer}</span>
+            <span class="picker-qty">${p.quantity || ''}</span>
+            ${hasUnitPrice ? `<span class="picker-unit">${formatPrice(p.unit_price)} ${p.unit_label}</span>` : ''}
+            <span class="picker-price">${formatPrice(p.price)}</span>
+            ${isCurrent ? '<span style="font-size: 0.6rem; color: var(--primary); font-weight: 600;">Actuel</span>' : ''}
+          </div>`;
+      });
+
+      html += '</div>';
+      container.innerHTML = html;
+    } catch (e) {
+      container.innerHTML = '';
+    }
+  }
+
+  function switchRetailer(name, newRetailer) {
+    const item = basketItems.find(i => i.name === name);
+    if (!item) return;
+    item.retailer = newRetailer;
+    item.loading = true;
+    persistToStorage();
+    renderBasket();
+    fetchBestPrice(item);
   }
 
   function clearBasket() {
@@ -639,49 +853,25 @@
         </div>`;
     }
 
-    // Calculate savings vs most expensive store
-    renderSavings(total);
+    // Calculate savings vs regular price
+    renderSavings();
   }
 
-  function renderSavings(smartTotal) {
+  function renderSavings() {
     const card = document.getElementById('savingsCard');
-    const itemsWithPrices = basketItems.filter(i => !i.loading && allPriceData[i.name]);
-    if (itemsWithPrices.length < 2) { card.style.display = 'none'; return; }
+    const itemsWithRegular = basketItems.filter(i => !i.loading && i.bestPrice != null && i.regularPrice != null && i.regularPrice > i.bestPrice);
+    if (itemsWithRegular.length === 0) { card.style.display = 'none'; return; }
 
-    // Find the most expensive single-store total
-    const storeSet = new Set();
-    itemsWithPrices.forEach(i => {
-      (allPriceData[i.name] || []).forEach(p => storeSet.add(p.retailer));
-    });
+    const totalSale = itemsWithRegular.reduce((s, i) => s + i.bestPrice, 0);
+    const totalRegular = itemsWithRegular.reduce((s, i) => s + i.regularPrice, 0);
+    const savings = totalRegular - totalSale;
 
-    let worstTotal = 0;
-    let worstStore = '';
-    storeSet.forEach(store => {
-      let total = 0;
-      let hasAll = true;
-      itemsWithPrices.forEach(item => {
-        const storePrice = (allPriceData[item.name] || []).find(p => p.retailer === store);
-        if (storePrice) {
-          total += storePrice.price;
-        } else {
-          hasAll = false;
-          total += item.bestPrice || 0;
-        }
-      });
-      if (total > worstTotal) {
-        worstTotal = total;
-        worstStore = store;
-      }
-    });
-
-    const savings = worstTotal - smartTotal;
-    if (savings > 0.5) {
+    if (savings > 0.01) {
       card.innerHTML = `
         <div class="savings-card positive">
           <div><i class="fas fa-piggy-bank" style="font-size: 1.5rem; color: var(--success);"></i></div>
           <div style="flex: 1;">
             <div class="savings-amount">${formatPrice(savings)} d'economies</div>
-            <div class="savings-detail">vs tout acheter chez ${worstStore} (${formatPrice(worstTotal)})</div>
           </div>
         </div>
       `;
@@ -700,30 +890,33 @@
     if (item.loading) {
       rightHtml = '<span class="item-detail"><i class="fas fa-spinner fa-spin me-1"></i>Recherche...</span>';
     } else if (item.bestPrice != null) {
-      const retBadge = showRetailer && item.retailer
+      const retBadge = item.retailer
         ? `<span class="badge-retailer ${getRetailerClass(item.retailer)}" style="font-size: 0.62rem; padding: 0.08rem 0.3rem;"><i class="fas fa-store"></i> ${item.retailer}</span>`
         : '';
-      // Show quantity/format (R2)
+      const changeBtn = item.retailer
+        ? `<button class="btn-change-retailer" onclick="event.stopPropagation(); changeRetailer('${esc}')" title="Changer de magasin"><i class="fas fa-arrows-rotate"></i></button>`
+        : '';
       const qtyHtml = item.quantity ? `<span class="item-qty">${item.quantity}</span>` : '';
-      // Show unit price as supplement when different from real price (R2)
       const unitHtml = (item.unitPrice && item.unitLabel && Math.abs(item.unitPrice - item.bestPrice) > 0.01)
         ? `<span class="item-unit-info">(${formatPrice(item.unitPrice)} / ${item.unitLabel})</span>`
         : (item.unitLabel ? `<span class="item-unit-info">/ ${item.unitLabel}</span>` : '');
-      // Mismatch warning icon (R3)
       const mismatchIcon = item.hasMismatch
         ? `<span class="item-detail" style="color: #D97706;" title="Formats differents entre detaillants"><i class="fas fa-triangle-exclamation"></i></span>`
         : '';
-      rightHtml = `${retBadge} ${qtyHtml} ${mismatchIcon} <span class="item-price">${formatPrice(item.bestPrice)}</span> ${unitHtml}`;
+      rightHtml = `${retBadge}${changeBtn} ${qtyHtml} ${mismatchIcon} <span class="item-price">${formatPrice(item.bestPrice)}</span> ${unitHtml}`;
     } else {
       rightHtml = '<span class="item-detail" style="color: var(--warning);">Non trouve</span>';
     }
 
     return `
-      <div class="basket-item${checkedClass}">
-        <input type="checkbox" class="item-check"${checkedAttr} onchange="toggleCheck('${esc}')">
-        <span class="item-name">${item.name}</span>
-        ${rightHtml}
-        <button class="remove-btn" onclick="removeItem('${esc}')"><i class="fas fa-xmark"></i></button>
+      <div class="basket-item-wrapper">
+        <div class="basket-item${checkedClass}">
+          <input type="checkbox" class="item-check"${checkedAttr} onchange="toggleCheck('${esc}')">
+          <span class="item-name">${item.name}</span>
+          ${rightHtml}
+          <button class="remove-btn" onclick="removeItem('${esc}')"><i class="fas fa-xmark"></i></button>
+        </div>
+        <div class="item-picker-slot" id="picker-${esc.replace(/[^a-z0-9]/g, '_')}"></div>
       </div>
     `;
   }

@@ -943,6 +943,11 @@ def compare_product(product_name):
             for p in all_prices:
                 check_unit_price_plausibility(p)
 
+            # Drop estimated prices that are unreliable (unit mismatch or anomaly)
+            all_prices = [p for p in all_prices
+                          if not p.get('is_estimated')
+                          or (not p.get('unit_mismatch') and not p.get('anomaly_warning'))]
+
             # Price history (all dates, all retailers)
             cur.execute("""
                 SELECT r.name as retailer, d.date, AVG(fp.price) as avg_price,

@@ -1213,16 +1213,13 @@
         const existing = items.find(i => i.name === name);
         if (existing) {
           if (displayName && !existing.displayName) existing.displayName = displayName;
-          if (retailer && existing.retailer !== retailer) {
-            existing.retailer = retailer;
-            saveBasketItems(items);
-            showToast(`"${existing.displayName || name}" mis a jour → ${retailer}`);
-          } else {
-            showToast(`"${existing.displayName || name}" est deja dans le panier`);
-          }
+          if (retailer && existing.retailer !== retailer) existing.retailer = retailer;
+          existing.count = (existing.count || 1) + 1;
+          saveBasketItems(items);
+          showToast(`"${existing.displayName || name}" × ${existing.count}`);
           return;
         }
-        items.push({ name, retailer, displayName, addedAt: Date.now() });
+        items.push({ name, retailer, displayName, count: 1, addedAt: Date.now() });
         saveBasketItems(items);
         const show = displayName || name;
         const label = retailer ? `${show} (${retailer})` : show;
@@ -1238,10 +1235,11 @@
         const btn = document.getElementById('basketHeaderBtn');
         const badge = document.getElementById('basketBadge');
         if (!btn || !badge) return;
-        const count = getBasketItems().length;
-        if (count > 0) {
+        const items = getBasketItems();
+        const totalCount = items.reduce((s, i) => s + (i.count || 1), 0);
+        if (totalCount > 0) {
           btn.style.display = 'inline-flex';
-          badge.textContent = count;
+          badge.textContent = totalCount;
         } else {
           btn.style.display = 'none';
         }

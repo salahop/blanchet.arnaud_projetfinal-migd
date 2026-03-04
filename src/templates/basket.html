@@ -340,6 +340,49 @@
     white-space: nowrap;
   }
 
+  /* ===== QTY STEPPER ===== */
+  .qty-stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .qty-stepper .qty-btn {
+    border: none;
+    background: none;
+    color: var(--secondary);
+    font-size: 0.72rem;
+    width: 22px;
+    height: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 150ms;
+    padding: 0;
+    line-height: 1;
+  }
+  .qty-stepper .qty-btn:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .qty-stepper .qty-count {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    min-width: 18px;
+    text-align: center;
+  }
+  .item-product-qty {
+    font-size: 0.6rem;
+    color: var(--tertiary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   /* ===== RETAILER PICKER ===== */
   .retailer-picker {
     background: var(--surface);
@@ -552,7 +595,7 @@
     const stored = getBasketItems();
     if (stored.length > 0) {
       stored.forEach(s => {
-        const item = { name: s.name, displayName: s.displayName || null, bestPrice: null, retailer: s.retailer || null, unitLabel: null, checked: false, loading: true };
+        const item = { name: s.name, displayName: s.displayName || null, bestPrice: null, retailer: s.retailer || null, unitLabel: null, checked: false, loading: true, count: s.count || 1 };
         basketItems.push(item);
         fetchBestPrice(item);
       });
@@ -561,7 +604,7 @@
   }
 
   function persistToStorage() {
-    const items = basketItems.map(i => ({ name: i.name, displayName: i.displayName || null, retailer: i.retailer || null, addedAt: Date.now() }));
+    const items = basketItems.map(i => ({ name: i.name, displayName: i.displayName || null, retailer: i.retailer || null, count: i.count || 1, addedAt: Date.now() }));
     saveBasketItems(items);
   }
 
@@ -582,14 +625,15 @@
       if (retailer && existing.retailer !== retailer) {
         existing.retailer = retailer;
         existing.loading = true;
-        persistToStorage();
-        renderBasket();
         fetchBestPrice(existing);
       }
+      existing.count = (existing.count || 1) + 1;
+      persistToStorage();
+      renderBasket();
       return;
     }
 
-    const item = { name, displayName: null, bestPrice: null, retailer, unitLabel: null, checked: false, loading: true };
+    const item = { name, displayName: null, bestPrice: null, retailer, unitLabel: null, checked: false, loading: true, count: 1 };
     basketItems.push(item);
     persistToStorage();
     renderBasket();
@@ -773,6 +817,14 @@
     fetchBestPrice(item);
   }
 
+  function changeCount(name, delta) {
+    const item = basketItems.find(i => i.name === name);
+    if (!item) return;
+    item.count = Math.max(1, (item.count || 1) + delta);
+    persistToStorage();
+    renderBasket();
+  }
+
   function clearBasket() {
     basketItems = [];
     allPriceData = {};
@@ -806,12 +858,14 @@
   // ===== CSV EXPORT =====
   function exportCSV() {
     if (basketItems.length === 0) return;
-    let csv = 'Produit,Quantite,Prix,Detaillant\n';
+    let csv = 'Produit,Format,Nombre,Prix unitaire,Total,Detaillant\n';
     basketItems.forEach(item => {
       const price = item.bestPrice != null ? item.bestPrice.toFixed(2) : '';
+      const cnt = item.count || 1;
+      const lineTotal = item.bestPrice != null ? (item.bestPrice * cnt).toFixed(2) : '';
       const qty = item.quantity || '';
       const retailer = item.retailer || '';
-      csv += `"${item.displayName || item.name}","${qty}",${price},"${retailer}"\n`;
+      csv += `"${item.displayName || item.name}","${qty}",${cnt},${price},${lineTotal},"${retailer}"\n`;
     });
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
@@ -836,7 +890,10 @@
 
     controls.style.display = 'flex';
     summary.style.display = 'flex';
-    count.textContent = `${basketItems.length} produit${basketItems.length > 1 ? 's' : ''}`;
+    const totalItems = basketItems.reduce((s, i) => s + (i.count || 1), 0);
+    count.textContent = totalItems > basketItems.length
+      ? `${basketItems.length} produit${basketItems.length > 1 ? 's' : ''} (${totalItems} articles)`
+      : `${basketItems.length} produit${basketItems.length > 1 ? 's' : ''}`;
 
     let html = '';
 
@@ -859,7 +916,7 @@
           html += `<div class="retailer-group-header" style="color: var(--secondary); border-color: var(--border);"><i class="fas fa-question-circle me-1"></i>Non trouve</div>`;
         } else {
           const retClass = getRetailerClass(ret);
-          const subtotal = groups[ret].reduce((s, i) => s + (i.bestPrice || 0), 0);
+          const subtotal = groups[ret].reduce((s, i) => s + (i.bestPrice || 0) * (i.count || 1), 0);
           html += `<div class="retailer-group-header"><span class="badge-retailer ${retClass}"><i class="fas fa-store"></i> ${ret}</span><span class="group-subtotal">${formatPrice(subtotal)}</span></div>`;
         }
         groups[ret].forEach(item => { html += renderItemRow(item, false); });
@@ -875,7 +932,7 @@
 
     el.innerHTML = html;
 
-    const total = basketItems.reduce((s, i) => s + (i.bestPrice || 0), 0);
+    const total = basketItems.reduce((s, i) => s + (i.bestPrice || 0) * (i.count || 1), 0);
     const retailers = new Set(basketItems.filter(i => i.retailer).map(i => i.retailer));
     const checkedCount = basketItems.filter(i => i.checked).length;
 
@@ -911,8 +968,8 @@
     const itemsWithRegular = basketItems.filter(i => !i.loading && i.bestPrice != null && i.regularPrice != null && i.regularPrice > i.bestPrice);
     if (itemsWithRegular.length === 0) { card.style.display = 'none'; return; }
 
-    const totalSale = itemsWithRegular.reduce((s, i) => s + i.bestPrice, 0);
-    const totalRegular = itemsWithRegular.reduce((s, i) => s + i.regularPrice, 0);
+    const totalSale = itemsWithRegular.reduce((s, i) => s + i.bestPrice * (i.count || 1), 0);
+    const totalRegular = itemsWithRegular.reduce((s, i) => s + i.regularPrice * (i.count || 1), 0);
     const savings = totalRegular - totalSale;
 
     if (savings > 0.01) {
@@ -936,7 +993,8 @@
     const checkedClass = item.checked ? ' checked' : '';
     const checkedAttr = item.checked ? ' checked' : '';
 
-    // 6-column grid: checkbox | name | retailer | qty | price | delete
+    // 6-column grid: checkbox | name | retailer | count | price | delete
+    const productQty = item.quantity ? `<div class="item-product-qty">${item.quantity}</div>` : '';
     let retailerHtml = '';
     let qtyHtml = '';
     let priceHtml = '';
@@ -960,14 +1018,22 @@
       ].filter(Boolean).join('');
       retailerHtml = `<div class="item-retailer">${retBadge}${changeBtn}${icons}</div>`;
 
-      // Col 4: quantity
-      qtyHtml = `<div class="item-qty-cell">${item.quantity ? `<span class="item-qty">${item.quantity}</span>` : ''}</div>`;
+      // Col 4: qty stepper
+      const cnt = item.count || 1;
+      qtyHtml = `<div class="item-qty-cell">
+        <div class="qty-stepper">
+          <button class="qty-btn" onclick="event.stopPropagation(); changeCount('${esc}', -1)">−</button>
+          <span class="qty-count">${cnt}</span>
+          <button class="qty-btn" onclick="event.stopPropagation(); changeCount('${esc}', 1)">+</button>
+        </div>
+      </div>`;
 
-      // Col 5: price + unit price
-      const unitHtml = (item.unitPrice && item.unitLabel)
-        ? `<span class="item-unit-info">${formatPrice(item.unitPrice)} / ${item.unitLabel}</span>`
-        : '';
-      priceHtml = `<div class="item-price-col"><span class="item-price">${formatPrice(item.bestPrice)}</span>${unitHtml}</div>`;
+      // Col 5: total price (price × count)
+      const lineTotal = item.bestPrice * cnt;
+      const unitHtml = cnt > 1
+        ? `<span class="item-unit-info">${formatPrice(item.bestPrice)} ch.</span>`
+        : (item.unitPrice && item.unitLabel ? `<span class="item-unit-info">${formatPrice(item.unitPrice)} / ${item.unitLabel}</span>` : '');
+      priceHtml = `<div class="item-price-col"><span class="item-price">${formatPrice(lineTotal)}</span>${unitHtml}</div>`;
     } else {
       // Not found — span columns 3-5
       retailerHtml = `<div class="item-status"><span style="color: var(--warning);">Non trouve</span></div>`;
@@ -975,7 +1041,7 @@
       priceHtml = '';
     }
 
-    // Better price indicator: check if a cheaper option exists at another retailer
+    // Better price indicator: compare by UNIT PRICE, not nominal price
     let betterPriceHtml = '';
     if (!item.loading && item.bestPrice != null && item.retailer) {
       const prices = allPriceData[item.name] || [];
@@ -983,9 +1049,15 @@
       if (validPrices.length > 1) {
         validPrices.sort((a, b) => (a.unit_price || a.price) - (b.unit_price || b.price));
         const cheapest = validPrices[0];
-        if (cheapest.retailer !== item.retailer && cheapest.price < item.bestPrice) {
-          const savings = (item.bestPrice - cheapest.price).toFixed(2);
-          betterPriceHtml = `<div class="item-better-price" onclick="event.stopPropagation(); changeRetailer('${esc}')" title="Cliquer pour changer"><i class="fas fa-arrow-down"></i> ${formatPrice(cheapest.price)} chez ${cheapest.retailer} (-${formatPrice(parseFloat(savings))})</div>`;
+        const cheapestUp = cheapest.unit_price || cheapest.price;
+        const itemUp = item.unitPrice || item.bestPrice;
+        if (cheapest.retailer !== item.retailer && cheapestUp < itemUp * 0.98) {
+          const unitLabel = cheapest.unit_label || item.unitLabel;
+          const hasUnit = cheapest.unit_price && unitLabel;
+          const priceInfo = hasUnit
+            ? `${formatPrice(cheapest.unit_price)}/${unitLabel} chez ${cheapest.retailer}`
+            : `${formatPrice(cheapest.price)} chez ${cheapest.retailer}`;
+          betterPriceHtml = `<div class="item-better-price" onclick="event.stopPropagation(); changeRetailer('${esc}')" title="Cliquer pour changer"><i class="fas fa-arrow-down"></i> ${priceInfo}</div>`;
         }
       }
     }
@@ -994,7 +1066,7 @@
       <div class="basket-item-wrapper">
         <div class="basket-item${checkedClass}">
           <input type="checkbox" class="item-check"${checkedAttr} onchange="toggleCheck('${esc}')">
-          <span class="item-name">${displayName}</span>
+          <div class="item-name-col"><span class="item-name">${displayName}</span>${productQty}</div>
           ${retailerHtml}${qtyHtml}${priceHtml}
           <button class="remove-btn" onclick="removeItem('${esc}')"><i class="fas fa-xmark"></i></button>
           ${betterPriceHtml}

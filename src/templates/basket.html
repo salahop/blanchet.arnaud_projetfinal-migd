@@ -603,7 +603,8 @@
             <span class="picker-qty">${p.quantity || ''}</span>
             ${hasUnitPrice ? `<span class="picker-unit">${formatPrice(up)} ${p.unit_label}</span>` : ''}
             <span class="picker-price">${formatPrice(p.price)}</span>
-            ${isBest ? '<span style="font-size: 0.6rem; color: var(--success); font-weight: 600;">Meilleur prix</span>' : ''}
+            ${isBest && !p.is_estimated ? '<span style="font-size: 0.6rem; color: var(--success); font-weight: 600;">Meilleur prix</span>' : ''}
+            ${p.is_estimated ? '<span style="font-size: 0.55rem; color: #92400E; background: #FEF3C7; padding: 0.05rem 0.3rem; border-radius: 8px;"><i class="fas fa-clock"></i> estime</span>' : ''}
           </div>`;
       });
 
@@ -638,6 +639,7 @@
           }
           item.bestPrice = chosen.price;
           item.regularPrice = chosen.regular_price || null;
+          item.isEstimated = chosen.is_estimated || false;
           item.unitPrice = chosen.unit_price || null;
           item.unitLabel = chosen.unit_label || null;
           item.quantity = chosen.quantity || null;
@@ -708,6 +710,7 @@
             ${hasUnitPrice ? `<span class="picker-unit">${formatPrice(p.unit_price)} ${p.unit_label}</span>` : ''}
             <span class="picker-price">${formatPrice(p.price)}</span>
             ${isCurrent ? '<span style="font-size: 0.6rem; color: var(--primary); font-weight: 600;">Actuel</span>' : ''}
+            ${p.is_estimated ? '<span style="font-size: 0.55rem; color: #92400E; background: #FEF3C7; padding: 0.05rem 0.3rem; border-radius: 8px;"><i class="fas fa-clock"></i> estime</span>' : ''}
           </div>`;
       });
 
@@ -835,8 +838,12 @@
     const checkedCount = basketItems.filter(i => i.checked).length;
 
     document.getElementById('summaryTotal').textContent = formatPrice(total);
-    document.getElementById('summaryStores').textContent =
-      retailers.size > 0 ? `${retailers.size} magasin${retailers.size > 1 ? 's' : ''} a visiter` : '';
+    const estimatedCount = basketItems.filter(i => !i.loading && i.isEstimated).length;
+    let storesText = retailers.size > 0 ? `${retailers.size} magasin${retailers.size > 1 ? 's' : ''} a visiter` : '';
+    if (estimatedCount > 0) {
+      storesText += ` · ${estimatedCount} prix estime${estimatedCount > 1 ? 's' : ''}*`;
+    }
+    document.getElementById('summaryStores').textContent = storesText;
     document.getElementById('summaryProgress').textContent =
       `${checkedCount}/${basketItems.length} achete${checkedCount !== 1 ? 's' : ''}`;
     document.getElementById('progressFill').style.width =
@@ -903,7 +910,10 @@
       const mismatchIcon = item.hasMismatch
         ? `<span class="item-detail" style="color: #D97706;" title="Formats differents entre detaillants"><i class="fas fa-triangle-exclamation"></i></span>`
         : '';
-      rightHtml = `${retBadge}${changeBtn} ${qtyHtml} ${mismatchIcon} <span class="item-price">${formatPrice(item.bestPrice)}</span> ${unitHtml}`;
+      const estimatedIcon = item.isEstimated
+        ? `<span class="item-detail" style="color: #92400E; font-size: 0.6rem;" title="Prix regulier estime (sujet a changement)"><i class="fas fa-clock"></i></span>`
+        : '';
+      rightHtml = `${retBadge}${changeBtn} ${qtyHtml} ${mismatchIcon} ${estimatedIcon} <span class="item-price">${formatPrice(item.bestPrice)}</span> ${unitHtml}`;
     } else {
       rightHtml = '<span class="item-detail" style="color: var(--warning);">Non trouve</span>';
     }

@@ -1103,3 +1103,58 @@ docs/JOURNAL.md                   # Ce journal
 2. **Le consommateur veut voir le prix en magasin** : Le prix unitaire normalisé est utile pour la comparaison, mais le prix principal affiché doit être celui que le consommateur paie à la caisse
 3. **Les suggestions doivent refléter l'état actuel des données** : Proposer des produits d'anciennes semaines sans résultats crée de la friction. Filtrer par semaine courante élimine les faux positifs
 4. **Le ratio val1/val2 distingue packs et variantes** : `48/355 ml` (ratio 0.14 → pack) vs `637/850 g` (ratio 0.75 → variante). Le seuil de 0.3 sépare proprement les deux cas
+
+## Phase 14 : Prix réguliers estimés, choix de détaillant, économies (4 mars 2026)
+
+### Problème : le panier ne permet pas d'estimer le coût complet
+
+L'application ne montrait que les ~1 233 produits en circulaire cette semaine sur les 5 780 produits uniques dans la base de données. Un consommateur qui veut estimer son panier d'épicerie complet (lait, pain, fromage, etc.) ne pouvait pas le faire si ces items n'étaient pas en solde cette semaine.
+
+### Solution : prix réguliers estimés
+
+Pour chaque produit absent des circulaires courantes, on récupère sa dernière apparition dans nos données historiques (11 semaines). La logique de prix estimé : `COALESCE(regular_price, price)` — si le produit avait un prix barré (regular_price), c'est le prix tablette; sinon le prix affiché était déjà le prix régulier.
+
+**Changements API** :
+- `/api/suggestions` : Recherche dans TOUS les 5 780 produits de la BD, plus seulement la semaine courante
+- `/api/compare/<product>` : Retourne les prix courants ET les prix réguliers estimés pour les détaillants absents cette semaine. Chaque entrée porte un flag `is_estimated` et une `last_seen_date`
+- Requête SQL avec `DISTINCT ON (r.name) ... ORDER BY r.name, d.date DESC` pour prendre le prix le plus récent par détaillant
+
+**Changements UI** :
+- **Comparateur** : Les cartes de prix estimés ont une bordure en pointillés, un badge "Prix estimé" jaune avec icône horloge, et un tooltip avec la date de dernière observation
+- **Panier** : Icône horloge à côté des prix estimés, compteur "N prix estimés*" dans le résumé du total
+- **Pickers de détaillant** : Les options estimées sont marquées d'un badge "estimé"
+
+### Choix du détaillant dans le panier et le comparateur
+
+Auparavant, le système sélectionnait automatiquement le détaillant le moins cher. Le consommateur n'avait aucun contrôle — il ne veut pas forcément visiter 5 magasins pour quelques cents d'économie.
+
+**Panier** : À l'ajout d'un produit via la recherche, un panneau inline affiche tous les détaillants avec leurs prix, triés par prix unitaire. L'utilisateur choisit son magasin. Un bouton "changer" sur chaque item permet de basculer vers un autre détaillant.
+
+**Comparateur** : Les cartes sont maintenant sélectionnables (clic = cercle de sélection visuel dans le coin), puis le bouton "Ajouter au panier" ajoute le produit chez le détaillant sélectionné.
+
+**Déduplication** : Un même produit ne peut apparaître qu'une seule fois dans le panier (dédup sur le nom). Si on l'ajoute chez un autre détaillant, le détaillant est mis à jour.
+
+### Calculateur d'économies vs prix régulier
+
+Le panier affiche maintenant un bandeau vert "X$ d'économies" calculé en comparant la somme des prix en solde vs la somme des prix réguliers pour tous les items qui ont un `regular_price` supérieur au prix de vente.
+
+### Prix unitaire par unité pour la boulangerie
+
+Les produits de la catégorie "Boulangerie et pâtisserie" utilisaient le poids ($/kg) comme base de comparaison, ce qui n'a pas de sens pour le consommateur (un pain est comparé à l'unité, pas au kilogramme). Ajout de `PER_UNIT_CATEGORIES` dans `src/helpers.py` pour forcer la comparaison $/unité. Le prix unitaire est maintenant toujours affiché entre parenthèses, même quand il est égal au prix de l'item.
+
+### Fichiers modifiés
+
+| Fichier | Changement |
+|---------|------------|
+| `src/api/routes.py` | Suggestions all-DB, compare avec prix estimés |
+| `src/templates/compare.html` | Cartes estimées, sélection visuelle |
+| `src/templates/basket.html` | Retailer picker, estimated support, savings |
+| `src/templates/base.html` | `addToBasketGlobal(name, retailer)` |
+| `src/helpers.py` | `PER_UNIT_CATEGORIES` pour boulangerie |
+
+### Leçons apprises
+
+1. **5 780 produits vs 1 233 en circulaire** : La majorité des produits alimentaires ne sont pas en promotion dans une semaine donnée. Sans prix réguliers estimés, le panier est inutile pour l'estimation du coût réel
+2. **Le consommateur veut choisir son magasin** : L'optimisation automatique multi-magasin est théoriquement meilleure, mais peu de gens veulent visiter 5 épiceries. Le choix du détaillant est essentiel
+3. **Le pain se compare à l'unité** : Même si les quantités en grammes sont extraites des circulaires, la base de comparaison naturelle pour le pain est le prix par miche, pas par kilogramme
+4. **`COALESCE(regular_price, price)` est la bonne heuristique** : Si un produit était en solde, son `regular_price` est le prix tablette. S'il n'était pas en solde, `price` est déjà le prix régulier. Les deux cas donnent le bon prix estimé

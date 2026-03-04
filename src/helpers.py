@@ -157,17 +157,31 @@ UNIT_CONVERSIONS = {
 }
 
 
+# Categories where items are sold as individual units (loaf, bag, box)
+# even when quantity contains a weight — consumers compare per unit, not per kg.
+PER_UNIT_CATEGORIES = {
+    'Boulangerie et pâtisserie',
+}
+
+
 def enrich_with_unit_prices(prices):
     """Add unit_price, unit_label, unit_count to a list of price dicts.
 
     Determines the dominant unit_type and computes comparable unit prices.
     Compatible units (lb↔kg) are converted to the dominant unit.
     Entries with an incompatible unit_type are flagged with unit_mismatch=True.
+    Categories in PER_UNIT_CATEGORIES always use per-unit pricing.
     """
+    # Force per-unit for certain categories (e.g. bread sold by loaf)
+    force_unit = any(p.get('category') in PER_UNIT_CATEGORIES for p in prices)
+
     parsed = []
     for p in prices:
-        result = parse_quantity(p.get('quantity'))
-        parsed.append(result)
+        if force_unit:
+            parsed.append((1, 'unité'))
+        else:
+            result = parse_quantity(p.get('quantity'))
+            parsed.append(result)
 
     # Determine dominant unit type
     unit_types = [r[1] for r in parsed if r is not None]

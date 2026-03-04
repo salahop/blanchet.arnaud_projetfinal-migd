@@ -343,7 +343,7 @@
         const up = p.unit_price || p.price;
         const isBest = up === bestUnitPrice;
         const retClass = getRetailerClass(p.retailer);
-        const hasUnitPrice = p.unit_price && p.unit_label && p.unit_price !== p.price;
+        const hasUnitPrice = p.unit_price && p.unit_label;
         const anomalyHtml = p.anomaly_warning
           ? `<div class="compare-meta" style="color: #D97706; font-size: 0.65rem;"><i class="fas fa-exclamation-triangle"></i> Prix unitaire inhabituel</div>`
           : '';

@@ -594,7 +594,7 @@
         const up = p.unit_price || p.price;
         const isBest = idx === 0;
         const retClass = getRetailerClass(p.retailer);
-        const hasUnitPrice = p.unit_price && p.unit_label && Math.abs(p.unit_price - p.price) > 0.01;
+        const hasUnitPrice = p.unit_price && p.unit_label;
         const esc = name.replace(/'/g, "\\'");
         const retEsc = p.retailer.replace(/'/g, "\\'");
         html += `
@@ -698,7 +698,7 @@
       prices.forEach((p, idx) => {
         const isCurrent = p.retailer === currentItem.retailer;
         const retClass = getRetailerClass(p.retailer);
-        const hasUnitPrice = p.unit_price && p.unit_label && Math.abs(p.unit_price - p.price) > 0.01;
+        const hasUnitPrice = p.unit_price && p.unit_label;
         const esc = name.replace(/'/g, "\\'");
         const retEsc = p.retailer.replace(/'/g, "\\'");
         html += `
@@ -897,9 +897,9 @@
         ? `<button class="btn-change-retailer" onclick="event.stopPropagation(); changeRetailer('${esc}')" title="Changer de magasin"><i class="fas fa-arrows-rotate"></i></button>`
         : '';
       const qtyHtml = item.quantity ? `<span class="item-qty">${item.quantity}</span>` : '';
-      const unitHtml = (item.unitPrice && item.unitLabel && Math.abs(item.unitPrice - item.bestPrice) > 0.01)
+      const unitHtml = (item.unitPrice && item.unitLabel)
         ? `<span class="item-unit-info">(${formatPrice(item.unitPrice)} / ${item.unitLabel})</span>`
-        : (item.unitLabel ? `<span class="item-unit-info">/ ${item.unitLabel}</span>` : '');
+        : '';
       const mismatchIcon = item.hasMismatch
         ? `<span class="item-detail" style="color: #D97706;" title="Formats differents entre detaillants"><i class="fas fa-triangle-exclamation"></i></span>`
         : '';

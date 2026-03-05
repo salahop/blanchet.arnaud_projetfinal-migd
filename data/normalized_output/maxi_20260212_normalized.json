@@ -950,13 +950,16 @@
       "page": 2,
       "quantity": "40x355 mL",
       "price": 12.61,
-      "regular_price": 39.29,
+      "regular_price": null,
       "normalized_name": "Sleeman Light",
       "category": "Boissons",
       "_split_from": "Bière Sleeman Light ou Clear",
       "comparable_name": "sleeman light",
       "unit_price": 0.89,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_flags": [
+        "reg_price_nullified_68pct"
+      ]
     },
     {
       "name": "Sleeman Clear",
@@ -965,13 +968,16 @@
       "page": 2,
       "quantity": "40x355 mL",
       "price": 12.61,
-      "regular_price": 39.29,
+      "regular_price": null,
       "normalized_name": "Sleeman Clear",
       "category": "Boissons",
       "_split_from": "Bière Sleeman Light ou Clear",
       "comparable_name": "sleeman clear",
       "unit_price": 0.89,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_flags": [
+        "reg_price_nullified_68pct"
+      ]
     },
     {
       "name": "Coors Light",
@@ -2277,7 +2283,7 @@
       "price": 2.5,
       "category": "Collations et confiseries",
       "normalized_name": "Craquelins",
-      "comparable_name": "craquelins",
+      "comparable_name": "craquelin",
       "unit_price": 2.5,
       "unit_type": "$/unit"
     },
@@ -2836,7 +2842,7 @@
       "normalized_name": "Farine Five Rose",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Farine Robin Hood ou Five Roses",
-      "comparable_name": "farine ou five rose",
+      "comparable_name": "farine five rose",
       "unit_price": 2.0,
       "unit_type": "$/kg"
     },
@@ -3412,7 +3418,7 @@
       "price": 2.5,
       "category": "Collations et confiseries",
       "normalized_name": "Craquelin Crisper",
-      "comparable_name": "craquelins crisp",
+      "comparable_name": "craquelin crisper",
       "unit_price": 12.5,
       "unit_type": "$/kg"
     },

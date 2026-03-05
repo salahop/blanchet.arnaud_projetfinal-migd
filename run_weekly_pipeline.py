@@ -391,7 +391,7 @@ def step_normalization(config, attempt):
 # ── Step 4: DB Load ──────────────────────────────────────────
 
 def step_db_load(config, attempt):
-    from src.load_db import get_connection, create_schema, load_products, load_economic_indicators
+    from src.load_db import get_connection, get_production_connection, create_schema, load_products, load_economic_indicators
     from src.pipeline.quality_gates import validate_db_load, count_normalized_products
 
     logger.info(f"=== STEP 4: DB LOAD (attempt {attempt}) ===")
@@ -429,6 +429,23 @@ def step_db_load(config, attempt):
         }
 
         status, warnings, errors = validate_db_load(metrics, config)
+
+        # Also load into production DB if configured
+        prod_conn = get_production_connection()
+        if prod_conn:
+            try:
+                logger.info("Loading into PRODUCTION database...")
+                create_schema(prod_conn)
+                p_products, p_new, p_updated = load_products(prod_conn)
+                p_indicators = load_economic_indicators(prod_conn)
+                logger.info(f"  Production: {p_products} products ({p_new} new, {p_updated} updated), {p_indicators} indicators")
+            except Exception as e:
+                logger.error(f"Production load failed: {e}")
+                warnings.append(f"Production load failed: {e}")
+            finally:
+                prod_conn.close()
+        else:
+            logger.info("No PRODUCTION_DATABASE_URL set — skipping production load.")
 
         return StepResult(
             step_name="db_load", status=status, metrics=metrics,

@@ -202,13 +202,16 @@
       "origin": "Québec",
       "quantity": "3lb",
       "price": 0.78,
-      "regular_price": 2.99,
+      "regular_price": 1.36,
       "normalized_name": "Pomme de terre rouge",
       "category": "Fruits et légumes",
       "_split_from": "Petites pommes de terre rouges ou à chair jaune",
       "comparable_name": "pomme de terre rouge",
       "unit_price": 0.57,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "lb_kg_corrected_3.83x"
+      ]
     },
     {
       "name": "Pomme de terre à chair jaune",
@@ -218,13 +221,16 @@
       "origin": "Québec",
       "quantity": "3lb",
       "price": 0.78,
-      "regular_price": 2.99,
+      "regular_price": 1.36,
       "normalized_name": "Pomme de terre à chair jaune",
       "category": "Fruits et légumes",
       "_split_from": "Petites pommes de terre rouges ou à chair jaune",
       "comparable_name": "pomme de terre a chair jaune",
       "unit_price": 0.57,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "lb_kg_corrected_3.83x"
+      ]
     },
     {
       "name": "Margarine molle Becel",
@@ -1701,13 +1707,16 @@
       "page": 6,
       "quantity": "4L",
       "price": 5.0,
-      "regular_price": 45.99,
+      "regular_price": null,
       "normalized_name": "Vin rouge Christophe Dalbray",
       "category": "Boissons",
       "_split_from": "Vin rouge ou blanc Christophe Dalbray, Wallaroo Trail ou Vinea",
       "comparable_name": "vin rouge christophe dalbray",
       "unit_price": 1.25,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_flags": [
+        "reg_price_nullified_89pct"
+      ]
     },
     {
       "name": "Vin blanc Christophe Dalbray",
@@ -1716,13 +1725,16 @@
       "page": 6,
       "quantity": "4L",
       "price": 5.0,
-      "regular_price": 45.99,
+      "regular_price": null,
       "normalized_name": "Vin blanc Christophe Dalbray",
       "category": "Boissons",
       "_split_from": "Vin rouge ou blanc Christophe Dalbray, Wallaroo Trail ou Vinea",
       "comparable_name": "vin blanc christophe dalbray",
       "unit_price": 1.25,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_flags": [
+        "reg_price_nullified_89pct"
+      ]
     },
     {
       "name": "Confiture Bonne Maman",
@@ -1744,13 +1756,16 @@
       "page": 6,
       "quantity": "4L",
       "price": 5.0,
-      "regular_price": 45.99,
+      "regular_price": null,
       "normalized_name": "Vin rouge Wallaroo Trail",
       "category": "Boissons",
       "_split_from": "Vin rouge ou blanc Christophe Dalbray, Wallaroo Trail ou Vinea",
       "comparable_name": "vin rouge wallaroo trail",
       "unit_price": 1.25,
       "unit_type": "$/L",
+      "_flags": [
+        "reg_price_nullified_89pct"
+      ],
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
       ]
@@ -1762,13 +1777,16 @@
       "page": 6,
       "quantity": "4L",
       "price": 5.0,
-      "regular_price": 45.99,
+      "regular_price": null,
       "normalized_name": "Vin blanc Wallaroo Trail",
       "category": "Boissons",
       "_split_from": "Vin rouge ou blanc Christophe Dalbray, Wallaroo Trail ou Vinea",
       "comparable_name": "vin blanc wallaroo trail",
       "unit_price": 1.25,
       "unit_type": "$/L",
+      "_flags": [
+        "reg_price_nullified_89pct"
+      ],
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
       ]
@@ -1780,13 +1798,16 @@
       "page": 6,
       "quantity": "4L",
       "price": 5.0,
-      "regular_price": 45.99,
+      "regular_price": null,
       "normalized_name": "Vin rouge Vinea",
       "category": "Boissons",
       "_split_from": "Vin rouge ou blanc Christophe Dalbray, Wallaroo Trail ou Vinea",
       "comparable_name": "vin rouge vinea",
       "unit_price": 1.25,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_flags": [
+        "reg_price_nullified_89pct"
+      ]
     },
     {
       "name": "Vin blanc Vinea",
@@ -1795,13 +1816,16 @@
       "page": 6,
       "quantity": "4L",
       "price": 5.0,
-      "regular_price": 45.99,
+      "regular_price": null,
       "normalized_name": "Vin blanc Vinea",
       "category": "Boissons",
       "_split_from": "Vin rouge ou blanc Christophe Dalbray, Wallaroo Trail ou Vinea",
       "comparable_name": "vin blanc vinea",
       "unit_price": 1.25,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_flags": [
+        "reg_price_nullified_89pct"
+      ]
     },
     {
       "name": "Gruau Quaker",
@@ -3006,12 +3030,15 @@
       "page": 10,
       "quantity": "env. 1,46 kg",
       "price": 0.5,
-      "regular_price": 4.49,
+      "regular_price": null,
       "category": "Viandes et volailles",
       "normalized_name": "Quarts de cuisses de poulet Zabiha Halal",
       "comparable_name": "quarts de cuisses de poulet zabiha halal",
       "unit_price": 0.34,
       "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_89pct"
+      ],
       "_anomaly_flags": [
         "implausible_unit_price_low"
       ]
@@ -3342,7 +3369,7 @@
       "regular_price": 10.99,
       "category": "Autre",
       "normalized_name": "Mangues rouge",
-      "comparable_name": "mangues rouge",
+      "comparable_name": "mangue rouge",
       "unit_price": 3.5,
       "unit_type": "$/kg"
     },
@@ -3413,7 +3440,7 @@
       "regular_price": 1.79,
       "category": "Fruits et légumes",
       "normalized_name": "Bananier plantain",
-      "comparable_name": "bananier plantain",
+      "comparable_name": "banane plantain",
       "unit_price": 3.24,
       "unit_type": "$/kg"
     },

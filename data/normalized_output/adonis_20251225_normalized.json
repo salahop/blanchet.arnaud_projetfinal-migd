@@ -809,7 +809,7 @@
       "regular_price": 2.99,
       "category": "Fruits et légumes",
       "normalized_name": "Mangue rouge",
-      "comparable_name": "mangues rouge",
+      "comparable_name": "mangue rouge",
       "unit_price": 2.5,
       "unit_type": "$/unit"
     },
@@ -823,7 +823,7 @@
       "price": 2.99,
       "category": "Autre",
       "normalized_name": "Raisins rouges et verts sans pépin",
-      "comparable_name": "raisins rouges et verts",
+      "comparable_name": "raisins rouges ou verts",
       "unit_price": 6.59,
       "unit_type": "$/kg"
     },
@@ -2966,12 +2966,15 @@
       "page": 7,
       "quantity": "3L",
       "price": 4.99,
-      "regular_price": 14.99,
+      "regular_price": null,
       "category": "Condiments et sauces",
       "normalized_name": "Huile végétale",
       "comparable_name": "huile vegetale",
       "unit_price": 1.66,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_flags": [
+        "reg_price_nullified_67pct"
+      ]
     },
     {
       "name": "Tahini",

@@ -25,13 +25,16 @@
       "origin": "Afrique du Sud, États-Unis",
       "quantity": "1lb",
       "price": 0.99,
-      "regular_price": 2.49,
+      "regular_price": 1.13,
       "normalized_name": "Orange sans pépin",
       "category": "Fruits et légumes",
       "_split_from": "Oranges sans pépins ou poires Bartlett",
       "comparable_name": "orange",
       "unit_price": 2.18,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "lb_kg_corrected_2.52x"
+      ]
     },
     {
       "name": "Poire Bartlett",
@@ -41,13 +44,16 @@
       "origin": "Afrique du Sud, États-Unis",
       "quantity": "1lb",
       "price": 0.99,
-      "regular_price": 2.49,
+      "regular_price": 1.13,
       "normalized_name": "Poire Bartlett",
       "category": "Fruits et légumes",
       "_split_from": "Oranges sans pépins ou poires Bartlett",
       "comparable_name": "poire bartlett",
       "unit_price": 2.18,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "lb_kg_corrected_2.52x"
+      ]
     },
     {
       "name": "Brocoli couronne",
@@ -823,12 +829,15 @@
       "origin": "États-Unis, Mexique",
       "quantity": "3 unité",
       "price": 2.0,
-      "regular_price": 6.99,
+      "regular_price": null,
       "category": "Fruits et légumes",
       "normalized_name": "Laitue romaine",
       "comparable_name": "laitue romaine",
       "unit_price": 0.67,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_flags": [
+        "reg_price_nullified_71pct"
+      ]
     },
     {
       "name": "Aubergines",

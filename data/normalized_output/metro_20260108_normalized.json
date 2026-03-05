@@ -136,13 +136,16 @@
       "quantity": "4lb",
       "price": 0.99,
       "origin": "Canada",
-      "regular_price": 3.96,
+      "regular_price": 1.8,
       "normalized_name": "Pomme Cortland",
       "category": "Fruits et légumes",
       "_split_from": "Pommes Cortland ou McIntosh",
       "comparable_name": "pomme cortland",
       "unit_price": 0.55,
       "unit_type": "$/kg",
+      "_flags": [
+        "lb_kg_corrected_4.00x"
+      ],
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
       ]
@@ -155,13 +158,16 @@
       "quantity": "4lb",
       "price": 0.99,
       "origin": "Canada",
-      "regular_price": 3.96,
+      "regular_price": 1.8,
       "normalized_name": "Pomme McIntosh",
       "category": "Fruits et légumes",
       "_split_from": "Pommes Cortland ou McIntosh",
       "comparable_name": "pomme mcintosh",
       "unit_price": 0.55,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "lb_kg_corrected_4.00x"
+      ]
     },
     {
       "name": "Mini concombres",
@@ -1253,7 +1259,7 @@
       "regular_price": 17.99,
       "category": "Viandes et volailles",
       "normalized_name": "Portions de poulet panée",
-      "comparable_name": "portion de poulet panee",
+      "comparable_name": "portions de poulet panee",
       "unit_price": 18.56,
       "unit_type": "$/kg"
     },
@@ -2569,7 +2575,7 @@
       "regular_price": 4.49,
       "category": "Collations et confiseries",
       "normalized_name": "Craquelins",
-      "comparable_name": "craquelins",
+      "comparable_name": "craquelin",
       "unit_price": 26.6,
       "unit_type": "$/kg"
     },

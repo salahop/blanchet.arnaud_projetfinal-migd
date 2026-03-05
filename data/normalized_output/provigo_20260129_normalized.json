@@ -124,7 +124,7 @@
       "price": 9.88,
       "category": "Fruits et légumes",
       "normalized_name": "Mangue rouge",
-      "comparable_name": "mangues rouge",
+      "comparable_name": "mangue rouge",
       "unit_price": 9.88,
       "unit_type": "$/unit",
       "_anomaly_flags": [
@@ -558,13 +558,16 @@
       "page": 2,
       "quantity": "625-650g, 1,75-2,18L, 450-890ml ou 500g",
       "price": 3.29,
-      "regular_price": 9.49,
+      "regular_price": null,
       "normalized_name": "Yogourt sans produits laitier",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Yogourt Silk, boissons sans produits laitiers Silk, crémeurs Silk ou So Delicious",
       "comparable_name": "yogourt sans produits laitier",
       "unit_price": 5.06,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_65pct"
+      ]
     },
     {
       "name": "Boisson sans produits laitiers",
@@ -573,13 +576,16 @@
       "page": 2,
       "quantity": "625-650g, 1,75-2,18L, 450-890ml ou 500g",
       "price": 3.29,
-      "regular_price": 9.49,
+      "regular_price": null,
       "normalized_name": "Boisson sans produits laitier",
       "category": "Boissons",
       "_split_from": "Yogourt Silk, boissons sans produits laitiers Silk, crémeurs Silk ou So Delicious",
       "comparable_name": "boisson sans produits laitier",
       "unit_price": 5.06,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_65pct"
+      ]
     },
     {
       "name": "Crémier sans produits laitiers",
@@ -588,13 +594,16 @@
       "page": 2,
       "quantity": "625-650g, 1,75-2,18L, 450-890ml ou 500g",
       "price": 3.29,
-      "regular_price": 9.49,
+      "regular_price": null,
       "normalized_name": "Crémier sans produits laitier",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Yogourt Silk, boissons sans produits laitiers Silk, crémeurs Silk ou So Delicious",
       "comparable_name": "cremier sans produits laitier",
       "unit_price": 5.06,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_65pct"
+      ]
     },
     {
       "name": "Mélange à crêpes",
@@ -3034,7 +3043,7 @@
       "normalized_name": "Craquelin",
       "category": "Collations et confiseries",
       "_split_from": "Craquelins Premium Plus ou Good Thins",
-      "comparable_name": "craquelins",
+      "comparable_name": "craquelin",
       "unit_price": 22.22,
       "unit_type": "$/kg"
     },

@@ -154,13 +154,16 @@
       "origin": "Mexique",
       "quantity": "1lb",
       "price": 1.97,
-      "regular_price": 4.99,
+      "regular_price": 2.26,
       "normalized_name": "Tomate en grappe",
       "category": "Fruits et légumes",
       "_split_from": "Tomates rouges en grappe ou tomates heirloom",
       "comparable_name": "tomate en grappe",
       "unit_price": 4.34,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "lb_kg_corrected_2.53x"
+      ]
     },
     {
       "name": "Tomate heirloom",
@@ -170,13 +173,16 @@
       "origin": "Mexique",
       "quantity": "1lb",
       "price": 1.97,
-      "regular_price": 4.99,
+      "regular_price": 2.26,
       "normalized_name": "Tomate heirloom",
       "category": "Fruits et légumes",
       "_split_from": "Tomates rouges en grappe ou tomates heirloom",
       "comparable_name": "tomate heirloom",
       "unit_price": 4.34,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "lb_kg_corrected_2.53x"
+      ]
     },
     {
       "name": "Champignons tranchés Selection",
@@ -1509,13 +1515,17 @@
       "page": 5,
       "quantity": "1lb",
       "price": 0.97,
-      "regular_price": 9.99,
+      "regular_price": 2.05,
       "normalized_name": "Lanière de boeuf",
       "category": "Viandes et volailles",
       "_split_from": "Lanières de boeuf ou de poulet",
       "comparable_name": "laniere de boeuf",
       "unit_price": 2.14,
       "unit_type": "$/kg",
+      "_flags": [
+        "lb_kg_corrected_10.30x",
+        "lb_kg_corrected_4.67x"
+      ],
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
       ]
@@ -1527,13 +1537,17 @@
       "page": 5,
       "quantity": "1lb",
       "price": 0.97,
-      "regular_price": 9.99,
+      "regular_price": 2.05,
       "normalized_name": "Lanière de poulet",
       "category": "Viandes et volailles",
       "_split_from": "Lanières de boeuf ou de poulet",
       "comparable_name": "laniere de poulet",
       "unit_price": 2.14,
       "unit_type": "$/kg",
+      "_flags": [
+        "lb_kg_corrected_10.30x",
+        "lb_kg_corrected_4.67x"
+      ],
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
       ]
@@ -2732,7 +2746,7 @@
       "regular_price": 1.37,
       "category": "Fruits et légumes",
       "normalized_name": "Bananier plantain",
-      "comparable_name": "bananier plantain",
+      "comparable_name": "banane plantain",
       "unit_price": 2.8,
       "unit_type": "$/kg"
     },
@@ -2748,7 +2762,7 @@
       "normalized_name": "Mangue rouge",
       "category": "Fruits et légumes",
       "_split_from": "Mangue rouge ou noix de coco",
-      "comparable_name": "mangues rouge",
+      "comparable_name": "mangue rouge",
       "unit_price": 0.99,
       "unit_type": "$/unit"
     },

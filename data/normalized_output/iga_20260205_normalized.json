@@ -132,12 +132,15 @@
       "origin": "Canada",
       "quantity": "1lb",
       "price": 0.97,
-      "regular_price": 2.49,
+      "regular_price": 1.13,
       "category": "Fruits et légumes",
       "normalized_name": "Patate douce",
       "comparable_name": "patate douce",
       "unit_price": 2.14,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "lb_kg_corrected_2.57x"
+      ]
     },
     {
       "name": "Oignon jaune",
@@ -747,12 +750,15 @@
       "page": 2,
       "quantity": "1,4 kg",
       "price": 2.99,
-      "regular_price": 24.99,
+      "regular_price": null,
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Pizza style New York",
       "comparable_name": "pizza new york",
       "unit_price": 2.14,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_88pct"
+      ]
     },
     {
       "name": "Dinde hachée extra maigre Maple Leaf Prime ou poulet haché extra maigre Maple Leaf Prime",
@@ -1472,7 +1478,7 @@
       "normalized_name": "Côtelettes de longe de porc marinée",
       "category": "Viandes et volailles",
       "_split_from": "Côtelettes de longe de porc frais désossées marinées ou assaisonnées",
-      "comparable_name": "cotelettes de longe de porc",
+      "comparable_name": "cotelette de longe de porc",
       "unit_price": 15.41,
       "unit_type": "$/kg"
     },
@@ -1778,12 +1784,15 @@
       "page": 5,
       "quantity": "1lb",
       "price": 7.49,
-      "regular_price": 22.99,
+      "regular_price": 10.43,
       "category": "Viandes et volailles",
       "normalized_name": "Saucisse Lorraine à l’érable",
       "comparable_name": "saucisse lorraine a l'erable",
       "unit_price": 16.51,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "lb_kg_corrected_3.07x"
+      ]
     },
     {
       "name": "Boîte festive Benny & Co. « Le festin d’groupe »",
@@ -1889,13 +1898,16 @@
       "page": 6,
       "quantity": "525 g à 645 g",
       "price": 0.5,
-      "regular_price": 11.99,
+      "regular_price": null,
       "normalized_name": "Tourtière surgelée",
       "category": "Surgelés",
       "_split_from": "Pâté au poulet, tourtière, gratin ou quiche St-Hubert",
       "comparable_name": "tourtiere surgelee",
       "unit_price": 0.95,
       "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_96pct"
+      ],
       "_anomaly_flags": [
         "implausible_unit_price_low"
       ]
@@ -2147,13 +2159,16 @@
       "page": 6,
       "quantity": "525 g à 645 g",
       "price": 0.5,
-      "regular_price": 11.99,
+      "regular_price": null,
       "normalized_name": "Pâté au poulet surgelé",
       "category": "Surgelés",
       "_split_from": "Pâté au poulet, tourtière, gratin ou quiche St-Hubert",
       "comparable_name": "pate au poulet surgele",
       "unit_price": 0.95,
       "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_96pct"
+      ],
       "_anomaly_flags": [
         "implausible_unit_price_low"
       ]
@@ -2165,13 +2180,16 @@
       "page": 6,
       "quantity": "525 g à 645 g",
       "price": 0.5,
-      "regular_price": 11.99,
+      "regular_price": null,
       "normalized_name": "Gratin surgelé",
       "category": "Surgelés",
       "_split_from": "Pâté au poulet, tourtière, gratin ou quiche St-Hubert",
       "comparable_name": "gratin surgele",
       "unit_price": 0.95,
       "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_96pct"
+      ],
       "_anomaly_flags": [
         "implausible_unit_price_low"
       ]
@@ -2183,13 +2201,16 @@
       "page": 6,
       "quantity": "525 g à 645 g",
       "price": 0.5,
-      "regular_price": 11.99,
+      "regular_price": null,
       "normalized_name": "Quiche surgelée",
       "category": "Surgelés",
       "_split_from": "Pâté au poulet, tourtière, gratin ou quiche St-Hubert",
       "comparable_name": "quiche surgelee",
       "unit_price": 0.95,
       "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_96pct"
+      ],
       "_anomaly_flags": [
         "implausible_unit_price_low",
         "cross_retailer_outlier_0.1x"
@@ -2272,13 +2293,16 @@
       "page": 7,
       "quantity": "unité",
       "price": 4.69,
-      "regular_price": 24.45,
+      "regular_price": null,
       "normalized_name": "Fromage Le Noble",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage Le Noble ou Cendré des Prés",
       "comparable_name": "fromage le noble",
       "unit_price": 4.69,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_flags": [
+        "reg_price_nullified_81pct"
+      ]
     },
     {
       "name": "Fromage Cendré des Prés",
@@ -2287,13 +2311,16 @@
       "page": 7,
       "quantity": "unité",
       "price": 4.69,
-      "regular_price": 24.45,
+      "regular_price": null,
       "normalized_name": "Fromage Cendré des Pré",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage Le Noble ou Cendré des Prés",
       "comparable_name": "fromage cendre des pre",
       "unit_price": 4.69,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_flags": [
+        "reg_price_nullified_81pct"
+      ]
     },
     {
       "name": "Fromage parmesan râpé",
@@ -2347,12 +2374,15 @@
       "page": 7,
       "quantity": "unité",
       "price": 3.99,
-      "regular_price": 19.01,
+      "regular_price": null,
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Fromage Oka",
       "comparable_name": "fromage oka",
       "unit_price": 3.99,
       "unit_type": "$/unit",
+      "_flags": [
+        "reg_price_nullified_79pct"
+      ],
       "_anomaly_flags": [
         "unit_vs_$/kg"
       ]

@@ -89,7 +89,7 @@ def parse_quantity(qty_str):
     # Slash-separated: distinguish variant sizes from pack formats
     # "637/850 g" (ratio 0.75) → variant sizes → take max
     # "48/355 ml" (ratio 0.14) → pack × unit → leave for multi-pack regex
-    slash_m = re.match(r'([\d.]+)\s*/\s*([\d.]+)(\s*(?:g|kg|ml|l)\b)', s)
+    slash_m = re.match(r'(\d[\d.]*)\s*/\s*(\d[\d.]*)(\s*(?:g|kg|ml|l)\b)', s)
     if slash_m:
         val1 = float(slash_m.group(1))
         val2 = float(slash_m.group(2))

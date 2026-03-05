@@ -252,26 +252,22 @@ def merge_page_files(retailer, date, total_pages, output_dir):
 def is_flyer_merged(retailer, date, output_dir):
     """Check if a merged flyer file already exists and has ALL pages.
 
-    Validates that every page from 1..total_pages has at least one product
-    in the merged file. This prevents incomplete merges (from aborted runs)
-    from being treated as complete.
+    Validates that the merged file exists with validation completed and has products.
+    Does NOT check per-page product presence — promotional pages (contests, holiday
+    hours, coupons) legitimately have 0 products after being classified as non-product.
     """
     merged_path = output_dir / f"{retailer}_{date}.json"
     if not merged_path.exists():
         return False
     try:
         data = json.loads(merged_path.read_text())
-        if not data.get('_validation_completed') or not data.get('products'):
+        if not data.get('_validation_completed'):
+            return False
+        if not data.get('products'):
             return False
         total_pages = data.get('total_pages', 0)
         if total_pages == 0:
             return False
-        # Check that every page has at least one product
-        pages_present = set(p.get('page') for p in data['products'] if p.get('page'))
-        for page in range(1, total_pages + 1):
-            if page not in pages_present:
-                print(f"  Warning: {retailer}_{date}.json is missing page {page} — will re-extract")
-                return False
         return True
     except Exception:
         return False

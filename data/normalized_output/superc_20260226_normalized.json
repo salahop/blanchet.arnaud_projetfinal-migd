@@ -26,12 +26,15 @@
       "origin": "Québec, Canada",
       "quantity": "10lb",
       "price": 1.99,
-      "regular_price": 6.99,
+      "regular_price": 3.17,
       "category": "Autre",
       "normalized_name": "Pommes de terre Russet, rouges ou à chair jaune (sac)",
       "comparable_name": "pommes de terre russet, rouges ou a chair jaune",
       "unit_price": 0.44,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "lb_kg_corrected_3.51x"
+      ]
     },
     {
       "name": "Fromage Selection",
@@ -70,12 +73,15 @@
       "origin": "États-Unis, Mexique",
       "quantity": "454g",
       "price": 1.99,
-      "regular_price": 5.99,
+      "regular_price": null,
       "category": "Fruits et légumes",
       "normalized_name": "Fraise",
       "comparable_name": "fraise",
       "unit_price": 4.38,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_67pct"
+      ]
     },
     {
       "name": "Pain tranché ultra-moelleux Pom",
@@ -757,7 +763,7 @@
       "regular_price": 3.99,
       "category": "Autre",
       "normalized_name": "Raisins rouges ou verts sans pépin",
-      "comparable_name": "raisins rouges et verts",
+      "comparable_name": "raisins rouges ou verts",
       "unit_price": 6.59,
       "unit_type": "$/kg"
     },
@@ -2528,7 +2534,7 @@
       "origin": "Chine",
       "category": "Pâtes, riz et céréales",
       "normalized_name": "Nouilles chow mein",
-      "comparable_name": "nouille chow mein",
+      "comparable_name": "nouilles chow mein",
       "unit_price": 13.83,
       "unit_type": "$/kg"
     },
@@ -2894,7 +2900,7 @@
       "regular_price": 17.99,
       "category": "Poissons et fruits de mer",
       "normalized_name": "Filet de dorade",
-      "comparable_name": "filet de dorade",
+      "comparable_name": "filet de dore",
       "unit_price": 20.19,
       "unit_type": "$/kg"
     },
@@ -3550,7 +3556,7 @@
       "regular_price": 9.99,
       "category": "Fruits et légumes",
       "normalized_name": "Mangue rouge",
-      "comparable_name": "mangues rouge",
+      "comparable_name": "mangue rouge",
       "unit_price": 4.0,
       "unit_type": "$/kg"
     },

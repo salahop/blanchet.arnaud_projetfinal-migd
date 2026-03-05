@@ -497,13 +497,16 @@
       "page": 1,
       "quantity": "284/398ml",
       "price": 1.0,
-      "regular_price": 3.98,
+      "regular_price": null,
       "normalized_name": "Sauce Cordon Bleu",
       "category": "Condiments et sauces",
       "_split_from": "Sauce Cordon Bleu ou Esta",
       "comparable_name": "sauce cordon bleu",
       "unit_price": 2.51,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_flags": [
+        "reg_price_nullified_75pct"
+      ]
     },
     {
       "name": "Sauce Esta",
@@ -512,13 +515,16 @@
       "page": 1,
       "quantity": "284/398ml",
       "price": 1.0,
-      "regular_price": 3.98,
+      "regular_price": null,
       "normalized_name": "Sauce Esta",
       "category": "Condiments et sauces",
       "_split_from": "Sauce Cordon Bleu ou Esta",
       "comparable_name": "sauce esta",
       "unit_price": 2.51,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_flags": [
+        "reg_price_nullified_75pct"
+      ]
     },
     {
       "name": "Pâte de tomate",
@@ -922,7 +928,7 @@
       "price": 5.0,
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Biscuit La Petite Bretonne",
-      "comparable_name": "biscuits la bretonne",
+      "comparable_name": "biscuit la bretonne",
       "unit_price": 10.0,
       "unit_type": "$/kg"
     },
@@ -1043,7 +1049,7 @@
       "price": 2.5,
       "category": "Collations et confiseries",
       "normalized_name": "Craquelins",
-      "comparable_name": "craquelins",
+      "comparable_name": "craquelin",
       "unit_price": 11.11,
       "unit_type": "$/kg"
     },

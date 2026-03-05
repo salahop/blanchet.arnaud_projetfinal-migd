@@ -573,12 +573,15 @@
       "page": 2,
       "quantity": "1lb",
       "price": 16.99,
-      "regular_price": 48.58,
+      "regular_price": 22.04,
       "category": "Boulangerie et pâtisserie",
       "normalized_name": "Baklava",
       "comparable_name": "baklava",
       "unit_price": 37.46,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "lb_kg_corrected_2.86x"
+      ]
     },
     {
       "name": "Bouchées Adonis",
@@ -2436,7 +2439,7 @@
       "regular_price": 4.99,
       "category": "Collations et confiseries",
       "normalized_name": "Craquelins",
-      "comparable_name": "craquelins",
+      "comparable_name": "craquelin",
       "unit_price": 10.0,
       "unit_type": "$/kg"
     },
@@ -2981,12 +2984,15 @@
       "page": 9,
       "quantity": "100 g",
       "price": 1.89,
-      "regular_price": 19.5,
+      "regular_price": null,
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Olive verte farcie",
       "comparable_name": "olive verte farcie",
       "unit_price": 18.9,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_90pct"
+      ]
     },
     {
       "name": "Halva",
@@ -2995,12 +3001,15 @@
       "page": 9,
       "quantity": "100 g",
       "price": 1.59,
-      "regular_price": 16.9,
+      "regular_price": null,
       "category": "Collations et confiseries",
       "normalized_name": "Halva",
       "comparable_name": "halva",
       "unit_price": 15.9,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_91pct"
+      ]
     },
     {
       "name": "Piments grecs marinés",
@@ -3009,12 +3018,15 @@
       "page": 9,
       "quantity": "100 g",
       "price": 1.19,
-      "regular_price": 12.9,
+      "regular_price": null,
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Piment grec mariné",
       "comparable_name": "piment grec",
       "unit_price": 11.9,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_91pct"
+      ]
     },
     {
       "name": "Navets marinés",
@@ -3023,12 +3035,15 @@
       "page": 9,
       "quantity": "100 g",
       "price": 1.39,
-      "regular_price": 14.9,
+      "regular_price": null,
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Navet mariné",
       "comparable_name": "navet",
       "unit_price": 13.9,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_91pct"
+      ]
     },
     {
       "name": "Légumes mixtes marinés",
@@ -3037,12 +3052,15 @@
       "page": 9,
       "quantity": "100 g",
       "price": 1.99,
-      "regular_price": 20.9,
+      "regular_price": null,
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Légume mariné mélangé",
       "comparable_name": "legumes melange",
       "unit_price": 19.9,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_90pct"
+      ]
     },
     {
       "name": "Olives kalamata dénoyautées",
@@ -3051,12 +3069,15 @@
       "page": 9,
       "quantity": "100 g",
       "price": 1.89,
-      "regular_price": 19.9,
+      "regular_price": null,
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Olive kalamata",
       "comparable_name": "olive kalamata",
       "unit_price": 18.9,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_91pct"
+      ]
     },
     {
       "name": "Olives noires marocaines",
@@ -3065,12 +3086,15 @@
       "page": 9,
       "quantity": "100 g",
       "price": 1.59,
-      "regular_price": 16.9,
+      "regular_price": null,
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Olive noire marocaine",
       "comparable_name": "olive noire marocaine",
       "unit_price": 15.9,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_91pct"
+      ]
     },
     {
       "name": "Bâtons de cannelle",
@@ -3133,7 +3157,7 @@
       "price": 1.89,
       "category": "Condiments et sauces",
       "normalized_name": "Menthe séchée",
-      "comparable_name": "menthe sechee",
+      "comparable_name": "menthe seche",
       "unit_price": 18.9,
       "unit_type": "$/kg"
     },
@@ -3558,7 +3582,7 @@
       "price": 5.99,
       "category": "Pâtes, riz et céréales",
       "normalized_name": "Pâte lasagne",
-      "comparable_name": "pate lasagne",
+      "comparable_name": "pate a lasagne",
       "unit_price": 11.98,
       "unit_type": "$/kg"
     },

@@ -319,10 +319,17 @@
         line-height: 1;
       }
 
-      .header-date-chip {
+      .header-info-chips {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+      }
+
+      .header-chip {
         display: inline-flex;
         align-items: center;
-        gap: 0.45rem;
+        gap: 0.4rem;
         padding: 0.3rem 0.85rem;
         background: var(--surface-dim);
         border-radius: var(--radius-full);
@@ -330,8 +337,14 @@
         color: var(--secondary);
         font-size: 0.8rem;
         font-weight: 500;
+        white-space: nowrap;
       }
-      .header-date-chip i { font-size: 0.75rem; opacity: 0.7; }
+      .header-chip i { font-size: 0.75rem; opacity: 0.7; }
+      .header-chip.region-chip {
+        background: var(--primary-soft);
+        border-color: rgba(13, 148, 136, 0.2);
+        color: var(--primary-dark);
+      }
 
       /* ===== PAGE CONTENT ===== */
       .page-content {
@@ -776,7 +789,9 @@
         /* Header: shrink date chip, prevent overlap */
         .top-header { padding: 0.6rem 0.75rem; gap: 0.4rem; }
         .page-title { font-size: 0.88rem; }
-        .header-date-chip { font-size: 0.65rem; padding: 0.2rem 0.55rem; display: none; }
+        .header-chip { font-size: 0.62rem; padding: 0.15rem 0.5rem; gap: 0.25rem; }
+        .top-header { flex-wrap: wrap; }
+        .header-info-chips { gap: 0.25rem; }
         .basket-header-btn { width: 32px; height: 32px; font-size: 0.78rem; }
 
         /* Cards never overflow viewport */
@@ -1140,9 +1155,15 @@
               <i class="fas fa-cart-shopping"></i>
               <span class="basket-badge" id="basketBadge">0</span>
             </a>
-            <div class="header-date-chip">
-              <i class="far fa-calendar-alt"></i>
-              <span id="currentDateDisplay"></span>
+            <div class="header-info-chips">
+              <div class="header-chip region-chip">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Montréal</span>
+              </div>
+              <div class="header-chip">
+                <i class="far fa-calendar-alt"></i>
+                <span id="currentDateDisplay"></span>
+              </div>
             </div>
             {% endblock %}
           </div>

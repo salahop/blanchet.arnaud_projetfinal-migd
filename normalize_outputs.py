@@ -1482,7 +1482,7 @@ def parse_weight_kg(quantity_str):
     # Slash-separated: distinguish variant sizes from pack formats
     # "637/850 g" (ratio 0.75) → variant sizes → take max
     # "6/54 g" (ratio 0.11) → pack × unit → treat as multiplier
-    slash_match = re.match(r'([\d.]+)\s*/\s*([\d.]+)', q)
+    slash_match = re.match(r'(\d[\d.]*)\s*/\s*(\d[\d.]*)', q)
     if slash_match:
         val1 = float(slash_match.group(1))
         val2 = float(slash_match.group(2))
@@ -1499,22 +1499,22 @@ def parse_weight_kg(quantity_str):
         q = q[mult_match.end():]
 
     # kg
-    m = re.search(r'([\d.]+)\s*kg', q)
+    m = re.search(r'(\d[\d.]*)\s*kg', q)
     if m:
         return float(m.group(1)) * multiplier
 
     # g (grams)
-    m = re.search(r'([\d.]+)\s*g\b', q)
+    m = re.search(r'(\d[\d.]*)\s*g\b', q)
     if m:
         return float(m.group(1)) / 1000.0 * multiplier
 
     # lb (pounds)
-    m = re.search(r'([\d.]+)\s*(?:lb|lbs)\b', q)
+    m = re.search(r'(\d[\d.]*)\s*(?:lb|lbs)\b', q)
     if m:
         return float(m.group(1)) * 0.453592 * multiplier
 
     # oz (ounces)
-    m = re.search(r'([\d.]+)\s*oz\b', q)
+    m = re.search(r'(\d[\d.]*)\s*oz\b', q)
     if m:
         return float(m.group(1)) * 0.0283495 * multiplier
 
@@ -1530,7 +1530,7 @@ def parse_volume_litre(quantity_str):
     # Slash-separated: distinguish variant sizes from pack formats
     # "750/890 mL" (ratio 0.84) → variant sizes → take max
     # "48/355 ml" (ratio 0.14) → pack × unit → treat as multiplier
-    slash_match = re.match(r'([\d.]+)\s*/\s*([\d.]+)', q)
+    slash_match = re.match(r'(\d[\d.]*)\s*/\s*(\d[\d.]*)', q)
     if slash_match:
         val1 = float(slash_match.group(1))
         val2 = float(slash_match.group(2))
@@ -1547,12 +1547,12 @@ def parse_volume_litre(quantity_str):
         q = q[mult_match.end():]
 
     # L / litre
-    m = re.search(r'([\d.]+)\s*(?:l|litre|litres)\b', q)
+    m = re.search(r'(\d[\d.]*)\s*(?:l|litre|litres)\b', q)
     if m:
         return float(m.group(1)) * multiplier
 
     # ml
-    m = re.search(r'([\d.]+)\s*ml\b', q)
+    m = re.search(r'(\d[\d.]*)\s*ml\b', q)
     if m:
         return float(m.group(1)) / 1000.0 * multiplier
 
@@ -1683,6 +1683,91 @@ def flag_cross_retailer_anomalies(all_products):
                 flags.append(f'cross_retailer_outlier_{ratio:.1f}x')
                 n_flagged += 1
     return n_flagged
+
+
+# ── lb/kg regular price confusion ────────────────────────────
+# Quebec flyers show both $/lb and $/kg prices. The VLM sometimes reads the
+# $/kg regular price instead of the $/lb regular price, inflating the discount.
+# Detection: products with "lb" quantity where reg/price >= LB_KG_RATIO_THRESHOLD.
+# Correction: divide regular_price by LB_KG_FACTOR.
+LB_KG_FACTOR = 2.2046
+LB_KG_RATIO_THRESHOLD = 2.5  # Only correct high-confidence cases (>60% fake discount)
+
+
+def fix_lb_kg_regular_prices(all_products):
+    """Correct regular prices that were extracted in $/kg instead of $/lb.
+
+    Quebec flyers display both $/lb (prominent) and $/kg (legal requirement).
+    The VLM sometimes reads the $/kg crossed-out price as the regular price
+    when the sale price is in $/lb, making discounts appear ~2.2x larger.
+
+    Only corrects when ratio >= 2.5 (high confidence) and the corrected
+    regular price is still above the sale price.
+
+    Returns n_corrected.
+    """
+    n_corrected = 0
+    for p in all_products:
+        price = p.get('price')
+        reg = p.get('regular_price')
+        qty = (p.get('quantity') or '').lower()
+
+        if not price or not reg or reg <= price:
+            continue
+        if 'lb' not in qty:
+            continue
+
+        ratio = reg / price
+        if ratio < LB_KG_RATIO_THRESHOLD:
+            continue
+
+        corrected_reg = round(reg / LB_KG_FACTOR, 2)
+        if corrected_reg <= price:
+            continue  # Safety: don't create invalid prices
+
+        p['regular_price'] = corrected_reg
+        p.setdefault('_flags', []).append(f'lb_kg_corrected_{ratio:.2f}x')
+        n_corrected += 1
+
+    return n_corrected
+
+
+# Maximum realistic discount percentage. Above this, regular_price is likely
+# a VLM error (multipack price read as unit regular price, $/kg vs $/lb on
+# non-lb products, "rabais de X$" read as sale price, etc.).
+MAX_DISCOUNT_PCT = 65
+
+
+def fix_suspicious_regular_prices(all_products):
+    """Nullify regular prices that imply unrealistically high discounts.
+
+    After lb/kg correction, remaining products with discount > MAX_DISCOUNT_PCT
+    are almost certainly VLM extraction errors:
+    - Multipack regular price mixed with per-unit sale price (lave-glace)
+    - "Rabais de 25¢" read as a $0.25 sale price (wines)
+    - Small-size sale price vs large-size regular price (dattes 200g vs 2kg)
+
+    Rather than showing a fake 72-98% discount, we nullify the regular_price.
+    The product still appears with its sale price, just without a discount badge.
+
+    Returns n_nullified.
+    """
+    n_nullified = 0
+    for p in all_products:
+        price = p.get('price')
+        reg = p.get('regular_price')
+        if not price or not reg or reg <= price:
+            continue
+
+        discount_pct = (1 - price / reg) * 100
+        if discount_pct > MAX_DISCOUNT_PCT:
+            p['regular_price'] = None
+            p.setdefault('_flags', []).append(
+                f'reg_price_nullified_{discount_pct:.0f}pct'
+            )
+            n_nullified += 1
+
+    return n_nullified
 
 
 def fix_quantity_mismatches(all_products):
@@ -2034,6 +2119,8 @@ def reprocess_local(retailer_filter=None, use_llm_validation=False, use_embeddin
         if p.pop('_quantity_corrected', None) and orig_qty:
             p['quantity'] = orig_qty
 
+    n_lb_kg = fix_lb_kg_regular_prices(all_deduped)
+    n_suspicious = fix_suspicious_regular_prices(all_deduped)
     n_plausibility = flag_unit_price_anomalies(all_deduped)
     n_cross = flag_cross_retailer_anomalies(all_deduped)
     n_corrected, n_qty_flagged = fix_quantity_mismatches(all_deduped)
@@ -2041,6 +2128,8 @@ def reprocess_local(retailer_filter=None, use_llm_validation=False, use_embeddin
     total_corrected = sum(1 for p in all_deduped if p.get('_quantity_corrected'))
 
     print(f"Anomaly validation:")
+    print(f"  lb/kg reg price fix:     {n_lb_kg} corrected")
+    print(f"  Suspicious reg nullified:{n_suspicious} nullified (>{MAX_DISCOUNT_PCT}% discount)")
     print(f"  Unit price plausibility: {n_plausibility} flagged")
     print(f"  Cross-retailer outliers: {n_cross} flagged")
     print(f"  Quantity corrected:      {n_corrected} (strong evidence)")

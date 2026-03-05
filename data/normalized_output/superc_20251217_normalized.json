@@ -42,13 +42,16 @@
       "page": 2,
       "quantity": "4 L",
       "price": 8.0,
-      "regular_price": 50.59,
+      "regular_price": null,
       "normalized_name": "Vin rouge",
       "category": "Boissons",
       "_split_from": "Vin rouge ou blanc",
       "comparable_name": "vin rouge",
       "unit_price": 2.0,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_flags": [
+        "reg_price_nullified_84pct"
+      ]
     },
     {
       "name": "Vin blanc",
@@ -57,13 +60,16 @@
       "page": 2,
       "quantity": "4 L",
       "price": 8.0,
-      "regular_price": 50.59,
+      "regular_price": null,
       "normalized_name": "Vin blanc",
       "category": "Boissons",
       "_split_from": "Vin rouge ou blanc",
       "comparable_name": "vin blanc",
       "unit_price": 2.0,
-      "unit_type": "$/L"
+      "unit_type": "$/L",
+      "_flags": [
+        "reg_price_nullified_84pct"
+      ]
     },
     {
       "name": "Vin rosé",
@@ -103,12 +109,15 @@
       "origin": "Canada, Mexique",
       "quantity": "1lb",
       "price": 0.94,
-      "regular_price": 3.49,
+      "regular_price": 1.58,
       "category": "Fruits et légumes",
       "normalized_name": "Tomate rouge",
       "comparable_name": "tomate rouge",
       "unit_price": 2.07,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "lb_kg_corrected_3.71x"
+      ]
     },
     {
       "name": "Viande pour fondue Selection",

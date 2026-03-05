@@ -11,12 +11,15 @@
       "origin": "Canada, États-Unis",
       "quantity": "1lb",
       "price": 19.99,
-      "regular_price": 87.99,
+      "regular_price": 39.91,
       "category": "Viandes et volailles",
       "normalized_name": "Filet mignon de boeuf",
       "comparable_name": "filet mignon de boeuf",
       "unit_price": 44.07,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "lb_kg_corrected_4.40x"
+      ]
     },
     {
       "name": "Mûres",
@@ -206,12 +209,15 @@
       "page": 1,
       "quantity": "unité",
       "price": 1.97,
-      "regular_price": 10.99,
+      "regular_price": null,
       "category": "Viandes et volailles",
       "normalized_name": "Tartare de boeuf",
       "comparable_name": "tartare de boeuf",
       "unit_price": 1.97,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_flags": [
+        "reg_price_nullified_82pct"
+      ]
     },
     {
       "name": "Boeuf haché pour tartare",
@@ -2136,13 +2142,16 @@
       "page": 5,
       "quantity": "100g",
       "price": 3.19,
-      "regular_price": 17.19,
+      "regular_price": null,
       "origin": "Canada",
       "category": "Charcuterie et fromages",
       "normalized_name": "Jambon fumé",
       "comparable_name": "jambon fume",
       "unit_price": 31.9,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_81pct"
+      ]
     },
     {
       "name": "Bologne",
@@ -2184,13 +2193,16 @@
       "page": 5,
       "quantity": "1lb",
       "price": 4.49,
-      "regular_price": 12.99,
+      "regular_price": 5.89,
       "origin": "Canada",
       "category": "Viandes et volailles",
       "normalized_name": "Poulet entier",
       "comparable_name": "poulet entier",
       "unit_price": 9.9,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "lb_kg_corrected_2.89x"
+      ]
     },
     {
       "name": "Saucisse fraîche",
@@ -2735,12 +2747,15 @@
       "page": 7,
       "quantity": "400 g et plus",
       "price": 3.99,
-      "regular_price": 19.91,
+      "regular_price": null,
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Fromage Jarlsberg",
       "comparable_name": "fromage jarlsberg",
       "unit_price": 9.97,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_80pct"
+      ]
     },
     {
       "name": "Fromage Sir Laurie d’Arthabaska",
@@ -2898,12 +2913,15 @@
       "page": 7,
       "quantity": "unité",
       "price": 6.79,
-      "regular_price": 34.88,
+      "regular_price": null,
       "category": "Produits laitiers et oeufs",
       "normalized_name": "Fromage Château de Bourgogne",
       "comparable_name": "fromage chateau de bourgogne",
       "unit_price": 6.79,
-      "unit_type": "$/unit"
+      "unit_type": "$/unit",
+      "_flags": [
+        "reg_price_nullified_81pct"
+      ]
     },
     {
       "name": "Fromage Tomme aux fleurs",
@@ -2926,12 +2944,15 @@
       "page": 7,
       "quantity": "100 g",
       "price": 3.49,
-      "regular_price": 17.19,
+      "regular_price": null,
       "category": "Charcuterie et fromages",
       "normalized_name": "Jambon blanc",
       "comparable_name": "jambon blanc",
       "unit_price": 34.9,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_80pct"
+      ]
     },
     {
       "name": "Jambon cuit Gaspésien Cooked Ham",
@@ -2940,12 +2961,15 @@
       "page": 7,
       "quantity": "100 g",
       "price": 2.19,
-      "regular_price": 13.11,
+      "regular_price": null,
       "category": "Charcuterie et fromages",
       "normalized_name": "Jambon cuit",
       "comparable_name": "jambon cuit",
       "unit_price": 21.9,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_83pct"
+      ]
     },
     {
       "name": "Charcuteries tranchées Marcangelo",
@@ -4044,13 +4068,16 @@
       "page": 10,
       "quantity": "70 g",
       "price": 0.15,
-      "regular_price": 2.95,
+      "regular_price": null,
       "normalized_name": "Assaisonnement",
       "category": "Condiments et sauces",
       "_split_from": "Assaisonnements ou épices Compliments",
       "comparable_name": "assaisonnement",
       "unit_price": 2.14,
       "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_95pct"
+      ],
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
       ]
@@ -4617,13 +4644,16 @@
       "page": 10,
       "quantity": "70 g",
       "price": 0.15,
-      "regular_price": 2.95,
+      "regular_price": null,
       "normalized_name": "Épice",
       "category": "Condiments et sauces",
       "_split_from": "Assaisonnements ou épices Compliments",
       "comparable_name": "epice",
       "unit_price": 2.14,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_flags": [
+        "reg_price_nullified_95pct"
+      ]
     },
     {
       "name": "Sauce Fitcook",

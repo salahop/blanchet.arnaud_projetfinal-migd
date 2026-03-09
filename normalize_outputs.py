@@ -639,6 +639,28 @@ DEGENERALIZE_RULES = {
         (r'\bfruit', 'de fruit'),
         (r'\borange', "d'orange"),
     ],
+    'yogourt': [
+        (r'\b0[\.,]?5?\s*%', '0%'),
+        (r'\b1[\.,]5?\s*%', '1%'),
+        (r'\b2\s*%', '2%'),
+        (r'\b3[\.,]25\s*%', '3.25%'),
+        (r'\bgrec\b', 'grec'),
+        (r'\bà boire\b|a boire', 'à boire'),
+        (r'\bnature\b', 'nature'),
+        (r'\bprobiotique\b', 'probiotique'),
+        (r'\bskyr\b', 'skyr'),
+        (r'\bvégétal\b|vegetal|coco|avoine|amande', 'végétal'),
+        (r'\bsans lactose\b', 'sans lactose'),
+        (r'\bcrémeux\b|cremeux', 'crémeux'),
+        (r'\bvanille\b', 'vanille'),
+        (r'\bfraise\b', 'fraise'),
+        (r'\bbleuet\b|myrtille', 'bleuet'),
+        (r'\bframboise\b', 'framboise'),
+        (r'\bcerise\b', 'cerise'),
+        (r'\bmangue\b', 'mangue'),
+        (r'\bpêche\b|peche', 'pêche'),
+        (r'\bfruit\b', 'aux fruits'),
+    ],
 }
 
 # Pre-compile patterns
@@ -900,6 +922,9 @@ BRANDS_TO_KEEP = {
     # Juice/nectar brands — keep to distinguish juice products
     "tropicana", "minute maid", "del monte", "oasis", "mott's", "motts",
     "nestlé", "nestle", "sunrype", "greenhouse",
+    # Yogurt brands — keep to distinguish yogurt products
+    "liberté", "liberte", "danone", "oikos", "activia", "iögo", "iogo",
+    "olympic", "yoplait", "riviera", "danino", "danactive", "skyr",
     # Snack/pastry brands — keep to distinguish generic categories
     "hostess", "vachon", "crispers",
     # Additional bread brands
@@ -1039,10 +1064,10 @@ EXEMPLES:
    "Biscuit Oreo" → "Biscuit Oreo" (Oreo est le produit)
    "Détergent à lessive liquide Tide" → "Détergent à lessive"
    "Filet de saumon de l'Atlantique" → "Filet de saumon"
-   "Yogourt grec Liberté 2%" → "Yogourt grec"
-   "Yogourt Activia probiotique" → "Yogourt probiotique"
-   "Yogourt à boire DanActive" → "Yogourt à boire"
-   "Yogourt Iögo nature" → "Yogourt nature"
+   "Yogourt grec Liberté 2%" → "Yogourt grec Liberté 2%"
+   "Yogourt Activia probiotique" → "Yogourt probiotique Activia"
+   "Yogourt à boire DanActive" → "Yogourt à boire DanActive"
+   "Yogourt Iögo nature" → "Yogourt nature Iögo"
    "Lait Natrel 2%" → "Lait 2%"
    "Lait au chocolat" → "Lait au chocolat"
    "Fromage cheddar Black Diamond" → "Fromage cheddar"

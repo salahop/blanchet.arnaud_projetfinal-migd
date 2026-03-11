@@ -491,60 +491,6 @@ Avec la correction du bug de température, le coût pourrait descendre à ~41$ (
 
 L'architecture du pipeline (extraction par étapes, division en sections, vote majoritaire) compte bien plus que le modèle utilisé. Mistral Large 3, un modèle ~3,6x moins cher, atteint 95-97% de la précision de GPT-5.2 quand il utilise exactement le même pipeline. La plus grosse différence vient d'un simple bug (température hardcodée) plutôt que de la capacité du modèle.
 
-## Rétrospective et leçons apprises
-
-**Ce qui a fonctionné :**
-- Le pipeline par étapes est transférable entre modèles — Mistral Large 3 atteint 95-97% de GPT-5.2 avec le même pipeline
-- Le vote majoritaire multi-température fonctionne aussi bien avec Mistral qu'avec OpenAI (une fois le bug de température corrigé)
-- L'approche par étapes (un attribut à la fois) plutôt que tout-en-un
-- La division des pages en sections superposées pour réduire la confusion
-- La validation en deux passes avec self-correction
-- Le vote majoritaire multi-température pour filtrer le bruit aléatoire
-- L'ensemble cross-provider (OpenAI + Anthropic) pour attraper les erreurs
-- La parallélisation par page plutôt que par circulaire — 8 pages simultanées sans 429
-- Le retry infini avec backoff exponentiel pour les erreurs transitoires
-- La hiérarchie à trois niveaux de noms (brut → normalisé → comparable) pour la comparaison inter-détaillants
-- Le regroupement flou par catégorie avec seuil de 0,85 — bien calibré entre précision et rappel
-- La méthodologie rigoureuse de test : mesurer chaque changement isolément avant de combiner
-- L'amélioration du prompt LLM plutôt que du post-traitement local — +9,2% de produits à 4+ détaillants
-- La liste noire de paires confusables pour empêcher les faux positifs du matching flou
-- Le fallback pour noms vides après stripping regex — protection contre les cas limites
-- La médiane cross-détaillant comme « prix juste » — simple, sans ML, et révèle que ~40% des « soldes » sont au-dessus du marché
-- La normalisation des prix unitaires (parse_quantity) pour comparer équitablement des formats différents
-- Les emojis par produit plutôt que par catégorie — bien meilleure pertinence visuelle, ~90 mappings couvrent la majorité des cas
-
-**Ce qui n'a pas fonctionné :**
-- Mistral OCR 3 (OCR → markdown → LLM) — 8,5% de rappel, texte OCR illisible sur les circulaires
-- Mistral VLM single-shot (sans pipeline) — 29-57% de rappel, prouve que le pipeline est indispensable
-- PaddleOCR seul — trop d'erreurs sur les documents visuellement complexes
-- Les approches hybrides OCR + VLM — la complexité supplémentaire n'apportait pas assez de valeur par rapport au VLM pur
-- La vérification par ensemble avec ancrage — le biais d'ancrage est réel et pernicieux
-- L'augmentation du DPI sans compression adaptée par provider
-- La parallélisation de plusieurs détaillants simultanément — déclenche des 429 massifs même à faible concurrence
-- Le retry limité (5 tentatives) — insuffisant pour les rafales de 429, cause des données vides silencieuses
-- La suppression des mots vides français — interférait avec le matching flou quand combinée avec d'autres améliorations
-- Le tri alphabétique des tokens pour le matching — altérait les ratios de similarité de façon imprévisible
-- L'abaissement du seuil de similarité à 0,80 — créait des faux positifs inacceptables (bavette ≠ boulette)
-- La suppression automatique des marques dans les noms comparables — les noms génériques résultants dégradaient le matching
-- Les modèles moins chers (GPT-4.1-mini, GPT-4o-mini) pour la normalisation — 40-46% de divergence, incapables de suivre les instructions nuancées en français
-
-**Pistes d'amélioration future (mise à jour 28 février) :**
-- ~~Tester Mistral Large 3 avec le pipeline 5 étapes~~ → Fait : 95,7% rappel, 3,6x moins cher, pipeline > modèle
-- ~~Corriger le bug de température Mistral~~ → Fait : +2,1pp rappel des noms
-- ~~Exécuter le nouveau prompt de normalisation amélioré~~ → Fait : +38 à 4+ détaillants (+9,2%)
-- ~~Ajouter un prix juste cross-détaillant~~ → Fait : médiane PERCENTILE_CONT(0.5) avec badges visuels
-- ~~Exception céréales dans le prompt de normalisation~~ → Fait : marque toujours gardée. Nécessite `--force` pour appliquer
-- ~~Migrer la normalisation vers Mistral Large 3~~ → Fait : ~4x moins cher, qualité équivalente avec post-traitement amélioré
-- ~~Critique académique de la normalisation~~ → Fait : 7 problèmes critiques identifiés et corrigés
-- ~~Suite d'évaluation de niveau recherche~~ → Fait : ablation, baselines, bootstrap CIs, gold standard
-- Ré-essayer le DPI 400 maintenant que la compression par provider est en place
-- Ajouter plus de pages de benchmark pour une évaluation plus robuste
-- Explorer le fine-tuning d'un modèle de vision sur les circulaires d'épicerie
-- Distinguer les erreurs de quota (429 permanent) des rate limits (429 temporaire) dans `ocr_llm.py`
-- Explorer des approches d'embeddings sémantiques pour le matching cross-détaillant (au lieu du SequenceMatcher textuel)
-- Layer 2 : Prédiction de prix par modèle temporel (historique par produit — données actuellement trop creuses, 10 semaines, ~3 points par produit)
-- Layer 3 : Élasticité prix/promotion — ML sur les rabais récurrents vs les promotions exceptionnelles
-
 ## Phase 12 : Critique académique, migration Mistral et refonte de la normalisation (28 février 2026)
 
 ### Améliorations UI de la page d'aubaines (26 février)
@@ -1329,3 +1275,211 @@ Ajout d'un favicon SVG inline (carré teal avec icône panier). La route `/` red
 3. **`overflow-x: hidden` sur body est un piège** : Ça masque les problèmes au lieu de les résoudre. Mieux vaut le mettre sur le conteneur de contenu uniquement
 4. **CNAME sur domaine racine** : Impossible en DNS standard. Squarespace ne supporte pas ALIAS/ANAME. Options : A record (fragile), Cloudflare CNAME flattening (robuste), ou utiliser `www.` comme domaine principal
 5. **Le chargement dual simplifie le workflow** : Pas besoin de script séparé pour la production. Un seul `python src/load_db.py` met à jour local + production
+
+---
+
+## Phase 17 : Mobile responsive, quantités au panier, changements de prix (5–7 mars 2026)
+
+### Design responsive pour mobile
+
+Après le déploiement sur Railway, les tests sur mobile ont révélé de nombreux problèmes d'affichage. J'ai ajouté des styles CSS `@media (max-width: 768px)` sur les 10 pages du tableau de bord :
+
+- **Sidebar → barre d'onglets** : La navigation latérale se transforme en une barre d'onglets fixe en bas de l'écran sur mobile, avec icônes et labels abrégés
+- **Cartes d'aubaines** : Passage en une colonne, badges repositionnés pour éviter les chevauchements, drapeaux de pays redimensionnés
+- **Panier** : Les colonnes fixes (détaillant 110px, quantité 58px, prix 70px) s'adaptent en empilant les éléments
+- **Comparateur, tendances, historique, calendrier, normalisation** : Grilles et tableaux rendus scrollables horizontalement ou empilés verticalement
+- **Chat** : Le panneau de chat prend toute la largeur sur mobile et s'ouvre avec auto-focus sur le champ de saisie
+- **Header** : Les chips de région et de date passent sur une seconde ligne dédiée pour ne pas encombrer la barre de titre
+
+### Quantités au panier
+
+Le panier ne gérait pas les quantités — chaque produit apparaissait avec une quantité implicite de 1. J'ai ajouté un sélecteur de quantité (boutons +/−) sur chaque item, avec mise à jour du prix total et des économies en temps réel. L'indicateur de meilleur prix a été corrigé pour utiliser les prix unitaires au lieu des prix bruts, évitant de fausses comparaisons quand les quantités diffèrent.
+
+### Page « Changements de prix »
+
+Nouvelle page `/changements` affichant les variations de prix d'une semaine à l'autre. L'API compare les prix de la dernière semaine avec ceux de la semaine précédente en utilisant une comparaison par prix unitaire normalisé (via `enrich_with_unit_prices()`) pour éviter les faux changements causés par des différences de format ou de quantité. L'endpoint utilise un fallback vers la table de normalisation quand les données de `fact_price` sont incomplètes.
+
+### Favicon feuille
+
+Le favicon a été changé du panier d'épicerie vers un design en feuille verte, plus distinctif et cohérent avec l'identité visuelle NutriPrix.
+
+### 12e semaine de données
+
+Les circulaires du 5 mars 2026 ont été extraites et chargées, portant le corpus à 72 circulaires (6 détaillants × 12 semaines) et ~18 200 produits normalisés.
+
+### Corrections du pipeline
+
+- **`run_batch_extraction.py`** : Correction de bugs d'extraction pour certaines pages problématiques, ajout de corrections de prix pour des anomalies connues
+- **`run_weekly_pipeline.py`** : Corrections mineures de la gestion des erreurs
+- **`src/helpers.py`** : Correction d'un bug mineur dans le parsing de quantités
+
+### Fichiers modifiés
+
+```
+src/templates/base.html           # Sidebar responsive, header mobile, chat mobile
+src/templates/deals.html          # Cartes responsive, badges, drapeaux
+src/templates/basket.html         # Quantités, meilleur prix en prix unitaire
+src/templates/compare.html        # Responsive mobile
+src/templates/trends.html         # Responsive mobile
+src/templates/historique.html     # Responsive mobile
+src/templates/calendrier.html     # Responsive mobile
+src/templates/normalization.html  # Responsive mobile
+src/templates/changements.html    # NOUVELLE page changements de prix
+src/api/routes.py                 # Endpoint changements avec comparaison par unité
+run_batch_extraction.py           # Corrections extraction
+run_weekly_pipeline.py            # Corrections pipeline
+src/helpers.py                    # Correction parsing
+```
+
+### Leçons apprises
+
+1. **Le responsive est un travail page par page** : Chaque page a ses propres composants (grilles, tableaux, cartes) qui nécessitent des breakpoints spécifiques. Il n'y a pas de solution magique globale
+2. **Les prix unitaires sont essentiels pour les comparaisons** : L'indicateur de meilleur prix donnait de faux résultats en comparant les prix bruts. Toujours normaliser par unité avant de comparer
+3. **Les quantités au panier changent le modèle de données** : Le total, les économies et les comparaisons de prix doivent tous tenir compte de la quantité sélectionnée
+
+---
+
+## Phase 18 : Normalisation des yogourts, benchmarks GPT-5.4 et optimisation de cache (9 mars 2026)
+
+### Correction de la normalisation des yogourts
+
+En inspectant les résultats dans l'application, j'ai remarqué que tous les produits de yogourt apparaissaient simplement comme « Yogourt nature » — sans marque ni pourcentage de gras, alors que le lait conservait correctement ces attributs (« Lait Natrel 2% »).
+
+**Diagnostic** — 4 causes racines identifiées :
+
+1. **Marques dans la mauvaise liste** : Les marques de yogourt (Liberté, Danone, Oikos, Activia, Iögo, Olympic, Yoplait, Riviera, Danino, DanActive, Skyr) étaient dans `BRANDS_TO_STRIP` au lieu de `BRANDS_TO_KEEP`. Elles étaient donc retirées du nom normalisé
+2. **Pas de règles de dé-généralisation** : Contrairement aux fromages, pizzas et soupes qui avaient des `DEGENERALIZE_RULES` pour enrichir les noms génériques, le yogourt n'en avait aucune. Un yogourt grec et un yogourt à boire se retrouvaient tous les deux comme « Yogourt »
+3. **Exemples LLM incorrects** : Le prompt de normalisation LLM contenait des exemples montrant la suppression de la marque pour les yogourts : « Yogourt grec Oikos 2% → Yogourt grec 2% ». Le LLM suivait fidèlement ces exemples
+4. **Récupération de marque trop tardive** : La logique de récupération de marque dans `BRANDS_TO_KEEP` s'exécutait après que le LLM ait déjà fait le dégât, et ne pouvait pas restaurer le sous-type
+
+**Correctifs appliqués** (tous dans `normalize_outputs.py`) :
+
+- **12+ marques de yogourt** déplacées vers `BRANDS_TO_KEEP`
+- **20 règles de dé-généralisation** ajoutées pour le yogourt : pourcentages de gras (0%, 1%, 2%, 3.25%), types (grec, à boire, nature, probiotique, skyr, végétal, sans lactose, crémeux), saveurs (vanille, fraise, bleuet, framboise, cerise, mangue, pêche, fruits)
+- **4 exemples LLM corrigés** : « Yogourt grec Liberté 2% → Yogourt grec Liberté 2% » (garde tout)
+- **Reprocessing** de tous les 72 fichiers normalisés
+
+Résultat : les yogourts apparaissent maintenant comme « Yogourt grec Liberté 2% », « Yogourt probiotique Activia », « Yogourt à boire DanActive », etc.
+
+### Benchmark GPT-5.4
+
+Après le succès de GPT-5.2, j'ai voulu tester si GPT-5.4 (la version plus récente) apporterait des améliorations. J'ai créé une branche `feature/test-gpt54`, changé le modèle dans les 7 fichiers concernés, et ajouté un système de tracking des tokens pour mesurer les coûts précisément.
+
+**Système de tracking des tokens** (ajouté à `LLMOCRExtractor`) :
+- Variables de classe : `_total_input_tokens`, `_total_output_tokens`, `_total_cached_tokens`, `_total_calls`
+- Méthodes `reset_token_counters()` et `get_token_usage()`
+- Extraction des données de `usage` de la réponse API OpenAI, incluant `prompt_tokens_details.cached_tokens`
+
+**Résultats du benchmark GPT-5.4** (6 pages GT, 188 appels API) :
+
+| Attribut | GPT-5.2 (ref) | GPT-5.4 | Delta |
+|----------|:---:|:---:|:---:|
+| Rappel des noms | **94,3%** | 92,2% | -2,1pp |
+| Origines | **92,3%** | 78,4% | **-13,9pp** |
+| Quantités | **91,7%** | 86,9% | -4,8pp |
+| Prix de vente | **97,0%** | 83,7% | **-13,3pp** |
+| Prix réguliers | **95,2%** | 85,2% | **-10,0pp** |
+
+**Coûts** :
+- GPT-5.4 : $2,50/M input, $15/M output → $0,283/page
+- GPT-5.2 : $1,75/M input, $14/M output → $0,212/page
+- Ratio : GPT-5.4 est 1,34x plus cher
+
+**Verdict** : GPT-5.4 est nettement inférieur sur tous les attributs (surtout origines, prix de vente et prix réguliers) ET 34% plus cher. Branche supprimée, retour à GPT-5.2.
+
+**Observation sur le cache** : Le tracking a révélé que le cache automatique d'OpenAI fonctionne déjà — 15,3% des tokens d'input (96 384 sur 629 831) sont servis depuis le cache, confirmant que l'optimisation préfixe est active sans intervention.
+
+### Investigation de l'optimisation du cache prompt
+
+L'objectif était de réduire les coûts d'API en exploitant mieux le cache de préfixe d'OpenAI. Le constat : chaque page est envoyée ~5 fois (une fois par étape 1-5) à OpenAI avec la même image mais un prompt système différent. Le cache automatique ne fonctionne pas entre les étapes car le préfixe (`system` message) change.
+
+**Approche testée** : Restructurer les appels pour mettre l'image en tant que préfixe commun :
+1. Un `system` message court et fixe (20 tokens)
+2. Dans le `user` content : d'abord l'image (~2000 tokens), puis le prompt d'extraction (variable)
+
+Ainsi, le préfixe `system(20) + image(2000)` = ~2020 tokens serait identique entre les étapes, dépassant le seuil de 1024 tokens pour le cache automatique.
+
+**Résultat du benchmark** : FAIL
+
+| Attribut | Avant (ref) | Après (image-prefix) | Delta |
+|----------|:---:|:---:|:---:|
+| Rappel des noms | **94,3%** | 91,5% | -2,8pp |
+| Prix de vente | **97,0%** | 93,8% | -3,2pp |
+
+Metro et Provigo ont été sévèrement affectés : Metro -15,8pp et Provigo -22,2pp en rappel des noms.
+
+**Cause** : GPT-5.2 traite les instructions `system` avec plus de priorité et de rigueur que les instructions `user`. Déplacer les prompts d'extraction du rôle `system` vers le rôle `user` dégrade la qualité de suivi des instructions, surtout pour les pages complexes.
+
+**Conclusion** : Le cache automatique d'OpenAI fournit déjà ~15% d'économies sans aucune modification. Les tentatives d'optimisation supplémentaire compromettent la précision. Le coût hebdomadaire de ~19$ pour 90 pages est acceptable pour le niveau de précision obtenu.
+
+### Leçons apprises
+
+1. **Les marques de yogourt sont des différenciateurs** : Comme pour les céréales, les pains et les jus, la marque d'un yogourt est le principal critère de distinction. Le patron est clair : pour toute catégorie où la marque définit le produit, il faut l'ajouter à `BRANDS_TO_KEEP` et créer des `DEGENERALIZE_RULES`
+2. **GPT-5.4 n'est pas toujours meilleur que GPT-5.2** : Le numéro de version ne garantit pas une amélioration. Pour les tâches très structurées comme l'extraction de circulaires, un modèle plus récent peut être moins bon et plus cher. Toujours benchmarker avant de migrer
+3. **Le rôle `system` d'OpenAI n'est pas interchangeable avec `user`** : Les instructions en `system` ont un poids sémantique différent. Les déplacer vers `user` pour des raisons de cache dégrade la qualité, surtout sur les pages complexes
+4. **Le tracking des tokens est précieux** : L'ajout de compteurs dans `LLMOCRExtractor` a permis de confirmer que le cache automatique fonctionne (15%) et de calculer les coûts réels par page
+5. **Toujours tester sur une branche séparée** : Les deux expériences (cache et GPT-5.4) ont été faites sur des branches dédiées, permettant un revert propre sans impact sur main
+
+---
+
+## Rétrospective et leçons apprises (mise à jour mars 2026)
+
+**Ce qui a fonctionné :**
+- Le pipeline par étapes est transférable entre modèles — Mistral Large 3 atteint 95-97% de GPT-5.2 avec le même pipeline
+- Le vote majoritaire multi-température fonctionne aussi bien avec Mistral qu'avec OpenAI (une fois le bug de température corrigé)
+- L'approche par étapes (un attribut à la fois) plutôt que tout-en-un
+- La division des pages en sections superposées pour réduire la confusion
+- La validation en deux passes avec self-correction
+- Le vote majoritaire multi-température pour filtrer le bruit aléatoire
+- L'ensemble cross-provider (OpenAI + Anthropic) pour attraper les erreurs
+- La parallélisation par page plutôt que par circulaire — 8 pages simultanées sans 429
+- Le retry infini avec backoff exponentiel pour les erreurs transitoires
+- La hiérarchie à trois niveaux de noms (brut → normalisé → comparable) pour la comparaison inter-détaillants
+- Le regroupement flou par catégorie avec seuil de 0,90 — bien calibré entre précision et rappel
+- La méthodologie rigoureuse de test : mesurer chaque changement isolément avant de combiner
+- L'amélioration du prompt LLM plutôt que du post-traitement local — +9,2% de produits à 4+ détaillants
+- La liste noire de paires confusables pour empêcher les faux positifs du matching flou
+- Le fallback pour noms vides après stripping regex — protection contre les cas limites
+- La médiane cross-détaillant comme « prix juste » — simple, sans ML, et révèle que ~40% des « soldes » sont au-dessus du marché
+- La normalisation des prix unitaires (parse_quantity) pour comparer équitablement des formats différents
+- Les emojis par produit plutôt que par catégorie — bien meilleure pertinence visuelle, ~90 mappings couvrent la majorité des cas
+- Le patron BRANDS_TO_KEEP + DEGENERALIZE_RULES pour les catégories à marques distinctives (céréales, pains, jus, yogourts)
+- Le déploiement Railway avec image Docker slim (~50 Mo) — simple, pas de cold starts, domaine custom
+- Le chatbot avec function calling — 10 outils couvrent la majorité des interactions
+
+**Ce qui n'a pas fonctionné :**
+- Mistral OCR 3 (OCR → markdown → LLM) — 8,5% de rappel, texte OCR illisible sur les circulaires
+- Mistral VLM single-shot (sans pipeline) — 29-57% de rappel, prouve que le pipeline est indispensable
+- PaddleOCR seul — trop d'erreurs sur les documents visuellement complexes
+- Les approches hybrides OCR + VLM — la complexité supplémentaire n'apportait pas assez de valeur par rapport au VLM pur
+- La vérification par ensemble avec ancrage — le biais d'ancrage est réel et pernicieux
+- L'augmentation du DPI sans compression adaptée par provider
+- La parallélisation de plusieurs détaillants simultanément — déclenche des 429 massifs même à faible concurrence
+- Le retry limité (5 tentatives) — insuffisant pour les rafales de 429, cause des données vides silencieuses
+- La suppression des mots vides français — interférait avec le matching flou quand combinée avec d'autres améliorations
+- Le tri alphabétique des tokens pour le matching — altérait les ratios de similarité de façon imprévisible
+- L'abaissement du seuil de similarité à 0,80 — créait des faux positifs inacceptables (bavette ≠ boulette)
+- La suppression automatique des marques dans les noms comparables — les noms génériques résultants dégradaient le matching
+- Les modèles moins chers (GPT-4.1-mini, GPT-4o-mini) pour la normalisation — 40-46% de divergence, incapables de suivre les instructions nuancées en français
+- **GPT-5.4 pour l'extraction** — pire sur TOUS les attributs (origines -13,9pp, prix de vente -13,3pp, prix réguliers -10pp) ET 34% plus cher que GPT-5.2
+- **Déplacement des prompts de system→user pour le cache** — GPT traite les instructions system avec plus de rigueur, le déplacement vers user dégrade la qualité d'extraction
+
+**Pistes d'amélioration future :**
+- ~~Tester Mistral Large 3 avec le pipeline 5 étapes~~ → Fait : 95,7% rappel, 3,6x moins cher, pipeline > modèle
+- ~~Corriger le bug de température Mistral~~ → Fait : +2,1pp rappel des noms
+- ~~Exécuter le nouveau prompt de normalisation amélioré~~ → Fait : +38 à 4+ détaillants (+9,2%)
+- ~~Ajouter un prix juste cross-détaillant~~ → Fait : médiane PERCENTILE_CONT(0.5) avec badges visuels
+- ~~Exception céréales dans le prompt de normalisation~~ → Fait : marque toujours gardée
+- ~~Migrer la normalisation vers Mistral Large 3~~ → Fait : ~4x moins cher, qualité équivalente avec post-traitement amélioré
+- ~~Critique académique de la normalisation~~ → Fait : 7 problèmes critiques identifiés et corrigés
+- ~~Suite d'évaluation de niveau recherche~~ → Fait : ablation, baselines, bootstrap CIs, gold standard
+- ~~Tester GPT-5.4~~ → Fait : inférieur à GPT-5.2, plus cher, rejeté
+- ~~Optimiser le cache de préfixe~~ → Fait : le cache auto fonctionne déjà (15%), les optimisations supplémentaires dégradent la qualité
+- ~~Mobile responsive~~ → Fait : les 10 pages sont adaptées aux écrans <768px
+- Ré-essayer le DPI 400 maintenant que la compression par provider est en place
+- Ajouter plus de pages de benchmark pour une évaluation plus robuste
+- Explorer le fine-tuning d'un modèle de vision sur les circulaires d'épicerie
+- Distinguer les erreurs de quota (429 permanent) des rate limits (429 temporaire) dans `ocr_llm.py`
+- Explorer des approches d'embeddings sémantiques pour le matching cross-détaillant (au lieu du SequenceMatcher textuel)
+- Layer 2 : Prédiction de prix par modèle temporel (historique par produit — données actuellement trop creuses, 12 semaines, ~3 points par produit)
+- Layer 3 : Élasticité prix/promotion — ML sur les rabais récurrents vs les promotions exceptionnelles

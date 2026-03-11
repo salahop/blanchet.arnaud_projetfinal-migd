@@ -23,7 +23,7 @@ This file documents the project context, architecture decisions, and development
 3. **Normalization** (`normalize_outputs.py`) - Mistral Large 3 LLM + extensive local post-processing for cross-retailer product matching
 3b. **Normalization Evaluation** (`scripts/evaluate_normalization.py`, `scripts/evaluate_advanced.py`, `tests/test_normalization.py`) - Gold standard evaluation, ablation study, baselines, bootstrap CIs, unit tests
 4. **Database Loader** (`src/load_db.py`) - Incremental loader with file hash tracking into PostgreSQL star schema
-5. **Visualization Service** (`src/viz_service.py`) - Flask web dashboard with 9 pages (Blueprint architecture: api, frontend, normalization, chat)
+5. **Visualization Service** (`src/viz_service.py`) - Flask web dashboard with 10 pages (Blueprint architecture: api, frontend, normalization, chat)
 6. **Chatbot** (`src/api/chat.py`) - NutriPrix assistant overlay using OpenAI GPT-4.1-mini with function calling (10 tools)
 7. **Weekly Pipeline Orchestrator** (`run_weekly_pipeline.py`) - Automated end-to-end pipeline with quality gates, retry, cost tracking, and notifications
 8. **Benchmarking** (`scripts/benchmark_accuracy_gpt52.py`, `scripts/benchmark_mistral_5step.py`) - Accuracy comparison against ground truth
@@ -68,7 +68,7 @@ projetfinal-migd/
 │   ├── evaluate_normalization.py      # Gold standard evaluation (price ratio heuristics, PR curves)
 │   └── evaluate_advanced.py           # Advanced evaluation (ablation, baselines, bootstrap CIs)
 ├── tests/                         # Unit & integration tests
-│   ├── test_normalization.py      # 54 unit tests, 10 classes
+│   ├── test_normalization.py      # 75 unit tests, 10 classes
 │   ├── test_load_db.py            # DB loader tests
 │   ├── test_pipeline_e2e.py       # End-to-end pipeline tests
 │   └── test_viz_service.py        # Viz service API tests
@@ -118,6 +118,7 @@ projetfinal-migd/
 │   │   ├── trends.html            # Tendances — heatmap, ranking, 14+ insights
 │   │   ├── historique.html        # Historique — price history, good-deal indicator
 │   │   ├── calendrier.html        # Quand acheter — promotion calendar grid
+│   │   ├── changements.html       # Changements de prix — week-over-week price changes
 │   │   ├── normalization.html     # Normalisation — quality metrics dashboard
 │   │   ├── admin.html             # Admin BD — product browser
 │   │   ├── dashboard.html         # Tableau de bord (standalone layout)
@@ -149,11 +150,12 @@ projetfinal-migd/
 | Comparateur | `/compare` | Search a product, see current + estimated regular prices at all 6 retailers, selectable cards, price history chart, related products |
 | Mon Panier | `/basket` | Build a shopping list with retailer choice, estimated regular prices for non-sale items, savings vs regular price, better-price indicator |
 | Tendances | `/trends` | Category x retailer heatmap, retailer ranking (overall & by category), 14+ auto-generated insights |
-| Historique | `/historique` | Search a product, see 11-week price history chart, good-deal indicator vs average, category inflation trends |
+| Historique | `/historique` | Search a product, see 12-week price history chart, good-deal indicator vs average, category inflation trends |
 | Quand acheter? | `/calendrier` | Search a product, see promotion calendar grid (retailers x weeks), promotion frequency prediction |
+| Changements | `/changements` | Week-over-week price changes with unified unit comparison |
 | Normalisation | `/normalization` | Normalization quality metrics: cross-retailer stats, precision estimate, false merges, category distribution |
 | Admin BD | `/admin` | Browse all products with search, category/retailer/date filters, pagination |
-| Tableau de Bord | `/` | Economic indicators (CPI, food inflation) from Statistics Canada |
+| Tableau de Bord | `/dashboard` | Economic indicators (CPI, food inflation) from Statistics Canada |
 
 ### Key API Endpoints
 
@@ -438,21 +440,39 @@ Mistral Large 3 is **~3.6x cheaper** (~$55 vs ~$200 for 692 pages).
 5. **Image enhancement** - Contrast (1.5x) and sharpness (2x) for re-extraction in step 6
 6. **Provider-specific compression** - 4.5MB limit for Anthropic calls, 19MB for OpenAI
 
-## Full Extraction Results (2026-03-01)
+## Full Extraction Results (2026-03-11)
 
-All 66 flyers (6 retailers x 11 weeks) extracted successfully. Week 20260226 was the first automated pipeline run using Mistral Large 3:
+All 72 flyers (6 retailers x 12 weeks) extracted successfully. 18,228 normalized products total.
 
 | Retailer | Flyers | Products |
 |----------|--------|----------|
-| Adonis | 11 | ~2,400 |
-| IGA | 11 | ~2,800 |
-| Maxi | 11 | ~2,200 |
-| Metro | 11 | ~3,400 |
-| Provigo | 11 | ~1,900 |
-| Super C | 11 | ~2,600 |
-| **Total** | **66** | **~15,300** |
+| Adonis | 12 | ~2,600 |
+| IGA | 12 | ~3,000 |
+| Maxi | 12 | ~2,400 |
+| Metro | 12 | ~3,700 |
+| Provigo | 12 | ~2,100 |
+| Super C | 12 | ~2,800 |
+| **Total** | **72** | **~18,200** |
 
 ## Development History
+
+### 2026-03-09 - Yogurt normalization fix, GPT-5.4 benchmark, prompt cache investigation
+
+- **Yogurt normalization fix** (`normalize_outputs.py`): Yogurt products were appearing only as "yogourt nature" without brand or fat percentage. Root causes: yogurt brands (Liberté, Danone, Oikos, Activia, Iögo, Olympic, Yoplait, Riviera, etc.) were in BRANDS_TO_STRIP instead of BRANDS_TO_KEEP; no DEGENERALIZE_RULES for yogurt; LLM prompt examples showed stripping brands. Fix: moved 12+ yogurt brands to BRANDS_TO_KEEP, added 20 yogurt de-generalization patterns (fat %, greek, drinkable, probiotic, etc.), added 4 yogurt-specific LLM prompt examples. Reprocessed all 72 normalized files
+- **GPT-5.4 benchmark** (tested and rejected): Ran full 6-page benchmark with GPT-5.4 on feature branch. Results: FAIL on all metrics — Name Recall 92.2% (ref 94.3%), Origins 78.4% (ref 92.3%), Quantities 86.9% (ref 91.7%), Sale Prices 83.7% (ref 97.0%), Regular Prices 85.2% (ref 95.2%). Also 34% more expensive ($0.283/page vs $0.212/page). GPT-5.2 remains optimal
+- **Prompt cache optimization investigation**: Explored restructuring OpenAI API calls to share image prefix across 6 extraction steps (each step sends same image with different prompt). Tested moving extraction instructions from `system` to `user` role with image as shared prefix. Result: FAIL — Name Recall dropped to 91.5%, Sale Prices to 93.8%. Metro and Provigo severely affected (-15.8pp, -22.2pp). GPT models follow system instructions more strictly than user content. Reverted
+- **Token usage tracking**: Added class-level token counters to `LLMOCRExtractor` (input, output, cached tokens, call count) with `reset_token_counters()` and `get_token_usage()` methods. Confirmed OpenAI automatic prefix caching is already active (~15% of input tokens cached)
+- **Finding**: OpenAI auto-caching already provides ~15% token savings. Cross-step image caching would require architectural changes that degrade accuracy. GPT-5.2 remains the best price/performance model for this pipeline
+
+### 2026-03-05 - Mobile responsive design, pipeline fixes, new features
+
+- **Full mobile responsive** (all 10 pages): Added CSS `@media` queries for screens <768px across all templates. Sidebar collapses to bottom tab bar on mobile. Deal cards, basket, compare, trends heatmap, historique, calendrier, normalization — all adapt to small screens
+- **Basket quantity support** (`src/templates/basket.html`): Users can now adjust item quantities (spinner). Better-price indicator updated to use unit prices for accurate comparison
+- **Price changes page** (`src/templates/changements.html`): New page showing week-over-week price changes with unified unit comparison, normalization DB fallback for products missing from current week
+- **Leaf favicon**: Updated favicon from cart emoji to leaf design
+- **Pipeline fixes** (`run_batch_extraction.py`, `run_weekly_pipeline.py`): Fixed extraction bugs, added price corrections for known anomalies, region/date display on mobile header
+- **Mobile header**: Region and date chips moved to dedicated second row for better mobile layout
+- **12th week data** (20260305): Extracted and loaded, bringing total to 72 flyers and ~18,200 normalized products
 
 ### 2026-03-04 - Production deployment on Railway, responsive fixes, favicon, custom domain
 
@@ -717,3 +737,8 @@ All 66 flyers (6 retailers x 11 weeks) extracted successfully. Week 20260226 was
 - **Home redirect**: `/` redirects to `/deals`. Dashboard at `/dashboard`. Sidebar link updated in `base.html`
 - **Basket better-price indicator**: When `allPriceData[item.name]` has a cheaper retailer than the selected one, `renderItemRow` shows a clickable green line with savings. Uses the same `allPriceData` populated by `fetchBestPrice()`
 - **Product name hierarchy in chatbot**: Tools return `name` (normalized_name for display) and `comparable_name` (for DB lookups/basket). System prompt instructs LLM to use `comparable_name` for `add_to_basket` and `name` for user-facing text
+- **GPT-5.4 tested and rejected**: GPT-5.4 is worse on all accuracy metrics (Origins 78.4% vs 92.3%, Sale Prices 83.7% vs 97.0%) AND 34% more expensive than GPT-5.2. Do not upgrade
+- **Prompt cache optimization tested and rejected**: Moving extraction prompts from `system` to `user` role to share image prefix across steps degrades accuracy (Metro -15.8pp, Provigo -22.2pp). OpenAI auto-caching already provides ~15% savings
+- **Yogurt normalization**: 12+ yogurt brands in BRANDS_TO_KEEP, 20 de-generalization patterns. Same pattern as cereals, bread, juice — add brands to BRANDS_TO_KEEP and de-generalization rules for any new product category showing over-generic names
+- **Mobile responsive**: All 10 pages have `@media (max-width: 768px)` styles. Sidebar collapses to bottom tab bar. Test any UI changes on mobile viewport
+- **Changements page**: `/changements` shows week-over-week price changes. Uses unified unit comparison from `enrich_with_unit_prices()`

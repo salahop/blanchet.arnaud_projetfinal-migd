@@ -26,7 +26,7 @@ This file documents the project context, architecture decisions, and development
 5. **Visualization Service** (`src/viz_service.py`) - Flask web dashboard with 10 pages (Blueprint architecture: api, frontend, normalization, chat)
 6. **Chatbot** (`src/api/chat.py`) - NutriPrix assistant overlay using OpenAI GPT-4.1-mini with function calling (10 tools)
 7. **Weekly Pipeline Orchestrator** (`run_weekly_pipeline.py`) - Automated end-to-end pipeline with quality gates, retry, cost tracking, and notifications
-8. **Benchmarking** (`scripts/benchmark_accuracy_gpt52.py`, `scripts/benchmark_mistral_5step.py`) - Accuracy comparison against ground truth
+8. **Benchmarking** (`scripts/benchmark_accuracy_train_data.py`, `scripts/benchmark_accuracy_test_data.py`) - Train/test accuracy evaluation against ground truth (recall, precision, F-score)
 9. **PostgreSQL** - Star schema (dim_product, dim_retailer, dim_date, fact_price)
 
 ### VLM Extraction Pipeline (6 Steps)
@@ -63,8 +63,8 @@ projetfinal-migd/
 ├── run_batch_extraction.py        # Batch extraction for all flyers (page-level concurrency)
 ├── normalize_outputs.py           # Product normalization (Mistral LLM + local post-processing)
 ├── scripts/                       # Benchmarking & evaluation scripts
-│   ├── benchmark_accuracy_gpt52.py    # Accuracy benchmark (fuzzy matching)
-│   ├── benchmark_mistral_5step.py     # Mistral Large 3 benchmark (same 5-step pipeline)
+│   ├── benchmark_accuracy_train_data.py  # Train set benchmark (6 pages, recall/precision/F-score)
+│   ├── benchmark_accuracy_test_data.py   # Test set benchmark (14 pages, with GPT-5.2 re-extraction)
 │   ├── evaluate_normalization.py      # Gold standard evaluation (price ratio heuristics, PR curves)
 │   └── evaluate_advanced.py           # Advanced evaluation (ablation, baselines, bootstrap CIs)
 ├── tests/                         # Unit & integration tests
@@ -74,7 +74,7 @@ projetfinal-migd/
 │   └── test_viz_service.py        # Viz service API tests
 ├── docs/                          # Reports & documentation
 │   ├── JOURNAL.md                 # Full development journal
-│   ├── ACCURACY_REPORT_GPT52.md   # Latest GPT-5.2 benchmark results
+│   ├── ACCURACY_REPORT_GPT52.md   # GPT-5.2 benchmark results (historical, report now in train/)
 │   ├── ACCURACY_REPORT_MISTRAL_5STEP.md # Mistral Large 3 5-step benchmark results
 │   └── NORMALIZATION_CRITIQUE.md  # Academic critique of normalization (800+ lines, 4 parts)
 ├── config/
@@ -128,9 +128,17 @@ projetfinal-migd/
 │   ├── flyers/                    # PDF flyers (e.g., adonis_20260205.pdf)
 │   ├── output/                    # Extracted JSON files (one merged file per flyer)
 │   ├── normalized_output/         # Normalized products (category, normalized_name, unit_price, splits)
-│   └── benchmark/
-│       ├── ground_truth/          # Manually verified GT files (*_gt.json)
-│       └── Results/               # Extraction results for benchmark pages
+│   └── train_and_test_data/
+│       ├── train/                 # Train data (20260212, 6 pages, used during development)
+│       │   ├── ground_truth/      # Manually verified GT files
+│       │   ├── results/           # GPT-5.2 extraction results
+│       │   ├── train_set.json     # Page definitions loaded by benchmark script
+│       │   └── ACCURACY_REPORT.md # Generated benchmark report
+│       └── test/                  # Test data (20260205 + 20260122, 14 pages, held-out)
+│           ├── ground_truth/      # Manually verified GT files
+│           ├── results/           # GPT-5.2 extraction results (re-extracted from GPT-4o era)
+│           ├── test_set.json      # Page definitions loaded by benchmark script
+│           └── ACCURACY_REPORT.md # Generated benchmark report
 ├── Dockerfile                     # Production Docker image for Railway (slim, requirements-web.txt)
 ├── railway.json                   # Railway config (DOCKERFILE builder)
 ├── .railwayignore                 # Excludes data/, .venv/, docs/, scripts/, tests/ from upload
@@ -325,19 +333,19 @@ python3 -m pytest tests/ -v
 ## Running the Benchmark
 
 ```bash
-# GPT-5.2 benchmark (reads from pre-extracted files, instant)
-python3 scripts/benchmark_accuracy_gpt52.py
-# Outputs: docs/ACCURACY_REPORT_GPT52.md + console summary
+# Train set benchmark (6 pages, reads from pre-extracted files, instant)
+python3 scripts/benchmark_accuracy_train_data.py
+# Outputs: data/train_and_test_data/train/ACCURACY_REPORT.md + console summary
 
-# Mistral Large 3 5-step benchmark (uses cached results if available)
-python3 scripts/benchmark_mistral_5step.py
-# Outputs: docs/ACCURACY_REPORT_MISTRAL_5STEP.md + console summary
+# Test set benchmark (14 pages, extracts with GPT-5.2 if needed, ~$3 first run)
+python3 scripts/benchmark_accuracy_test_data.py
+# Outputs: data/train_and_test_data/test/ACCURACY_REPORT.md + console summary
 
-# Force re-extraction for Mistral (API calls, ~10 min)
-python3 scripts/benchmark_mistral_5step.py --force
+# Force re-extraction of test set (ignores cache)
+python3 scripts/benchmark_accuracy_test_data.py --force
 ```
 
-The benchmark compares 20260212 extraction results against manually verified ground truth files (6 retailers, 1 random page each). It uses fuzzy matching:
+Both benchmarks load pages from their respective `train_set.json` / `test_set.json` and compare extraction results against ground truth. They compute recall, precision, and F-score for all attributes (names, origins, quantities, sale prices, regular prices), both overall and per page. The test set script integrates GPT-5.2 extraction (caches results for subsequent runs). It uses fuzzy matching:
 - **Names**: SequenceMatcher with 0.6 threshold, accent/ligature normalization (œ→oe)
 - **Origins**: Evaluated only for fresh fruits & vegetables (word-boundary keyword matching). Set-based comparison (order-independent, "ou" ≡ ","), accent-stripped
 - **Quantities**: Normalized spaces, commas→dots, unit synonyms (unités=unité=un), x≡/≡- separators. GT "unité" matches any specific measurement. EXT with "ou" variants accepted when GT has none
@@ -587,7 +595,7 @@ All 72 flyers (6 retailers x 12 weeks) extracted successfully. 18,228 normalized
 
 - **Mistral temperature bug fix** (`src/ocr_llm.py`): `_call_mistral()` was hardcoding `temperature: 0` and ignoring the parameter passed from `_call_llm()`. Also `_call_llm()` wasn't forwarding `max_tokens` and `temperature` to `_call_mistral()`. This meant Step 5's multi-temperature majority vote (0.1, 0.3, 0.5) was running 3 identical calls at temperature 0, wasting API calls with no accuracy benefit
 - **Re-ran Mistral Large 3 5-step benchmark** with the fix: Name Recall improved +2.1pp (93.6% → 95.7%, now beats GPT-5.2), Quantities +1.0pp (90.9% → 91.9%, now beats GPT-5.2), Regular Prices tied at 95.2%
-- **Origin evaluation changed to produce-only**: Both `benchmark_accuracy_gpt52.py` and `benchmark_mistral_5step.py` now only evaluate origins for fresh fruits & vegetables (not meat, dairy, beer, etc.). Replaced `MEAT_DAIRY_KEYWORDS` + `is_meat_or_dairy()` with `FRESH_FRUIT_VEG_KEYWORDS` + `is_fresh_fruit_or_vegetable()` using word-boundary regex matching to prevent false positives (e.g., "ail" no longer matches "ailes de poulet")
+- **Origin evaluation changed to produce-only**: `benchmark_accuracy_train_data.py` evaluates origins only for fresh fruits & vegetables (not meat, dairy, beer, etc.). Uses `FRESH_FRUIT_VEG_KEYWORDS` + `is_fresh_fruit_or_vegetable()` with word-boundary regex matching to prevent false positives (e.g., "ail" no longer matches "ailes de poulet")
 - **Extraction caching** added to `benchmark_mistral_5step.py`: saves extraction results to `data/benchmark/mistral_5step_cache/` to avoid re-running expensive API calls. Use `--force` to re-extract
 - **Updated accuracy reports**: `ACCURACY_REPORT_MISTRAL_5STEP.md` now includes per-retailer per-attribute side-by-side comparison with GPT-5.2
 - **Key finding**: Mistral Large 3 with the same 5-step pipeline achieves 95-97% of GPT-5.2 accuracy at ~3.6x lower cost. The pipeline architecture matters more than the model choice
@@ -636,7 +644,7 @@ All 72 flyers (6 retailers x 12 weeks) extracted successfully. 18,228 normalized
 - Migrated all extraction steps from GPT-4o to GPT-5.2
 - Fixed download resolution issue in flyer downloader
 - Created ground truth files for 6 pages of 20260212 flyers (manually verified)
-- Built `benchmark_accuracy_gpt52.py` with fuzzy matching for fair comparison
+- Built benchmark script (now `benchmark_accuracy_train_data.py`) with fuzzy matching for fair comparison
 - Added relaxation rules: meat/dairy origin tolerance, unité≡specific grams, "ou" variant acceptance
 
 ### 2026-02-05 - Step 6 Validation + Optimization
@@ -694,7 +702,7 @@ All 72 flyers (6 retailers x 12 weeks) extracted successfully. 18,228 normalized
 - Never show extracted values to a verifying LLM (anchoring bias)
 - Multi-temp sampling filters random digit confusion but not systematic VLM limitations
 - See `docs/JOURNAL.md` for the full chronological development narrative
-- Benchmark ground truth files are in `data/benchmark/ground_truth/` — named `{retailer}_{date}_page{N}_gt.json`
+- Benchmark data is split into train (`data/train_and_test_data/train/`, 20260212, 6 pages used for GPT-5.2 development) and test (`data/train_and_test_data/test/`, 20260205 + 20260122, 14 pages from GPT-4o era). GT files named `{retailer}_{date}_page{N}_gt.json`. Train script loads `train_set.json`, test script loads `test_set.json`. The test script integrates extraction (extracts with GPT-5.2 if results are missing or `--force` is used, caches results)
 - **429 rate limits**: `ocr_llm.py` retries 429s infinitely with exponential backoff (5s, 10s, 20s... capped at 120s). Running 2+ retailers concurrently can trigger heavy rate limiting; page-level concurrency within one batch run at concurrency 8 is safe
 - **Batch extraction**: `run_batch_extraction.py` uses page-level parallelism (not flyer-level). Each page is an independent thread pool task. Flyers merge automatically when all their pages complete
 - **Quota vs rate limit**: A 429 "quota exceeded" error won't resolve with retries — requires adding OpenAI credits. The infinite retry loop will detect this but won't distinguish it from temporary rate limits
@@ -714,8 +722,7 @@ All 72 flyers (6 retailers x 12 weeks) extracted successfully. 18,228 normalized
 - **Product emoji matching**: `getProductVisual()` in deals.html uses 3-tier matching: exact comparable_name → substring (longer keys first for specificity) → category fallback emoji
 - **Mistral provider**: `ocr_llm.py` supports `provider="mistral"` with default model `mistral-large-2512`. Used for normalization only. The Mistral API endpoint is `https://api.mistral.ai/v1/chat/completions` with `response_format: {"type": "json_object"}`
 - **GPT-5.2 is the primary extraction provider**: All 6 steps use OpenAI GPT-5.2. Step 6 also uses Anthropic for cross-verification (blind ensemble). Provider is set in `src/extraction/orchestrator.py` and `config/pipeline_config.yaml`
-- **Mistral benchmark caching**: `scripts/benchmark_mistral_5step.py` caches extraction results in `data/benchmark/mistral_5step_cache/`. Use `--force` to re-extract. Without cache, each run costs ~$1 in API calls
-- **Origin evaluation**: Both benchmarks evaluate origins only for fresh fruits & vegetables using word-boundary regex (`\b` + keyword + `[es]?\b`). This prevents false matches like "ail" (garlic) matching "ailes de poulet" (chicken wings). Non-produce products (meat, dairy, beer, yogourt, etc.) are excluded from origin accuracy metrics
+- **Origin evaluation**: The benchmark evaluates origins only for fresh fruits & vegetables using word-boundary regex (`\b` + keyword + `[es]?\b`). This prevents false matches like "ail" (garlic) matching "ailes de poulet" (chicken wings). Non-produce products (meat, dairy, beer, yogourt, etc.) are excluded from origin accuracy metrics
 - **Weekly pipeline**: Run via `docker compose -f config/docker-compose.yml run --rm pipeline python run_weekly_pipeline.py`. Use `--skip-notify` until SMTP credentials are configured. The pipeline service uses `profiles: [pipeline]` so it doesn't start with `docker compose up`
 - **Pipeline cost tracking**: Each step reports estimated API cost. Total budget is $25/week (configurable in `config/pipeline_config.yaml`). Retries count against the budget
 - **Incremental DB load**: `load_db.py` now uses `_load_metadata` table with SHA-256 file hashes. Only new/modified files are loaded. First run loads everything; subsequent runs only load deltas

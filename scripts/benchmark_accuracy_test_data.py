@@ -1,0 +1,614 @@
+#!/usr/bin/env python3
+"""Benchmark GPT-5.2 extraction accuracy on the held-out test set.
+
+Loads pages from test_set.json, extracts them with GPT-5.2 if needed,
+compares against ground truth, and computes recall, precision, and F-score.
+
+Usage:
+    python3 scripts/benchmark_accuracy_test_data.py          # Use cached results or extract missing
+    python3 scripts/benchmark_accuracy_test_data.py --force   # Re-extract all pages
+"""
+
+import json
+import os
+import re
+import sys
+import time
+import unicodedata
+from collections import defaultdict
+from difflib import SequenceMatcher
+from pathlib import Path
+
+from dotenv import load_dotenv
+from PIL import Image
+from pdf2image import convert_from_path
+
+load_dotenv()
+Image.MAX_IMAGE_PIXELS = None
+
+# Add project root to path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from src.extraction.orchestrator import ExtractionOrchestrator, OrchestratorConfig
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TEST_DIR = os.path.join(BASE, "data", "train_and_test_data", "test")
+GT_DIR = os.path.join(TEST_DIR, "ground_truth")
+RESULTS_DIR = os.path.join(TEST_DIR, "results")
+TEST_SET_PATH = os.path.join(TEST_DIR, "test_set.json")
+
+# Load test set definition
+with open(TEST_SET_PATH) as f:
+    TEST_SET = json.load(f)
+
+FORCE = "--force" in sys.argv
+
+
+# ─── Extraction ─────────────────────────────────────────────────────────────
+
+def extract_page(retailer, date, page_num, pdf_path):
+    """Extract a single page using the 6-step GPT-5.2 pipeline."""
+    full_pdf = os.path.join(BASE, pdf_path)
+    if not os.path.exists(full_pdf):
+        print(f"    ERROR: PDF not found: {full_pdf}")
+        return None
+
+    config = OrchestratorConfig(
+        pdf_path=Path(full_pdf),
+        retailer=retailer,
+        date=date,
+        pages=[page_num],
+        output_dir=Path(RESULTS_DIR),
+        debug=False,
+        provider="openai"
+    )
+
+    orchestrator = ExtractionOrchestrator(config)
+    results = orchestrator.run()
+
+    if page_num in results:
+        return results[page_num].get("products", [])
+    return None
+
+
+def ensure_extraction(page):
+    """Ensure extraction results exist for a page. Extract with GPT-5.2 if missing or forced."""
+    retailer = page["retailer"]
+    date = page["date"]
+    page_num = page["page"]
+    res_name = f"{retailer}_{date}_page{page_num}.json"
+    res_path = os.path.join(RESULTS_DIR, res_name)
+
+    if os.path.exists(res_path) and not FORCE:
+        # Check if it's a valid completed extraction
+        try:
+            with open(res_path) as f:
+                data = json.load(f)
+            if data.get("_validation_completed") and data.get("products"):
+                return True  # Already extracted with full pipeline
+        except (json.JSONDecodeError, KeyError):
+            pass
+
+    # Delete existing result file to prevent orchestrator from resuming partial data
+    if os.path.exists(res_path):
+        os.remove(res_path)
+
+    print(f"\n  Extracting {retailer}_{date}_page{page_num} with GPT-5.2...")
+    start = time.time()
+    products = extract_page(retailer, date, page_num, page["pdf"])
+    elapsed = time.time() - start
+
+    if products is not None:
+        print(f"    Done: {len(products)} products in {elapsed:.1f}s")
+        return True
+    else:
+        print(f"    FAILED to extract")
+        return False
+
+
+# ─── Normalization helpers ───────────────────────────────────────────────────
+
+def strip_accents(s):
+    return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')
+
+
+def normalize_name(s):
+    if s is None:
+        return None
+    s = s.strip().lower()
+    s = s.replace("œ", "oe").replace("æ", "ae")
+    s = strip_accents(s)
+    s = re.sub(r'\s+', ' ', s)
+    return s
+
+
+def name_similarity(a, b):
+    return SequenceMatcher(None, normalize_name(a), normalize_name(b)).ratio()
+
+
+def normalize_origin_set(val):
+    val = val.strip().lower()
+    val = val.replace("œ", "oe").replace("æ", "ae")
+    val = strip_accents(val)
+    parts = re.split(r'\s*,\s*|\s+ou\s+|\s+et\s+', val)
+    return set(p.strip().replace("-", " ") for p in parts if p.strip())
+
+
+def normalize_origin_words(val):
+    """Normalize origin to a set of meaningful words (relaxed fallback for missing commas/separators)."""
+    val = val.strip().lower()
+    val = val.replace("œ", "oe").replace("æ", "ae")
+    val = strip_accents(val)
+    val = val.replace("-", " ")
+    val = re.sub(r'[,;]', ' ', val)
+    words = val.split()
+    stopwords = {'ou', 'et', 'de', 'du', 'des', 'd', 'l', 'le', 'la', 'les'}
+    return set(w for w in words if w not in stopwords)
+
+
+def normalize_quantity(val):
+    val = val.strip().lower()
+    val = val.replace("œ", "oe").replace("æ", "ae")
+    val = strip_accents(val)
+    # Strip "sac"/"sachet" prefix
+    val = re.sub(r'^(sac|sachet)\s+', '', val)
+    val = val.replace(",", ".")
+    # Normalize "à" (now "a" after accent strip) as range separator before removing spaces
+    val = re.sub(r'\s+a\s+', '-', val)
+    val = val.replace(" ", "")
+    val = re.sub(r'unites?', 'un', val)
+    val = re.sub(r'unite', 'un', val)
+    # Strip trailing periods and "un." → "un"
+    val = val.replace("un.", "un")
+    val = re.sub(r'\.+$', '', val)
+    val = val.replace("/", "-")
+    val = re.sub(r'(\d)x(\d)', r'\1-\2', val)
+    if val == "1un":
+        val = "un"
+    return val
+
+
+# ─── Fresh produce detection ────────────────────────────────────────────────
+
+FRESH_FRUIT_VEG_KEYWORDS = [
+    'pomme', 'orange', 'banane', 'raisin', 'fraise', 'framboise', 'bleuet', 'cerise',
+    'poire', 'pêche', 'nectarine', 'abricot', 'prune', 'mangue', 'ananas', 'melon',
+    'cantaloup', 'pastèque', 'kiwi', 'citron', 'lime', 'limette', 'pamplemousse',
+    'clémentine', 'mandarine', 'avocat', 'grenade', 'figue', 'datte', 'litchi',
+    'papaye', 'goyave', 'mûre', 'groseille', 'tangelo',
+    'tomate', 'concombre', 'laitue', 'salade', 'épinard', 'chou', 'brocoli',
+    'chou-fleur', 'carotte', 'céleri', 'poivron', 'piment', 'oignon', 'ail',
+    'échalote', 'poireau', 'asperge', 'haricot', 'pois', 'maïs', 'pomme de terre',
+    'patate', 'aubergine', 'courgette', 'courge', 'citrouille', 'radis', 'navet',
+    'betterave', 'fenouil', 'artichaut', 'champignon', 'persil', 'coriandre',
+    'basilic', 'menthe', 'aneth', 'thym', 'romarin', 'estragon', 'ciboulette',
+    'gourgane', 'fève', 'herbe', 'panais',
+]
+
+
+def is_fresh_fruit_or_vegetable(product_name):
+    name_lower = normalize_name(product_name)
+    for kw in FRESH_FRUIT_VEG_KEYWORDS:
+        kw_norm = strip_accents(kw.lower().replace("œ", "oe"))
+        if re.search(r'\b' + re.escape(kw_norm) + r'[es]?\b', name_lower):
+            return True
+    return False
+
+
+# ─── Comparison functions ────────────────────────────────────────────────────
+
+def match_products(gt_products, ext_products):
+    used_ext = set()
+    matches = []
+
+    for gt in gt_products:
+        best_score = 0
+        best_idx = -1
+        gt_name = gt["name"]
+
+        for i, ext in enumerate(ext_products):
+            if i in used_ext:
+                continue
+            score = name_similarity(gt_name, ext["name"])
+            if score > best_score:
+                best_score = score
+                best_idx = i
+
+        if best_score >= 0.6 and best_idx >= 0:
+            matches.append((gt, ext_products[best_idx]))
+            used_ext.add(best_idx)
+        else:
+            matches.append((gt, None))
+
+    unmatched_ext = [ext_products[i] for i in range(len(ext_products)) if i not in used_ext]
+    return matches, unmatched_ext
+
+
+def compare_price(gt_val, ext_val):
+    if gt_val is None and ext_val is None:
+        return True
+    if gt_val is None or ext_val is None:
+        return False
+    return abs(float(gt_val) - float(ext_val)) < 0.02
+
+
+def compare_origin(gt_val, ext_val):
+    if gt_val is None and ext_val is None:
+        return True
+    if gt_val is None or ext_val is None:
+        return False
+    # Exact set match (split by , / ou / et, normalize hyphens)
+    if normalize_origin_set(gt_val) == normalize_origin_set(ext_val):
+        return True
+    # Relaxed: word-bag match (handles missing commas, different separators)
+    return normalize_origin_words(gt_val) == normalize_origin_words(ext_val)
+
+
+def parse_qty_range(val):
+    """Parse normalized quantity into (min_val, max_val, unit) or None."""
+    # Range: "250g-510g" or "250-510g"
+    m = re.match(r'^(\d+\.?\d*)(\w*)-(\d+\.?\d*)(\w*)$', val)
+    if m:
+        unit = m.group(4) or m.group(2)
+        return float(m.group(1)), float(m.group(3)), unit
+    # Single: "500g"
+    m = re.match(r'^(\d+\.?\d*)(\w+)$', val)
+    if m:
+        return float(m.group(1)), float(m.group(1)), m.group(2)
+    return None
+
+
+def compare_quantity(gt_val, ext_val):
+    if gt_val is None and ext_val is None:
+        return True
+    if gt_val is None or ext_val is None:
+        return False
+    g = normalize_quantity(gt_val)
+    e = normalize_quantity(ext_val)
+    if g == e:
+        return True
+    if g == "un" and re.match(r'\d', e):
+        return True
+    if " ou " in ext_val.lower() and " ou " not in gt_val.lower():
+        return True
+
+    # Structured range comparison (unit position, containment, tolerance)
+    gt_parsed = parse_qty_range(g)
+    ext_parsed = parse_qty_range(e)
+    if gt_parsed and ext_parsed:
+        gt_min, gt_max, gt_unit = gt_parsed
+        ext_min, ext_max, ext_unit = ext_parsed
+        if gt_unit == ext_unit:
+            # Exact match with normalized unit position ("250g-510g" == "250-510g")
+            if gt_min == ext_min and gt_max == ext_max:
+                return True
+            # GT single value within EXT range ("500g" matches "325-500g")
+            if gt_min == gt_max and ext_min <= gt_min <= ext_max:
+                return True
+            # Numeric tolerance on range endpoints (±5%)
+            def close(a, b):
+                if a == 0 and b == 0:
+                    return True
+                return abs(a - b) / max(a, b) < 0.05
+            if close(gt_min, ext_min) and close(gt_max, ext_max):
+                return True
+
+    # Legacy: multi-pack with size range ("3-205-295g" matches "3-250g")
+    range_match = re.match(r'(\d+)-(\d+\.?\d*)-(\d+\.?\d*)(\w+)', e)
+    gt_simple = re.match(r'(\d+)-(\d+\.?\d*)(\w+)', g)
+    if range_match and gt_simple:
+        if (range_match.group(1) == gt_simple.group(1) and
+            range_match.group(4) == gt_simple.group(3) and
+            float(gt_simple.group(2)) >= float(range_match.group(2)) and
+            float(gt_simple.group(2)) <= float(range_match.group(3))):
+            return True
+    return False
+
+
+# ─── Main comparison logic ───────────────────────────────────────────────────
+
+def make_empty_counts():
+    return {
+        "names": {"matched": 0, "gt_total": 0, "ext_total": 0},
+        "origin": {"correct": 0, "gt_with": 0, "ext_with": 0, "false_positive": 0},
+        "quantity": {"correct": 0, "gt_with": 0, "ext_with": 0},
+        "price": {"correct": 0, "gt_with": 0, "ext_with": 0},
+        "regular_price": {"correct": 0, "gt_with": 0, "ext_with": 0},
+    }
+
+
+def run_comparison():
+    page_stats = []
+    global_counts = make_empty_counts()
+    retailer_stats = defaultdict(make_empty_counts)
+
+    for page in TEST_SET["pages"]:
+        retailer = page["retailer"]
+        date = page["date"]
+        page_num = page["page"]
+        gt_name = f"{retailer}_{date}_page{page_num}_gt.json"
+        res_name = f"{retailer}_{date}_page{page_num}.json"
+        gt_path = os.path.join(GT_DIR, gt_name)
+        res_path = os.path.join(RESULTS_DIR, res_name)
+
+        if not os.path.exists(gt_path):
+            print(f"WARNING: Missing ground truth file {gt_name}")
+            continue
+        if not os.path.exists(res_path):
+            print(f"WARNING: Missing extraction result {res_name}")
+            continue
+
+        with open(gt_path) as f:
+            gt_products = json.load(f)["products"]
+        with open(res_path) as f:
+            ext_products = json.load(f)["products"]
+
+        matches, unmatched_ext = match_products(gt_products, ext_products)
+
+        page_errors = []
+        page_name_matches = 0
+        page_counts = {attr: {"correct": 0, "gt_with": 0, "ext_with": 0}
+                       for attr in ("origin", "quantity", "price", "regular_price")}
+
+        for gt, ext in matches:
+            global_counts["names"]["gt_total"] += 1
+            retailer_stats[retailer]["names"]["gt_total"] += 1
+
+            if ext is None:
+                page_errors.append(f"  MISSING product: '{gt['name']}'")
+                if gt.get("origin") is not None and is_fresh_fruit_or_vegetable(gt["name"]):
+                    global_counts["origin"]["gt_with"] += 1
+                    retailer_stats[retailer]["origin"]["gt_with"] += 1
+                    page_counts["origin"]["gt_with"] += 1
+                for attr in ("quantity", "price", "regular_price"):
+                    if gt.get(attr) is not None:
+                        global_counts[attr]["gt_with"] += 1
+                        retailer_stats[retailer][attr]["gt_with"] += 1
+                        page_counts[attr]["gt_with"] += 1
+                continue
+
+            page_name_matches += 1
+            global_counts["names"]["matched"] += 1
+            retailer_stats[retailer]["names"]["matched"] += 1
+
+            # ── Origin (fresh produce only) ──
+            gt_origin = gt.get("origin")
+            ext_origin = ext.get("origin")
+            is_produce = is_fresh_fruit_or_vegetable(gt["name"])
+
+            if gt_origin is not None and is_produce:
+                global_counts["origin"]["gt_with"] += 1
+                retailer_stats[retailer]["origin"]["gt_with"] += 1
+                page_counts["origin"]["gt_with"] += 1
+            if ext_origin is not None and is_produce:
+                global_counts["origin"]["ext_with"] += 1
+                retailer_stats[retailer]["origin"]["ext_with"] += 1
+                page_counts["origin"]["ext_with"] += 1
+
+            if gt_origin is not None and is_produce:
+                if compare_origin(gt_origin, ext_origin):
+                    global_counts["origin"]["correct"] += 1
+                    retailer_stats[retailer]["origin"]["correct"] += 1
+                    page_counts["origin"]["correct"] += 1
+                else:
+                    page_errors.append(f"  Origin mismatch: '{gt['name']}' GT='{gt_origin}' EXT='{ext_origin}'")
+            elif gt_origin is None and ext_origin is not None:
+                global_counts["origin"]["false_positive"] += 1
+
+            # ── Quantity, Price, Regular Price ──
+            for attr, compare_fn, label in [
+                ("quantity", compare_quantity, "Quantity"),
+                ("price", compare_price, "Price"),
+                ("regular_price", compare_price, "Regular price"),
+            ]:
+                gt_val = gt.get(attr)
+                ext_val = ext.get(attr)
+
+                if gt_val is not None:
+                    global_counts[attr]["gt_with"] += 1
+                    retailer_stats[retailer][attr]["gt_with"] += 1
+                    page_counts[attr]["gt_with"] += 1
+                if ext_val is not None:
+                    global_counts[attr]["ext_with"] += 1
+                    retailer_stats[retailer][attr]["ext_with"] += 1
+                    page_counts[attr]["ext_with"] += 1
+
+                if gt_val is not None:
+                    if compare_fn(gt_val, ext_val):
+                        global_counts[attr]["correct"] += 1
+                        retailer_stats[retailer][attr]["correct"] += 1
+                        page_counts[attr]["correct"] += 1
+                    else:
+                        page_errors.append(f"  {label} mismatch: '{gt['name']}' GT={gt_val} EXT={ext_val}")
+
+        global_counts["names"]["ext_total"] += len(ext_products)
+        retailer_stats[retailer]["names"]["ext_total"] += len(ext_products)
+
+        for ext in unmatched_ext:
+            page_errors.append(f"  EXTRA product: '{ext['name']}'")
+            if ext.get("origin") is not None and is_fresh_fruit_or_vegetable(ext.get("name", "")):
+                global_counts["origin"]["ext_with"] += 1
+                retailer_stats[retailer]["origin"]["ext_with"] += 1
+                page_counts["origin"]["ext_with"] += 1
+            for attr in ("quantity", "price", "regular_price"):
+                if ext.get(attr) is not None:
+                    global_counts[attr]["ext_with"] += 1
+                    retailer_stats[retailer][attr]["ext_with"] += 1
+                    page_counts[attr]["ext_with"] += 1
+
+        page_stats.append({
+            "file": f"{retailer}_{date}_page{page_num}",
+            "retailer": retailer,
+            "gt_count": len(gt_products),
+            "ext_count": len(ext_products),
+            "name_matches": page_name_matches,
+            "counts": page_counts,
+            "errors": page_errors,
+        })
+
+    return global_counts, page_stats, retailer_stats
+
+
+# ─── Metric computation ─────────────────────────────────────────────────────
+
+def compute_rpf(correct, gt_total, ext_total):
+    recall = correct / gt_total * 100 if gt_total > 0 else None
+    precision = correct / ext_total * 100 if ext_total > 0 else None
+    if recall is not None and precision is not None and (recall + precision) > 0:
+        fscore = 2 * recall * precision / (recall + precision)
+    else:
+        fscore = None
+    return recall, precision, fscore
+
+
+def fmt(val):
+    return f"{val:.1f}%" if val is not None else "N/A"
+
+
+# ─── Report generation ──────────────────────────────────────────────────────
+
+ATTR_LABELS = [
+    ("origin", "Origins (produce)"),
+    ("quantity", "Quantities"),
+    ("price", "Sale Prices"),
+    ("regular_price", "Regular Prices"),
+]
+
+
+def generate_report(global_counts, page_stats, retailer_stats):
+    gc = global_counts
+    lines = []
+
+    lines.append("# GPT-5.2 Test Set — Accuracy Report")
+    lines.append("")
+    lines.append(f"**Model**: OpenAI GPT-5.2")
+    lines.append(f"**Test set**: {TEST_SET['name']}")
+    lines.append(f"**Pages evaluated**: {len(page_stats)}")
+    total_gt = sum(p['gt_count'] for p in page_stats)
+    total_ext = sum(p['ext_count'] for p in page_stats)
+    lines.append(f"**Total ground truth products**: {total_gt}")
+    lines.append(f"**Total extracted products**: {total_ext}")
+    lines.append("")
+
+    # ── Overall metrics ──
+    lines.append("## Overall Metrics")
+    lines.append("")
+    lines.append("| Attribute | Correct | GT Total | EXT Total | Recall | Precision | F-score |")
+    lines.append("|-----------|---------|----------|-----------|--------|-----------|---------|")
+
+    nr, np_, nf = compute_rpf(gc["names"]["matched"], gc["names"]["gt_total"], gc["names"]["ext_total"])
+    lines.append(f"| **Product Names** | {gc['names']['matched']} | {gc['names']['gt_total']} | {gc['names']['ext_total']} | **{fmt(nr)}** | **{fmt(np_)}** | **{fmt(nf)}** |")
+
+    for attr, label in ATTR_LABELS:
+        r, p, f = compute_rpf(gc[attr]["correct"], gc[attr]["gt_with"], gc[attr]["ext_with"])
+        lines.append(f"| **{label}** | {gc[attr]['correct']} | {gc[attr]['gt_with']} | {gc[attr]['ext_with']} | **{fmt(r)}** | **{fmt(p)}** | **{fmt(f)}** |")
+
+    lines.append("")
+    lines.append(f"> Origin false positives (extraction added origin where GT has none): {gc['origin']['false_positive']}")
+    lines.append("")
+
+    # ── Per-retailer metrics ──
+    lines.append("## Metrics by Retailer")
+    lines.append("")
+
+    for p in page_stats:
+        retailer = p["retailer"]
+        lines.append(f"### {retailer.capitalize()} — {p['file']}")
+        lines.append("")
+        lines.append(f"GT: {p['gt_count']} products, Extracted: {p['ext_count']}, Matched: {p['name_matches']}")
+        lines.append("")
+        lines.append("| Attribute | Recall | Precision | F-score |")
+        lines.append("|-----------|--------|-----------|---------|")
+
+        nr, np_, nf = compute_rpf(p["name_matches"], p["gt_count"], p["ext_count"])
+        lines.append(f"| Product Names | {fmt(nr)} | {fmt(np_)} | {fmt(nf)} |")
+
+        pc = p["counts"]
+        for attr, label in ATTR_LABELS:
+            r, p_val, f = compute_rpf(pc[attr]["correct"], pc[attr]["gt_with"], pc[attr]["ext_with"])
+            lines.append(f"| {label} | {fmt(r)} | {fmt(p_val)} | {fmt(f)} |")
+
+        lines.append("")
+
+    # ── Detailed errors ──
+    lines.append("## Detailed Errors by Page")
+    lines.append("")
+
+    for p in page_stats:
+        lines.append(f"### {p['file']}")
+        lines.append("")
+        lines.append(f"GT products: {p['gt_count']}, Extracted: {p['ext_count']}, Matched: {p['name_matches']}")
+        lines.append("")
+        if p["errors"]:
+            lines.append("```")
+            for err in p["errors"]:
+                lines.append(err)
+            lines.append("```")
+        else:
+            lines.append("No errors detected.")
+        lines.append("")
+
+    return "\n".join(lines)
+
+
+# ─── Main ────────────────────────────────────────────────────────────────────
+
+if __name__ == "__main__":
+    print("=" * 60)
+    print("GPT-5.2 TEST SET BENCHMARK")
+    print(f"Pages: {len(TEST_SET['pages'])}")
+    print(f"Force re-extraction: {FORCE}")
+    print("=" * 60)
+
+    # Step 1: Ensure all pages are extracted with GPT-5.2
+    print("\n--- Phase 1: Extraction ---")
+    extraction_count = 0
+    for page in TEST_SET["pages"]:
+        res_name = f"{page['retailer']}_{page['date']}_page{page['page']}.json"
+        res_path = os.path.join(RESULTS_DIR, res_name)
+
+        needs_extraction = FORCE or not os.path.exists(res_path)
+        if not needs_extraction:
+            try:
+                with open(res_path) as f:
+                    data = json.load(f)
+                if not data.get("_validation_completed"):
+                    needs_extraction = True
+            except (json.JSONDecodeError, KeyError):
+                needs_extraction = True
+
+        if needs_extraction:
+            extraction_count += 1
+            ensure_extraction(page)
+        else:
+            print(f"  {res_name}: cached")
+
+    if extraction_count > 0:
+        print(f"\n  Extracted {extraction_count} pages")
+    else:
+        print("\n  All pages cached, no extraction needed")
+
+    # Step 2: Run comparison
+    print("\n--- Phase 2: Evaluation ---")
+    global_counts, page_stats, retailer_stats = run_comparison()
+    report = generate_report(global_counts, page_stats, retailer_stats)
+
+    output_path = os.path.join(TEST_DIR, "ACCURACY_REPORT.md")
+    with open(output_path, "w") as f:
+        f.write(report)
+
+    print(f"\nReport written to {output_path}")
+    print()
+
+    gc = global_counts
+    print("=== GPT-5.2 TEST SET BENCHMARK ===")
+    print(f"{'Attribute':<20} {'Recall':>8} {'Precision':>10} {'F-score':>9}")
+    print("-" * 50)
+
+    nr, np_, nf = compute_rpf(gc["names"]["matched"], gc["names"]["gt_total"], gc["names"]["ext_total"])
+    print(f"{'Names':<20} {fmt(nr):>8} {fmt(np_):>10} {fmt(nf):>9}")
+
+    for attr, label in [("origin", "Origins"), ("quantity", "Quantities"),
+                        ("price", "Sale Prices"), ("regular_price", "Reg. Prices")]:
+        r, p, f = compute_rpf(gc[attr]["correct"], gc[attr]["gt_with"], gc[attr]["ext_with"])
+        print(f"{label:<20} {fmt(r):>8} {fmt(p):>10} {fmt(f):>9}")

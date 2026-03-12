@@ -146,11 +146,16 @@ docker compose -f config/docker-compose.yml run --rm pipeline python run_weekly_
 ### Exécuter le benchmark
 
 ```bash
-# Benchmark GPT-5.2 (utilise les résultats pré-extraits, instantané)
-python3 scripts/benchmark_accuracy_gpt52.py
+# Benchmark GPT-5.2 sur le train set (6 pages, 141 produits — instantané)
+python3 scripts/benchmark_accuracy_train_data.py
+# Rapport généré dans data/train_and_test_data/train/ACCURACY_REPORT.md
 
-# Benchmark Mistral Large 3 (utilise le cache si disponible)
-python3 scripts/benchmark_mistral_5step.py
+# Benchmark GPT-5.2 sur le test set (14 pages, 319 produits — extrait si nécessaire)
+python3 scripts/benchmark_accuracy_test_data.py
+# Rapport généré dans data/train_and_test_data/test/ACCURACY_REPORT.md
+
+# Forcer la ré-extraction du test set (~$3, ~15 min)
+python3 scripts/benchmark_accuracy_test_data.py --force
 ```
 
 ### Exécuter les tests
@@ -161,27 +166,31 @@ python3 -m pytest tests/ -v
 
 ## Résultats de précision
 
+### Train set (6 pages, 20260212 — utilisé pendant le développement)
+
 Benchmark GPT-5.2 sur 6 pages de circulaires du 20260212 (une par détaillant, 141 produits vérifiés manuellement). Les origines sont évaluées uniquement sur les fruits et légumes frais.
 
-| Attribut | Précision |
-|----------|-----------|
-| Rappel des noms | 94,3% |
-| Précision des noms | 86,9% |
-| Origines (produits frais) | 92,3% |
-| Quantités | 91,7% |
-| Prix de vente | 97,0% |
-| Prix réguliers | 95,2% |
+| Attribut | Rappel | Précision | F-score |
+|----------|--------|-----------|---------|
+| Noms | 94,3% | 86,9% | 90,5% |
+| Origines (produits frais) | 92,3% | 85,7% | 88,9% |
+| Quantités | 86,5% | 79,9% | 83,1% |
+| Prix de vente | 97,0% | 89,5% | 93,1% |
+| Prix réguliers | 93,0% | 86,0% | 89,4% |
 
-Détails par détaillant :
+### Test set (14 pages, 20260205 + 20260122 — données non vues)
 
-| Détaillant | Noms | Origines | Quantités | Prix vente | Prix rég. |
-|------------|------|----------|-----------|------------|-----------|
-| Adonis | 100% | 96,8% | 87,1% | 100% | 96,8% |
-| IGA | 95,5% | N/A | 81,0% | 95,2% | 100% |
-| Maxi | 88,0% | 100% | 95,5% | 100% | N/A |
-| Metro | 94,7% | N/A | 94,4% | 94,4% | 94,1% |
-| Provigo | 90,5% | N/A | 100% | 100% | N/A |
-| Super C | 95,7% | 85,0% | 95,5% | 90,9% | 90,9% |
+Benchmark GPT-5.2 sur 14 pages de circulaires (2 par détaillant, ~330 produits vérifiés manuellement). Données jamais utilisées pendant le développement du pipeline.
+
+| Attribut | Rappel | Précision | F-score |
+|----------|--------|-----------|---------|
+| Noms | 97,5% | 91,0% | 94,2% |
+| Origines (produits frais) | 79,1% | 75,6% | 77,3% |
+| Quantités | 80,4% | 73,4% | 76,7% |
+| Prix de vente | 90,0% | 84,5% | 87,2% |
+| Prix réguliers | 60,7% | 68,2% | 64,3% |
+
+Le rappel des noms est excellent sur les deux ensembles (94,3% train vs 97,5% test), ce qui confirme la robustesse du pipeline pour la détection de produits. Les écarts sur les prix réguliers proviennent principalement de pages à layout complexe (Metro page 10 viandes sans prix réguliers affichés, IGA pages 2/8 multi-produits).
 
 GPT-5.4 a aussi été testé mais donne des résultats inférieurs (83-92% vs 92-97%) tout en étant 34% plus cher. GPT-5.2 reste le modèle optimal pour ce pipeline.
 
@@ -243,8 +252,8 @@ projetfinal-migd/
 ├── requirements.txt               # Dépendances complètes
 ├── requirements-web.txt           # Dépendances slim pour production (pas de torch)
 ├── scripts/                       # Benchmarking et évaluation
-│   ├── benchmark_accuracy_gpt52.py
-│   ├── benchmark_mistral_5step.py
+│   ├── benchmark_accuracy_train_data.py  # Benchmark train set (instantané)
+│   ├── benchmark_accuracy_test_data.py   # Benchmark test set (avec extraction GPT-5.2)
 │   ├── evaluate_normalization.py
 │   └── evaluate_advanced.py
 ├── tests/                         # Tests unitaires et d'intégration
@@ -254,7 +263,6 @@ projetfinal-migd/
 │   └── test_viz_service.py
 ├── docs/                          # Documentation et rapports
 │   ├── JOURNAL.md                 # Journal chronologique complet (~1300 lignes)
-│   ├── ACCURACY_REPORT_GPT52.md
 │   ├── ACCURACY_REPORT_MISTRAL_5STEP.md
 │   └── NORMALIZATION_CRITIQUE.md
 ├── src/
@@ -285,7 +293,17 @@ projetfinal-migd/
 │   ├── flyers/                    # 72 circulaires PDF
 │   ├── output/                    # 72 extractions JSON
 │   ├── normalized_output/         # 72 fichiers normalisés
-│   └── benchmark/                 # Vérité terrain (6 fichiers GT)
+│   └── train_and_test_data/
+│       ├── train/                 # Données d'entraînement GPT-5.2 (6 pages, 20260212)
+│       │   ├── ground_truth/      # Vérité terrain (6 fichiers GT)
+│       │   ├── results/           # Résultats d'extraction
+│       │   ├── train_set.json     # Définition des pages du train set
+│       │   └── ACCURACY_REPORT.md # Rapport de benchmark généré
+│       └── test/                  # Données de test (14 pages, 20260205 + 20260122)
+│           ├── ground_truth/      # Vérité terrain (14 fichiers GT)
+│           ├── results/           # Résultats d'extraction GPT-5.2
+│           ├── test_set.json      # Définition des pages du test set
+│           └── ACCURACY_REPORT.md # Rapport de benchmark généré
 ├── config/
 │   ├── docker-compose.yml         # Docker: PostgreSQL + viz-service + pipeline
 │   └── pipeline_config.yaml       # Configuration du pipeline (seuils, retry, coûts)
@@ -297,8 +315,9 @@ projetfinal-migd/
 
 ## Documentation
 
+- [data/train_and_test_data/train/ACCURACY_REPORT.md](data/train_and_test_data/train/ACCURACY_REPORT.md) — Rapport de benchmark GPT-5.2 train set (6 pages, 141 produits)
+- [data/train_and_test_data/test/ACCURACY_REPORT.md](data/train_and_test_data/test/ACCURACY_REPORT.md) — Rapport de benchmark GPT-5.2 test set (14 pages, 319 produits)
 - [docs/JOURNAL.md](docs/JOURNAL.md) — Journal chronologique de tout le développement (~1300 lignes)
-- [docs/ACCURACY_REPORT_GPT52.md](docs/ACCURACY_REPORT_GPT52.md) — Rapport de précision détaillé GPT-5.2 avec erreurs par page
 - [docs/ACCURACY_REPORT_MISTRAL_5STEP.md](docs/ACCURACY_REPORT_MISTRAL_5STEP.md) — Comparaison Mistral Large 3 vs GPT-5.2
 - [docs/NORMALIZATION_CRITIQUE.md](docs/NORMALIZATION_CRITIQUE.md) — Critique académique de la normalisation (800+ lignes)
 - [DEPLOYMENT.md](DEPLOYMENT.md) — Guide de déploiement sur Railway

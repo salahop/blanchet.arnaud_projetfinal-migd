@@ -205,6 +205,63 @@ def cleanup_all(flyer_dir: Path) -> int:
     return deleted
 
 
+def get_pending_pages(
+    retailer: str,
+    date: str,
+    raw_dir: Path = Path("data/output_raw"),
+    sections_dir: Path = Path("data/ocr_sections"),
+) -> list[int]:
+    """Return page numbers that have crops generated but no raw extraction yet."""
+    manifest_path = sections_dir / f"{retailer}_{date}" / "manifest.json"
+    if not manifest_path.exists():
+        return []
+    with open(manifest_path) as f:
+        manifest = json.load(f)
+    pending = []
+    for page_str in sorted(manifest.get("pages", {}).keys(), key=int):
+        page_num = int(page_str)
+        # Check if raw extraction file exists (any cropfirst variant)
+        raw_files = list(raw_dir.glob(f"{retailer}_{date}_page{page_num}_cropfirst*.json"))
+        if not raw_files:
+            pending.append(page_num)
+    return pending
+
+
+def prepare_all_pending(
+    flyers_dir: Path = Path("data/flyers"),
+    output_dir: Path = Path("data/ocr_sections"),
+    raw_dir: Path = Path("data/output_raw"),
+    final_dir: Path = Path("data/output"),
+    retailer_filter: str = None,
+    dpi: int = 500,
+    force: bool = False,
+) -> list[dict]:
+    """Generate crops for all flyers that don't have a final output file yet.
+
+    Returns list of {retailer, date, pdf_path, total_pages} for processed flyers.
+    """
+    processed = []
+    for pdf in sorted(flyers_dir.glob("*.pdf")):
+        try:
+            retailer, date = parse_pdf_name(pdf)
+        except ValueError:
+            continue
+        if retailer_filter and retailer != retailer_filter:
+            continue
+        # Skip if final output already exists
+        final_file = final_dir / f"{retailer}_{date}.json"
+        if final_file.exists() and not force:
+            continue
+        manifest = prepare_flyer(pdf, output_dir=output_dir, dpi=dpi, force=force)
+        processed.append({
+            "retailer": retailer,
+            "date": date,
+            "pdf_path": str(pdf),
+            "total_pages": manifest.get("total_pages", 0),
+        })
+    return processed
+
+
 def prepare_flyer(
     pdf_path: Path,
     output_dir: Path = Path("data/ocr_sections"),

@@ -275,6 +275,35 @@ def classify_flyer(
     return result
 
 
+def classify_all_pending(
+    raw_dir: Path = Path("data/output_raw"),
+    output_dir: Path = Path("data/output"),
+) -> list[str]:
+    """Scan raw_dir for cropfirst files, group by retailer/date, classify each flyer.
+
+    Returns list of output file paths created.
+    """
+    # Group raw files by (retailer, date)
+    flyers = {}
+    for f in sorted(raw_dir.glob("*_cropfirst*.json")):
+        m = re.match(r'^([a-z]+)_(\d{8})_page\d+', f.name)
+        if m:
+            key = (m.group(1), m.group(2))
+            flyers.setdefault(key, []).append(f)
+
+    created = []
+    for (retailer, date), files in sorted(flyers.items()):
+        output_path = output_dir / f"{retailer}_{date}.json"
+        if output_path.exists():
+            print(f"  Skip {retailer}_{date}: already classified in {output_dir}/")
+            continue
+        print(f"  Classifying {retailer}_{date} ({len(files)} pages)...")
+        classify_flyer(retailer, date, raw_dir, output_dir)
+        created.append(str(output_path))
+
+    return created
+
+
 def main():
     parser = argparse.ArgumentParser(description="Classify raw OCR into structured products")
     parser.add_argument("retailer", help="Retailer name (e.g., adonis)")

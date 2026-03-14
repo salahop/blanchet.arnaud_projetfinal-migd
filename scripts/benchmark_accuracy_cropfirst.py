@@ -584,9 +584,21 @@ def generate_report(global_counts, page_stats, retailer_stats):
 # ─── Main ────────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
+    import argparse as _ap
+    _parser = _ap.ArgumentParser(description="Benchmark Crop-First extraction accuracy")
+    _parser.add_argument("--results-dir", type=str, default=None,
+                         help="Override results directory (default: results_cropfirst)")
+    _parser.add_argument("--report-path", type=str, default=None,
+                         help="Override output report path")
+    _args = _parser.parse_args()
+
+    if _args.results_dir:
+        RESULTS_DIR = _args.results_dir
+
     print("=" * 60)
     print("CROP-FIRST 2-PASS TEST SET BENCHMARK")
     print(f"Pages: {len(TEST_SET['pages'])}")
+    print(f"Results dir: {RESULTS_DIR}")
     print("=" * 60)
 
     # Check which pages have results
@@ -613,7 +625,7 @@ if __name__ == "__main__":
 
     report = generate_report(global_counts, page_stats, retailer_stats)
 
-    output_path = os.path.join(TEST_DIR, "ACCURACY_REPORT_CROPFIRST.md")
+    output_path = _args.report_path or os.path.join(TEST_DIR, "ACCURACY_REPORT_CROPFIRST.md")
     with open(output_path, "w") as f:
         f.write(report)
 

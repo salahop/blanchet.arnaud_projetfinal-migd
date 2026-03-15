@@ -418,7 +418,7 @@ def _extract_regular_prices_by_section(image: Image.Image, data: Dict, vlm, debu
     # Track suspicious extractions for second pass verification
     suspicious_products = []  # List of (global_idx, extracted_reg_price, sale_price, section_bounds)
 
-    # PASS 1: Initial extraction for each section
+    # PASS 1: Initial extraction for each section using half-width crops
     for (top, bottom), section_products in sections.items():
         if debug:
             names = [p['name'][:20] for _, p in section_products]
@@ -427,7 +427,13 @@ def _extract_regular_prices_by_section(image: Image.Image, data: Dict, vlm, debu
 
         # Crop section
         section_img = image.crop((0, top, image.width, bottom))
-        img_base64 = _encode_image(section_img)
+
+        # Split into left/right halves with 10% overlap for better coverage
+        # This gives each product ~47% more horizontal pixels vs full-width
+        w = section_img.width
+        left_half = section_img.crop((0, 0, int(w * 0.55), section_img.height))
+        right_half = section_img.crop((int(w * 0.45), 0, w, section_img.height))
+        half_crops = [("gauche", left_half), ("droite", right_half)]
 
         # Build prompt for just this section's products
         product_list = []
@@ -441,13 +447,15 @@ def _extract_regular_prices_by_section(image: Image.Image, data: Dict, vlm, debu
 
         product_list_str = "\n".join(product_list)
 
-        prompt = f"""EXTRACTION DES PRIX RÉGULIERS - SECTION D'UNE CIRCULAIRE
+        prompt = f"""EXTRACTION DES PRIX RÉGULIERS - MOITIÉ DE SECTION D'UNE CIRCULAIRE
 
-Tu vois UNE SECTION d'une circulaire d'épicerie québécoise.
+Tu vois UNE MOITIÉ d'une section d'une circulaire d'épicerie québécoise.
+Certains produits sont visibles, d'autres NON (ils sont dans l'autre moitié).
 
 🎯 MISSION: Pour CHAQUE produit listé, trouver son PRIX RÉGULIER (prix normal avant rabais).
+⚠️ Si un produit n'est PAS VISIBLE dans cette moitié → null
 
-📋 PRODUITS DANS CETTE SECTION ({len(section_products)} produits):
+📋 PRODUITS ({len(section_products)} produits, certains peuvent ne pas être visibles):
 
 {product_list_str}
 
@@ -486,13 +494,9 @@ Tu vois UNE SECTION d'une circulaire d'épicerie québécoise.
    - PAS de symbole $, juste le nombre
    - Convertis les centimes: 79¢ → 0.79
 
-5. **Si PAS de prix régulier visible:** → null
+5. **Si le produit n'est PAS VISIBLE dans cette moitié → null**
 
 6. **PRODUITS MULTI-FORMATS (Dawn, Bounty, Tide, etc.):**
-   - Certains produits montrent PLUSIEURS formats/tailles (ex: "Dawn 535ml ou 982ml")
-   - Chaque format peut avoir un prix régulier DIFFÉRENT
-   - Cherche le prix régulier le PLUS ÉLEVÉ visible pour ce produit
-   - C'est le prix du format PRINCIPAL annoncé en évidence
    - Si tu vois plusieurs prix barrés pour un même produit → prends le PLUS ÉLEVÉ
 
 📝 FORMAT JSON:
@@ -504,33 +508,38 @@ Tu vois UNE SECTION d'une circulaire d'épicerie québécoise.
   ]
 }}
 
-Retourne {len(section_products)} entrées, une par produit."""
+Retourne {len(section_products)} entrées, une par produit.
+Si un produit n'est PAS VISIBLE dans cette moitié → null."""
 
         try:
-            # Multi-temperature extraction: run 3 times at different temperatures
-            # to reduce digit confusion errors via majority vote
+            # Multi-temperature extraction on each half: 2 halves × 3 temps = 6 calls per section
             TEMPERATURES = [0.1, 0.3, 0.5]
             all_extractions = {}  # global_idx -> list of extracted prices
 
-            for temp_idx, temp in enumerate(TEMPERATURES):
-                try:
-                    response = vlm._call_llm(img_base64, prompt, max_tokens=1500, temperature=temp)
-                    temp_data = _parse_regular_prices_response(response, debug=False)
+            for half_name, half_img in half_crops:
+                img_base64 = _encode_image(half_img)
+                if debug:
+                    print(f"      📷 Moitié {half_name} ({half_img.width}x{half_img.height})")
 
-                    for entry in temp_data:
-                        local_idx = entry.get('product_index', 0)
-                        global_idx = idx_map.get(local_idx)
-                        if global_idx is not None:
-                            reg_price = entry.get('regular_price')
-                            if reg_price is not None and reg_price > 0:
-                                sale_price = products[global_idx].get('price', 0)
-                                if reg_price > sale_price:
-                                    if global_idx not in all_extractions:
-                                        all_extractions[global_idx] = []
-                                    all_extractions[global_idx].append(reg_price)
-                except Exception as e:
-                    if debug:
-                        print(f"      ⚠️  Erreur temp={temp}: {e}")
+                for temp_idx, temp in enumerate(TEMPERATURES):
+                    try:
+                        response = vlm._call_llm(img_base64, prompt, max_tokens=1500, temperature=temp)
+                        temp_data = _parse_regular_prices_response(response, debug=False)
+
+                        for entry in temp_data:
+                            local_idx = entry.get('product_index', 0)
+                            global_idx = idx_map.get(local_idx)
+                            if global_idx is not None:
+                                reg_price = entry.get('regular_price')
+                                if reg_price is not None and reg_price > 0:
+                                    sale_price = products[global_idx].get('price', 0)
+                                    if reg_price > sale_price:
+                                        if global_idx not in all_extractions:
+                                            all_extractions[global_idx] = []
+                                        all_extractions[global_idx].append(reg_price)
+                    except Exception as e:
+                        if debug:
+                            print(f"      ⚠️  Erreur {half_name} temp={temp}: {e}")
 
             # Majority vote: for each product, pick the most common value
             for global_idx, prices in all_extractions.items():
@@ -593,9 +602,9 @@ Retourne {len(section_products)} entrées, une par produit."""
             suspicious_by_section[item['section_bounds']].append(item)
 
         for (top, bottom), items in suspicious_by_section.items():
-            # Crop section
+            # Crop section — use 3.5MB limit for Anthropic (5MB API limit with margin)
             section_img = image.crop((0, top, image.width, bottom))
-            img_base64 = _encode_image(section_img)
+            img_base64 = _encode_image(section_img, max_size_mb=3.5)
 
             # Build verification prompt
             verification_list = []
@@ -813,14 +822,14 @@ def _encode_image(image: Image.Image, max_size_mb: float = 19.0) -> str:
     else:
         scale = 1.0
 
-    # Try progressively smaller sizes and qualities
+    # Try progressively smaller sizes and qualities (higher quality for regular price reading)
     attempts = [
-        (scale, 85),
-        (scale * 0.9, 80),
-        (scale * 0.8, 75),
-        (scale * 0.7, 70),
-        (scale * 0.6, 65),
-        (scale * 0.5, 60),
+        (scale, 92),
+        (scale, 88),
+        (scale * 0.9, 85),
+        (scale * 0.8, 80),
+        (scale * 0.7, 75),
+        (scale * 0.6, 70),
     ]
 
     for img_scale, quality in attempts:
@@ -844,10 +853,10 @@ def _encode_image(image: Image.Image, max_size_mb: float = 19.0) -> str:
         # Reduce quality for next iteration
         quality -= 10
 
-    # Last resort: very aggressive compression
+    # Last resort: moderate compression
     buffered = BytesIO()
     small_img = image.resize((int(image.width * 0.5), int(image.height * 0.5)), Image.Resampling.LANCZOS)
-    small_img.save(buffered, format="JPEG", quality=60)
+    small_img.save(buffered, format="JPEG", quality=65)
     return base64.b64encode(buffered.getvalue()).decode('utf-8')
 
 

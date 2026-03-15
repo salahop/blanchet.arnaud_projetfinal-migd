@@ -11,6 +11,7 @@ Stratégie: 3 tâches de validation/correction:
 
 import base64
 import json
+import re
 from io import BytesIO
 from typing import Dict, List, Tuple, Optional
 from PIL import Image, ImageEnhance
@@ -63,6 +64,39 @@ FRESH_PRODUCE_KEYWORDS = [
     'pieuvre', 'poulpe',
     'doré', 'flétan', 'bar', 'vivaneau',
 ]
+
+
+# Keywords for ONLY fresh fruits & vegetables (NOT meat, fish, dairy)
+# Used by origin false positive filter — origins are only relevant for produce
+FRESH_FRUIT_VEG_KEYWORDS = [
+    # Fruits
+    'pomme', 'orange', 'banane', 'raisin', 'fraise', 'framboise', 'bleuet', 'cerise',
+    'poire', 'pêche', 'nectarine', 'abricot', 'prune', 'mangue', 'ananas', 'melon',
+    'cantaloup', 'pastèque', 'kiwi', 'citron', 'lime', 'limette', 'pamplemousse',
+    'clémentine', 'mandarine', 'avocat', 'grenade', 'figue', 'datte', 'litchi',
+    'fruit de la passion', 'papaye', 'goyave', 'carambole', 'mûre', 'groseille',
+    'fruit', 'agrume', 'baie',
+    # Légumes
+    'tomate', 'concombre', 'laitue', 'salade', 'épinard', 'chou', 'brocoli',
+    'chou-fleur', 'carotte', 'céleri', 'poivron', 'piment', 'oignon', 'ail',
+    'échalote', 'poireau', 'asperge', 'haricot vert', 'pois', 'maïs', 'pomme de terre',
+    'patate', 'aubergine', 'courgette', 'courge', 'citrouille', 'radis', 'navet',
+    'betterave', 'fenouil', 'artichaut', 'champignon', 'persil', 'coriandre',
+    'basilic', 'menthe', 'aneth', 'thym', 'romarin', 'estragon', 'ciboulette',
+    'gourgane', 'fève', 'légume', 'verdure', 'fines herbes',
+    'tangelo', 'pomelo', 'kumquat', 'plantain',
+]
+
+
+def _is_fresh_fruit_or_vegetable(product_name: str) -> bool:
+    """Check if a product is a fresh fruit or vegetable (NOT meat, fish, dairy)."""
+    name_lower = product_name.lower()
+    # Use word boundary matching to avoid false positives (e.g., "ail" in "ailes")
+    for keyword in FRESH_FRUIT_VEG_KEYWORDS:
+        pattern = r'\b' + re.escape(keyword) + r'[es]?\b'
+        if re.search(pattern, name_lower):
+            return True
+    return False
 
 
 def validate_extraction(image: Image.Image, data: Dict, debug: bool = False, provider: str = "openai") -> Dict:
@@ -163,6 +197,50 @@ def validate_extraction(image: Image.Image, data: Dict, debug: bool = False, pro
     products = _sanity_check_discounts(products, debug=debug)
     print()
 
+    # =========================================================================
+    # TÂCHE 6a: Extraction des badges rabais (pour badge math)
+    # =========================================================================
+    print("=" * 60)
+    print("TÂCHE 6a: Extraction des badges rabais")
+    print("=" * 60)
+    print()
+
+    products = _extract_badges(image, products, vlm, debug=debug)
+    print()
+
+    # =========================================================================
+    # TÂCHE 6b: Validation badge math (remplir/corriger prix réguliers via badges)
+    # =========================================================================
+    print("=" * 60)
+    print("TÂCHE 6b: Validation badge math")
+    print("=" * 60)
+    print()
+
+    products = _validate_badge_math(products, debug=debug)
+    print()
+
+    # =========================================================================
+    # TÂCHE 7: Filtre des faux positifs d'origines (non-produce → null)
+    # =========================================================================
+    print("=" * 60)
+    print("TÂCHE 7: Filtre origines faux positifs")
+    print("=" * 60)
+    print()
+
+    products = _filter_origin_false_positives(products, debug=debug)
+    print()
+
+    # =========================================================================
+    # TÂCHE 8: Vérification des quantités (unité → poids pour produits frais)
+    # =========================================================================
+    print("=" * 60)
+    print("TÂCHE 8: Vérification des quantités")
+    print("=" * 60)
+    print()
+
+    products = _verify_quantities(image, products, vlm, debug=debug)
+    print()
+
     # Update data
     data['products'] = products
     data['_validation_completed'] = True  # Marker for orchestrator to know step 6 completed
@@ -187,6 +265,125 @@ def _is_fresh_produce(product_name: str) -> bool:
     """Check if a product is fresh produce based on its name."""
     name_lower = product_name.lower()
     return any(keyword in name_lower for keyword in FRESH_PRODUCE_KEYWORDS)
+
+
+def _validate_product_count(image: Image.Image, products: List[Dict], vlm: LLMOCRExtractor, debug: bool = False) -> List[Dict]:
+    """
+    Validate the product count by asking the VLM to count products on the page.
+    If the extracted count significantly exceeds the VLM count, ask the VLM to identify
+    false positives (products not actually visible on the page).
+
+    Like CropFirst's "VERIFICATION DU DECOMPTE" step.
+    """
+    extracted_count = len(products)
+    if extracted_count == 0:
+        return products
+
+    # Step 1: Ask VLM to count products on the page
+    img_b64 = _encode_image(image)
+
+    count_prompt = """Compte le nombre EXACT de produits DISTINCTS visibles sur cette page de circulaire.
+
+RÈGLES DE COMPTAGE:
+- Chaque produit avec son propre encart/espace = 1 produit
+- Les variantes dans un même encart (ex: "Poulet entier ou cuisses") = 1 produit (pas 2)
+- Les produits groupés sous un même prix (ex: "Beurre d'arachide ou confiture") = 1 produit
+- NE compte PAS les bannières/headers/logos/publicités
+- NE compte PAS les coupons ou offres de fidélité sans produit spécifique
+
+Réponds UNIQUEMENT avec un JSON:
+{"product_count": <nombre>}"""
+
+    try:
+        response = vlm._call_llm(
+            img_b64,
+            count_prompt,
+            max_tokens=100,
+            temperature=0,
+        )
+
+        if isinstance(response, dict):
+            count_data = response
+        elif isinstance(response, str):
+            count_data = json.loads(response)
+        else:
+            count_data = {}
+
+        vlm_count = count_data.get('product_count', extracted_count)
+        print(f"   Décompte VLM: {vlm_count}, Extrait: {extracted_count}")
+
+    except (json.JSONDecodeError, Exception) as e:
+        print(f"   ⚠️  Erreur lors du comptage VLM: {e}")
+        return products
+
+    # Step 2: If extracted count is significantly higher, identify false positives
+    # Tolerance: allow up to 2 extra products (VLM counting can be slightly off)
+    excess = extracted_count - vlm_count
+    if excess <= 2:
+        print(f"   ✅ Décompte OK (différence: {excess})")
+        return products
+
+    print(f"   ⚠️  {excess} produit(s) en excès — vérification des faux positifs")
+
+    # Step 3: Send product list to VLM and ask which ones are NOT on the page
+    product_list = "\n".join([f"{i+1}. {p.get('name', '???')}" for i, p in enumerate(products)])
+
+    verify_prompt = f"""J'ai extrait {extracted_count} produits de cette page de circulaire, mais le décompte visuel indique environ {vlm_count} produits.
+
+Voici la liste extraite:
+{product_list}
+
+Examine attentivement l'image et identifie les produits qui NE SONT PAS réellement visibles sur la page (faux positifs, hallucinations).
+
+ATTENTION:
+- Un produit qui apparaît dans un encart partagé (ex: "X ou Y") est VALIDE même s'il n'a pas son propre encart
+- Un produit partiellement visible (coupé en bordure) est VALIDE
+- Seuls les produits complètement ABSENTS de la page sont des faux positifs
+
+Réponds avec un JSON:
+{{"false_positives": [<numéros des produits faux positifs, ex: 5, 12, 23>]}}
+
+Si tous les produits sont valides, réponds: {{"false_positives": []}}"""
+
+    try:
+        response = vlm._call_llm(
+            img_b64,
+            verify_prompt,
+            max_tokens=200,
+            temperature=0,
+        )
+
+        if isinstance(response, dict):
+            verify_data = response
+        elif isinstance(response, str):
+            verify_data = json.loads(response)
+        else:
+            verify_data = {}
+        false_positive_indices = verify_data.get('false_positives', [])
+
+        if not false_positive_indices:
+            print(f"   VLM confirme: tous les produits sont valides")
+            return products
+
+        # Convert 1-indexed to 0-indexed and validate
+        to_remove = set()
+        for idx in false_positive_indices:
+            zero_idx = idx - 1
+            if 0 <= zero_idx < len(products):
+                to_remove.add(zero_idx)
+                if debug:
+                    print(f"      ❌ Faux positif: #{idx} {products[zero_idx].get('name', '???')}")
+
+        if to_remove:
+            products = [p for i, p in enumerate(products) if i not in to_remove]
+            print(f"   {len(to_remove)} faux positif(s) identifié(s) et supprimé(s)")
+        else:
+            print(f"   Aucun faux positif confirmé")
+
+    except (json.JSONDecodeError, Exception) as e:
+        print(f"   ⚠️  Erreur lors de la vérification: {e}")
+
+    return products
 
 
 def _name_similarity(name1: str, name2: str) -> float:
@@ -230,15 +427,59 @@ def _count_attributes(product: Dict) -> int:
     return count
 
 
+def _remove_null_price_ghosts(products: List[Dict], debug: bool = False) -> List[Dict]:
+    """
+    Pre-dedup pass: remove section-overlap ghosts.
+
+    When overlapping sections extract the same product, one copy may have price=null
+    (partial read from a crop edge). If another product with similar name HAS a price,
+    the null-price entry is a ghost and should be removed.
+    """
+    indices_to_remove = set()
+    n = len(products)
+
+    for i in range(n):
+        if i in indices_to_remove:
+            continue
+        if products[i].get('price') is not None:
+            continue  # Has a price, not a ghost
+
+        # This product has no price — check if a similar-named product has one
+        for j in range(n):
+            if i == j or j in indices_to_remove:
+                continue
+            if products[j].get('price') is None:
+                continue  # Also no price, can't determine which is the ghost
+
+            similarity = _name_similarity(products[i]['name'], products[j]['name'])
+            if similarity >= 0.70:
+                # Product i is a null-price ghost of product j
+                if debug:
+                    print(f"   🗑️ Ghost supprimé: '{products[i]['name'][:50]}' (price=null, doublon de '{products[j]['name'][:50]}')")
+                indices_to_remove.add(i)
+                break
+
+    if indices_to_remove:
+        products = [p for i, p in enumerate(products) if i not in indices_to_remove]
+        if debug:
+            print(f"   → {len(indices_to_remove)} ghost(s) supprimé(s)")
+
+    return products
+
+
 def _remove_duplicates(image: Image.Image, products: List[Dict], vlm, debug: bool = False) -> List[Dict]:
     """
     TÂCHE 1: Detect and remove duplicate products.
 
     Strategy:
+    0. Pre-pass: remove null-price ghosts from section overlaps
     1. Find potential duplicates based on name similarity
     2. For each pair, verify with VLM if they are truly duplicates
     3. Remove the duplicate with fewer attributes or worse data quality
     """
+    # Pre-pass: remove section-overlap ghosts (null-price entries)
+    products = _remove_null_price_ghosts(products, debug=debug)
+
     potential_duplicates = _find_potential_duplicates(products)
 
     if not potential_duplicates:
@@ -601,16 +842,19 @@ def _extract_missing_regular_prices(image: Image.Image, products: List[Dict], vl
         section_key = (bounds.get('top', 0), bounds.get('bottom', image.height))
         sections[section_key].append((idx, product))
 
-    # Process each section
+    # Process each section using targeted half-width crops for better resolution
     for (top, bottom), section_products in sections.items():
         if debug:
             names = [p['name'][:25] for _, p in section_products]
             print(f"   📷 Section (y={top}-{bottom}): {names}")
 
-        # Crop section and enhance for small text readability
+        # Crop section and split into left/right halves for higher resolution
         section_img = image.crop((0, top, image.width, bottom))
-        section_img = _enhance_for_small_text(section_img)
-        img_base64 = _encode_image(section_img)
+        w = section_img.width
+        half_crops = [
+            section_img.crop((0, 0, int(w * 0.55), section_img.height)),
+            section_img.crop((int(w * 0.45), 0, w, section_img.height)),
+        ]
 
         # Build prompt
         product_list = []
@@ -625,7 +869,7 @@ def _extract_missing_regular_prices(image: Image.Image, products: List[Dict], vl
 
         prompt = f"""RE-EXTRACTION DES PRIX RÉGULIERS MANQUANTS
 
-Tu vois une section d'une circulaire d'épicerie. D'autres produits sur cette page ONT des prix réguliers,
+Tu vois UNE MOITIÉ d'une section d'une circulaire d'épicerie. D'autres produits sur cette page ONT des prix réguliers,
 mais ces produits n'en ont pas eu d'extraits. Regarde TRÈS ATTENTIVEMENT pour les trouver.
 
 📋 PRODUITS SANS PRIX RÉGULIER ({len(section_products)} produits):
@@ -646,6 +890,7 @@ mais ces produits n'en ont pas eu d'extraits. Regarde TRÈS ATTENTIVEMENT pour l
   - Grisé ou moins visible
 - Zoom mentalement sur la zone autour de chaque prix en vente
 - Le prix régulier DOIT être PLUS ÉLEVÉ que le prix en vente
+- Si le produit n'est PAS VISIBLE dans cette moitié → null
 
 📝 PRÉCISION DES CHIFFRES - Lis LENTEMENT:
 - 79¢ vs 99¢ → regarde bien le premier chiffre (7 vs 9)
@@ -665,27 +910,30 @@ mais ces produits n'en ont pas eu d'extraits. Regarde TRÈS ATTENTIVEMENT pour l
 Si tu ne vois VRAIMENT aucun prix régulier après avoir bien cherché → null
 Retourne {len(section_products)} entrées."""
 
-        try:
-            response = vlm._call_llm(img_base64, prompt, max_tokens=1000)
-            prices_data = _parse_regular_prices_response(response)
+        # Process both halves with enhanced images
+        for half_img in half_crops:
+            enhanced = _enhance_for_small_text(half_img)
+            img_base64 = _encode_image(enhanced)
 
-            # Update products with newly found regular prices
-            for entry in prices_data:
-                local_idx = entry.get('product_index', 0)
-                global_idx = idx_map.get(local_idx)
-                if global_idx is not None:
-                    regular_price = entry.get('regular_price')
-                    if regular_price is not None and regular_price > 0:
-                        sale_price = products[global_idx].get('price', 0)
-                        # Validate: regular price must be higher than sale price
-                        if regular_price > sale_price:
-                            products[global_idx]['regular_price'] = float(regular_price)
-                            if debug:
-                                print(f"      ✅ {products[global_idx]['name'][:30]}: ${regular_price:.2f}")
+            try:
+                response = vlm._call_llm(img_base64, prompt, max_tokens=1000)
+                prices_data = _parse_regular_prices_response(response)
 
-        except Exception as e:
-            if debug:
-                print(f"      ⚠️  Erreur: {e}")
+                for entry in prices_data:
+                    local_idx = entry.get('product_index', 0)
+                    global_idx = idx_map.get(local_idx)
+                    if global_idx is not None and not products[global_idx].get('regular_price'):
+                        regular_price = entry.get('regular_price')
+                        if regular_price is not None and regular_price > 0:
+                            sale_price = products[global_idx].get('price', 0)
+                            if regular_price > sale_price:
+                                products[global_idx]['regular_price'] = float(regular_price)
+                                if debug:
+                                    print(f"      ✅ {products[global_idx]['name'][:30]}: ${regular_price:.2f}")
+
+            except Exception as e:
+                if debug:
+                    print(f"      ⚠️  Erreur: {e}")
 
     return products
 
@@ -725,8 +973,8 @@ def _verify_regular_prices_ensemble(image: Image.Image, products: List[Dict], de
     for (top, bottom), section_products in sections.items():
         section_img = image.crop((0, top, image.width, bottom))
         section_img = _enhance_for_small_text(section_img)
-        # Use 4.5MB limit for Anthropic (5MB API limit with margin)
-        img_base64 = _encode_image(section_img, max_size_mb=4.5)
+        # Use 3.5MB limit for Anthropic (5MB API limit, extra margin at 500 DPI)
+        img_base64 = _encode_image(section_img, max_size_mb=3.5)
 
         # Build BLIND prompt - only product names and sale prices, NO extracted regular prices
         product_list = []
@@ -867,6 +1115,323 @@ Retourne {len(section_products)} entrées. Si aucun prix régulier visible → n
     return products
 
 
+def _extract_badges(image: Image.Image, products: List[Dict], vlm, debug: bool = False) -> List[Dict]:
+    """
+    TÂCHE 6a: Extract badge/discount text for each product.
+
+    Reads the discount badge near each product (e.g., "45% DE RABAIS", "ÉCONOMISEZ 3,00$").
+    This enables badge math validation in Task 6b to fill/correct regular prices.
+
+    One lightweight API call per section (4 sections = 4 calls).
+    """
+    # Group by section
+    sections = defaultdict(list)
+    for idx, product in enumerate(products):
+        bounds = product.get('_section_bounds', {})
+        section_key = (bounds.get('top', 0), bounds.get('bottom', image.height))
+        sections[section_key].append((idx, product))
+
+    total_badges = 0
+
+    for (top, bottom), section_products in sections.items():
+        section_img = image.crop((0, top, image.width, bottom))
+        img_base64 = _encode_image(section_img)
+
+        product_list = []
+        idx_map = {}
+        for local_idx, (global_idx, product) in enumerate(section_products):
+            sale_price = product.get('price', 0)
+            product_list.append(f"{local_idx + 1}. {product['name']} (vente: ${sale_price:.2f})")
+            idx_map[local_idx + 1] = global_idx
+
+        product_list_str = "\n".join(product_list)
+
+        prompt = f"""EXTRACTION DES BADGES RABAIS - SECTION D'UNE CIRCULAIRE
+
+Tu vois une section d'une circulaire d'épicerie québécoise.
+
+🎯 MISSION: Pour CHAQUE produit, lis le texte EXACT du badge/bandeau de rabais.
+
+📋 PRODUITS ({len(section_products)} produits):
+
+{product_list_str}
+
+🔍 TYPES DE BADGES À CHERCHER:
+- Pourcentage: "45% DE RABAIS", "20% de rabais", "ÉCONOMISEZ 33%"
+- Dollar: "ÉCONOMISEZ 3,00$", "2.00$ DE RABAIS"
+- Maximum: "JUSQU'À 37% DE RABAIS", "JUSQU'À 6,50$ DE RABAIS"
+- Achat multiple: "2 POUR 5$", "3 POUR 10$"
+- Produit local: "produit D'ICI", "produit d'ici"
+
+⚠️ IMPORTANT:
+- Copie le texte EXACT tel qu'il apparaît sur le badge
+- Si aucun badge visible → null
+- Ne confonds pas le badge avec le prix
+
+📝 FORMAT JSON:
+{{
+  "badges": [
+    {{"product_index": 1, "badge_text": "45% DE RABAIS"}},
+    {{"product_index": 2, "badge_text": null}},
+    ...
+  ]
+}}
+
+Retourne {len(section_products)} entrées."""
+
+        try:
+            response = vlm._call_llm(img_base64, prompt, max_tokens=1000)
+
+            # Parse response
+            if isinstance(response, dict):
+                data = response
+            elif isinstance(response, str):
+                json_match = re.search(r'\{.*\}', response, re.DOTALL)
+                data = json.loads(json_match.group()) if json_match else {}
+            else:
+                data = {}
+
+            for entry in data.get('badges', []):
+                local_idx = entry.get('product_index', 0)
+                global_idx = idx_map.get(local_idx)
+                if global_idx is not None:
+                    badge = entry.get('badge_text')
+                    if badge and badge != 'null' and str(badge).strip():
+                        badge_str = str(badge).strip()
+                        badge_up = badge_str.upper()
+                        # Only keep actual discount badges (%, RABAIS, ÉCONOMISEZ)
+                        # Skip non-discount badges (produit D'ICI, UN., LB, SANS PÉPINS, etc.)
+                        is_discount = any(kw in badge_up for kw in ['%', 'RABAIS', 'ÉCONOMISEZ', 'ECONOMISEZ', 'POUR'])
+                        if is_discount:
+                            products[global_idx]['badge_text'] = badge_str
+                            total_badges += 1
+                            if debug:
+                                print(f"   ✅ {products[global_idx]['name'][:35]}: [{badge_str}]")
+
+        except Exception as e:
+            if debug:
+                print(f"   ⚠️  Erreur extraction badges: {e}")
+
+    print(f"   {total_badges} badge(s) extraits")
+    return products
+
+
+def _validate_badge_math(products: List[Dict], debug: bool = False) -> List[Dict]:
+    """
+    TÂCHE 6: Cross-check badge text with sale_price and regular_price.
+
+    For each product with a badge_text:
+    - Parse badge type (percentage, dollar amount, "JUSQU'À")
+    - Compute expected regular_price from badge + sale_price
+    - Fill missing regular_price when badge math gives a clear answer
+    - Correct digit confusion when badge math disagrees by >$0.50
+    """
+    filled = 0
+    corrected = 0
+
+    for product in products:
+        badge = product.get('badge_text')
+        sale_price = product.get('price')
+        if not badge or not sale_price or sale_price <= 0:
+            continue
+
+        badge_upper = badge.upper().replace(',', '.').replace('\u00a0', ' ')
+        expected_regular = None
+
+        # Parse percentage badge: "45% DE RABAIS" or "ÉCONOMISEZ 45%"
+        pct_match = re.search(r'(\d+(?:\.\d+)?)\s*%', badge_upper)
+        if pct_match and 'JUSQU' not in badge_upper:
+            pct = float(pct_match.group(1))
+            if 5 <= pct <= 70:
+                expected_regular = round(sale_price / (1 - pct / 100), 2)
+
+        # Parse dollar badge: "ÉCONOMISEZ 3,00$" or "3.00$ DE RABAIS"
+        if expected_regular is None:
+            dollar_match = re.search(r'(?:ECONOMISEZ|ÉCONOMISEZ|RABAIS\s+DE)\s*(\d+(?:\.\d+)?)\s*\$', badge_upper)
+            if not dollar_match:
+                dollar_match = re.search(r'(\d+(?:\.\d+)?)\s*\$\s*DE\s*RABAIS', badge_upper)
+            if dollar_match and 'JUSQU' not in badge_upper:
+                discount_amt = float(dollar_match.group(1))
+                if discount_amt > 0:
+                    expected_regular = round(sale_price + discount_amt, 2)
+
+        # "JUSQU'À" badges give the MAXIMUM discount — too imprecise for filling/correcting
+        is_jusqua = 'JUSQU' in badge_upper
+
+        if expected_regular is None or expected_regular <= sale_price:
+            continue
+
+        current_regular = product.get('regular_price')
+
+        if current_regular is None and not is_jusqua:
+            # Fill missing regular_price from badge math (only exact badges)
+            product['regular_price'] = expected_regular
+            filled += 1
+            if debug:
+                print(f"   ✅ Rempli: {product['name'][:35]}: badge={badge} → rég. ${expected_regular:.2f}")
+        elif current_regular is not None and not is_jusqua and abs(current_regular - expected_regular) > 0.50:
+            # Significant disagreement — could be digit confusion OR wrong sale price
+            # Only correct if:
+            # 1. Badge math gives a reasonable discount (10-65%)
+            # 2. The expected and current regular prices are within 30% of each other
+            #    (if they differ by >30%, the sale price might be wrong, not the regular price)
+            badge_discount = (1 - sale_price / expected_regular) * 100
+            pct_diff = abs(expected_regular - current_regular) / current_regular * 100
+            if 10 <= badge_discount <= 65 and pct_diff <= 30:
+                product['regular_price'] = expected_regular
+                corrected += 1
+                if debug:
+                    print(f"   🔧 Corrigé: {product['name'][:35]}: ${current_regular:.2f} → ${expected_regular:.2f} (badge={badge})")
+            elif debug:
+                print(f"   ⚠️  Ignoré: {product['name'][:35]}: badge=${expected_regular:.2f} vs extracted=${current_regular:.2f} (diff {pct_diff:.0f}%, possible erreur de prix en vente)")
+
+    print(f"   {filled} prix réguliers remplis, {corrected} corrigés via badge math")
+    return products
+
+
+def _filter_origin_false_positives(products: List[Dict], debug: bool = False) -> List[Dict]:
+    """
+    TÂCHE 7: Remove origins from products that are NOT fresh fruits or vegetables.
+
+    GPT-5.2 tends to hallucinate origins for non-produce items (dairy, beverages,
+    packaged goods, frozen, condiments, etc.). This deterministic filter strips
+    origins from any product that doesn't match FRESH_FRUIT_VEG_KEYWORDS.
+    """
+    stripped = 0
+    for product in products:
+        if product.get('origin') and not _is_fresh_fruit_or_vegetable(product['name']):
+            if debug:
+                print(f"   ❌ Supprimé: {product['name'][:35]}: {product['origin']} (pas un fruit/légume frais)")
+            product['origin'] = None
+            stripped += 1
+
+    print(f"   {stripped} origine(s) faux positif(s) supprimée(s)")
+    return products
+
+
+def _verify_quantities(image: Image.Image, products: List[Dict], vlm, debug: bool = False) -> List[Dict]:
+    """
+    TÂCHE 8: Re-extract quantities for products with 'unité' that are likely weight-sold.
+
+    Fresh produce and meat sold in bulk typically have a weight (lb, kg),
+    not 'unité'. This task re-checks these products with a focused prompt.
+    """
+    # Find products with 'unité' that are likely weight-sold
+    WEIGHT_SOLD_KEYWORDS = [
+        # Fresh produce typically sold by weight (NOT per bunch/unit)
+        'pomme', 'orange', 'banane', 'raisin', 'poire', 'pêche', 'nectarine',
+        'mangue', 'kiwi', 'citron', 'lime', 'limette', 'pamplemousse',
+        'clémentine', 'mandarine', 'tomate', 'concombre',
+        'poivron', 'oignon', 'carotte', 'céleri',
+        'courgette', 'aubergine', 'brocoli', 'pomme de terre', 'patate',
+        # Meats typically sold by weight
+        'poulet', 'boeuf', 'porc', 'agneau', 'veau', 'dinde',
+        'steak', 'filet', 'côtelette', 'haché', 'cuisse', 'poitrine',
+        'saumon', 'truite', 'tilapia', 'crevette',
+    ]
+    # Products that are sold per unit/bunch despite being produce
+    UNIT_SOLD_EXCEPTIONS = [
+        'radis', 'chou frisé', 'avocat', 'cantaloup',
+        'ananas', 'laitue', 'persil', 'menthe', 'coriandre', 'basilic',
+    ]
+
+    candidates = []
+    for idx, product in enumerate(products):
+        qty = (product.get('quantity') or '').lower().strip()
+        if qty == 'unité' or qty == 'unite':
+            name_lower = product['name'].lower()
+            # Skip products that are typically sold per unit despite being produce
+            is_exception = any(exc in name_lower for exc in UNIT_SOLD_EXCEPTIONS)
+            if is_exception:
+                continue
+            for kw in WEIGHT_SOLD_KEYWORDS:
+                if kw in name_lower:
+                    candidates.append((idx, product))
+                    break
+
+    if not candidates:
+        print("   Aucun produit à vérifier")
+        return products
+
+    print(f"   {len(candidates)} produit(s) avec 'unité' à vérifier")
+
+    # Group by section
+    sections = defaultdict(list)
+    for idx, product in candidates:
+        bounds = product.get('_section_bounds', {})
+        section_key = (bounds.get('top', 0), bounds.get('bottom', image.height))
+        sections[section_key].append((idx, product))
+
+    for (top, bottom), section_products in sections.items():
+        section_img = image.crop((0, top, image.width, bottom))
+        section_img = _enhance_for_small_text(section_img)
+        img_base64 = _encode_image(section_img)
+
+        product_list = []
+        idx_map = {}
+        for local_idx, (global_idx, product) in enumerate(section_products):
+            product_list.append(f"{local_idx + 1}. {product['name']} (prix: ${product.get('price', 0):.2f})")
+            idx_map[local_idx + 1] = global_idx
+
+        product_list_str = "\n".join(product_list)
+
+        prompt = f"""VÉRIFICATION DES QUANTITÉS - PRODUITS VENDUS AU POIDS?
+
+Tu vois une section d'une circulaire d'épicerie. Ces produits sont actuellement marqués comme vendus "à l'unité",
+mais ils sont POTENTIELLEMENT vendus AU POIDS (par livre/kg).
+
+📋 PRODUITS À VÉRIFIER ({len(section_products)} produits):
+
+{product_list_str}
+
+🔍 CHERCHE ATTENTIVEMENT:
+- "/lb" ou "/kg" près du prix → vendu au poids
+- "ch." ou "each" ou "unité" → vendu à l'unité
+- Un poids comme "2lb", "3lb", "454g", "1kg" → c'est la quantité
+- "sac de 3lb" → quantité = "3lb"
+- Si le prix semble élevé pour 1 unité (ex: pomme à $4.99) → peut-être au poids
+
+📝 FORMAT JSON:
+{{
+  "quantities": [
+    {{"product_index": 1, "quantity": "1lb"}},
+    {{"product_index": 2, "quantity": "unité"}},
+    ...
+  ]
+}}
+
+Retourne {len(section_products)} entrées."""
+
+        try:
+            response = vlm._call_llm(img_base64, prompt, max_tokens=1000)
+
+            # Parse response
+            if isinstance(response, dict):
+                data = response
+            elif isinstance(response, str):
+                json_match = re.search(r'\{.*\}', response, re.DOTALL)
+                data = json.loads(json_match.group()) if json_match else {}
+            else:
+                data = {}
+
+            for entry in data.get('quantities', []):
+                local_idx = entry.get('product_index', 0)
+                global_idx = idx_map.get(local_idx)
+                if global_idx is not None:
+                    new_qty = entry.get('quantity', '')
+                    if new_qty and new_qty.strip() and new_qty.strip().lower() != 'unité':
+                        old_qty = products[global_idx].get('quantity', 'unité')
+                        products[global_idx]['quantity'] = new_qty.strip()
+                        if debug:
+                            print(f"      🔧 {products[global_idx]['name'][:30]}: {old_qty} → {new_qty}")
+
+        except Exception as e:
+            if debug:
+                print(f"      ⚠️  Erreur: {e}")
+
+    return products
+
+
 def _sanity_check_discounts(products: List[Dict], debug: bool = False) -> List[Dict]:
     """
     TÂCHE 5: Universal discount sanity check.
@@ -970,11 +1535,17 @@ def _encode_image(image: Image.Image, max_size_mb: float = 19.0) -> str:
     else:
         scale = 1.0
 
+    # More aggressive scaling for tighter size limits (e.g., Anthropic 4.5MB)
+    if max_size_mb < 5.0:
+        scale = min(scale, 0.6)
+
     attempts = [
         (scale, 85),
         (scale * 0.9, 80),
         (scale * 0.8, 75),
         (scale * 0.7, 70),
+        (scale * 0.6, 65),
+        (scale * 0.5, 60),
     ]
 
     for img_scale, quality in attempts:
@@ -995,7 +1566,7 @@ def _encode_image(image: Image.Image, max_size_mb: float = 19.0) -> str:
     # Last resort
     buffered = BytesIO()
     small_img = image.resize((int(image.width * 0.5), int(image.height * 0.5)), Image.Resampling.LANCZOS)
-    small_img.save(buffered, format="JPEG", quality=60)
+    small_img.save(buffered, format="JPEG", quality=55)
     return base64.b64encode(buffered.getvalue()).decode('utf-8')
 
 

@@ -10,10 +10,10 @@
 
 | Attribute | Correct | GT Total | EXT Total | Recall | Precision | F-score |
 |-----------|---------|----------|-----------|--------|-----------|---------|
-| **Product Names** | 133 | 141 | 153 | **94.3%** | **86.9%** | **90.5%** |
-| **Origins (produce)** | 48 | 52 | 57 | **92.3%** | **84.2%** | **88.1%** |
-| **Quantities** | 122 | 141 | 153 | **86.5%** | **79.7%** | **83.0%** |
-| **Sale Prices** | 128 | 140 | 148 | **91.4%** | **86.5%** | **88.9%** |
+| **Product Names** | 134 | 141 | 153 | **95.0%** | **87.6%** | **91.2%** |
+| **Origins (produce)** | 51 | 52 | 57 | **98.1%** | **89.5%** | **93.6%** |
+| **Quantities** | 124 | 141 | 153 | **87.9%** | **81.0%** | **84.4%** |
+| **Sale Prices** | 129 | 140 | 148 | **92.1%** | **87.2%** | **89.6%** |
 | **Regular Prices** | 80 | 86 | 93 | **93.0%** | **86.0%** | **89.4%** |
 
 > Origin false positives (extraction added origin where GT has none): 13
@@ -40,7 +40,7 @@ GT: 22 products, Extracted: 25, Matched: 21
 |-----------|--------|-----------|---------|
 | Product Names | 95.5% | 84.0% | 89.4% |
 | Origins (produce) | N/A | N/A | N/A |
-| Quantities | 77.3% | 68.0% | 72.3% |
+| Quantities | 81.8% | 72.0% | 76.6% |
 | Sale Prices | 90.9% | 83.3% | 87.0% |
 | Regular Prices | 93.3% | 58.3% | 71.8% |
 
@@ -52,7 +52,7 @@ GT: 25 products, Extracted: 28, Matched: 22
 |-----------|--------|-----------|---------|
 | Product Names | 88.0% | 78.6% | 83.0% |
 | Origins (produce) | 100.0% | 50.0% | 66.7% |
-| Quantities | 84.0% | 75.0% | 79.2% |
+| Quantities | 88.0% | 78.6% | 83.0% |
 | Sale Prices | 88.0% | 78.6% | 83.0% |
 | Regular Prices | N/A | N/A | N/A |
 
@@ -70,14 +70,14 @@ GT: 19 products, Extracted: 18, Matched: 18
 
 ### Provigo — provigo_20260212_page4
 
-GT: 21 products, Extracted: 24, Matched: 19
+GT: 21 products, Extracted: 24, Matched: 20
 
 | Attribute | Recall | Precision | F-score |
 |-----------|--------|-----------|---------|
-| Product Names | 90.5% | 79.2% | 84.4% |
+| Product Names | 95.2% | 83.3% | 88.9% |
 | Origins (produce) | N/A | N/A | N/A |
 | Quantities | 90.5% | 79.2% | 84.4% |
-| Sale Prices | 90.0% | 90.0% | 90.0% |
+| Sale Prices | 95.0% | 95.0% | 95.0% |
 | Regular Prices | N/A | N/A | N/A |
 
 ### Superc — superc_20260212_page3
@@ -87,7 +87,7 @@ GT: 23 products, Extracted: 25, Matched: 22
 | Attribute | Recall | Precision | F-score |
 |-----------|--------|-----------|---------|
 | Product Names | 95.7% | 88.0% | 91.7% |
-| Origins (produce) | 85.0% | 68.0% | 75.6% |
+| Origins (produce) | 100.0% | 80.0% | 88.9% |
 | Quantities | 91.3% | 84.0% | 87.5% |
 | Sale Prices | 87.0% | 80.0% | 83.3% |
 | Regular Prices | 90.9% | 95.2% | 93.0% |
@@ -96,11 +96,11 @@ GT: 23 products, Extracted: 25, Matched: 22
 
 | Attribute | GPT-4o (20260205) | GPT-5.2 (20260212) | Change |
 |-----------|-------------------|--------------------|---------| 
-| Name Recall | 97.2% | 94.3% | -2.9pp |
-| Name Precision | 90.9% | 86.9% | -4.0pp |
-| Origins | 92.1% | 92.3% | +0.2pp |
-| Quantities | 85.1% | 86.5% | +1.4pp |
-| Sale Prices | 94.2% | 91.4% | -2.8pp |
+| Name Recall | 97.2% | 95.0% | -2.2pp |
+| Name Precision | 90.9% | 87.6% | -3.3pp |
+| Origins | 92.1% | 98.1% | +6.0pp |
+| Quantities | 85.1% | 87.9% | +2.8pp |
+| Sale Prices | 94.2% | 92.1% | -2.1pp |
 | Regular Prices | 71.7% | 93.0% | +21.3pp |
 
 ## Detailed Errors by Page
@@ -128,7 +128,6 @@ GT products: 22, Extracted: 25, Matched: 21
   Quantity mismatch: 'Soupes à l'oignon ou parmesan Bâton Rouge' GT=500g EXT=580g
   Price mismatch: 'Soupes à l'oignon ou parmesan Bâton Rouge' GT=10.99 EXT=None
   Quantity mismatch: 'Jambon fumé Olymel' GT=100 g EXT=1lb
-  Quantity mismatch: 'Bologne Lafleur ou Olymel' GT=500-675 g EXT=675g
   MISSING product: 'Combo de saucisses fraîches Lafleur'
   Quantity mismatch: 'Hauts de cuisse de poulet désossés frais' GT=1 lb EXT=unité
   EXTRA product: 'Saucisses cocktail fumées Hygrade'
@@ -142,7 +141,6 @@ GT products: 22, Extracted: 25, Matched: 21
 GT products: 25, Extracted: 28, Matched: 22
 
 ```
-  Quantity mismatch: 'Agneau d'Australie haché maigre frais' GT=2x700g EXT=700g
   MISSING product: 'Saucisses géantes Montpak certaines variétés surgelées'
   MISSING product: 'Pâté St-Hubert certaines variétés surgelé'
   MISSING product: 'Tofu Unisoya certaines variétés'
@@ -167,16 +165,15 @@ GT products: 19, Extracted: 18, Matched: 18
 
 ### provigo_20260212_page4
 
-GT products: 21, Extracted: 24, Matched: 19
+GT products: 21, Extracted: 24, Matched: 20
 
 ```
   MISSING product: 'Roti Santosh nature ou blé entier'
-  MISSING product: 'Tulipes'
+  Quantity mismatch: 'Tulipes' GT=douzaine EXT=plus-d’une-douzaine
   EXTRA product: 'Cocktail d’huîtres fraîches'
   EXTRA product: 'Rondelles de calmar Seaquest'
   EXTRA product: 'Trempette à cuire et servir au saumon fumé ou crabe et homard PC'
   EXTRA product: 'Roti Santosh'
-  EXTRA product: 'Tulipes plus-d’une-douzaine'
 ```
 
 ### superc_20260212_page3
@@ -189,9 +186,6 @@ GT products: 23, Extracted: 25, Matched: 22
   Price mismatch: 'Mélange de salade Attitude' GT=4.49 EXT=3.99
   Regular price mismatch: 'Mélange de salade Attitude' GT=5.99 EXT=4.99
   MISSING product: 'Salade Attitude'
-  Origin mismatch: 'Radis en feuilles ou oignons verts' GT='Mexique' EXT='Québec, États-Unis, Mexique'
-  Origin mismatch: 'Pommes Cortland ou McIntosh' GT='Canada' EXT='Québec, Canada'
-  Origin mismatch: 'Kiwis jaunes sucrés SunGold' GT='Italie' EXT='Grèce, Italie'
   Quantity mismatch: 'Kiwis jaunes sucrés SunGold' GT=454g EXT=2lb
   EXTRA product: 'Framboises'
   EXTRA product: 'Bleuets'

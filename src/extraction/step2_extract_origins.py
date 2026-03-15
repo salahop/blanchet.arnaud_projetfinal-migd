@@ -275,16 +275,24 @@ Tu vois UNE SECTION d'une circulaire d'épicerie québécoise.
 - Cherche le nom du pays en PETIT TEXTE près du produit
 - Exemples: "USA", "Mexique", "South Africa", "Chine", "Espagne"
 
-**PRODUITS EMBALLÉS/TRANSFORMÉS (boissons, conserves, fromages, café, huile, etc.):**
+**PRODUITS QUI NE DOIVENT JAMAIS AVOIR D'ORIGINE (→ toujours N/A):**
+- Produits laitiers: yogourt, fromage, lait, crème, beurre
+- Boissons: jus, eau, boisson, café, thé, bière, vin
+- Conserves et emballés: conserve, soupe, sauce, pâtes, riz, céréales
+- Surgelés: surgelé, congelé, pizza, frites
+- Ménage: papier, détergent, savon, nettoyant
+- Boulangerie: pain, muffin, bagel, croissant
+- Charcuterie emballée: pepperoni, bacon
+- Condiments: huile, vinaigre, moutarde, ketchup, mayonnaise
 - NE DEVINE PAS l'origine basée sur la marque!
-- Café Lavazza → N/A (même si c'est une marque italienne)
-- Eau Eska → N/A (même si c'est canadien)
-- Huile Cleopatra → N/A (même si c'est de Grèce)
-- Riz basmati → N/A (sauf si "Inde" est explicitement imprimé)
+- SEULS les fruits, légumes, viandes et poissons FRAIS peuvent avoir une origine
+
+**PRODUITS FRAIS (fruits, légumes, viandes, poissons):**
+- Ces produits ont SOUVENT un pays d'origine IMPRIMÉ sur la circulaire
+- Cherche le nom du pays en PETIT TEXTE près du produit
 - MAIS si tu vois un DRAPEAU ou texte d'origine IMPRIMÉ sur la circulaire → extrais-le!
   Ex: Un drapeau québécois (bleu + fleur de lys) → "Québec"
   Ex: "Produit du Canada" imprimé → "Canada"
-- Seulement N/A si AUCUN indicateur d'origine visible sur la circulaire
 
 🔍 COMMENT TROUVER L'ORIGINE:
 - Cherche un NOM DE PAYS écrit EN PETIT TEXTE sous le nom du produit ou près du prix
@@ -418,22 +426,25 @@ def _extract_origins_single(image: Image.Image, products: List[Dict], vlm, debug
 
 ⚠️ RÈGLE FONDAMENTALE - TYPES DE PRODUITS:
 
+**PRODUITS QUI NE DOIVENT JAMAIS AVOIR D'ORIGINE (→ toujours N/A):**
+- Produits laitiers: yogourt, fromage, lait, crème, beurre
+- Boissons: jus, eau, boisson, café, thé, bière, vin
+- Conserves et emballés: conserve, soupe, sauce, pâtes, riz, céréales
+- Surgelés: surgelé, congelé, pizza, frites
+- Ménage: papier, détergent, savon, nettoyant
+- Boulangerie: pain, muffin, bagel, croissant
+- Charcuterie emballée: pepperoni, bacon
+- Condiments: huile, vinaigre, moutarde, ketchup, mayonnaise
+- NE DEVINE PAS l'origine basée sur la marque!
+- SEULS les fruits, légumes, viandes et poissons FRAIS peuvent avoir une origine
+
 **PRODUITS FRAIS (fruits, légumes, viandes, poissons):**
 - Ces produits ont SOUVENT un pays d'origine IMPRIMÉ sur la circulaire
 - Cherche le nom du pays en PETIT TEXTE près du produit
 - Exemples: "USA", "Mexique", "South Africa", "Chine", "Espagne"
-
-**PRODUITS EMBALLÉS/TRANSFORMÉS (boissons, conserves, fromages, café, huile, pâtes, riz, etc.):**
-- NE DEVINE PAS l'origine basée sur la marque!
-- Café Lavazza → N/A (même si c'est une marque italienne)
-- Eau Eska → N/A (même si c'est canadien)
-- Huile Cleopatra → N/A (même si c'est de Grèce)
-- Pâtes DeCecco → N/A (même si c'est italien)
-- Riz basmati → N/A (sauf si "Inde" est explicitement imprimé EN PETIT TEXTE)
 - MAIS si tu vois un DRAPEAU ou texte d'origine IMPRIMÉ sur la circulaire → extrais-le!
   Ex: Un drapeau québécois (bleu + fleur de lys) → "Québec"
   Ex: "Produit du Canada" imprimé → "Canada"
-- Seulement N/A si AUCUN indicateur d'origine visible sur la circulaire
 
 🔍 COMMENT TROUVER L'ORIGINE:
 - Cherche un NOM DE PAYS écrit EN PETIT TEXTE sous le nom du produit ou près du prix

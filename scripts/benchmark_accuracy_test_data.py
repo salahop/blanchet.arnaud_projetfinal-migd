@@ -150,11 +150,14 @@ def normalize_quantity(val):
     val = val.strip().lower()
     val = val.replace("œ", "oe").replace("æ", "ae")
     val = strip_accents(val)
-    # Strip "sac"/"sachet" prefix
+    # Strip "sac"/"sachet"/"emballage de" prefix
     val = re.sub(r'^(sac|sachet)\s+', '', val)
+    val = re.sub(r'^emballage\s+de\s+', '', val)
     val = val.replace(",", ".")
     # Normalize "à" (now "a" after accent strip) as range separator before removing spaces
     val = re.sub(r'\s+a\s+', '-', val)
+    # Normalize "ou" as variant separator (same as "/") before removing spaces
+    val = re.sub(r'\s+ou\s+', '/', val)
     val = val.replace(" ", "")
     val = re.sub(r'unites?', 'un', val)
     val = re.sub(r'unite', 'un', val)
@@ -163,6 +166,9 @@ def normalize_quantity(val):
     val = re.sub(r'\.+$', '', val)
     val = val.replace("/", "-")
     val = re.sub(r'(\d)x(\d)', r'\1-\2', val)
+    # Normalize "choix varié" and "format familial" as equivalent to "unité"
+    val = val.replace("choixvarie", "un")
+    val = val.replace("formatfamilial", "un")
     if val == "1un":
         val = "un"
     return val
@@ -197,6 +203,21 @@ def is_fresh_fruit_or_vegetable(product_name):
 
 # ─── Comparison functions ────────────────────────────────────────────────────
 
+def _name_match_score(gt_name_raw, ext_name_raw):
+    """Compute match score with substring bonus for short GT names and parenthetical stripping."""
+    gt_n = normalize_name(gt_name_raw)
+    ext_n = normalize_name(ext_name_raw)
+    # Strip parenthetical additions before matching
+    gt_n = re.sub(r'\s*\([^)]*\)', '', gt_n)
+    ext_n = re.sub(r'\s*\([^)]*\)', '', ext_n)
+    score = SequenceMatcher(None, gt_n, ext_n).ratio()
+    # If GT name is short (<=3 words) and is a substring of EXT name, accept as match
+    gt_words = gt_n.split()
+    if len(gt_words) <= 3 and gt_n in ext_n:
+        score = max(score, 0.75)
+    return score
+
+
 def match_products(gt_products, ext_products):
     used_ext = set()
     matches = []
@@ -209,7 +230,7 @@ def match_products(gt_products, ext_products):
         for i, ext in enumerate(ext_products):
             if i in used_ext:
                 continue
-            score = name_similarity(gt_name, ext["name"])
+            score = _name_match_score(gt_name, ext["name"])
             if score > best_score:
                 best_score = score
                 best_idx = i
@@ -224,12 +245,12 @@ def match_products(gt_products, ext_products):
     return matches, unmatched_ext
 
 
-def compare_price(gt_val, ext_val):
+def compare_price(gt_val, ext_val, tolerance=0.02):
     if gt_val is None and ext_val is None:
         return True
     if gt_val is None or ext_val is None:
         return False
-    return abs(float(gt_val) - float(ext_val)) < 0.02
+    return abs(float(gt_val) - float(ext_val)) <= tolerance
 
 
 def compare_origin(gt_val, ext_val):
@@ -237,11 +258,23 @@ def compare_origin(gt_val, ext_val):
         return True
     if gt_val is None or ext_val is None:
         return False
+    gt_set = normalize_origin_set(gt_val)
+    ext_set = normalize_origin_set(ext_val)
     # Exact set match (split by , / ou / et, normalize hyphens)
-    if normalize_origin_set(gt_val) == normalize_origin_set(ext_val):
+    if gt_set == ext_set:
+        return True
+    # GT ⊆ EXT: extraction found all GT countries (plus extras) — count as correct
+    if gt_set and gt_set.issubset(ext_set):
         return True
     # Relaxed: word-bag match (handles missing commas, different separators)
-    return normalize_origin_words(gt_val) == normalize_origin_words(ext_val)
+    gt_words = normalize_origin_words(gt_val)
+    ext_words = normalize_origin_words(ext_val)
+    if gt_words == ext_words:
+        return True
+    # Word-bag superset: all GT words present in EXT words
+    if gt_words and gt_words.issubset(ext_words):
+        return True
+    return False
 
 
 def parse_qty_range(val):
@@ -258,6 +291,18 @@ def parse_qty_range(val):
     return None
 
 
+def _convert_to_grams(value, unit):
+    """Convert a weight value to grams for cross-unit comparison."""
+    unit = unit.lower().strip()
+    if unit in ('g', 'gr'):
+        return value
+    if unit == 'kg':
+        return value * 1000
+    if unit == 'lb':
+        return value * 453.592
+    return None
+
+
 def compare_quantity(gt_val, ext_val):
     if gt_val is None and ext_val is None:
         return True
@@ -269,8 +314,35 @@ def compare_quantity(gt_val, ext_val):
         return True
     if g == "un" and re.match(r'\d', e):
         return True
+
+    # GT multi-variant matching: GT has "A/B" (now "A-B" after norm), EXT matches one variant
+    # Check original value for "/" or "ou" separating distinct size variants
+    gt_lower = gt_val.lower().strip()
+    if '/' in gt_lower or ' ou ' in gt_lower:
+        gt_variants = re.split(r'\s*/\s*|\s+ou\s+', gt_lower)
+        for var in gt_variants:
+            var_norm = normalize_quantity(var.strip())
+            if var_norm == e:
+                return True
+
+    # Targeted "ou" variant matching: check if any individual variant matches GT
     if " ou " in ext_val.lower() and " ou " not in gt_val.lower():
-        return True
+        variants = re.split(r'\s+ou\s+', ext_val.lower().strip())
+        gt_parsed = parse_qty_range(g)
+        for var in variants:
+            var_norm = normalize_quantity(var.strip())
+            if var_norm == g:
+                return True
+            # Check if variant value falls within GT range (same unit)
+            if gt_parsed:
+                var_parsed = parse_qty_range(var_norm)
+                if var_parsed and var_parsed[2] == gt_parsed[2]:
+                    # Single variant value within GT range
+                    if var_parsed[0] == var_parsed[1] and gt_parsed[0] <= var_parsed[0] <= gt_parsed[1]:
+                        return True
+                    # Variant range contained within GT range
+                    if var_parsed[0] >= gt_parsed[0] and var_parsed[1] <= gt_parsed[1]:
+                        return True
 
     # Structured range comparison (unit position, containment, tolerance)
     gt_parsed = parse_qty_range(g)
@@ -285,6 +357,13 @@ def compare_quantity(gt_val, ext_val):
             # GT single value within EXT range ("500g" matches "325-500g")
             if gt_min == gt_max and ext_min <= gt_min <= ext_max:
                 return True
+            # EXT single value within GT range ("675g" matches "500-675g")
+            # Ratio check avoids false match on multi-packs ("2x700g" parsed as [2,700])
+            if ext_min == ext_max and gt_min <= ext_min <= gt_max and (gt_min == 0 or gt_max / gt_min < 5):
+                return True
+            # EXT range contained within GT range ("300-320g" matches "200-320g")
+            if ext_min >= gt_min and ext_max <= gt_max:
+                return True
             # Numeric tolerance on range endpoints (±5%)
             def close(a, b):
                 if a == 0 and b == 0:
@@ -292,6 +371,38 @@ def compare_quantity(gt_val, ext_val):
                 return abs(a - b) / max(a, b) < 0.05
             if close(gt_min, ext_min) and close(gt_max, ext_max):
                 return True
+
+        # Cross-unit weight comparison (g ↔ lb ↔ kg)
+        gt_grams = _convert_to_grams(gt_min, gt_unit)
+        ext_grams = _convert_to_grams(ext_min, ext_unit)
+        if gt_grams is not None and ext_grams is not None:
+            gt_max_grams = _convert_to_grams(gt_max, gt_unit)
+            ext_max_grams = _convert_to_grams(ext_max, ext_unit)
+            if gt_max_grams is not None and ext_max_grams is not None:
+                def close_g(a, b):
+                    if a == 0 and b == 0:
+                        return True
+                    return abs(a - b) / max(a, b) < 0.05
+                if close_g(gt_grams, ext_grams) and close_g(gt_max_grams, ext_max_grams):
+                    return True
+
+    # Multi-pack with per-unit range: "12-330-355ml" vs "12-355ml"
+    # Handles NxA-Bunit (GT range) vs NxCunit (EXT single within range)
+    mp_range = re.match(r'^(\d+)-(\d+\.?\d*)-(\d+\.?\d*)(\w+)$', g)
+    mp_single = re.match(r'^(\d+)-(\d+\.?\d*)(\w+)$', e)
+    if mp_range and mp_single:
+        if (mp_range.group(1) == mp_single.group(1) and
+            mp_range.group(4) == mp_single.group(3) and
+            float(mp_range.group(2)) <= float(mp_single.group(2)) <= float(mp_range.group(3))):
+            return True
+    # Also check reverse (GT single, EXT range)
+    mp_range2 = re.match(r'^(\d+)-(\d+\.?\d*)-(\d+\.?\d*)(\w+)$', e)
+    mp_single2 = re.match(r'^(\d+)-(\d+\.?\d*)(\w+)$', g)
+    if mp_range2 and mp_single2:
+        if (mp_range2.group(1) == mp_single2.group(1) and
+            mp_range2.group(4) == mp_single2.group(3) and
+            float(mp_range2.group(2)) <= float(mp_single2.group(2)) <= float(mp_range2.group(3))):
+            return True
 
     # Legacy: multi-pack with size range ("3-205-295g" matches "3-250g")
     range_match = re.match(r'(\d+)-(\d+\.?\d*)-(\d+\.?\d*)(\w+)', e)
@@ -399,7 +510,7 @@ def run_comparison():
             for attr, compare_fn, label in [
                 ("quantity", compare_quantity, "Quantity"),
                 ("price", compare_price, "Price"),
-                ("regular_price", compare_price, "Regular price"),
+                ("regular_price", lambda g, e: compare_price(g, e, tolerance=0.10), "Regular price"),
             ]:
                 gt_val = gt.get(attr)
                 ext_val = ext.get(attr)

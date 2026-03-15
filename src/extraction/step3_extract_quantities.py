@@ -314,7 +314,7 @@ def _extract_quantities_by_section(image: Image.Image, data: Dict, vlm, debug: b
         section_img = image.crop((0, top, image.width, bottom))
         img_base64 = _encode_image(section_img)
 
-        # Build prompt for just this section's products
+        # Build prompt for this section's products
         product_list = []
         idx_map = {}  # Map local index to global index
         for local_idx, (global_idx, product) in enumerate(section_products):
@@ -325,7 +325,7 @@ def _extract_quantities_by_section(image: Image.Image, data: Dict, vlm, debug: b
 
         prompt = f"""EXTRACTION DES QUANTITÉS - SECTION D'UNE CIRCULAIRE
 
-Tu vois UNE SECTION d'une circulaire d'épicerie québécoise.
+Tu vois une section d'une circulaire d'épicerie québécoise.
 
 🎯 MISSION: Pour CHAQUE produit listé, trouver sa QUANTITÉ.
 
@@ -356,7 +356,6 @@ Retourne {len(section_products)} entrées, une par produit."""
             response = vlm._call_llm(img_base64, prompt, max_tokens=1500)
             quantities_data = _parse_quantities_response(response, debug=False)
 
-            # Map back to global indices
             for entry in quantities_data:
                 local_idx = entry.get('product_index', 0)
                 global_idx = idx_map.get(local_idx)

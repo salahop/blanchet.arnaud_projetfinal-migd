@@ -293,17 +293,20 @@ class ExtractionOrchestrator:
 
         return True
 
-    def process_page(self, page_number: int, page_image: Image.Image) -> Dict:
+    def process_page(self, page_number: int, page_image: Image.Image, page_image_hires: Image.Image = None) -> Dict:
         """
-        Process a single page through all 5 steps
+        Process a single page through all 6 steps
 
         Args:
             page_number: Page number (1-indexed)
-            page_image: PIL Image of the page
+            page_image: PIL Image of the page at 300 DPI (for steps 1, 2, 4)
+            page_image_hires: PIL Image at 500 DPI (for steps 3, 5, 6) — falls back to page_image if None
 
         Returns:
             Extracted data dictionary
         """
+        if page_image_hires is None:
+            page_image_hires = page_image
         print("=" * 80)
         print(f"TRAITEMENT PAGE {page_number}")
         print("=" * 80)
@@ -389,6 +392,12 @@ class ExtractionOrchestrator:
             }
             start_step = 1
 
+        # Steps that benefit from high resolution (500 DPI) — small text extraction
+        HIRES_STEPS = {3, 5, 6}  # quantities, regular prices, validation
+
+        # Compute scale factor for section bounds (step 1 stores bounds in lores coords)
+        scale_factor = page_image_hires.height / page_image.height if page_image_hires.height != page_image.height else 1.0
+
         # Execute steps sequentially
         for step_idx, (step_name, step_func, provider) in enumerate(self.steps, start=1):
             if step_idx < start_step:
@@ -396,8 +405,26 @@ class ExtractionOrchestrator:
                 print()
                 continue
 
+            # Select image resolution: 500 DPI for small text, 300 DPI for large text
+            use_hires = step_idx in HIRES_STEPS
+            step_image = page_image_hires if use_hires else page_image
+
+            # Scale section bounds when switching to hires image
+            if use_hires and scale_factor != 1.0 and data.get('products'):
+                for p in data['products']:
+                    if '_section_bounds' in p:
+                        b = p['_section_bounds']
+                        p['_section_bounds_original'] = dict(b)
+                        b['top'] = int(b['top'] * scale_factor)
+                        b['bottom'] = int(b['bottom'] * scale_factor)
+                        if 'left' in b:
+                            b['left'] = int(b['left'] * scale_factor)
+                        if 'right' in b:
+                            b['right'] = int(b['right'] * scale_factor)
+
             print("=" * 80)
-            print(f"{step_name} ({provider.upper()})")
+            dpi_label = "500 DPI" if use_hires else "300 DPI"
+            print(f"{step_name} ({provider.upper()}, {dpi_label})")
             print("=" * 80)
             print()
 
@@ -405,10 +432,25 @@ class ExtractionOrchestrator:
             data = self.execute_step_with_retry(
                 step_name=step_name,
                 step_func=step_func,
-                image=page_image,
+                image=step_image,
                 data=data,
                 provider=provider
             )
+
+            # Restore original section bounds after hires step
+            if use_hires and scale_factor != 1.0 and data.get('products'):
+                for p in data['products']:
+                    if '_section_bounds_original' in p:
+                        p['_section_bounds'] = p.pop('_section_bounds_original')
+                    elif '_section_bounds' in p and step_idx < 6:
+                        # Scale back for next lores step
+                        b = p['_section_bounds']
+                        b['top'] = int(b['top'] / scale_factor)
+                        b['bottom'] = int(b['bottom'] / scale_factor)
+                        if 'left' in b:
+                            b['left'] = int(b['left'] / scale_factor)
+                        if 'right' in b:
+                            b['right'] = int(b['right'] / scale_factor)
 
             # Anomaly detection after Step 1 (product names)
             if step_idx == 1 and data.get('products'):
@@ -450,10 +492,13 @@ class ExtractionOrchestrator:
         print(f"🔄 Max retries: {self.config.max_retries}")
         print()
 
-        # Convert PDF to images
-        print("🖼️  Conversion du PDF en images...")
-        images = convert_from_path(self.config.pdf_path, dpi=300, fmt='jpeg')
-        print(f"   Total pages: {len(images)}")
+        # Convert PDF to images at two resolutions:
+        # - 300 DPI for steps 1, 2, 4 (large text: names, origins, sale prices)
+        # - 500 DPI for steps 3, 5, 6 (small text: quantities, regular prices, validation)
+        print("🖼️  Conversion du PDF en images (300 DPI + 500 DPI)...")
+        images_300 = convert_from_path(self.config.pdf_path, dpi=300, fmt='jpeg')
+        images_500 = convert_from_path(self.config.pdf_path, dpi=500, fmt='jpeg')
+        print(f"   Total pages: {len(images_300)}")
         print()
 
         # Determine which pages to process
@@ -461,8 +506,8 @@ class ExtractionOrchestrator:
             pages_to_process = self.config.pages
             print(f"📋 Pages à traiter: {pages_to_process}")
         else:
-            pages_to_process = list(range(1, len(images) + 1))
-            print(f"📋 Traitement de TOUTES les pages (1-{len(images)})")
+            pages_to_process = list(range(1, len(images_300) + 1))
+            print(f"📋 Traitement de TOUTES les pages (1-{len(images_300)})")
 
         print()
 
@@ -470,14 +515,15 @@ class ExtractionOrchestrator:
         results = {}
 
         for page_num in pages_to_process:
-            if page_num < 1 or page_num > len(images):
+            if page_num < 1 or page_num > len(images_300):
                 print(f"⚠️  Page {page_num} ignorée (hors limites)")
                 continue
 
-            page_image = images[page_num - 1]
+            page_image_300 = images_300[page_num - 1]
+            page_image_500 = images_500[page_num - 1]
 
             try:
-                result = self.process_page(page_num, page_image)
+                result = self.process_page(page_num, page_image_300, page_image_500)
                 results[page_num] = result
 
             except Exception as e:

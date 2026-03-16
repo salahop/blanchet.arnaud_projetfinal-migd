@@ -1019,32 +1019,35 @@ class AdonisDownloader:
         """Download all pages for a specific week and create single PDF.
         Returns created filename or None."""
         base_url = f"https://circulaires.com/d/marche-adonis/{week}/ado-"
-        
+
         page_num = 1
         images = []
-        
-        # Download all pages as images
-        while True:
+        max_page = 20  # Adonis historically has up to 16 pages, scan up to 20
+
+        # Download all pages — server returns HTML for missing pages, not 404
+        while page_num <= max_page:
             page_url = f"{base_url}{page_num:02d}.jpg"
-            
+
             try:
                 response = self.session.get(page_url, timeout=15)
-                
+
                 if response.status_code != 200:
-                    break
-                
+                    page_num += 1
+                    continue
+
                 jpeg_bytes = _to_jpeg_bytes(response.content)
                 if not jpeg_bytes:
-                    break
+                    page_num += 1
+                    continue
                 images.append(jpeg_bytes)
                 file_size_kb = len(response.content) / 1024
                 logger.info(f"  ✓ Page {page_num}: {file_size_kb:.1f} KB")
 
                 page_num += 1
-            
+
             except Exception as e:
                 logger.debug(f"  Error downloading page {page_num}: {e}")
-                break
+                page_num += 1
         
         # Create single PDF with all pages
         if images:

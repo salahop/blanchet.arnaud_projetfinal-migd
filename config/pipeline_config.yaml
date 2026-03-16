@@ -39,7 +39,7 @@ retry:
     max_attempts: 2
     delay_seconds: 60
     cost_per_retry: 5.0   # ~$3-5 per full retry
-    concurrency: 8
+    concurrency: 4  # Per-page DPI conversion (not full PDF) keeps memory manageable
 
   normalization:
     max_attempts: 2

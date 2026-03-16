@@ -2199,6 +2199,9 @@ def main():
                         help="Like --reprocess but validates ambiguous fuzzy merges with LLM API")
     parser.add_argument("--reprocess-with-embeddings", action="store_true",
                         help="Like --reprocess but uses embedding similarity instead of SequenceMatcher")
+    parser.add_argument("--source", type=str, default="output",
+                        choices=["output", "output_ocr"],
+                        help="Source directory for input files (default: output)")
 
     args = parser.parse_args()
 
@@ -2221,10 +2224,12 @@ def main():
 
     NORMALIZED_DIR.mkdir(parents=True, exist_ok=True)
 
-    work = scan_files(OUTPUT_DIR, NORMALIZED_DIR, args.retailer, args.force)
-    total_existing = len(list(OUTPUT_DIR.glob("*.json"))) - len(work)
+    source_dir = Path(f"data/{args.source}") if args.source != "output" else OUTPUT_DIR
+    work = scan_files(source_dir, NORMALIZED_DIR, args.retailer, args.force)
+    total_existing = len(list(source_dir.glob("*.json"))) - len(work)
 
-    print(f"Output files found: {len(list(OUTPUT_DIR.glob('*.json')))}")
+    print(f"Source: {source_dir}")
+    print(f"Output files found: {len(list(source_dir.glob('*.json')))}")
     print(f"Already normalized: {total_existing}")
     print(f"Need normalization: {len(work)}")
     print()

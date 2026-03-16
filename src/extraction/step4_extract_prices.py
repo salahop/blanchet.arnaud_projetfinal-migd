@@ -245,7 +245,8 @@ def _extract_prices_by_section(image: Image.Image, data: Dict, vlm, debug: bool 
     if debug:
         print(f"📐 Traitement par sections: {len(sections)} sections")
 
-    # Process each section
+    # Process each section with full-width images
+    # Note: half-width was tested but causes price confusion between adjacent products
     for (top, bottom), section_products in sections.items():
         if debug:
             names = [p['name'][:20] for _, p in section_products]
@@ -267,7 +268,7 @@ def _extract_prices_by_section(image: Image.Image, data: Dict, vlm, debug: bool 
 
         prompt = f"""EXTRACTION DES PRIX EN VENTE - SECTION D'UNE CIRCULAIRE
 
-Tu vois UNE SECTION d'une circulaire d'épicerie québécoise.
+Tu vois une section d'une circulaire d'épicerie québécoise.
 
 🎯 MISSION: Pour CHAQUE produit listé, trouver son PRIX EN VENTE (prix promotionnel).
 

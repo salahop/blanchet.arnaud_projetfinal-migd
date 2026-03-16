@@ -14,7 +14,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY src/ ./src/
 COPY config/pipeline_config.yaml ./config/pipeline_config.yaml
 COPY run_weekly_pipeline.py run_batch_extraction.py normalize_outputs.py ./
-COPY evaluate_normalization.py test_normalization.py ./
+COPY scripts/ ./scripts/
+COPY tests/ ./tests/
 
 # Create data and log directories
 RUN mkdir -p data/flyers data/output data/normalized_output logs

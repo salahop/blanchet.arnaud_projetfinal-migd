@@ -353,7 +353,7 @@
       "normalized_name": "Banane plantain",
       "category": "Fruits et légumes",
       "_split_from": "Bananes plantain ou patates douces",
-      "comparable_name": "banane plantain",
+      "comparable_name": "bananier plantain",
       "unit_price": 2.14,
       "unit_type": "$/kg"
     },
@@ -631,6 +631,7 @@
       "unit_price": 4.97,
       "unit_type": "$/unit",
       "_anomaly_flags": [
+        "cross_retailer_outlier_6.5x",
         "unit_vs_$/kg"
       ]
     },
@@ -1172,10 +1173,7 @@
       "normalized_name": "Boisson de soya",
       "comparable_name": "boisson de soya",
       "unit_price": 1.21,
-      "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+      "unit_type": "$/L"
     },
     {
       "name": "Boisson de soya Earth’s Own Barista Soya",

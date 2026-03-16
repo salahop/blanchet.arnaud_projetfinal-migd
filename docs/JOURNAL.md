@@ -1476,10 +1476,54 @@ Metro et Provigo ont été sévèrement affectés : Metro -15,8pp et Provigo -22
 - ~~Tester GPT-5.4~~ → Fait : inférieur à GPT-5.2, plus cher, rejeté
 - ~~Optimiser le cache de préfixe~~ → Fait : le cache auto fonctionne déjà (15%), les optimisations supplémentaires dégradent la qualité
 - ~~Mobile responsive~~ → Fait : les 10 pages sont adaptées aux écrans <768px
-- Ré-essayer le DPI 400 maintenant que la compression par provider est en place
-- Ajouter plus de pages de benchmark pour une évaluation plus robuste
+- ~~Ré-essayer le DPI 400~~ → Fait : implémenté en DPI double (300+500), intégré au pipeline principal
+- ~~Ajouter plus de pages de benchmark~~ → Fait : nouveau test set 20260305 (6 pages, 130 produits) avec GT vérifiés sur les circulaires les plus récentes
 - Explorer le fine-tuning d'un modèle de vision sur les circulaires d'épicerie
 - Distinguer les erreurs de quota (429 permanent) des rate limits (429 temporaire) dans `ocr_llm.py`
 - Explorer des approches d'embeddings sémantiques pour le matching cross-détaillant (au lieu du SequenceMatcher textuel)
 - Layer 2 : Prédiction de prix par modèle temporel (historique par produit — données actuellement trop creuses, 12 semaines, ~3 points par produit)
 - Layer 3 : Élasticité prix/promotion — ML sur les rabais récurrents vs les promotions exceptionnelles
+
+## Phase 14 : DPI double, nouveau test set et nettoyage du projet (15 mars 2026)
+
+### DPI double dans le pipeline principal
+
+L'orchestrateur principal (`src/extraction/orchestrator.py`) a été mis à jour pour utiliser un DPI double, une amélioration développée dans des scripts de test séparés (`extract_single_page.py`, `extract_test_pages_improved.py`) :
+
+- **300 DPI** pour les étapes 1-4 : noms, origines, quantités, prix de vente (texte large, bien visible)
+- **500 DPI** pour les étapes 5-6 : prix réguliers et validation (petits caractères barrés, nécessitent plus de résolution)
+
+L'étape 3 (quantités) reste à 300 DPI car les tests avaient montré que le 500 DPI causait de la confusion sur les chiffres. Les coordonnées de section (`_section_bounds`) sont automatiquement mises à l'échelle lors du passage entre résolutions.
+
+### Nouveau test set 20260305
+
+L'ancien test set (14 pages des circulaires 20260205 et 20260122, datant de l'ère GPT-4o) a été remplacé par un nouveau test set de 6 pages des circulaires du 20260305 (une par détaillant, 130 produits), avec des fichiers de vérité terrain (GT) créés à partir des circulaires les plus récentes. Résultats du benchmark :
+
+| Attribut | Rappel | Précision | F-score |
+|----------|--------|-----------|---------|
+| Noms | 97,7% | 92,7% | 95,1% |
+| Origines | 100,0% | 87,0% | 93,0% |
+| Quantités | 93,1% | 88,3% | 90,6% |
+| Prix de vente | 92,3% | 91,6% | 92,0% |
+| Prix réguliers | 85,5% | 92,9% | 89,0% |
+
+### Corrections du benchmark
+
+Plusieurs améliorations au script de benchmark pour éliminer les faux mismatch :
+
+- **Bonus Jaccard** : pour les produits composés « ou » avec vocabulaire partagé (ex: « Ketchup Heinz ou Miracle Whip... » → « Ketchup aux tomates Heinz ou Miracle Whip Kraft »)
+- **Garde de contenance** : le bonus de sous-chaîne nécessite maintenant ≥3 mots dans le nom court pour éviter que « Miracle Whip » (2 mots) ne vole le match d'un produit composé
+- **Exclusion aliments préparés** : les mots-clés de produits frais ne s'appliquent plus aux aliments transformés (soupe, pizza, crevette, etc.)
+- **Équivalences de quantité** : « emballage de 6 » = « 6 unités », « 6/70g » = « 6 unités »
+- **Correction GT IGA** : prix réguliers $/lb vs $/kg, prix Scène+ vs prix de vente
+
+### Nettoyage du projet
+
+Suppression de tous les artefacts du pipeline CropFirst (approche manuelle d'extraction par découpage d'images, qui avait servi de benchmark de référence mais dont les améliorations ont été intégrées au pipeline principal) :
+
+- Scripts : `run_cropfirst_pipeline.py`, `run_batch_cropfirst.py`, `run_auto_cropfirst.py`
+- Module : `src/ocr_pipeline/` (prepare_sections, classify_raw, batch_extract)
+- Prompts : `config/cropfirst_*.txt`
+- Benchmarks : `scripts/benchmark_accuracy_cropfirst.py`, `scripts/extract_single_page.py`, `scripts/extract_test_pages_improved.py`, `scripts/compare_*.py`
+- Données : `data/output_raw/`, `data/output_ocr/`, `data/ocr_sections/`, résultats cropfirst/gpt4o/improved
+- Caches : `__pycache__/` (25+ fichiers .pyc de modules supprimés), `.DS_Store`

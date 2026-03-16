@@ -118,7 +118,9 @@ def normalize_name(s):
     s = s.strip().lower()
     s = s.replace("œ", "oe").replace("æ", "ae")
     s = strip_accents(s)
-    s = re.sub(r'\s+', ' ', s)
+    # Strip "certaines variétés" and variants (filler descriptor)
+    s = re.sub(r'\s*certaines\s+varietes?\s*(surgele\w*|fraich\w*)?', '', s)
+    s = re.sub(r'\s+', ' ', s).strip()
     return s
 
 
@@ -192,8 +194,19 @@ FRESH_FRUIT_VEG_KEYWORDS = [
 ]
 
 
+PREPARED_FOOD_KEYWORDS = [
+    'soupe', 'potage', 'rissolee', 'frite', 'pizza', 'sauce', 'jus ',
+    'confiture', 'compote', 'tarte', 'gateau', 'biscuit', 'croquette',
+    'chips', 'croustille', 'puree', 'crevette',
+]
+
+
 def is_fresh_fruit_or_vegetable(product_name):
     name_lower = normalize_name(product_name)
+    # Exclude prepared/processed foods that happen to contain produce keywords
+    for prep_kw in PREPARED_FOOD_KEYWORDS:
+        if prep_kw in name_lower:
+            return False
     for kw in FRESH_FRUIT_VEG_KEYWORDS:
         kw_norm = strip_accents(kw.lower().replace("œ", "oe"))
         if re.search(r'\b' + re.escape(kw_norm) + r'[es]?\b', name_lower):
@@ -204,17 +217,31 @@ def is_fresh_fruit_or_vegetable(product_name):
 # ─── Comparison functions ────────────────────────────────────────────────────
 
 def _name_match_score(gt_name_raw, ext_name_raw):
-    """Compute match score with substring bonus for short GT names and parenthetical stripping."""
+    """Compute match score with substring bonus and containment fallback."""
     gt_n = normalize_name(gt_name_raw)
     ext_n = normalize_name(ext_name_raw)
     # Strip parenthetical additions before matching
     gt_n = re.sub(r'\s*\([^)]*\)', '', gt_n)
     ext_n = re.sub(r'\s*\([^)]*\)', '', ext_n)
     score = SequenceMatcher(None, gt_n, ext_n).ratio()
-    # If GT name is short (<=3 words) and is a substring of EXT name, accept as match
-    gt_words = gt_n.split()
-    if len(gt_words) <= 3 and gt_n in ext_n:
-        score = max(score, 0.75)
+    # Containment bonus: if GT name is contained in EXT name (or vice versa), boost score
+    # Require min 3 words in shorter name to prevent short names stealing matches
+    if gt_n in ext_n or ext_n in gt_n:
+        shorter_words = min(len(gt_n.split()), len(ext_n.split()))
+        if shorter_words >= 3:
+            score = max(score, 0.75)
+    # Word-overlap bonus: if all GT words appear in EXT (or vice versa), boost score
+    gt_words = set(gt_n.split())
+    ext_words = set(ext_n.split())
+    if len(gt_words) >= 3 and (gt_words.issubset(ext_words) or ext_words.issubset(gt_words)):
+        score = max(score, 0.70)
+    # Jaccard word-overlap bonus: for compound products sharing vocabulary
+    if len(gt_words) >= 3 and len(ext_words) >= 3:
+        intersection = gt_words & ext_words
+        union = gt_words | ext_words
+        jaccard = len(intersection) / len(union)
+        if len(intersection) >= 3 and jaccard >= 0.4:
+            score = max(score, 0.50 + jaccard * 0.40)
     return score
 
 
@@ -314,6 +341,15 @@ def compare_quantity(gt_val, ext_val):
         return True
     if g == "un" and re.match(r'\d', e):
         return True
+    # Bare count vs count + un: "2" matches "2un" (emballage de 2 = 2 unité)
+    bare_g = re.match(r'^(\d+)$', g)
+    count_e = re.match(r'^(\d+)un$', e)
+    if bare_g and count_e and bare_g.group(1) == count_e.group(1):
+        return True
+    bare_e = re.match(r'^(\d+)$', e)
+    count_g = re.match(r'^(\d+)un$', g)
+    if bare_e and count_g and bare_e.group(1) == count_g.group(1):
+        return True
 
     # GT multi-variant matching: GT has "A/B" (now "A-B" after norm), EXT matches one variant
     # Check original value for "/" or "ou" separating distinct size variants
@@ -403,6 +439,16 @@ def compare_quantity(gt_val, ext_val):
             mp_range2.group(4) == mp_single2.group(3) and
             float(mp_range2.group(2)) <= float(mp_single2.group(2)) <= float(mp_range2.group(3))):
             return True
+
+    # Multi-pack with weight vs count: "6-70g" matches "6un" (same item count)
+    mp_weight = re.match(r'^(\d+)-(\d+\.?\d*)(g|kg|ml|l)$', g)
+    count_un = re.match(r'^(\d+)un$', e)
+    if mp_weight and count_un and mp_weight.group(1) == count_un.group(1):
+        return True
+    mp_weight2 = re.match(r'^(\d+)-(\d+\.?\d*)(g|kg|ml|l)$', e)
+    count_un2 = re.match(r'^(\d+)un$', g)
+    if mp_weight2 and count_un2 and mp_weight2.group(1) == count_un2.group(1):
+        return True
 
     # Legacy: multi-pack with size range ("3-205-295g" matches "3-250g")
     range_match = re.match(r'(\d+)-(\d+\.?\d*)-(\d+\.?\d*)(\w+)', e)

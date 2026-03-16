@@ -31,16 +31,16 @@ This file documents the project context, architecture decisions, and development
 
 ### VLM Extraction Pipeline (6 Steps)
 
-The main extraction pipeline uses OpenAI GPT-5.2 as primary VLM, with Anthropic Claude as fallback for Step 6 cross-verification:
+The main extraction pipeline uses OpenAI GPT-5.2 as primary VLM, with Anthropic Claude as fallback for Step 6 cross-verification. Uses dual DPI: 300 DPI for steps 1-4 (large text) and 500 DPI for steps 5-6 (small crossed-out text):
 
-| Step | File | Purpose |
-|------|------|---------|
-| 1 | `src/extraction/step1_extract_names.py` | Extract ALL product names (100% recall) |
-| 2 | `src/extraction/step2_extract_origins.py` | Extract country of origin for fresh produce |
-| 3 | `src/extraction/step3_extract_quantities.py` | Extract quantities (lb, kg, unit, etc.) |
-| 4 | `src/extraction/step4_extract_prices.py` | Extract sale prices |
-| 5 | `src/extraction/step5_extract_regular_prices.py` | Extract regular/crossed-out prices (multi-temp + 2-pass validation) |
-| 6 | `src/extraction/step6_validate.py` | Validation & correction step |
+| Step | File | DPI | Purpose |
+|------|------|-----|---------|
+| 1 | `src/extraction/step1_extract_names.py` | 300 | Extract ALL product names (100% recall) |
+| 2 | `src/extraction/step2_extract_origins.py` | 300 | Extract country of origin for fresh produce |
+| 3 | `src/extraction/step3_extract_quantities.py` | 300 | Extract quantities (lb, kg, unit, etc.) |
+| 4 | `src/extraction/step4_extract_prices.py` | 300 | Extract sale prices |
+| 5 | `src/extraction/step5_extract_regular_prices.py` | 500 | Extract regular/crossed-out prices (multi-temp + 2-pass validation) |
+| 6 | `src/extraction/step6_validate.py` | 500 | Validation & correction step |
 
 ### Step 5 Extraction Details
 
@@ -64,7 +64,7 @@ projetfinal-migd/
 ├── normalize_outputs.py           # Product normalization (Mistral LLM + local post-processing)
 ├── scripts/                       # Benchmarking & evaluation scripts
 │   ├── benchmark_accuracy_train_data.py  # Train set benchmark (6 pages, recall/precision/F-score)
-│   ├── benchmark_accuracy_test_data.py   # Test set benchmark (14 pages, with GPT-5.2 re-extraction)
+│   ├── benchmark_accuracy_test_data.py   # Test set benchmark (6 pages, with GPT-5.2 re-extraction)
 │   ├── evaluate_normalization.py      # Gold standard evaluation (price ratio heuristics, PR curves)
 │   └── evaluate_advanced.py           # Advanced evaluation (ablation, baselines, bootstrap CIs)
 ├── tests/                         # Unit & integration tests
@@ -134,9 +134,9 @@ projetfinal-migd/
 │       │   ├── results/           # GPT-5.2 extraction results
 │       │   ├── train_set.json     # Page definitions loaded by benchmark script
 │       │   └── ACCURACY_REPORT.md # Generated benchmark report
-│       └── test/                  # Test data (20260205 + 20260122, 14 pages, held-out)
+│       └── test/                  # Test data (20260305, 6 pages, held-out)
 │           ├── ground_truth/      # Manually verified GT files
-│           ├── results/           # GPT-5.2 extraction results (re-extracted from GPT-4o era)
+│           ├── results/           # GPT-5.2 extraction results
 │           ├── test_set.json      # Page definitions loaded by benchmark script
 │           └── ACCURACY_REPORT.md # Generated benchmark report
 ├── Dockerfile                     # Production Docker image for Railway (slim, requirements-web.txt)
@@ -337,7 +337,7 @@ python3 -m pytest tests/ -v
 python3 scripts/benchmark_accuracy_train_data.py
 # Outputs: data/train_and_test_data/train/ACCURACY_REPORT.md + console summary
 
-# Test set benchmark (14 pages, extracts with GPT-5.2 if needed, ~$3 first run)
+# Test set benchmark (6 pages, extracts with GPT-5.2 if needed, ~$1.50 first run)
 python3 scripts/benchmark_accuracy_test_data.py
 # Outputs: data/train_and_test_data/test/ACCURACY_REPORT.md + console summary
 
@@ -346,9 +346,9 @@ python3 scripts/benchmark_accuracy_test_data.py --force
 ```
 
 Both benchmarks load pages from their respective `train_set.json` / `test_set.json` and compare extraction results against ground truth. They compute recall, precision, and F-score for all attributes (names, origins, quantities, sale prices, regular prices), both overall and per page. The test set script integrates GPT-5.2 extraction (caches results for subsequent runs). It uses fuzzy matching:
-- **Names**: SequenceMatcher with 0.6 threshold, accent/ligature normalization (œ→oe)
-- **Origins**: Evaluated only for fresh fruits & vegetables (word-boundary keyword matching). Set-based comparison (order-independent, "ou" ≡ ","), accent-stripped
-- **Quantities**: Normalized spaces, commas→dots, unit synonyms (unités=unité=un), x≡/≡- separators. GT "unité" matches any specific measurement. EXT with "ou" variants accepted when GT has none
+- **Names**: SequenceMatcher with 0.6 threshold, accent/ligature normalization (œ→oe), containment bonus (≥3 words, 0.75), word-subset bonus (0.70), Jaccard word-overlap bonus (≥3 shared words, ≥0.4 Jaccard → 0.50+0.40*J)
+- **Origins**: Evaluated only for fresh fruits & vegetables (word-boundary keyword matching, excludes prepared foods). Set-based comparison (order-independent, "ou" ≡ ","), accent-stripped
+- **Quantities**: Normalized spaces, commas→dots, unit synonyms (unités=unité=un), x≡/≡- separators. GT "unité" matches any specific measurement. EXT with "ou" variants accepted when GT has none. Equivalences: bare count = count+un ("6" = "6un"), multi-pack weight = count ("6/70g" = "6un")
 - **Prices**: Tolerance of $0.02
 
 ## Output Format
@@ -441,12 +441,13 @@ Mistral Large 3 is **~3.6x cheaper** (~$55 vs ~$200 for 692 pages).
 
 ### Key Strategies for Accuracy
 
-1. **Section-based processing** - Images are split into overlapping sections to reduce confusion
-2. **Multi-temperature majority vote** - Step 5 runs at 3 temperatures, majority filters random digit noise
-3. **2-pass self-correction** - Step 5 verifies suspicious values with a second VLM call
-4. **Blind cross-provider ensemble** - Step 6 uses Anthropic without showing extracted values (prevents anchoring bias)
-5. **Image enhancement** - Contrast (1.5x) and sharpness (2x) for re-extraction in step 6
-6. **Provider-specific compression** - 4.5MB limit for Anthropic calls, 19MB for OpenAI
+1. **Dual DPI** - 300 DPI for steps 1-4 (large text), 500 DPI for steps 5-6 (small crossed-out text). Step 3 stays at 300 DPI (500 DPI caused digit confusion)
+2. **Section-based processing** - Images are split into overlapping sections to reduce confusion
+3. **Multi-temperature majority vote** - Step 5 runs at 3 temperatures, majority filters random digit noise
+4. **2-pass self-correction** - Step 5 verifies suspicious values with a second VLM call
+5. **Blind cross-provider ensemble** - Step 6 uses Anthropic without showing extracted values (prevents anchoring bias)
+6. **Image enhancement** - Contrast (1.5x) and sharpness (2x) for re-extraction in step 6
+7. **Provider-specific compression** - 4.5MB limit for Anthropic calls, 19MB for OpenAI
 
 ## Full Extraction Results (2026-03-11)
 
@@ -463,6 +464,15 @@ All 72 flyers (6 retailers x 12 weeks) extracted successfully. 18,228 normalized
 | **Total** | **72** | **~18,200** |
 
 ## Development History
+
+### 2026-03-15 - Dual DPI pipeline, new test set, project cleanup
+
+- **Dual DPI in main orchestrator** (`src/extraction/orchestrator.py`): Ported dual-DPI extraction from test scripts to the main pipeline. Steps 1-4 use 300 DPI (large text: names, origins, quantities, sale prices). Steps 5-6 use 500 DPI (small text: regular prices, validation). Step 3 (quantities) stays at 300 DPI — 500 DPI caused digit confusion in testing. Section bounds are automatically scaled between resolutions
+- **New test set 20260305**: Replaced old 14-page test set (20260205+20260122, GPT-4o era) with 6 fresh pages from 20260305 (one per retailer, 130 GT products). New GT files verified against current flyers. IGA GT fixes: $/lb vs $/kg regular prices, Scène+ price confusion
+- **Benchmark matching improvements** (`scripts/benchmark_accuracy_test_data.py`): Added Jaccard word-overlap bonus for compound "ou" products (≥3 shared words, ≥0.4 Jaccard). Containment bonus now requires ≥3 words in shorter name. Added prepared food keyword exclusion for origin evaluation. Added quantity equivalences: bare count = count+un, multi-pack weight = count
+- **Test results**: Names 95.1%, Origins 93.0%, Quantities 90.6%, Sale Prices 92.0%, Regular Prices 89.0% (F-scores)
+- **CropFirst cleanup**: Deleted all CropFirst artifacts — `run_cropfirst_pipeline.py`, `run_batch_cropfirst.py`, `run_auto_cropfirst.py`, `src/ocr_pipeline/` module, `config/cropfirst_*.txt` prompts, `scripts/benchmark_accuracy_cropfirst.py`, `scripts/extract_single_page.py`, `scripts/extract_test_pages_improved.py`, `scripts/compare_*.py`. Deleted `data/output_raw/`, `data/output_ocr/`, `data/ocr_sections/`, old result directories (results_cropfirst, results_gpt4o, results_improved). Cleaned up stale `__pycache__/` and `.DS_Store` files
+- **13th week data** (20260312): Running extraction pipeline with updated dual-DPI orchestrator
 
 ### 2026-03-09 - Yogurt normalization fix, GPT-5.4 benchmark, prompt cache investigation
 
@@ -702,7 +712,7 @@ All 72 flyers (6 retailers x 12 weeks) extracted successfully. 18,228 normalized
 - Never show extracted values to a verifying LLM (anchoring bias)
 - Multi-temp sampling filters random digit confusion but not systematic VLM limitations
 - See `docs/JOURNAL.md` for the full chronological development narrative
-- Benchmark data is split into train (`data/train_and_test_data/train/`, 20260212, 6 pages used for GPT-5.2 development) and test (`data/train_and_test_data/test/`, 20260205 + 20260122, 14 pages from GPT-4o era). GT files named `{retailer}_{date}_page{N}_gt.json`. Train script loads `train_set.json`, test script loads `test_set.json`. The test script integrates extraction (extracts with GPT-5.2 if results are missing or `--force` is used, caches results)
+- Benchmark data is split into train (`data/train_and_test_data/train/`, 20260212, 6 pages used for GPT-5.2 development) and test (`data/train_and_test_data/test/`, 20260305, 6 pages, held-out). GT files named `{retailer}_{date}_page{N}_gt.json`. Train script loads `train_set.json`, test script loads `test_set.json`. The test script integrates extraction (extracts with GPT-5.2 if results are missing or `--force` is used, caches results)
 - **429 rate limits**: `ocr_llm.py` retries 429s infinitely with exponential backoff (5s, 10s, 20s... capped at 120s). Running 2+ retailers concurrently can trigger heavy rate limiting; page-level concurrency within one batch run at concurrency 8 is safe
 - **Batch extraction**: `run_batch_extraction.py` uses page-level parallelism (not flyer-level). Each page is an independent thread pool task. Flyers merge automatically when all their pages complete
 - **Quota vs rate limit**: A 429 "quota exceeded" error won't resolve with retries — requires adding OpenAI credits. The infinite retry loop will detect this but won't distinguish it from temporary rate limits

@@ -393,7 +393,8 @@ class ExtractionOrchestrator:
             start_step = 1
 
         # Steps that benefit from high resolution (500 DPI) — small text extraction
-        HIRES_STEPS = {3, 5, 6}  # quantities, regular prices, validation
+        # Step 3 (quantities) stays at 300 DPI — 500 DPI caused digit confusion
+        HIRES_STEPS = {5, 6}  # regular prices, validation
 
         # Compute scale factor for section bounds (step 1 stores bounds in lores coords)
         scale_factor = page_image_hires.height / page_image.height if page_image_hires.height != page_image.height else 1.0
@@ -492,35 +493,42 @@ class ExtractionOrchestrator:
         print(f"🔄 Max retries: {self.config.max_retries}")
         print()
 
-        # Convert PDF to images at two resolutions:
-        # - 300 DPI for steps 1, 2, 4 (large text: names, origins, sale prices)
-        # - 500 DPI for steps 3, 5, 6 (small text: quantities, regular prices, validation)
-        print("🖼️  Conversion du PDF en images (300 DPI + 500 DPI)...")
-        images_300 = convert_from_path(self.config.pdf_path, dpi=300, fmt='jpeg')
-        images_500 = convert_from_path(self.config.pdf_path, dpi=500, fmt='jpeg')
-        print(f"   Total pages: {len(images_300)}")
-        print()
-
         # Determine which pages to process
         if self.config.pages:
             pages_to_process = self.config.pages
             print(f"📋 Pages à traiter: {pages_to_process}")
         else:
-            pages_to_process = list(range(1, len(images_300) + 1))
-            print(f"📋 Traitement de TOUTES les pages (1-{len(images_300)})")
+            # Quick page count at minimal DPI
+            quick = convert_from_path(self.config.pdf_path, dpi=72, fmt='jpeg')
+            total_pages = len(quick)
+            del quick
+            pages_to_process = list(range(1, total_pages + 1))
+            print(f"📋 Traitement de TOUTES les pages (1-{total_pages})")
 
         print()
 
-        # Process each page
+        # Process each page — convert only the needed page(s) to save memory
+        # - 300 DPI for steps 1, 2, 4 (large text: names, origins, sale prices)
+        # - 500 DPI for steps 3, 5, 6 (small text: quantities, regular prices, validation)
         results = {}
 
         for page_num in pages_to_process:
-            if page_num < 1 or page_num > len(images_300):
-                print(f"⚠️  Page {page_num} ignorée (hors limites)")
+            print(f"🖼️  Conversion page {page_num} en images (300 DPI + 500 DPI)...")
+            try:
+                imgs_300 = convert_from_path(
+                    self.config.pdf_path, dpi=300, fmt='jpeg',
+                    first_page=page_num, last_page=page_num
+                )
+                imgs_500 = convert_from_path(
+                    self.config.pdf_path, dpi=500, fmt='jpeg',
+                    first_page=page_num, last_page=page_num
+                )
+                page_image_300 = imgs_300[0]
+                page_image_500 = imgs_500[0]
+                del imgs_300, imgs_500
+            except Exception as e:
+                print(f"⚠️  Page {page_num} ignorée (conversion impossible: {e})")
                 continue
-
-            page_image_300 = images_300[page_num - 1]
-            page_image_500 = images_500[page_num - 1]
 
             try:
                 result = self.process_page(page_num, page_image_300, page_image_500)
@@ -530,7 +538,9 @@ class ExtractionOrchestrator:
                 print(f"❌ Échec du traitement de la page {page_num}: {e}")
                 import traceback
                 traceback.print_exc()
-                continue
+            finally:
+                # Free image memory immediately after processing
+                del page_image_300, page_image_500
 
         # Summary
         print("=" * 80)

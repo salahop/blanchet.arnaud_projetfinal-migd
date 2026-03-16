@@ -96,7 +96,7 @@
       "price": 21.0,
       "category": "Surgelés",
       "normalized_name": "Crevettes avec sauce cocktail",
-      "comparable_name": "crevette avec sauce cocktail",
+      "comparable_name": "crevettes avec sauce cocktail",
       "unit_price": 61.76,
       "unit_type": "$/kg",
       "_anomaly_flags": [
@@ -565,7 +565,10 @@
       "_split_from": "Mini-pommes de terre assorties dorées ou rouges PC Little Gems",
       "comparable_name": "pomme de terre rouge",
       "unit_price": 7.35,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_6.7x"
+      ]
     },
     {
       "name": "Asperge",
@@ -1366,7 +1369,7 @@
       "price": 6.5,
       "category": "Pâtes, riz et céréales",
       "normalized_name": "Pâte phyllo",
-      "comparable_name": "pate phylo",
+      "comparable_name": "pate phyllo",
       "unit_price": 14.32,
       "unit_type": "$/kg"
     },

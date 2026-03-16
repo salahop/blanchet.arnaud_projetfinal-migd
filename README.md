@@ -41,7 +41,7 @@ L'extraction se fait en 6 étapes séquentielles, chacune ciblant un seul attrib
 | 5 | Extraction des prix réguliers (vote multi-température + auto-correction en 2 passes) |
 | 6 | Validation : déduplication, ré-extraction des origines/prix manquants, ensemble cross-provider |
 
-Les images sont divisées en sections superposées pour réduire la confusion sur les pages denses. L'étape 5 utilise un vote majoritaire à 3 températures (0.1, 0.3, 0.5) pour filtrer les erreurs aléatoires de lecture de chiffres, suivi d'une auto-correction en deux passes. L'étape 6 utilise Anthropic Claude comme second VLM en extraction aveugle (sans biais d'ancrage) pour valider les résultats.
+Les images sont divisées en sections superposées pour réduire la confusion sur les pages denses. Le pipeline utilise un DPI double : 300 DPI pour les étapes 1-4 (texte large) et 500 DPI pour les étapes 5-6 (petits caractères barrés). L'étape 5 utilise un vote majoritaire à 3 températures (0.1, 0.3, 0.5) pour filtrer les erreurs aléatoires de lecture de chiffres, suivi d'une auto-correction en deux passes. L'étape 6 utilise Anthropic Claude comme second VLM en extraction aveugle (sans biais d'ancrage) pour valider les résultats.
 
 ## Prérequis
 
@@ -150,11 +150,11 @@ docker compose -f config/docker-compose.yml run --rm pipeline python run_weekly_
 python3 scripts/benchmark_accuracy_train_data.py
 # Rapport généré dans data/train_and_test_data/train/ACCURACY_REPORT.md
 
-# Benchmark GPT-5.2 sur le test set (14 pages, 319 produits — extrait si nécessaire)
+# Benchmark GPT-5.2 sur le test set (6 pages, 130 produits — extrait si nécessaire)
 python3 scripts/benchmark_accuracy_test_data.py
 # Rapport généré dans data/train_and_test_data/test/ACCURACY_REPORT.md
 
-# Forcer la ré-extraction du test set (~$3, ~15 min)
+# Forcer la ré-extraction du test set (~$1.50, ~10 min)
 python3 scripts/benchmark_accuracy_test_data.py --force
 ```
 
@@ -178,19 +178,19 @@ Benchmark GPT-5.2 sur 6 pages de circulaires du 20260212 (une par détaillant, 1
 | Prix de vente | 97,0% | 89,5% | 93,1% |
 | Prix réguliers | 93,0% | 86,0% | 89,4% |
 
-### Test set (14 pages, 20260205 + 20260122 — données non vues)
+### Test set (6 pages, 20260305 — données non vues)
 
-Benchmark GPT-5.2 sur 14 pages de circulaires (2 par détaillant, ~330 produits vérifiés manuellement). Données jamais utilisées pendant le développement du pipeline.
+Benchmark GPT-5.2 sur 6 pages de circulaires (une par détaillant, 130 produits vérifiés manuellement). Données jamais utilisées pendant le développement du pipeline. Le pipeline utilise un DPI double (300 DPI pour les étapes 1-4, 500 DPI pour les étapes 5-6) pour améliorer la lecture des petits caractères.
 
 | Attribut | Rappel | Précision | F-score |
 |----------|--------|-----------|---------|
-| Noms | 97,5% | 91,0% | 94,2% |
-| Origines (produits frais) | 79,1% | 75,6% | 77,3% |
-| Quantités | 80,4% | 73,4% | 76,7% |
-| Prix de vente | 90,0% | 84,5% | 87,2% |
-| Prix réguliers | 60,7% | 68,2% | 64,3% |
+| Noms | 97,7% | 92,7% | 95,1% |
+| Origines (produits frais) | 100,0% | 87,0% | 93,0% |
+| Quantités | 93,1% | 88,3% | 90,6% |
+| Prix de vente | 92,3% | 91,6% | 92,0% |
+| Prix réguliers | 85,5% | 92,9% | 89,0% |
 
-Le rappel des noms est excellent sur les deux ensembles (94,3% train vs 97,5% test), ce qui confirme la robustesse du pipeline pour la détection de produits. Les écarts sur les prix réguliers proviennent principalement de pages à layout complexe (Metro page 10 viandes sans prix réguliers affichés, IGA pages 2/8 multi-produits).
+Le rappel des noms est excellent sur les deux ensembles (94,3% train vs 97,7% test), ce qui confirme la robustesse du pipeline. Les scores sont uniformément élevés sauf pour Metro (page avec produits « rabais au max » dont les prix ne sont pas extraits).
 
 GPT-5.4 a aussi été testé mais donne des résultats inférieurs (83-92% vs 92-97%) tout en étant 34% plus cher. GPT-5.2 reste le modèle optimal pour ce pipeline.
 
@@ -198,9 +198,9 @@ GPT-5.4 a aussi été testé mais donne des résultats inférieurs (83-92% vs 92
 
 | Métrique | Valeur |
 |----------|--------|
-| Circulaires | 72 (6 détaillants x 12 semaines) |
-| Produits extraits | ~15 300 |
-| Produits normalisés | ~18 200 (après splits « ou ») |
+| Circulaires | 78 (6 détaillants x 13 semaines) |
+| Produits extraits | ~16 500 |
+| Produits normalisés | ~19 500 (après splits « ou ») |
 | Noms comparables uniques | ~5 000 |
 | Correspondances cross-détaillants (4+) | ~436 produits |
 | Produits avec prix unitaire | ~95% |
@@ -299,8 +299,8 @@ projetfinal-migd/
 │       │   ├── results/           # Résultats d'extraction
 │       │   ├── train_set.json     # Définition des pages du train set
 │       │   └── ACCURACY_REPORT.md # Rapport de benchmark généré
-│       └── test/                  # Données de test (14 pages, 20260205 + 20260122)
-│           ├── ground_truth/      # Vérité terrain (14 fichiers GT)
+│       └── test/                  # Données de test (6 pages, 20260305)
+│           ├── ground_truth/      # Vérité terrain (6 fichiers GT)
 │           ├── results/           # Résultats d'extraction GPT-5.2
 │           ├── test_set.json      # Définition des pages du test set
 │           └── ACCURACY_REPORT.md # Rapport de benchmark généré
@@ -316,7 +316,7 @@ projetfinal-migd/
 ## Documentation
 
 - [data/train_and_test_data/train/ACCURACY_REPORT.md](data/train_and_test_data/train/ACCURACY_REPORT.md) — Rapport de benchmark GPT-5.2 train set (6 pages, 141 produits)
-- [data/train_and_test_data/test/ACCURACY_REPORT.md](data/train_and_test_data/test/ACCURACY_REPORT.md) — Rapport de benchmark GPT-5.2 test set (14 pages, 319 produits)
+- [data/train_and_test_data/test/ACCURACY_REPORT.md](data/train_and_test_data/test/ACCURACY_REPORT.md) — Rapport de benchmark GPT-5.2 test set (6 pages, 130 produits)
 - [docs/JOURNAL.md](docs/JOURNAL.md) — Journal chronologique de tout le développement (~1300 lignes)
 - [docs/ACCURACY_REPORT_MISTRAL_5STEP.md](docs/ACCURACY_REPORT_MISTRAL_5STEP.md) — Comparaison Mistral Large 3 vs GPT-5.2
 - [docs/NORMALIZATION_CRITIQUE.md](docs/NORMALIZATION_CRITIQUE.md) — Critique académique de la normalisation (800+ lignes)

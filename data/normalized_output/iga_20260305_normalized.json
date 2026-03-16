@@ -184,7 +184,7 @@
       "regular_price": 15.99,
       "category": "Poissons et fruits de mer",
       "normalized_name": "Filet de saumon coho surgelé",
-      "comparable_name": "filet de saumon surgele",
+      "comparable_name": "filet de saumon coho surgele",
       "unit_price": 19.82,
       "unit_type": "$/kg",
       "_flags": [
@@ -2513,7 +2513,10 @@
       "_split_from": "Fromage cantonnier Belle Crème, brie d’Alexis, brie double crème, brise du matin ou la raclette de Portneuf Alexis de Portneuf",
       "comparable_name": "fromage brie",
       "unit_price": 8.8,
-      "unit_type": "$/kg"
+      "unit_type": "$/kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Fromage brie double crème",
@@ -5149,7 +5152,7 @@
       "normalized_name": "Nettoyant multisurface",
       "category": "Produits ménagers",
       "_split_from": "Nettoyant Fantastik ou produits écologiques Planette ou Windex ou Scrubbing Bubbles ou 409 ou 950 mL Cleaner",
-      "comparable_name": "nettoyant multisurface",
+      "comparable_name": "nettoyant multi-surface",
       "unit_price": 6.31,
       "unit_type": "$/L"
     },
@@ -5370,7 +5373,7 @@
       "normalized_name": "Vin rouge Les Trois Pigeon",
       "category": "Boissons",
       "_split_from": "Vin blanc ou rouge Les Trois Pigeons ou Côtes du Rhône",
-      "comparable_name": "vin rouge les trois pignon",
+      "comparable_name": "vin rouge les trois pigeon",
       "unit_price": 19.99,
       "unit_type": "$/L"
     },

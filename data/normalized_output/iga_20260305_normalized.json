@@ -59,16 +59,16 @@
       "comparable_name": "boeuf",
       "unit_price": 15.17,
       "unit_type": "$/kg",
-      "_flags": [
-        "lb_kg_corrected_4.00x"
-      ],
       "qty_min": 0.05,
       "qty_max": 1.0,
       "qty_avg": 0.4084,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35,
+      "_flags": [
+        "lb_kg_corrected_4.00x"
+      ]
     },
     {
       "name": "Côtes de dos de porc St-Hubert BBQ fumé",
@@ -103,16 +103,16 @@
       "comparable_name": "aile de poulet",
       "unit_price": 8.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.335,
       "qty_max": 2.0,
       "qty_avg": 0.6682,
       "qty_unit": "kg",
       "reg_price_min": 5.49,
       "reg_price_max": 22.99,
-      "reg_price_avg": 14.74
+      "reg_price_avg": 14.74,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Côte de dos de porc frais St-Hubert",
@@ -272,7 +272,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Filets de saumon coho surgelé ou décongelé",
@@ -287,16 +287,16 @@
       "comparable_name": "filet de saumon",
       "unit_price": 19.82,
       "unit_type": "$/kg",
-      "_flags": [
-        "lb_kg_corrected_3.92x"
-      ],
       "qty_min": 0.1,
       "qty_max": 1.0,
       "qty_avg": 0.4603,
       "qty_unit": "kg",
       "reg_price_min": 5.7,
       "reg_price_max": 41.87,
-      "reg_price_avg": 16.06
+      "reg_price_avg": 16.06,
+      "_flags": [
+        "lb_kg_corrected_3.92x"
+      ]
     },
     {
       "name": "Hummus Fontaine Santé",
@@ -329,7 +329,7 @@
       "normalized_name": "Baba gannouj Fontaine Santé",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Hummus ou baba gannouj Fontaine Santé",
-      "comparable_name": "baba gannouj",
+      "comparable_name": "baba ghannouj",
       "unit_price": 8.68,
       "unit_type": "$/kg",
       "qty_min": 0.227,
@@ -507,7 +507,7 @@
       "quantity": "390 g ou 410 g",
       "price": 3.97,
       "regular_price": 7.99,
-      "normalized_name": "Fromage fondu tranché Singles Kraft cheddar",
+      "normalized_name": "Fromage fondu tranché Singles Kraft cheddar suisse",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Produit de fromage fondu tranché Kraft Extra Cheddar, Extra Suisse, Singles ou Velveeta",
       "comparable_name": "fromage",
@@ -529,7 +529,7 @@
       "quantity": "390 g ou 410 g",
       "price": 3.97,
       "regular_price": 7.99,
-      "normalized_name": "Fromage fondu Velveeta Kraft cheddar",
+      "normalized_name": "Fromage fondu Velveeta Kraft cheddar suisse",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Produit de fromage fondu tranché Kraft Extra Cheddar, Extra Suisse, Singles ou Velveeta",
       "comparable_name": "fromage",
@@ -881,16 +881,16 @@
       "comparable_name": "oeuf",
       "unit_price": 0.3,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ],
       "qty_min": 1.0,
       "qty_max": 30.0,
       "qty_avg": 13.3971,
       "qty_unit": "unit",
       "reg_price_min": 1.79,
       "reg_price_max": 32.99,
-      "reg_price_avg": 8.16
+      "reg_price_avg": 8.16,
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Beurre Compliments",
@@ -930,16 +930,16 @@
       "comparable_name": "fromage a la creme",
       "unit_price": 3.69,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.102,
       "qty_max": 0.54,
       "qty_avg": 0.2373,
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 8.49,
-      "reg_price_avg": 5.74
+      "reg_price_avg": 5.74,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Tomates Aylmer",
@@ -1165,7 +1165,7 @@
       "quantity": "374g à 488g / 525g / 285g ou 303g / 314mL / 250g à 290mL, 250g à 380g / 725g",
       "price": 4.99,
       "regular_price": 9.49,
-      "normalized_name": "Biscuit Christie Oreo",
+      "normalized_name": "Biscuit Christie Oreo Social Tea",
       "category": "Collations et confiseries",
       "_split_from": "Biscuits Christie ou Peek Freans ou The Social ou gâteaux Oreo ou tartinade Bleu & Bon ou Bonne Maman ou Laura Secord",
       "comparable_name": "biscuit",
@@ -1187,7 +1187,7 @@
       "quantity": "374g à 488g / 525g / 285g ou 303g / 314mL / 250g à 290mL, 250g à 380g / 725g",
       "price": 4.99,
       "regular_price": 9.49,
-      "normalized_name": "Biscuit Peek Freans Oreo",
+      "normalized_name": "Biscuit Peek Freans Oreo Christie Social Tea",
       "category": "Collations et confiseries",
       "_split_from": "Biscuits Christie ou Peek Freans ou The Social ou gâteaux Oreo ou tartinade Bleu & Bon ou Bonne Maman ou Laura Secord",
       "comparable_name": "biscuit",
@@ -1209,7 +1209,7 @@
       "quantity": "374g à 488g / 525g / 285g ou 303g / 314mL / 250g à 290mL, 250g à 380g / 725g",
       "price": 4.99,
       "regular_price": 9.49,
-      "normalized_name": "Biscuit The Social Oreo",
+      "normalized_name": "Biscuit The Social Oreo Christie Social Tea",
       "category": "Collations et confiseries",
       "_split_from": "Biscuits Christie ou Peek Freans ou The Social ou gâteaux Oreo ou tartinade Bleu & Bon ou Bonne Maman ou Laura Secord",
       "comparable_name": "biscuit",
@@ -1231,7 +1231,7 @@
       "quantity": "374g à 488g / 525g / 285g ou 303g / 314mL / 250g à 290mL, 250g à 380g / 725g",
       "price": 4.99,
       "regular_price": 9.49,
-      "normalized_name": "Biscuit Oreo Christie",
+      "normalized_name": "Biscuit Oreo Christie Social Tea",
       "category": "Collations et confiseries",
       "_split_from": "Biscuits Christie ou Peek Freans ou The Social ou gâteaux Oreo ou tartinade Bleu & Bon ou Bonne Maman ou Laura Secord",
       "comparable_name": "biscuit",
@@ -1599,16 +1599,16 @@
       "comparable_name": "detergent a lessive",
       "unit_price": 19.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ],
       "qty_min": 1.0,
       "qty_max": 5.52,
       "qty_avg": 3.3322,
       "qty_unit": "L",
       "reg_price_min": 7.69,
       "reg_price_max": 31.99,
-      "reg_price_avg": 18.78
+      "reg_price_avg": 18.78,
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Détergent à lessive Pods Gain",
@@ -1624,16 +1624,16 @@
       "comparable_name": "detergent a lessive",
       "unit_price": 19.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ],
       "qty_min": 1.0,
       "qty_max": 5.52,
       "qty_avg": 3.3322,
       "qty_unit": "L",
       "reg_price_min": 7.69,
       "reg_price_max": 31.99,
-      "reg_price_avg": 18.78
+      "reg_price_avg": 18.78,
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Détergent à lessive Flings",
@@ -1649,16 +1649,16 @@
       "comparable_name": "detergent a lessive",
       "unit_price": 19.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ],
       "qty_min": 1.0,
       "qty_max": 5.52,
       "qty_avg": 3.3322,
       "qty_unit": "L",
       "reg_price_min": 7.69,
       "reg_price_max": 31.99,
-      "reg_price_avg": 18.78
+      "reg_price_avg": 18.78,
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Détergent à lessive Ivory Neige",
@@ -1674,16 +1674,16 @@
       "comparable_name": "detergent a lessive",
       "unit_price": 19.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ],
       "qty_min": 1.0,
       "qty_max": 5.52,
       "qty_avg": 3.3322,
       "qty_unit": "L",
       "reg_price_min": 7.69,
       "reg_price_max": 31.99,
-      "reg_price_avg": 18.78
+      "reg_price_avg": 18.78,
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Détergent pour lave-vaisselle Cascade",
@@ -2432,16 +2432,16 @@
       "comparable_name": "melon",
       "unit_price": 5.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.4536,
       "qty_max": 4.0823,
       "qty_avg": 0.6467,
       "qty_unit": "kg",
       "reg_price_min": 1.79,
       "reg_price_max": 7.99,
-      "reg_price_avg": 4.25
+      "reg_price_avg": 4.25,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Fraise",
@@ -2614,16 +2614,16 @@
       "comparable_name": "tomate",
       "unit_price": 6.59,
       "unit_type": "$/kg",
-      "_flags": [
-        "lb_kg_corrected_2.57x"
-      ],
       "qty_min": 0.15,
       "qty_max": 1.3608,
       "qty_avg": 0.4953,
       "qty_unit": "kg",
       "reg_price_min": 1.58,
       "reg_price_max": 10.0,
-      "reg_price_avg": 5.33
+      "reg_price_avg": 5.33,
+      "_flags": [
+        "lb_kg_corrected_2.57x"
+      ]
     },
     {
       "name": "Tomate italienne Roma",
@@ -2640,16 +2640,16 @@
       "comparable_name": "tomate",
       "unit_price": 6.59,
       "unit_type": "$/kg",
-      "_flags": [
-        "lb_kg_corrected_2.57x"
-      ],
       "qty_min": 0.15,
       "qty_max": 1.3608,
       "qty_avg": 0.4953,
       "qty_unit": "kg",
       "reg_price_min": 1.58,
       "reg_price_max": 10.0,
-      "reg_price_avg": 5.33
+      "reg_price_avg": 5.33,
+      "_flags": [
+        "lb_kg_corrected_2.57x"
+      ]
     },
     {
       "name": "Pommes de terre fingerling à chair jaune La Gabrielle, La Raphaëlle",
@@ -2688,16 +2688,16 @@
       "comparable_name": "jus",
       "unit_price": 58.29,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_20.7x"
-      ],
       "qty_min": 0.2,
       "qty_max": 8.0,
       "qty_avg": 1.6655,
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 29.99,
-      "reg_price_avg": 6.13
+      "reg_price_avg": 6.13,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_20.7x"
+      ]
     },
     {
       "name": "Booster biologique Greenhouse",
@@ -3059,16 +3059,16 @@
       "comparable_name": "roti",
       "unit_price": 7.69,
       "unit_type": "$/kg",
-      "_flags": [
-        "lb_kg_corrected_2.63x"
-      ],
       "qty_min": 0.1,
       "qty_max": 1.0,
       "qty_avg": 0.4433,
       "qty_unit": "kg",
       "reg_price_min": 2.3,
       "reg_price_max": 48.99,
-      "reg_price_avg": 13.22
+      "reg_price_avg": 13.22,
+      "_flags": [
+        "lb_kg_corrected_2.63x"
+      ]
     },
     {
       "name": "Pilons de poulet frais",
@@ -3083,16 +3083,16 @@
       "comparable_name": "pilon de poulet",
       "unit_price": 7.69,
       "unit_type": "$/kg",
-      "_flags": [
-        "lb_kg_corrected_2.92x"
-      ],
       "qty_min": 0.4536,
       "qty_max": 2.0,
       "qty_avg": 0.5577,
       "qty_unit": "kg",
       "reg_price_min": 2.26,
       "reg_price_max": 17.98,
-      "reg_price_avg": 7.27
+      "reg_price_avg": 7.27,
+      "_flags": [
+        "lb_kg_corrected_2.92x"
+      ]
     },
     {
       "name": "Hauts de cuisse de poulet frais désossés",
@@ -3134,9 +3134,9 @@
       "qty_max": 1.8,
       "qty_avg": 0.5014,
       "qty_unit": "kg",
-      "reg_price_min": 5.88,
+      "reg_price_min": 5.44,
       "reg_price_max": 19.82,
-      "reg_price_avg": 10.56
+      "reg_price_avg": 10.4
     },
     {
       "name": "Viande de gibier pour fondue chinoise surgelée Gibiers Canabec (duo/or)",
@@ -3151,16 +3151,16 @@
       "comparable_name": "viande de gibier pour fondue chinoise gibiers canabec",
       "unit_price": 66.6,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.15,
       "qty_max": 0.15,
       "qty_avg": 0.15,
       "qty_unit": "kg",
       "reg_price_min": 20.99,
       "reg_price_max": 20.99,
-      "reg_price_avg": 20.99
+      "reg_price_avg": 20.99,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Pâté de canard champêtre surgelé Lac Brome",
@@ -3204,7 +3204,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Keftas de porc assaisonnés frais",
@@ -3225,7 +3225,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Lanière de boeuf mariné",
@@ -3247,7 +3247,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Lanière de porc mariné",
@@ -3269,7 +3269,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Lanière de poulet mariné",
@@ -3356,7 +3356,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Escalopes de porc frais",
@@ -3378,7 +3378,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Côtes levées de flanc de porc frais",
@@ -3394,16 +3394,16 @@
       "comparable_name": "porc",
       "unit_price": 11.0,
       "unit_type": "$/kg",
-      "_flags": [
-        "lb_kg_corrected_2.60x"
-      ],
       "qty_min": 0.1,
       "qty_max": 2.09,
       "qty_avg": 0.5006,
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26,
+      "_flags": [
+        "lb_kg_corrected_2.60x"
+      ]
     },
     {
       "name": "Pâté impérial surgelé Valeur Plus",
@@ -3523,16 +3523,16 @@
       "comparable_name": "bologne",
       "unit_price": 5.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.1,
       "qty_max": 0.8,
       "qty_avg": 0.5085,
       "qty_unit": "kg",
       "reg_price_min": 2.39,
       "reg_price_max": 8.49,
-      "reg_price_avg": 6.01
+      "reg_price_avg": 6.01,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pâté au poulet Plaisirs Gastronomiques",
@@ -3546,16 +3546,16 @@
       "comparable_name": "pate",
       "unit_price": 8.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg_$/L"
-      ],
       "qty_min": 0.024,
       "qty_max": 3.5,
       "qty_avg": 0.4839,
       "qty_unit": "kg",
       "reg_price_min": 1.29,
       "reg_price_max": 29.99,
-      "reg_price_avg": 6.32
+      "reg_price_avg": 6.32,
+      "_anomaly_flags": [
+        "unit_vs_$/kg_$/L"
+      ]
     },
     {
       "name": "Pepperoni Caserta Roma",
@@ -3738,7 +3738,7 @@
       "quantity": "170 à 400 g",
       "price": 5.99,
       "regular_price": 7.99,
-      "normalized_name": "Fromage feta Saputo mozzarella",
+      "normalized_name": "Fromage feta Saputo mozzarella ricotta",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage feta ou bocconcini Saputo ou ricotta Fiorella ou di Campagna Treccia di mozzarella fresca ou fromage chèvre des neiges Alexis de Portneuf",
       "comparable_name": "fromage",
@@ -3760,7 +3760,7 @@
       "quantity": "170 à 400 g",
       "price": 5.99,
       "regular_price": 7.99,
-      "normalized_name": "Fromage bocconcini Saputo mozzarella",
+      "normalized_name": "Fromage bocconcini Saputo mozzarella feta ricotta",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage feta ou bocconcini Saputo ou ricotta Fiorella ou di Campagna Treccia di mozzarella fresca ou fromage chèvre des neiges Alexis de Portneuf",
       "comparable_name": "fromage",
@@ -3782,7 +3782,7 @@
       "quantity": "170 à 400 g",
       "price": 5.99,
       "regular_price": 7.99,
-      "normalized_name": "Fromage ricotta Fiorella mozzarella",
+      "normalized_name": "Fromage ricotta Fiorella mozzarella feta",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage feta ou bocconcini Saputo ou ricotta Fiorella ou di Campagna Treccia di mozzarella fresca ou fromage chèvre des neiges Alexis de Portneuf",
       "comparable_name": "fromage",
@@ -3804,7 +3804,7 @@
       "quantity": "170 à 400 g",
       "price": 5.99,
       "regular_price": 7.99,
-      "normalized_name": "Fromage treccia di mozzarella fresca di Campagna feta",
+      "normalized_name": "Fromage treccia di mozzarella fresca di Campagna feta ricotta",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage feta ou bocconcini Saputo ou ricotta Fiorella ou di Campagna Treccia di mozzarella fresca ou fromage chèvre des neiges Alexis de Portneuf",
       "comparable_name": "fromage",
@@ -3826,7 +3826,7 @@
       "quantity": "170 à 400 g",
       "price": 5.99,
       "regular_price": 7.99,
-      "normalized_name": "Fromage de chèvre des neiges Alexis de Portneuf mozzarella",
+      "normalized_name": "Fromage de chèvre des neiges Alexis de Portneuf mozzarella feta ricotta",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage feta ou bocconcini Saputo ou ricotta Fiorella ou di Campagna Treccia di mozzarella fresca ou fromage chèvre des neiges Alexis de Portneuf",
       "comparable_name": "fromage",
@@ -4053,7 +4053,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Macaroni au fromage et saumon fumé Fumoirs Gosselin",
@@ -4223,7 +4223,7 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49
     },
     {
       "name": "Roulade de saumon atlantique farci frais",
@@ -4242,7 +4242,7 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49
     },
     {
       "name": "Plateau de 20 sushis assortis",
@@ -4412,7 +4412,7 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49
     },
     {
       "name": "Pizza aux fruits de mer surgelée La Fisherie",
@@ -4574,16 +4574,16 @@
       "comparable_name": "repas",
       "unit_price": 6.49,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.073,
       "qty_max": 1.3,
       "qty_avg": 0.5079,
       "qty_unit": "kg",
       "reg_price_min": 1.29,
       "reg_price_max": 26.99,
-      "reg_price_avg": 9.48
+      "reg_price_avg": 9.48,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pain farci surgelé C'est prêt!",
@@ -4654,7 +4654,7 @@
       "quantity": "170g",
       "price": 6.49,
       "regular_price": 7.29,
-      "normalized_name": "Fromage bleu Monsieur Gustav gouda",
+      "normalized_name": "Fromage bleu Monsieur Gustav gouda suisse",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage gouda, bleu ou suisse Monsieur Gustav",
       "comparable_name": "fromage",
@@ -4704,16 +4704,16 @@
       "comparable_name": "fromage",
       "unit_price": 6.49,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.085,
       "qty_max": 1.18,
       "qty_avg": 0.3024,
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 37.99,
-      "reg_price_avg": 8.96
+      "reg_price_avg": 8.96,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Fromage de chèvre Soignon",
@@ -4729,16 +4729,16 @@
       "comparable_name": "fromage",
       "unit_price": 6.49,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.085,
       "qty_max": 1.18,
       "qty_avg": 0.3024,
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 37.99,
-      "reg_price_avg": 8.96
+      "reg_price_avg": 8.96,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Fromage à griller doré-mi Saputo",
@@ -4861,16 +4861,16 @@
       "comparable_name": "fromage",
       "unit_price": 7.49,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.085,
       "qty_max": 1.18,
       "qty_avg": 0.3024,
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 37.99,
-      "reg_price_avg": 8.96
+      "reg_price_avg": 8.96,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Fromage Halloumi Tre Stelle",
@@ -4886,16 +4886,16 @@
       "comparable_name": "fromage",
       "unit_price": 7.49,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.085,
       "qty_max": 1.18,
       "qty_avg": 0.3024,
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 37.99,
-      "reg_price_avg": 8.96
+      "reg_price_avg": 8.96,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Jambon émincé Paysan",
@@ -4911,16 +4911,16 @@
       "comparable_name": "jambon",
       "unit_price": 11.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.1,
       "qty_max": 6.153,
       "qty_avg": 0.4083,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 19.99,
-      "reg_price_avg": 8.59
+      "reg_price_avg": 8.59,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Jambon haché Paysan",
@@ -4936,16 +4936,16 @@
       "comparable_name": "jambon",
       "unit_price": 11.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.1,
       "qty_max": 6.153,
       "qty_avg": 0.4083,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 19.99,
-      "reg_price_avg": 8.59
+      "reg_price_avg": 8.59,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Jambon fumé Forêt-Noire Gaspésien",
@@ -5225,16 +5225,16 @@
       "comparable_name": "pain",
       "unit_price": 3.49,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.1,
       "qty_max": 1.65,
       "qty_avg": 0.5277,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 16.99,
-      "reg_price_avg": 5.45
+      "reg_price_avg": 5.45,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Crêpes garnies Paysan Breton",
@@ -5477,7 +5477,7 @@
       "quantity": "340g",
       "price": 2.49,
       "regular_price": 3.99,
-      "normalized_name": "Pain à salade Compliments hamburger",
+      "normalized_name": "Pain à salade Compliments hamburger hot dog",
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Muffins anglais, bagels, pains à hamburger ou à hot dog, pains à salade ou tortillas Compliments",
       "comparable_name": "pain",
@@ -5697,7 +5697,7 @@
       "quantity": "284g à 400g ou 6x38g ou 400g",
       "price": 5.99,
       "regular_price": 11.49,
-      "normalized_name": "Céréale Jordans granola",
+      "normalized_name": "Céréale Jordans granola gruau",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales granola ou gruau instantané biologiques Nature's Path ou céréales Jordans",
       "comparable_name": "cereale",
@@ -5834,16 +5834,16 @@
       "comparable_name": "granola",
       "unit_price": 5.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.113,
       "qty_max": 1.0,
       "qty_avg": 0.3922,
       "qty_unit": "kg",
       "reg_price_min": 4.99,
       "reg_price_max": 16.79,
-      "reg_price_avg": 9.68
+      "reg_price_avg": 9.68,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Gruau assorti",
@@ -6750,16 +6750,16 @@
       "comparable_name": "sucre",
       "unit_price": 21.63,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_7.2x"
-      ],
       "qty_min": 0.1,
       "qty_max": 2.0,
       "qty_avg": 1.2525,
       "qty_unit": "kg",
       "reg_price_min": 2.49,
       "reg_price_max": 19.79,
-      "reg_price_avg": 5.27
+      "reg_price_avg": 5.27,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_7.2x"
+      ]
     },
     {
       "name": "Fudge à l'érable Laura Secord",
@@ -6796,16 +6796,16 @@
       "comparable_name": "mini cone glace maple time",
       "unit_price": 89.9,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.1,
       "qty_max": 0.1,
       "qty_avg": 0.1,
       "qty_unit": "kg",
       "reg_price_min": 11.49,
       "reg_price_max": 11.49,
-      "reg_price_avg": 11.49
+      "reg_price_avg": 11.49,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Friandises Original tire éponge au chocolat",
@@ -8028,7 +8028,7 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49
     },
     {
       "name": "Vin blanc Revolution",
@@ -9212,16 +9212,16 @@
       "comparable_name": "filet de saumon",
       "unit_price": 35.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.1,
       "qty_max": 1.0,
       "qty_avg": 0.4603,
       "qty_unit": "kg",
       "reg_price_min": 5.7,
       "reg_price_max": 41.87,
-      "reg_price_avg": 16.06
+      "reg_price_avg": 16.06,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Fromage grand cheddar Agropur",
@@ -9265,7 +9265,7 @@
       "quantity": "400g",
       "price": 13.49,
       "regular_price": 14.99,
-      "normalized_name": "Fromage cheddar grand Agropur gouda",
+      "normalized_name": "Fromage cheddar grand Agropur gouda suisse",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage grand cheddar Agropur ou fromage gouda ou suisse Monsieur Gustav",
       "comparable_name": "fromage",
@@ -9287,7 +9287,7 @@
       "quantity": "400g",
       "price": 13.49,
       "regular_price": 14.99,
-      "normalized_name": "Fromage gouda Monsieur Gustav cheddar",
+      "normalized_name": "Fromage gouda Monsieur Gustav cheddar suisse",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage grand cheddar Agropur ou fromage gouda ou suisse Monsieur Gustav",
       "comparable_name": "fromage",
@@ -9309,7 +9309,7 @@
       "quantity": "400g",
       "price": 13.49,
       "regular_price": 14.99,
-      "normalized_name": "Fromage suisse Monsieur Gustav cheddar",
+      "normalized_name": "Fromage suisse Monsieur Gustav cheddar gouda",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage grand cheddar Agropur ou fromage gouda ou suisse Monsieur Gustav",
       "comparable_name": "fromage",
@@ -9486,16 +9486,16 @@
       "comparable_name": "creme",
       "unit_price": 66.44,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.03,
       "qty_max": 4.0,
       "qty_avg": 0.7646,
       "qty_unit": "L",
       "reg_price_min": 2.29,
       "reg_price_max": 58.99,
-      "reg_price_avg": 8.63
+      "reg_price_avg": 8.63,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Sirop de maïs Crown",
@@ -9596,16 +9596,16 @@
       "comparable_name": "extrait de vanille compliment",
       "unit_price": 95.92,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.125,
       "qty_max": 0.125,
       "qty_avg": 0.125,
       "qty_unit": "L",
       "reg_price_min": 16.79,
       "reg_price_max": 16.79,
-      "reg_price_avg": 16.79
+      "reg_price_avg": 16.79,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Sirop d’érable pur Beaurivage",
@@ -9897,16 +9897,16 @@
       "comparable_name": "melange a gateau",
       "unit_price": 4.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.226,
       "qty_max": 0.6,
       "qty_avg": 0.4269,
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 7.99,
-      "reg_price_avg": 5.28
+      "reg_price_avg": 5.28,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Mélange St-Hubert pour biscuits au sucre à la crème",
@@ -10115,16 +10115,16 @@
       "comparable_name": "lait",
       "unit_price": 14.97,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_6.0x"
-      ],
       "qty_min": 0.3,
       "qty_max": 4.0,
       "qty_avg": 2.1639,
       "qty_unit": "L",
       "reg_price_min": 1.99,
       "reg_price_max": 10.29,
-      "reg_price_avg": 5.81
+      "reg_price_avg": 5.81,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_6.0x"
+      ]
     },
     {
       "name": "Sauce dulce de leche Eagle Brand",
@@ -10413,17 +10413,17 @@
       "comparable_name": "the",
       "unit_price": 19.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_99.9x",
-        "likely_multipack(ratio=120.2x)"
-      ],
       "qty_min": 1.0,
       "qty_max": 72.0,
       "qty_avg": 8.2703,
       "qty_unit": "unit",
       "reg_price_min": 2.99,
       "reg_price_max": 22.99,
-      "reg_price_avg": 8.69
+      "reg_price_avg": 8.69,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_99.9x",
+        "likely_multipack(ratio=120.2x)"
+      ]
     },
     {
       "name": "Seta Lavender Latte (latté lavande)",
@@ -10454,16 +10454,16 @@
       "comparable_name": "the",
       "unit_price": 749.75,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 1.0,
       "qty_max": 72.0,
       "qty_avg": 8.2703,
       "qty_unit": "unit",
       "reg_price_min": 2.99,
       "reg_price_max": 22.99,
-      "reg_price_avg": 8.69
+      "reg_price_avg": 8.69,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Latté avec superaliments Seta",
@@ -10495,16 +10495,16 @@
       "comparable_name": "creme",
       "unit_price": 499.83,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_26.3x"
-      ],
       "qty_min": 0.03,
       "qty_max": 4.0,
       "qty_avg": 0.7646,
       "qty_unit": "L",
       "reg_price_min": 2.29,
       "reg_price_max": 58.99,
-      "reg_price_avg": 8.63
+      "reg_price_avg": 8.63,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_26.3x"
+      ]
     },
     {
       "name": "Collagène marin poudre sans saveur MCS",
@@ -10556,17 +10556,17 @@
       "comparable_name": "boisson tout-en-un goodprotein",
       "unit_price": 52.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_high",
-        "unit_vs_$/kg"
-      ],
       "qty_min": 1.0,
       "qty_max": 1.0,
       "qty_avg": 1.0,
       "qty_unit": "unit",
       "reg_price_min": 61.99,
       "reg_price_max": 61.99,
-      "reg_price_avg": 61.99
+      "reg_price_avg": 61.99,
+      "_anomaly_flags": [
+        "implausible_unit_price_high",
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "RenewLife",
@@ -10598,16 +10598,16 @@
       "comparable_name": "eau",
       "unit_price": 81.73,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_51.4x"
-      ],
       "qty_min": 0.11,
       "qty_max": 14.0,
       "qty_avg": 5.1903,
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.31
+      "reg_price_avg": 6.31,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_51.4x"
+      ]
     },
     {
       "name": "Boisson tout-en-un Good Protein",
@@ -10664,16 +10664,16 @@
       "comparable_name": "vaporisateur mal de gorge echinaforce a. vogel",
       "unit_price": 566.33,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.03,
       "qty_max": 0.03,
       "qty_avg": 0.03,
       "qty_unit": "L",
       "reg_price_min": 18.99,
       "reg_price_max": 18.99,
-      "reg_price_avg": 18.99
+      "reg_price_avg": 18.99,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Oméga-3 Nature's Way NutraSea +D",
@@ -10709,17 +10709,17 @@
       "comparable_name": "nettoyant",
       "unit_price": 91.96,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "implausible_unit_price_high",
-        "cross_retailer_outlier_14.6x"
-      ],
       "qty_min": 0.163,
       "qty_max": 6.4,
       "qty_avg": 1.2485,
       "qty_unit": "L",
       "reg_price_min": 1.79,
       "reg_price_max": 47.49,
-      "reg_price_avg": 7.71
+      "reg_price_avg": 7.71,
+      "_anomaly_flags": [
+        "implausible_unit_price_high",
+        "cross_retailer_outlier_14.6x"
+      ]
     },
     {
       "name": "Huile d’amande douce pure NOW",
@@ -10734,16 +10734,16 @@
       "comparable_name": "huile",
       "unit_price": 35.92,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_7.1x"
-      ],
       "qty_min": 0.03,
       "qty_max": 3.0,
       "qty_avg": 1.8641,
       "qty_unit": "L",
       "reg_price_min": 5.99,
       "reg_price_max": 53.99,
-      "reg_price_avg": 13.56
+      "reg_price_avg": 13.56,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_7.1x"
+      ]
     },
     {
       "name": "Complexe collagène pour articulation ABIO Précision",
@@ -10779,17 +10779,17 @@
       "comparable_name": "creme",
       "unit_price": 1666.33,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "implausible_unit_price_high",
-        "cross_retailer_outlier_87.7x"
-      ],
       "qty_min": 0.03,
       "qty_max": 4.0,
       "qty_avg": 0.7646,
       "qty_unit": "L",
       "reg_price_min": 2.29,
       "reg_price_max": 58.99,
-      "reg_price_avg": 8.63
+      "reg_price_avg": 8.63,
+      "_anomaly_flags": [
+        "implausible_unit_price_high",
+        "cross_retailer_outlier_87.7x"
+      ]
     }
   ],
   "_normalization_completed": true

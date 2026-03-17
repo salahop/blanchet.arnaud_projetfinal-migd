@@ -38,15 +38,15 @@
       "comparable_name": "avocat",
       "unit_price": 0.6,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 5 unité",
       "qty_min": 1.0,
       "qty_max": 6.0,
       "qty_avg": 3.2542,
       "qty_unit": "unit",
       "reg_price_min": 1.49,
       "reg_price_max": 11.99,
-      "reg_price_avg": 5.33
+      "reg_price_avg": 5.33,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 5 unité"
     },
     {
       "name": "Oranges Navel sans pépins",
@@ -108,9 +108,9 @@
       "qty_max": 1.8,
       "qty_avg": 0.5014,
       "qty_unit": "kg",
-      "reg_price_min": 5.88,
+      "reg_price_min": 5.44,
       "reg_price_max": 19.82,
-      "reg_price_avg": 10.56
+      "reg_price_avg": 10.4
     },
     {
       "name": "Bleuets chopine",
@@ -175,7 +175,7 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49
     },
     {
       "name": "Tilapia rouge entier",
@@ -316,7 +316,7 @@
       "price": 3.99,
       "regular_price": 8.29,
       "origin": "Canada",
-      "normalized_name": "Fromage bocconcini Saputo mozzarella",
+      "normalized_name": "Fromage bocconcini Saputo mozzarella feta ricotta",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage bocconcini, mozzarella fresca ou ricotta di campana Saputo ou fromage bocconcini ou feta Tre Stelle",
       "comparable_name": "fromage",
@@ -339,7 +339,7 @@
       "price": 3.99,
       "regular_price": 8.29,
       "origin": "Canada",
-      "normalized_name": "Fromage mozzarella fresca Saputo feta",
+      "normalized_name": "Fromage mozzarella fresca Saputo feta ricotta",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage bocconcini, mozzarella fresca ou ricotta di campana Saputo ou fromage bocconcini ou feta Tre Stelle",
       "comparable_name": "fromage",
@@ -362,7 +362,7 @@
       "price": 3.99,
       "regular_price": 8.29,
       "origin": "Canada",
-      "normalized_name": "Fromage ricotta di campana Saputo mozzarella",
+      "normalized_name": "Fromage ricotta di campana Saputo mozzarella feta",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage bocconcini, mozzarella fresca ou ricotta di campana Saputo ou fromage bocconcini ou feta Tre Stelle",
       "comparable_name": "fromage",
@@ -385,7 +385,7 @@
       "price": 3.99,
       "regular_price": 8.29,
       "origin": "Canada",
-      "normalized_name": "Fromage bocconcini Tre Stelle mozzarella",
+      "normalized_name": "Fromage bocconcini Tre Stelle mozzarella feta ricotta",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage bocconcini, mozzarella fresca ou ricotta di campana Saputo ou fromage bocconcini ou feta Tre Stelle",
       "comparable_name": "fromage",
@@ -408,7 +408,7 @@
       "price": 3.99,
       "regular_price": 8.29,
       "origin": "Canada",
-      "normalized_name": "Fromage feta Tre Stelle mozzarella",
+      "normalized_name": "Fromage feta Tre Stelle mozzarella ricotta",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage bocconcini, mozzarella fresca ou ricotta di campana Saputo ou fromage bocconcini ou feta Tre Stelle",
       "comparable_name": "fromage",
@@ -499,15 +499,18 @@
       "comparable_name": "poulet",
       "unit_price": 0.5,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 30 unité",
       "qty_min": 0.022,
       "qty_max": 2.0,
       "qty_avg": 0.5784,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 54.99,
-      "reg_price_avg": 13.45
+      "reg_price_avg": 13.45,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ],
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 30 unité"
     },
     {
       "name": "Plat shawarma boeuf",
@@ -523,16 +526,16 @@
       "comparable_name": "boeuf",
       "unit_price": 14.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.05,
       "qty_max": 1.0,
       "qty_avg": 0.4084,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pâtes alimentaires Valdigrano",
@@ -648,7 +651,7 @@
       "quantity": "600-850 g",
       "price": 4.99,
       "regular_price": 7.99,
-      "normalized_name": "Pâte filo surgelée Elzymi feuilletée",
+      "normalized_name": "Pâte filo surgelée Elzymi feuilletée à tarte",
       "category": "Surgelés",
       "_split_from": "Tarte, feuilleté ou pâte filo surgelés Elzymi",
       "comparable_name": "pate",
@@ -692,7 +695,7 @@
       "quantity": "504 g",
       "price": 3.99,
       "regular_price": 6.49,
-      "normalized_name": "Bouillon de poulet en cube Maggi de légume",
+      "normalized_name": "Bouillon de poulet en cube Maggi de légume de légume de légume de légume",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Bouillon de poulet ou légumes en cubes Maggi",
       "comparable_name": "bouillon",
@@ -1348,16 +1351,16 @@
       "comparable_name": "eau",
       "unit_price": 9.98,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_7.4x"
-      ],
       "qty_min": 0.11,
       "qty_max": 14.0,
       "qty_avg": 5.1903,
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.31
+      "reg_price_avg": 6.31,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_7.4x"
+      ]
     },
     {
       "name": "Eau de rose Cedar",
@@ -1372,16 +1375,16 @@
       "comparable_name": "eau",
       "unit_price": 9.98,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_7.4x"
-      ],
       "qty_min": 0.11,
       "qty_max": 14.0,
       "qty_avg": 5.1903,
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.31
+      "reg_price_avg": 6.31,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_7.4x"
+      ]
     },
     {
       "name": "Levure instantanée Pakmaya",
@@ -1463,16 +1466,16 @@
       "comparable_name": "huile",
       "unit_price": 3.0,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.03,
       "qty_max": 3.0,
       "qty_avg": 1.8641,
       "qty_unit": "L",
       "reg_price_min": 5.99,
       "reg_price_max": 53.99,
-      "reg_price_avg": 13.56
+      "reg_price_avg": 13.56,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Crème de pistaches Favuzzi",
@@ -1487,17 +1490,17 @@
       "comparable_name": "creme",
       "unit_price": 83.28,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high",
-        "cross_retailer_outlier_5.4x"
-      ],
       "qty_min": 0.03,
       "qty_max": 4.0,
       "qty_avg": 0.7646,
       "qty_unit": "L",
       "reg_price_min": 2.29,
       "reg_price_max": 58.99,
-      "reg_price_avg": 8.63
+      "reg_price_avg": 8.63,
+      "_anomaly_flags": [
+        "implausible_unit_price_high",
+        "cross_retailer_outlier_5.4x"
+      ]
     },
     {
       "name": "Papier parchemin Selection",
@@ -2202,16 +2205,16 @@
       "comparable_name": "gourgane",
       "unit_price": 6.59,
       "unit_type": "$/kg",
-      "_flags": [
-        "lb_kg_corrected_2.67x"
-      ],
       "qty_min": 0.4536,
       "qty_max": 0.4536,
       "qty_avg": 0.4536,
       "qty_unit": "kg",
       "reg_price_min": 3.62,
       "reg_price_max": 7.99,
-      "reg_price_avg": 5.26
+      "reg_price_avg": 5.26,
+      "_flags": [
+        "lb_kg_corrected_2.67x"
+      ]
     },
     {
       "name": "Cerises jumbo",
@@ -2949,7 +2952,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Boeuf désossé (blade roast)",
@@ -3908,19 +3911,19 @@
       "comparable_name": "poitrine de dinde",
       "unit_price": 3.29,
       "unit_type": "$/unit",
-      "_flags": [
-        "lb_kg_corrected_3.43x"
-      ],
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.1,
       "qty_max": 1.2,
       "qty_avg": 0.2338,
       "qty_unit": "kg",
       "reg_price_min": 3.09,
       "reg_price_max": 31.99,
-      "reg_price_avg": 6.3
+      "reg_price_avg": 6.3,
+      "_flags": [
+        "lb_kg_corrected_3.43x"
+      ],
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Prosciutto cotto Marc Angelo",
@@ -3935,16 +3938,16 @@
       "comparable_name": "prosciutto cotto marc angelo",
       "unit_price": 3.99,
       "unit_type": "$/unit",
-      "_flags": [
-        "lb_kg_corrected_4.54x"
-      ],
       "qty_min": 1.0,
       "qty_max": 1.0,
       "qty_avg": 1.0,
       "qty_unit": "unit",
       "reg_price_min": 8.21,
       "reg_price_max": 8.21,
-      "reg_price_avg": 8.21
+      "reg_price_avg": 8.21,
+      "_flags": [
+        "lb_kg_corrected_4.54x"
+      ]
     },
     {
       "name": "Viande de boeuf fumée, rôtie ou pastrami Deli Classic",
@@ -3965,7 +3968,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Jambon polonais Clément Le Gourmand",
@@ -4171,16 +4174,16 @@
       "comparable_name": "pizza",
       "unit_price": 10.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(ratio=94.2x)"
-      ],
       "qty_min": 0.125,
       "qty_max": 2.0,
       "qty_avg": 0.5706,
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 50.0,
-      "reg_price_avg": 9.75
+      "reg_price_avg": 9.75,
+      "_anomaly_flags": [
+        "likely_multipack(ratio=94.2x)"
+      ]
     },
     {
       "name": "Croissant aux amandes",
@@ -4389,7 +4392,7 @@
       "normalized_name": "Baba ghannouj Adonis",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Sauce à l’ail, hummus ou baba ghannouj Adonis",
-      "comparable_name": "baba gannouj",
+      "comparable_name": "baba ghannouj",
       "unit_price": 14.09,
       "unit_type": "$/kg",
       "qty_min": 0.227,
@@ -4733,16 +4736,16 @@
       "comparable_name": "eau",
       "unit_price": 0.25,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.11,
       "qty_max": 14.0,
       "qty_avg": 5.1903,
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.31
+      "reg_price_avg": 6.31,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Pepsi",
@@ -4818,7 +4821,7 @@
       "quantity": "180-205g",
       "price": 2.5,
       "regular_price": 5.29,
-      "normalized_name": "Croustille Sun Chips Ruffle",
+      "normalized_name": "Croustille Sun Chips Ruffle Ruffle Ruffle Ruffle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Ruffles ou Sun Chips",
       "comparable_name": "croustille",

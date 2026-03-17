@@ -39,16 +39,16 @@
       "comparable_name": "orange",
       "unit_price": 2.18,
       "unit_type": "$/kg",
-      "_flags": [
-        "lb_kg_corrected_2.52x"
-      ],
       "qty_min": 0.4536,
       "qty_max": 3.6287,
       "qty_avg": 1.2162,
       "qty_unit": "kg",
       "reg_price_min": 1.13,
       "reg_price_max": 8.99,
-      "reg_price_avg": 5.43
+      "reg_price_avg": 5.43,
+      "_flags": [
+        "lb_kg_corrected_2.52x"
+      ]
     },
     {
       "name": "Poire Bartlett",
@@ -65,16 +65,16 @@
       "comparable_name": "poire",
       "unit_price": 2.18,
       "unit_type": "$/kg",
-      "_flags": [
-        "lb_kg_corrected_2.52x"
-      ],
       "qty_min": 0.4536,
       "qty_max": 3.5,
       "qty_avg": 0.7997,
       "qty_unit": "kg",
       "reg_price_min": 1.13,
       "reg_price_max": 19.99,
-      "reg_price_avg": 5.14
+      "reg_price_avg": 5.14,
+      "_flags": [
+        "lb_kg_corrected_2.52x"
+      ]
     },
     {
       "name": "Brocoli couronne",
@@ -160,7 +160,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 32.99,
-      "reg_price_avg": 12.59
+      "reg_price_avg": 11.87
     },
     {
       "name": "Rôti français non bardé",
@@ -219,15 +219,15 @@
       "comparable_name": "avocat",
       "unit_price": 0.6,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 5 unité",
       "qty_min": 1.0,
       "qty_max": 6.0,
       "qty_avg": 3.2542,
       "qty_unit": "unit",
       "reg_price_min": 1.49,
       "reg_price_max": 11.99,
-      "reg_price_avg": 5.33
+      "reg_price_avg": 5.33,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 5 unité"
     },
     {
       "name": "Saumon fumé norvégien",
@@ -245,7 +245,7 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49
     },
     {
       "name": "Fromage Cedar",
@@ -305,7 +305,7 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49
     },
     {
       "name": "Amande Cedar",
@@ -429,16 +429,16 @@
       "comparable_name": "pizza",
       "unit_price": 7.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.125,
       "qty_max": 2.0,
       "qty_avg": 0.5706,
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 50.0,
-      "reg_price_avg": 9.75
+      "reg_price_avg": 9.75,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Fromage en bloc Armstrong",
@@ -1615,7 +1615,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Cuisse de poulet avec dos",
@@ -1722,7 +1722,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Bifteck de faux filet de boeuf format familial",
@@ -2673,7 +2673,7 @@
       "quantity": "100 g",
       "price": 3.49,
       "regular_price": 5.79,
-      "normalized_name": "Fromage Jarlsberg cheddar",
+      "normalized_name": "Fromage Jarlsberg cheddar brie",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage original Jarlsberg, grand cheddar Agropur ou brie L’Extra",
       "comparable_name": "fromage",
@@ -3151,7 +3151,7 @@
       "normalized_name": "Baba ghannouj Adonis",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Hummus classique, baba ghannouj ou sauce à l’ail Adonis",
-      "comparable_name": "baba gannouj",
+      "comparable_name": "baba ghannouj",
       "unit_price": 15.96,
       "unit_type": "$/kg",
       "qty_min": 0.227,
@@ -3267,7 +3267,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Poulet au riz sauce suprême",
@@ -3325,16 +3325,16 @@
       "comparable_name": "poulet",
       "unit_price": 10.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.022,
       "qty_max": 2.0,
       "qty_avg": 0.5784,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 54.99,
-      "reg_price_avg": 13.45
+      "reg_price_avg": 13.45,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pouding Adonis",
@@ -3460,7 +3460,10 @@
       "qty_unit": "unit",
       "reg_price_min": 2.99,
       "reg_price_max": 11.29,
-      "reg_price_avg": 5.39
+      "reg_price_avg": 5.39,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_6.0x"
+      ]
     },
     {
       "name": "Pain Première Moisson",
@@ -3750,7 +3753,7 @@
       "quantity": "180-235 g",
       "price": 4.75,
       "regular_price": 5.29,
-      "normalized_name": "Croustille Doritos Ruffle",
+      "normalized_name": "Croustille Doritos Ruffle Ruffle Ruffle Ruffle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Ruffles ou Doritos",
       "comparable_name": "croustille",
@@ -3941,7 +3944,7 @@
       "quantity": "1 kg, 725 g",
       "price": 6.99,
       "regular_price": 9.29,
-      "normalized_name": "Tartinade de noisette Kraft chocolat",
+      "normalized_name": "Tartinade de noisette Kraft chocolat d'arachide",
       "category": "Condiments et sauces",
       "_split_from": "Beurre d’arachide ou tartinade de noisettes Kraft",
       "comparable_name": "tartinade",

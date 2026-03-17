@@ -64,9 +64,9 @@
       "qty_max": 1.8,
       "qty_avg": 0.5014,
       "qty_unit": "kg",
-      "reg_price_min": 5.88,
+      "reg_price_min": 5.44,
       "reg_price_max": 19.82,
-      "reg_price_avg": 10.56
+      "reg_price_avg": 10.4
     },
     {
       "name": "Demi-longe de porc désossée fraîche",
@@ -86,7 +86,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Couronnes de brocoli",
@@ -1225,9 +1225,9 @@
       "qty_max": 1.8,
       "qty_avg": 0.5014,
       "qty_unit": "kg",
-      "reg_price_min": 5.88,
+      "reg_price_min": 5.44,
       "reg_price_max": 19.82,
-      "reg_price_avg": 10.56
+      "reg_price_avg": 10.4
     },
     {
       "name": "Oeufs oméga-3 Burnbrae",
@@ -1241,16 +1241,16 @@
       "comparable_name": "oeuf",
       "unit_price": 0.42,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ],
       "qty_min": 1.0,
       "qty_max": 30.0,
       "qty_avg": 13.3971,
       "qty_unit": "unit",
       "reg_price_min": 1.79,
       "reg_price_max": 32.99,
-      "reg_price_avg": 8.16
+      "reg_price_avg": 8.16,
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Mélange à soupe Lipton ou Knorr",
@@ -1304,16 +1304,16 @@
       "comparable_name": "riz",
       "unit_price": 29.41,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_7.2x"
-      ],
       "qty_min": 0.062,
       "qty_max": 8.0,
       "qty_avg": 2.325,
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 23.99,
-      "reg_price_avg": 10.07
+      "reg_price_avg": 10.07,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_7.2x"
+      ]
     },
     {
       "name": "Boisson aux amandes ou de soya Earth’s Own",
@@ -2508,7 +2508,7 @@
       "page": 6,
       "quantity": "300-360 g",
       "price": 4.0,
-      "normalized_name": "Céréale Chex General Mills Cheerios",
+      "normalized_name": "Céréale Chex General Mills Cheerios granola",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Chex, Cheerios mélange de ou granola Val Nature General Mills",
       "comparable_name": "cereale",

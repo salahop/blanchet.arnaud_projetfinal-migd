@@ -1861,11 +1861,25 @@ def fix_lb_kg_regular_prices(all_products):
     The VLM sometimes reads the $/kg crossed-out price as the regular price
     when the sale price is in $/lb, making discounts appear ~2.2x larger.
 
-    Only corrects when ratio >= 2.5 (high confidence) and the corrected
-    regular price is still above the sale price.
+    Two detection modes:
+    1. Quantity contains "lb": ratio >= 2.5 (original, high confidence)
+    2. Quantity does NOT contain "lb" BUT product is in a per-lb category
+       (meat, poultry, seafood): ratio in [2.2, 2.95] AND corrected discount
+       >= 5%. This catches cases where the VLM also mis-extracted the quantity
+       (e.g., "Emballage de 4" read as "4 unité" instead of "1lb").
 
     Returns n_corrected.
     """
+    # Categories where products are commonly sold per lb in Quebec flyers.
+    # Flyers show both $/lb and $/kg — the VLM can pick the wrong unit.
+    PER_LB_CATEGORIES = {'Viandes et volailles', 'Poissons et fruits de mer'}
+
+    # Tighter range for non-lb products (closer to actual 2.2046 factor)
+    NON_LB_RATIO_LOW = 2.2
+    NON_LB_RATIO_HIGH = 2.95
+    MIN_CORRECTED_DISCOUNT = 5.0  # % — corrected discount must be meaningful
+    MIN_PRICE_FOR_NON_LB = 3.0   # $ — skip cheap items where 2x is natural
+
     n_corrected = 0
     for p in all_products:
         price = p.get('price')
@@ -1874,16 +1888,32 @@ def fix_lb_kg_regular_prices(all_products):
 
         if not price or not reg or reg <= price:
             continue
-        if 'lb' not in qty:
-            continue
 
         ratio = reg / price
-        if ratio < LB_KG_RATIO_THRESHOLD:
-            continue
+
+        if 'lb' in qty:
+            # Original mode: broad ratio threshold
+            if ratio < LB_KG_RATIO_THRESHOLD:
+                continue
+        else:
+            # Non-lb mode: only for per-lb categories, tighter ratio range
+            cat = p.get('category', '')
+            if cat not in PER_LB_CATEGORIES:
+                continue
+            if price < MIN_PRICE_FOR_NON_LB:
+                continue
+            if not (NON_LB_RATIO_LOW <= ratio <= NON_LB_RATIO_HIGH):
+                continue
 
         corrected_reg = round(reg / LB_KG_FACTOR, 2)
         if corrected_reg <= price:
             continue  # Safety: don't create invalid prices
+
+        # For non-lb products, require a meaningful corrected discount
+        if 'lb' not in qty:
+            corrected_discount = (1 - price / corrected_reg) * 100
+            if corrected_discount < MIN_CORRECTED_DISCOUNT:
+                continue
 
         p['regular_price'] = corrected_reg
         p.setdefault('_flags', []).append(f'lb_kg_corrected_{ratio:.2f}x')

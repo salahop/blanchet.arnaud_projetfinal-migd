@@ -42,9 +42,9 @@
       "qty_max": 1.8,
       "qty_avg": 0.5014,
       "qty_unit": "kg",
-      "reg_price_min": 5.88,
+      "reg_price_min": 5.44,
       "reg_price_max": 19.82,
-      "reg_price_avg": 10.56
+      "reg_price_avg": 10.4
     },
     {
       "name": "Raisin rouge sans pépins",
@@ -154,16 +154,16 @@
       "comparable_name": "pilon de poulet",
       "unit_price": 4.39,
       "unit_type": "$/kg",
-      "_flags": [
-        "lb_kg_corrected_2.51x"
-      ],
       "qty_min": 0.4536,
       "qty_max": 2.0,
       "qty_avg": 0.5577,
       "qty_unit": "kg",
       "reg_price_min": 2.26,
       "reg_price_max": 17.98,
-      "reg_price_avg": 7.27
+      "reg_price_avg": 7.27,
+      "_flags": [
+        "lb_kg_corrected_2.51x"
+      ]
     },
     {
       "name": "Avocats",
@@ -348,7 +348,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Shawarma de poulet Phoenicia",
@@ -410,16 +410,16 @@
       "comparable_name": "fromage",
       "unit_price": 4.39,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.085,
       "qty_max": 1.18,
       "qty_avg": 0.3024,
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 37.99,
-      "reg_price_avg": 8.96
+      "reg_price_avg": 8.96,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Fromage akawie Cedar",
@@ -436,16 +436,16 @@
       "comparable_name": "fromage",
       "unit_price": 4.39,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.085,
       "qty_max": 1.18,
       "qty_avg": 0.3024,
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 37.99,
-      "reg_price_avg": 8.96
+      "reg_price_avg": 8.96,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Fromage ricotta Tre Stelle",
@@ -605,7 +605,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 32.99,
-      "reg_price_avg": 12.59
+      "reg_price_avg": 11.87
     },
     {
       "name": "Bastourma régulier Halal",
@@ -644,15 +644,15 @@
       "comparable_name": "poulet",
       "unit_price": 2.5,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 6 unité",
       "qty_min": 0.022,
       "qty_max": 2.0,
       "qty_avg": 0.5784,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 54.99,
-      "reg_price_avg": 13.45
+      "reg_price_avg": 13.45,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 6 unité"
     },
     {
       "name": "Plat shawarma boeuf avec patates, salade et sauce",
@@ -669,16 +669,16 @@
       "comparable_name": "boeuf",
       "unit_price": 14.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.05,
       "qty_max": 1.0,
       "qty_avg": 0.4084,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Riz jasmin Cedar",
@@ -1426,16 +1426,16 @@
       "comparable_name": "brocoli",
       "unit_price": 3.69,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 1.0,
       "qty_max": 1.0,
       "qty_avg": 1.0,
       "qty_unit": "unit",
       "reg_price_min": 2.99,
       "reg_price_max": 5.99,
-      "reg_price_avg": 3.42
+      "reg_price_avg": 3.42,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Gourganes",
@@ -1869,15 +1869,15 @@
       "comparable_name": "concombre",
       "unit_price": 0.42,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 6 unité",
       "qty_min": 1.0,
       "qty_max": 6.0,
       "qty_avg": 2.5556,
       "qty_unit": "unit",
       "reg_price_min": 2.49,
       "reg_price_max": 8.99,
-      "reg_price_avg": 4.67
+      "reg_price_avg": 4.67,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 6 unité"
     },
     {
       "name": "Ananas entier",
@@ -2123,7 +2123,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Galette de boeuf kafta",
@@ -2190,7 +2190,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Brochette de merguez au boeuf et agneau",
@@ -2213,7 +2213,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Rôti de palette de veau de grain",
@@ -2391,7 +2391,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Mets chinois Général Tao surgelé Wong Wing",
@@ -2745,7 +2745,7 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49
     },
     {
       "name": "Fromage en bloc Cracker Barrel",
@@ -3698,16 +3698,16 @@
       "comparable_name": "salade",
       "unit_price": 7.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.1,
       "qty_max": 1.0,
       "qty_avg": 0.3518,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 33.99,
-      "reg_price_avg": 7.83
+      "reg_price_avg": 7.83,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Sauce à l'ail Adonis",
@@ -3764,7 +3764,7 @@
       "normalized_name": "Baba ghannouj Adonis",
       "category": "Condiments et sauces",
       "_split_from": "Sauce à l’ail, hummus ou baba ghannouj Adonis",
-      "comparable_name": "baba gannouj",
+      "comparable_name": "baba ghannouj",
       "unit_price": 14.09,
       "unit_type": "$/kg",
       "qty_min": 0.227,
@@ -3900,16 +3900,16 @@
       "comparable_name": "gateau",
       "unit_price": 4.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.0515,
       "qty_max": 1.1,
       "qty_avg": 0.4566,
       "qty_unit": "kg",
       "reg_price_min": 2.79,
       "reg_price_max": 35.99,
-      "reg_price_avg": 12.56
+      "reg_price_avg": 12.56,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Baklava grec",
@@ -4238,16 +4238,16 @@
       "comparable_name": "biere",
       "unit_price": 0.47,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.355,
       "qty_max": 17.04,
       "qty_avg": 6.3958,
       "qty_unit": "L",
       "reg_price_min": 0.99,
       "reg_price_max": 82.29,
-      "reg_price_avg": 32.7
+      "reg_price_avg": 32.7,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Unibroue",
@@ -4263,16 +4263,16 @@
       "comparable_name": "biere",
       "unit_price": 0.47,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.355,
       "qty_max": 17.04,
       "qty_avg": 6.3958,
       "qty_unit": "L",
       "reg_price_min": 0.99,
       "reg_price_max": 82.29,
-      "reg_price_avg": 32.7
+      "reg_price_avg": 32.7,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Pepsi",
@@ -4348,7 +4348,7 @@
       "quantity": "177-285 g",
       "price": 2.5,
       "regular_price": 5.49,
-      "normalized_name": "Croustille Doritos Lay'",
+      "normalized_name": "Croustille Doritos Lay' Lay' Lay' Lay'",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Lay's ou Doritos",
       "comparable_name": "croustille",
@@ -5673,16 +5673,16 @@
       "comparable_name": "datte",
       "unit_price": 2.99,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.2,
       "qty_max": 2.0,
       "qty_avg": 0.923,
       "qty_unit": "kg",
       "reg_price_min": 2.49,
       "reg_price_max": 39.99,
-      "reg_price_avg": 13.19
+      "reg_price_avg": 13.19,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Thym Al'ard",
@@ -5977,16 +5977,16 @@
       "comparable_name": "baklava assorti",
       "unit_price": 17.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.275,
       "qty_max": 0.275,
       "qty_avg": 0.275,
       "qty_unit": "kg",
       "reg_price_min": 9.49,
       "reg_price_max": 38.55,
-      "reg_price_avg": 24.02
+      "reg_price_avg": 24.02,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Knefeh",
@@ -6109,16 +6109,16 @@
       "comparable_name": "noix",
       "unit_price": 2.5,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.1,
       "qty_max": 1.13,
       "qty_avg": 0.4166,
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 24.99,
-      "reg_price_avg": 9.0
+      "reg_price_avg": 9.0,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Pâtisserie katayef à la kashta",

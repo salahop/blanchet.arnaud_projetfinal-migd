@@ -170,7 +170,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 32.99,
-      "reg_price_avg": 12.59
+      "reg_price_avg": 11.87
     },
     {
       "name": "Saucisses Dalisa",
@@ -185,16 +185,16 @@
       "comparable_name": "saucisse",
       "unit_price": 6.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.113,
       "qty_max": 1.5,
       "qty_avg": 0.5627,
       "qty_unit": "kg",
       "reg_price_min": 2.49,
       "reg_price_max": 23.99,
-      "reg_price_avg": 8.91
+      "reg_price_avg": 8.91,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Raisin vert sans pépins",
@@ -484,7 +484,7 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49
     },
     {
       "name": "Crevette cuite",
@@ -562,16 +562,16 @@
       "comparable_name": "peche",
       "unit_price": 57.6,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_6.6x"
-      ],
       "qty_min": 0.05,
       "qty_max": 1.0,
       "qty_avg": 0.6705,
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 12.99,
-      "reg_price_avg": 7.16
+      "reg_price_avg": 7.16,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_6.6x"
+      ]
     },
     {
       "name": "Soupe St-Hubert",
@@ -1167,16 +1167,16 @@
       "comparable_name": "fromage",
       "unit_price": 10.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(ratio=22.9x)"
-      ],
       "qty_min": 0.085,
       "qty_max": 1.18,
       "qty_avg": 0.3024,
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 37.99,
-      "reg_price_avg": 8.96
+      "reg_price_avg": 8.96,
+      "_anomaly_flags": [
+        "likely_multipack(ratio=22.9x)"
+      ]
     },
     {
       "name": "Bleuet",
@@ -1599,7 +1599,7 @@
       "page": 2,
       "quantity": "194-203 g ou 155 g",
       "price": 3.0,
-      "normalized_name": "Croustille Pringle",
+      "normalized_name": "Croustille Pringle Pringle Pringle Pringle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles format fête Pringles ou Mingles",
       "comparable_name": "croustille",
@@ -1620,7 +1620,7 @@
       "page": 2,
       "quantity": "194-203 g ou 155 g",
       "price": 3.0,
-      "normalized_name": "Croustille Mingles Pringle",
+      "normalized_name": "Croustille Mingles Pringle Pringle Pringle Pringle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles format fête Pringles ou Mingles",
       "comparable_name": "croustille",
@@ -2450,16 +2450,16 @@
       "comparable_name": "concombre",
       "unit_price": 1.88,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(ratio=5.7x)"
-      ],
       "qty_min": 1.0,
       "qty_max": 6.0,
       "qty_avg": 2.5556,
       "qty_unit": "unit",
       "reg_price_min": 2.49,
       "reg_price_max": 8.99,
-      "reg_price_avg": 4.67
+      "reg_price_avg": 4.67,
+      "_anomaly_flags": [
+        "likely_multipack(ratio=5.7x)"
+      ]
     },
     {
       "name": "Oranges navels",
@@ -2515,9 +2515,6 @@
       "comparable_name": "avocat",
       "unit_price": 0.78,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 1.0,
       "qty_max": 6.0,
       "qty_avg": 3.2542,
@@ -2937,16 +2934,16 @@
       "comparable_name": "puree",
       "unit_price": 3.33,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.09,
       "qty_max": 2.268,
       "qty_avg": 0.7921,
       "qty_unit": "kg",
       "reg_price_min": 1.69,
       "reg_price_max": 8.99,
-      "reg_price_avg": 4.37
+      "reg_price_avg": 4.37,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Frite de pomme de terre Mamzells",
@@ -2982,17 +2979,17 @@
       "comparable_name": "muffin",
       "unit_price": 0.08,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low",
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 1.0,
       "qty_max": 12.0,
       "qty_avg": 5.2571,
       "qty_unit": "unit",
       "reg_price_min": 2.99,
       "reg_price_max": 11.99,
-      "reg_price_avg": 5.78
+      "reg_price_avg": 5.78,
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Roulés suisses Quinna",
@@ -3300,7 +3297,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Côtes de dos de porc Olymel",
@@ -3363,7 +3360,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Bacon Lafleur",
@@ -3802,16 +3799,16 @@
       "comparable_name": "fromage",
       "unit_price": 6.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(ratio=13.7x)"
-      ],
       "qty_min": 0.085,
       "qty_max": 1.18,
       "qty_avg": 0.3024,
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 37.99,
-      "reg_price_avg": 8.96
+      "reg_price_avg": 8.96,
+      "_anomaly_flags": [
+        "likely_multipack(ratio=13.7x)"
+      ]
     },
     {
       "name": "Fromage mozzarella boule Tre Stelle",
@@ -4394,16 +4391,16 @@
       "comparable_name": "jus",
       "unit_price": 0.16,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.2,
       "qty_max": 8.0,
       "qty_avg": 1.6655,
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 29.99,
-      "reg_price_avg": 6.13
+      "reg_price_avg": 6.13,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Yogourt Activia",
@@ -4418,16 +4415,16 @@
       "comparable_name": "yogourt",
       "unit_price": 64.4,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_9.7x"
-      ],
       "qty_min": 0.0567,
       "qty_max": 2.4,
       "qty_avg": 0.7544,
       "qty_unit": "kg",
       "reg_price_min": 1.39,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.54
+      "reg_price_avg": 6.54,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_9.7x"
+      ]
     },
     {
       "name": "Rehausseurs de café International Delight",
@@ -4918,7 +4915,7 @@
       "price": 2.55,
       "category": "Produits ménagers",
       "normalized_name": "Liquide à vaisselle Dawn",
-      "comparable_name": "liquide vaisselle",
+      "comparable_name": "liquide a vaisselle",
       "unit_price": 5.39,
       "unit_type": "$/L",
       "qty_min": 0.473,
@@ -5124,16 +5121,16 @@
       "comparable_name": "tisane",
       "unit_price": 4.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(ratio=6.7x)"
-      ],
       "qty_min": 1.0,
       "qty_max": 20.0,
       "qty_avg": 5.6538,
       "qty_unit": "unit",
       "reg_price_min": 4.29,
       "reg_price_max": 15.99,
-      "reg_price_avg": 6.99
+      "reg_price_avg": 6.99,
+      "_anomaly_flags": [
+        "likely_multipack(ratio=6.7x)"
+      ]
     },
     {
       "name": "Crème glacée Chapman’s",
@@ -5775,13 +5772,13 @@
       "comparable_name": "coeur de saint-valentin lindor",
       "unit_price": 13.64,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.06,
       "qty_max": 0.22,
       "qty_avg": 0.1267,
-      "qty_unit": "kg"
+      "qty_unit": "kg",
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Thé glacé Brisk",
@@ -5892,16 +5889,16 @@
       "comparable_name": "eau",
       "unit_price": 18.31,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_12.0x"
-      ],
       "qty_min": 0.11,
       "qty_max": 14.0,
       "qty_avg": 5.1903,
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.31
+      "reg_price_avg": 6.31,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_12.0x"
+      ]
     },
     {
       "name": "Biscuits Christie (certaines variétés)",
@@ -6379,16 +6376,16 @@
       "comparable_name": "sauce",
       "unit_price": 0.77,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.057,
       "qty_max": 8.52,
       "qty_avg": 0.4976,
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 6.32
+      "reg_price_avg": 6.32,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Barre de fromage sans nom",
@@ -6402,16 +6399,16 @@
       "comparable_name": "barre",
       "unit_price": 1.25,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.014,
       "qty_max": 1.94,
       "qty_avg": 0.246,
       "qty_unit": "kg",
       "reg_price_min": 0.69,
       "reg_price_max": 19.99,
-      "reg_price_avg": 5.84
+      "reg_price_avg": 5.84,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Liquide lave-glace sans nom",
@@ -6425,13 +6422,13 @@
       "comparable_name": "liquide lave-glace",
       "unit_price": 0.07,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ],
       "qty_min": 3.78,
       "qty_max": 3.78,
       "qty_avg": 3.78,
-      "qty_unit": "L"
+      "qty_unit": "L",
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Essuie-tout PC MAX",
@@ -6445,16 +6442,16 @@
       "comparable_name": "essuie-tout",
       "unit_price": 1.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 1.0,
       "qty_max": 12.0,
       "qty_avg": 1.5802,
       "qty_unit": "unit",
       "reg_price_min": 5.0,
       "reg_price_max": 26.49,
-      "reg_price_avg": 14.58
+      "reg_price_avg": 14.58,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Amandes enrobées de chocolat au lait PC",
@@ -6488,16 +6485,16 @@
       "comparable_name": "croustille",
       "unit_price": 1.25,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.01,
       "qty_max": 0.75,
       "qty_avg": 0.2226,
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 11.99,
-      "reg_price_avg": 4.98
+      "reg_price_avg": 4.98,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Vinaigre blanc pur sans nom Format Club",
@@ -6511,17 +6508,17 @@
       "comparable_name": "vinaigre",
       "unit_price": 0.06,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "implausible_unit_price_low",
-        "cross_retailer_outlier_0.0x"
-      ],
       "qty_min": 0.2,
       "qty_max": 4.0,
       "qty_avg": 2.1317,
       "qty_unit": "L",
       "reg_price_min": 2.49,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.82
+      "reg_price_avg": 6.82,
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Beurre d’arachide sans nom",
@@ -6535,17 +6532,17 @@
       "comparable_name": "beurre d'arachide",
       "unit_price": 0.5,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_low",
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.283,
       "qty_max": 2.0,
       "qty_avg": 0.8585,
       "qty_unit": "kg",
       "reg_price_min": 4.69,
       "reg_price_max": 16.29,
-      "reg_price_avg": 7.54
+      "reg_price_avg": 7.54,
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Tomates en dés sans nom",
@@ -6559,16 +6556,16 @@
       "comparable_name": "tomate",
       "unit_price": 0.31,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.15,
       "qty_max": 1.3608,
       "qty_avg": 0.4953,
       "qty_unit": "kg",
       "reg_price_min": 1.58,
       "reg_price_max": 10.0,
-      "reg_price_avg": 5.33
+      "reg_price_avg": 5.33,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Mayonnaise sans nom",
@@ -6582,16 +6579,16 @@
       "comparable_name": "mayonnaise",
       "unit_price": 0.56,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.25,
       "qty_max": 1.42,
       "qty_avg": 0.7145,
       "qty_unit": "L",
       "reg_price_min": 4.49,
       "reg_price_max": 13.79,
-      "reg_price_avg": 7.02
+      "reg_price_avg": 7.02,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Beurre de campagne baratté PC",
@@ -6645,16 +6642,16 @@
       "comparable_name": "creme sure",
       "unit_price": 1.0,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.21,
       "qty_max": 0.5,
       "qty_avg": 0.473,
       "qty_unit": "L",
       "reg_price_min": 3.39,
       "reg_price_max": 7.79,
-      "reg_price_avg": 5.18
+      "reg_price_avg": 5.18,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Farine sans nom",
@@ -6668,17 +6665,17 @@
       "comparable_name": "farine",
       "unit_price": 0.2,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_low",
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.45,
       "qty_max": 10.0,
       "qty_avg": 3.9712,
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 25.99,
-      "reg_price_avg": 9.55
+      "reg_price_avg": 9.55,
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Sirop d'érable PC",
@@ -6712,16 +6709,16 @@
       "comparable_name": "mais",
       "unit_price": 2.03,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.016,
       "qty_max": 1.8,
       "qty_avg": 0.3601,
       "qty_unit": "kg",
       "reg_price_min": 1.49,
       "reg_price_max": 12.49,
-      "reg_price_avg": 5.4
+      "reg_price_avg": 5.4,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Jus PC",

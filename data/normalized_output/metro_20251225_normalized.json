@@ -178,16 +178,16 @@
       "comparable_name": "crevette",
       "unit_price": 34.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(ratio=34.0x)"
-      ],
       "qty_min": 0.05,
       "qty_max": 1.36,
       "qty_avg": 0.4427,
       "qty_unit": "kg",
       "reg_price_min": 0.69,
       "reg_price_max": 29.99,
-      "reg_price_avg": 12.41
+      "reg_price_avg": 12.41,
+      "_anomaly_flags": [
+        "likely_multipack(ratio=34.0x)"
+      ]
     },
     {
       "name": "Mangue en cubes",
@@ -385,13 +385,13 @@
       "comparable_name": "coquille-repas aux fruits de mer",
       "unit_price": 6.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 1.0,
       "qty_max": 1.0,
       "qty_avg": 1.0,
-      "qty_unit": "kg"
+      "qty_unit": "kg",
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Sirop d’érable Irrésistible",
@@ -425,16 +425,16 @@
       "comparable_name": "chocolat",
       "unit_price": 2.5,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.025,
       "qty_max": 3.2,
       "qty_avg": 0.2713,
       "qty_unit": "kg",
       "reg_price_min": 1.79,
       "reg_price_max": 49.99,
-      "reg_price_avg": 9.95
+      "reg_price_avg": 9.95,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Hors-d'oeuvre Mieux-être Irrésistible",
@@ -1087,16 +1087,16 @@
       "comparable_name": "laitue",
       "unit_price": 5.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(ratio=4.5x)"
-      ],
       "qty_min": 1.0,
       "qty_max": 3.0,
       "qty_avg": 1.6628,
       "qty_unit": "unit",
       "reg_price_min": 1.99,
       "reg_price_max": 8.99,
-      "reg_price_avg": 5.52
+      "reg_price_avg": 5.52,
+      "_anomaly_flags": [
+        "likely_multipack(ratio=4.5x)"
+      ]
     },
     {
       "name": "Radis en feuilles",
@@ -1111,16 +1111,16 @@
       "comparable_name": "radis",
       "unit_price": 0.34,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 1.0,
       "qty_max": 1.0,
       "qty_avg": 1.0,
       "qty_unit": "unit",
       "reg_price_min": 1.36,
       "reg_price_max": 3.99,
-      "reg_price_avg": 2.77
+      "reg_price_avg": 2.77,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Patates douces",
@@ -1157,16 +1157,16 @@
       "comparable_name": "salade",
       "unit_price": 6.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.1,
       "qty_max": 1.0,
       "qty_avg": 0.3518,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 33.99,
-      "reg_price_avg": 7.83
+      "reg_price_avg": 7.83,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Laitue croquante Folia",
@@ -1182,16 +1182,16 @@
       "comparable_name": "laitue",
       "unit_price": 6.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(ratio=5.2x)"
-      ],
       "qty_min": 1.0,
       "qty_max": 3.0,
       "qty_avg": 1.6628,
       "qty_unit": "unit",
       "reg_price_min": 1.99,
       "reg_price_max": 8.99,
-      "reg_price_avg": 5.52
+      "reg_price_avg": 5.52,
+      "_anomaly_flags": [
+        "likely_multipack(ratio=5.2x)"
+      ]
     },
     {
       "name": "Asperges",
@@ -1206,16 +1206,16 @@
       "comparable_name": "asperge",
       "unit_price": 0.75,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.0x"
-      ],
       "qty_min": 0.325,
       "qty_max": 0.557,
       "qty_avg": 0.3576,
       "qty_unit": "kg",
       "reg_price_min": 3.47,
       "reg_price_max": 6.99,
-      "reg_price_avg": 5.99
+      "reg_price_avg": 5.99,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Couronne de brocoli",
@@ -1583,7 +1583,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Lanière de poulet",
@@ -1625,7 +1625,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Lanière de dinde",
@@ -1744,9 +1744,9 @@
       "qty_max": 1.8,
       "qty_avg": 0.5014,
       "qty_unit": "kg",
-      "reg_price_min": 5.88,
+      "reg_price_min": 5.44,
       "reg_price_max": 19.82,
-      "reg_price_avg": 10.56
+      "reg_price_avg": 10.4
     },
     {
       "name": "Rôti de bas de palette désossé",
@@ -1933,7 +1933,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Pâtes farcies Irrésistible",
@@ -2010,16 +2010,16 @@
       "comparable_name": "gateau",
       "unit_price": 16.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.0515,
       "qty_max": 1.1,
       "qty_avg": 0.4566,
       "qty_unit": "kg",
       "reg_price_min": 2.79,
       "reg_price_max": 35.99,
-      "reg_price_avg": 12.56
+      "reg_price_avg": 12.56,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Gâteau Boston Irrésistible",
@@ -2034,16 +2034,16 @@
       "comparable_name": "gateau",
       "unit_price": 16.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.0515,
       "qty_max": 1.1,
       "qty_avg": 0.4566,
       "qty_unit": "kg",
       "reg_price_min": 2.79,
       "reg_price_max": 35.99,
-      "reg_price_avg": 12.56
+      "reg_price_avg": 12.56,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Chocolat style Dubai",
@@ -2057,16 +2057,16 @@
       "comparable_name": "chocolat",
       "unit_price": 16.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(ratio=13.6x)"
-      ],
       "qty_min": 0.025,
       "qty_max": 3.2,
       "qty_avg": 0.2713,
       "qty_unit": "kg",
       "reg_price_min": 1.79,
       "reg_price_max": 49.99,
-      "reg_price_avg": 9.95
+      "reg_price_avg": 9.95,
+      "_anomaly_flags": [
+        "likely_multipack(ratio=13.6x)"
+      ]
     },
     {
       "name": "Gâteau",
@@ -2180,16 +2180,16 @@
       "comparable_name": "baguette",
       "unit_price": 3.29,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.125,
       "qty_max": 0.468,
       "qty_avg": 0.2772,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 5.99,
-      "reg_price_avg": 4.05
+      "reg_price_avg": 4.05,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Cannolis à la crème de ricotta",
@@ -2245,16 +2245,16 @@
       "comparable_name": "biscuit",
       "unit_price": 0.69,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.025,
       "qty_max": 22.5,
       "qty_avg": 0.4599,
       "qty_unit": "kg",
       "reg_price_min": 1.49,
       "reg_price_max": 31.94,
-      "reg_price_avg": 5.42
+      "reg_price_avg": 5.42,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Mini-éclairs Irresistible",
@@ -2289,16 +2289,16 @@
       "comparable_name": "croissant",
       "unit_price": 0.68,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.15,
       "qty_max": 1.2,
       "qty_avg": 0.4235,
       "qty_unit": "kg",
       "reg_price_min": 4.29,
       "reg_price_max": 11.99,
-      "reg_price_avg": 7.76
+      "reg_price_avg": 7.76,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Muffin style Montréal",
@@ -2314,15 +2314,15 @@
       "comparable_name": "muffin",
       "unit_price": 1.5,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 4 unité",
       "qty_min": 1.0,
       "qty_max": 12.0,
       "qty_avg": 5.2571,
       "qty_unit": "unit",
       "reg_price_min": 2.99,
       "reg_price_max": 11.99,
-      "reg_price_avg": 5.78
+      "reg_price_avg": 5.78,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 4 unité"
     },
     {
       "name": "Bagel style Montréal",
@@ -2338,15 +2338,15 @@
       "comparable_name": "bagel",
       "unit_price": 1.0,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 6 unité",
       "qty_min": 1.0,
       "qty_max": 6.0,
       "qty_avg": 3.6087,
       "qty_unit": "unit",
       "reg_price_min": 2.99,
       "reg_price_max": 11.29,
-      "reg_price_avg": 5.39
+      "reg_price_avg": 5.39,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 6 unité"
     },
     {
       "name": "Biscuits Irresistible",
@@ -2360,16 +2360,16 @@
       "comparable_name": "biscuit",
       "unit_price": 5.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(ratio=8.7x)"
-      ],
       "qty_min": 0.025,
       "qty_max": 22.5,
       "qty_avg": 0.4599,
       "qty_unit": "kg",
       "reg_price_min": 1.49,
       "reg_price_max": 31.94,
-      "reg_price_avg": 5.42
+      "reg_price_avg": 5.42,
+      "_anomaly_flags": [
+        "likely_multipack(ratio=8.7x)"
+      ]
     },
     {
       "name": "Simili poulet Gaspésien",
@@ -2780,7 +2780,7 @@
       "regular_price": 17.99,
       "category": "Charcuterie et fromages",
       "normalized_name": "Saucisson sec Maison Fayard",
-      "comparable_name": "saucisson sec mini maison fayard",
+      "comparable_name": "saucisson sec maison fayard",
       "unit_price": 104.9,
       "unit_type": "$/kg",
       "qty_min": 0.1,
@@ -2831,7 +2831,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Salami de boeuf wagyu séché Label Boeuf",
@@ -2846,16 +2846,16 @@
       "comparable_name": "boeuf",
       "unit_price": 209.8,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_7.0x"
-      ],
       "qty_min": 0.05,
       "qty_max": 1.0,
       "qty_avg": 0.4084,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_7.0x"
+      ]
     },
     {
       "name": "Dîner Healthy Choice",
@@ -3169,16 +3169,16 @@
       "comparable_name": "friandise",
       "unit_price": 101.84,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.033,
       "qty_max": 2.25,
       "qty_avg": 0.2261,
       "qty_unit": "kg",
       "reg_price_min": 1.25,
       "reg_price_max": 17.99,
-      "reg_price_avg": 6.66
+      "reg_price_avg": 6.66,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Friandise chocolatée M&M's",
@@ -3193,16 +3193,16 @@
       "comparable_name": "friandise",
       "unit_price": 101.84,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.033,
       "qty_max": 2.25,
       "qty_avg": 0.2261,
       "qty_unit": "kg",
       "reg_price_min": 1.25,
       "reg_price_max": 17.99,
-      "reg_price_avg": 6.66
+      "reg_price_avg": 6.66,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Friandise chocolatée Maltesers",
@@ -3217,16 +3217,16 @@
       "comparable_name": "friandise",
       "unit_price": 101.84,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.033,
       "qty_max": 2.25,
       "qty_avg": 0.2261,
       "qty_unit": "kg",
       "reg_price_min": 1.25,
       "reg_price_max": 17.99,
-      "reg_price_avg": 6.66
+      "reg_price_avg": 6.66,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Cornichons Strub’s",
@@ -3319,7 +3319,7 @@
       "quantity": "180-235g",
       "price": 4.25,
       "regular_price": 5.29,
-      "normalized_name": "Croustille Doritos Ruffle",
+      "normalized_name": "Croustille Doritos Ruffle Ruffle Ruffle Ruffle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Doritos ou Ruffles",
       "comparable_name": "croustille",
@@ -3404,7 +3404,7 @@
       "quantity": "200g",
       "price": 4.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Miss Vickie'",
+      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
       "comparable_name": "croustille",
       "unit_price": 22.45,
       "unit_type": "$/kg",
@@ -3942,17 +3942,17 @@
       "comparable_name": "riz",
       "unit_price": 0.17,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_low",
-        "cross_retailer_outlier_0.0x"
-      ],
       "qty_min": 0.062,
       "qty_max": 8.0,
       "qty_avg": 2.325,
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 23.99,
-      "reg_price_avg": 10.07
+      "reg_price_avg": 10.07,
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Craquelins Dare",
@@ -4068,7 +4068,7 @@
       "quantity": "unité",
       "price": 3.0,
       "regular_price": 4.79,
-      "normalized_name": "Croustille Lay'",
+      "normalized_name": "Croustille Lay' Lay' Lay' Lay'",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Lay's ou bretzels Rold Gold",
       "comparable_name": "croustille",
@@ -4117,17 +4117,17 @@
       "comparable_name": "crevette",
       "unit_price": 0.75,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_low",
-        "cross_retailer_outlier_0.0x"
-      ],
       "qty_min": 0.05,
       "qty_max": 1.36,
       "qty_avg": 0.4427,
       "qty_unit": "kg",
       "reg_price_min": 0.69,
       "reg_price_max": 29.99,
-      "reg_price_avg": 12.41
+      "reg_price_avg": 12.41,
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Médaillon de pétoncle surgelé",
@@ -4141,17 +4141,17 @@
       "comparable_name": "petoncle",
       "unit_price": 0.75,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_low",
-        "cross_retailer_outlier_0.0x"
-      ],
       "qty_min": 0.07,
       "qty_max": 0.7,
       "qty_avg": 0.3047,
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 16.99,
-      "reg_price_avg": 11.99
+      "reg_price_avg": 11.99,
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Yogourt irrésistible grec",
@@ -4165,17 +4165,17 @@
       "comparable_name": "yogourt",
       "unit_price": 0.45,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_low",
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.0567,
       "qty_max": 2.4,
       "qty_avg": 0.7544,
       "qty_unit": "kg",
       "reg_price_min": 1.39,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.54
+      "reg_price_avg": 6.54,
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Crevettes blanches du Pacifique cuites",
@@ -4190,17 +4190,17 @@
       "comparable_name": "crevette",
       "unit_price": 0.75,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_low",
-        "cross_retailer_outlier_0.0x"
-      ],
       "qty_min": 0.05,
       "qty_max": 1.36,
       "qty_avg": 0.4427,
       "qty_unit": "kg",
       "reg_price_min": 0.69,
       "reg_price_max": 29.99,
-      "reg_price_avg": 12.41
+      "reg_price_avg": 12.41,
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Crevettes nordiques cuites",
@@ -4214,17 +4214,17 @@
       "comparable_name": "crevette",
       "unit_price": 0.75,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_low",
-        "cross_retailer_outlier_0.0x"
-      ],
       "qty_min": 0.05,
       "qty_max": 1.36,
       "qty_avg": 0.4427,
       "qty_unit": "kg",
       "reg_price_min": 0.69,
       "reg_price_max": 29.99,
-      "reg_price_avg": 12.41
+      "reg_price_avg": 12.41,
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Fromage râpé Selection mozzarella",
@@ -4238,16 +4238,16 @@
       "comparable_name": "fromage",
       "unit_price": 1.06,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.0x"
-      ],
       "qty_min": 0.085,
       "qty_max": 1.18,
       "qty_avg": 0.3024,
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 37.99,
-      "reg_price_avg": 8.96
+      "reg_price_avg": 8.96,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.0x"
+      ]
     }
   ],
   "_normalization_completed": true

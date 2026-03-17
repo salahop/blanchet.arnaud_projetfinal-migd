@@ -23,7 +23,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Poitrine de poulet",
@@ -46,7 +46,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 32.99,
-      "reg_price_avg": 12.59
+      "reg_price_avg": 11.87
     },
     {
       "name": "Haut de cuisse de poulet",
@@ -113,7 +113,7 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49
     },
     {
       "name": "Darne de thon albacore",
@@ -159,7 +159,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Côtes de dos de porc fumé PC Smokin’ Stampede",
@@ -182,7 +182,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Darne de thon albacore surgelée",
@@ -221,16 +221,16 @@
       "comparable_name": "porc",
       "unit_price": 9.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.1,
       "qty_max": 2.09,
       "qty_avg": 0.5006,
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Côtes levées de porc BBQ Bâton Rouge",
@@ -252,7 +252,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Cœurs de laitue romaine",
@@ -359,16 +359,16 @@
       "comparable_name": "melon",
       "unit_price": 3.5,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.4536,
       "qty_max": 4.0823,
       "qty_avg": 0.6467,
       "qty_unit": "kg",
       "reg_price_min": 1.79,
       "reg_price_max": 7.99,
-      "reg_price_avg": 4.25
+      "reg_price_avg": 4.25,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Croissants au beurre",
@@ -475,16 +475,16 @@
       "comparable_name": "fromage a la creme",
       "unit_price": 4.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.102,
       "qty_max": 0.54,
       "qty_avg": 0.2373,
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 8.49,
-      "reg_price_avg": 5.74
+      "reg_price_avg": 5.74,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Trempette Philadelphia",
@@ -501,16 +501,16 @@
       "comparable_name": "trempette",
       "unit_price": 4.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.028,
       "qty_max": 1.6,
       "qty_avg": 0.4186,
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 21.99,
-      "reg_price_avg": 8.06
+      "reg_price_avg": 8.06,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Yogourt Source Yoplait",
@@ -571,16 +571,16 @@
       "comparable_name": "creme",
       "unit_price": 40.0,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_8.0x"
-      ],
       "qty_min": 0.03,
       "qty_max": 4.0,
       "qty_avg": 0.7646,
       "qty_unit": "L",
       "reg_price_min": 2.29,
       "reg_price_max": 58.99,
-      "reg_price_avg": 8.63
+      "reg_price_avg": 8.63,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_8.0x"
+      ]
     },
     {
       "name": "Soupe Aylmer",
@@ -933,15 +933,18 @@
       "comparable_name": "essuie-tout",
       "unit_price": 1.17,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 12 unité",
       "qty_min": 1.0,
       "qty_max": 12.0,
       "qty_avg": 1.5802,
       "qty_unit": "unit",
       "reg_price_min": 5.0,
       "reg_price_max": 26.49,
-      "reg_price_avg": 14.58
+      "reg_price_avg": 14.58,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ],
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 12 unité"
     },
     {
       "name": "Mouchoir Royale",
@@ -1051,7 +1054,7 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49
     },
     {
       "name": "Tartes St-Donat",
@@ -1535,16 +1538,16 @@
       "comparable_name": "creme glacee",
       "unit_price": 88.18,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.21,
       "qty_max": 18.0,
       "qty_avg": 1.5834,
       "qty_unit": "L",
       "reg_price_min": 5.29,
       "reg_price_max": 11.99,
-      "reg_price_avg": 7.74
+      "reg_price_avg": 7.74,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Yogourt glacé Chapman's",
@@ -1561,17 +1564,17 @@
       "comparable_name": "yogourt",
       "unit_price": 88.18,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high",
-        "cross_retailer_outlier_11.1x"
-      ],
       "qty_min": 0.0567,
       "qty_max": 2.4,
       "qty_avg": 0.7544,
       "qty_unit": "kg",
       "reg_price_min": 1.39,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.54
+      "reg_price_avg": 6.54,
+      "_anomaly_flags": [
+        "implausible_unit_price_high",
+        "cross_retailer_outlier_11.1x"
+      ]
     },
     {
       "name": "Sorbet Chapman's",
@@ -1588,16 +1591,16 @@
       "comparable_name": "sorbet chapman'",
       "unit_price": 88.18,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 2.0,
       "qty_max": 2.0,
       "qty_avg": 2.0,
       "qty_unit": "L",
       "reg_price_min": 6.99,
       "reg_price_max": 6.99,
-      "reg_price_avg": 6.99
+      "reg_price_avg": 6.99,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Friandise glacée Super 6-2",
@@ -1614,16 +1617,16 @@
       "comparable_name": "friandise",
       "unit_price": 88.18,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.033,
       "qty_max": 2.25,
       "qty_avg": 0.2261,
       "qty_unit": "kg",
       "reg_price_min": 1.25,
       "reg_price_max": 17.99,
-      "reg_price_avg": 6.66
+      "reg_price_avg": 6.66,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Budweiser",
@@ -2502,16 +2505,16 @@
       "comparable_name": "salade",
       "unit_price": 18.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.1,
       "qty_max": 1.0,
       "qty_avg": 0.3518,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 33.99,
-      "reg_price_avg": 7.83
+      "reg_price_avg": 7.83,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Racine de gingembre",
@@ -2841,7 +2844,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Escalope de longe de porc panée",
@@ -2863,7 +2866,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Ailes de poulet séparées PC Simplement Bon",
@@ -3087,7 +3090,7 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49
     },
     {
       "name": "Calmar sauvage croustillant Arahova",
@@ -3124,16 +3127,16 @@
       "comparable_name": "crevette",
       "unit_price": 9.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.05,
       "qty_max": 1.36,
       "qty_avg": 0.4427,
       "qty_unit": "kg",
       "reg_price_min": 0.69,
       "reg_price_max": 29.99,
-      "reg_price_avg": 12.41
+      "reg_price_avg": 12.41,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pain français",
@@ -3428,16 +3431,16 @@
       "comparable_name": "avocat",
       "unit_price": 3.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(ratio=3.3x)"
-      ],
       "qty_min": 1.0,
       "qty_max": 6.0,
       "qty_avg": 3.2542,
       "qty_unit": "unit",
       "reg_price_min": 1.49,
       "reg_price_max": 11.99,
-      "reg_price_avg": 5.33
+      "reg_price_avg": 5.33,
+      "_anomaly_flags": [
+        "likely_multipack(ratio=3.3x)"
+      ]
     },
     {
       "name": "Noix de coco",
@@ -3603,16 +3606,16 @@
       "comparable_name": "melon",
       "unit_price": 7.88,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.4536,
       "qty_max": 4.0823,
       "qty_avg": 0.6467,
       "qty_unit": "kg",
       "reg_price_min": 1.79,
       "reg_price_max": 7.99,
-      "reg_price_avg": 4.25
+      "reg_price_avg": 4.25,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Figues noires PC",
@@ -3794,16 +3797,16 @@
       "comparable_name": "creme",
       "unit_price": 5.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg_$/L"
-      ],
       "qty_min": 0.03,
       "qty_max": 4.0,
       "qty_avg": 0.7646,
       "qty_unit": "L",
       "reg_price_min": 2.29,
       "reg_price_max": 58.99,
-      "reg_price_avg": 8.63
+      "reg_price_avg": 8.63,
+      "_anomaly_flags": [
+        "unit_vs_$/kg_$/L"
+      ]
     },
     {
       "name": "Fèves Clark",
@@ -4686,16 +4689,16 @@
       "comparable_name": "nourriture",
       "unit_price": 6.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.04,
       "qty_max": 14.0,
       "qty_avg": 1.8708,
       "qty_unit": "kg",
       "reg_price_min": 0.99,
       "reg_price_max": 29.99,
-      "reg_price_avg": 10.85
+      "reg_price_avg": 10.85,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Nettoyants",
@@ -4710,16 +4713,16 @@
       "comparable_name": "nettoyant",
       "unit_price": 5.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg_$/L"
-      ],
       "qty_min": 0.163,
       "qty_max": 6.4,
       "qty_avg": 1.2485,
       "qty_unit": "L",
       "reg_price_min": 1.79,
       "reg_price_max": 47.49,
-      "reg_price_avg": 7.71
+      "reg_price_avg": 7.71,
+      "_anomaly_flags": [
+        "unit_vs_$/kg_$/L"
+      ]
     },
     {
       "name": "Papier hygiénique",
@@ -4735,15 +4738,18 @@
       "comparable_name": "papier hygienique",
       "unit_price": 0.83,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 12 unité",
       "qty_min": 1.0,
       "qty_max": 12.0,
       "qty_avg": 1.2178,
       "qty_unit": "unit",
       "reg_price_min": 5.79,
       "reg_price_max": 27.99,
-      "reg_price_avg": 15.14
+      "reg_price_avg": 15.14,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ],
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 12 unité"
     },
     {
       "name": "Nourriture pour chats Friskies",
@@ -5042,16 +5048,16 @@
       "comparable_name": "vin",
       "unit_price": 1.2,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.54,
       "qty_max": 4.0,
       "qty_avg": 1.6623,
       "qty_unit": "L",
       "reg_price_min": 2.69,
       "reg_price_max": 52.99,
-      "reg_price_avg": 21.05
+      "reg_price_avg": 21.05,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Liberté Grec Croquant",
@@ -5482,16 +5488,16 @@
       "comparable_name": "tortilla",
       "unit_price": 0.38,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ],
       "qty_min": 0.099,
       "qty_max": 1.92,
       "qty_avg": 0.4114,
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 7.99,
-      "reg_price_avg": 5.2
+      "reg_price_avg": 5.2,
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Tortilla Gadoua",
@@ -5508,16 +5514,16 @@
       "comparable_name": "tortilla",
       "unit_price": 0.38,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ],
       "qty_min": 0.099,
       "qty_max": 1.92,
       "qty_avg": 0.4114,
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 7.99,
-      "reg_price_avg": 5.2
+      "reg_price_avg": 5.2,
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Détergent Ivory Neige",
@@ -5704,7 +5710,7 @@
       "regular_price": 7.99,
       "category": "Produits ménagers",
       "normalized_name": "Liquide vaisselle Dawn",
-      "comparable_name": "liquide vaisselle",
+      "comparable_name": "liquide a vaisselle",
       "unit_price": 8.46,
       "unit_type": "$/L",
       "qty_min": 0.473,

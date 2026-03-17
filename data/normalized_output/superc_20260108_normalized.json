@@ -36,16 +36,16 @@
       "comparable_name": "oeuf",
       "unit_price": 0.25,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ],
       "qty_min": 1.0,
       "qty_max": 30.0,
       "qty_avg": 13.3971,
       "qty_unit": "unit",
       "reg_price_min": 1.79,
       "reg_price_max": 32.99,
-      "reg_price_avg": 8.16
+      "reg_price_avg": 8.16,
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Boeuf haché mi-maigre halal",
@@ -65,9 +65,9 @@
       "qty_max": 1.8,
       "qty_avg": 0.5014,
       "qty_unit": "kg",
-      "reg_price_min": 5.88,
+      "reg_price_min": 5.44,
       "reg_price_max": 19.82,
-      "reg_price_avg": 10.56
+      "reg_price_avg": 10.4
     },
     {
       "name": "Boeuf haché mi-maigre",
@@ -87,9 +87,9 @@
       "qty_max": 1.8,
       "qty_avg": 0.5014,
       "qty_unit": "kg",
-      "reg_price_min": 5.88,
+      "reg_price_min": 5.44,
       "reg_price_max": 19.82,
-      "reg_price_avg": 10.56
+      "reg_price_avg": 10.4
     },
     {
       "name": "Gros cantaloup",
@@ -199,7 +199,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Rôti de palette d'épaule de porc désossé",
@@ -279,16 +279,16 @@
       "comparable_name": "soupe",
       "unit_price": 1.88,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.284,
       "qty_max": 1.36,
       "qty_avg": 0.4998,
       "qty_unit": "L",
       "reg_price_min": 0.49,
       "reg_price_max": 17.49,
-      "reg_price_avg": 5.41
+      "reg_price_avg": 5.41,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Tomate raisin de serre",
@@ -456,16 +456,16 @@
       "comparable_name": "fromage",
       "unit_price": 4.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.085,
       "qty_max": 1.18,
       "qty_avg": 0.3024,
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 37.99,
-      "reg_price_avg": 8.96
+      "reg_price_avg": 8.96,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pâté St-Hubert",
@@ -1705,7 +1705,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Lanières de poulet grillées Marc Angelo",
@@ -2528,7 +2528,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 32.99,
-      "reg_price_avg": 12.59
+      "reg_price_avg": 11.87
     },
     {
       "name": "Fromage labneh halal Cedar",
@@ -2795,7 +2795,7 @@
       "regular_price": 3.99,
       "category": "Conserves et prêt-à-manger",
       "normalized_name": "Nouille instantanée Pur",
-      "comparable_name": "nouilles instantanees",
+      "comparable_name": "nouille instantanee",
       "unit_price": 8.31,
       "unit_type": "$/kg",
       "qty_min": 0.085,

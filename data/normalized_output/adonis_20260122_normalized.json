@@ -152,16 +152,16 @@
       "comparable_name": "pilon de poulet",
       "unit_price": 4.3,
       "unit_type": "$/kg",
-      "_flags": [
-        "lb_kg_corrected_2.56x"
-      ],
       "qty_min": 0.4536,
       "qty_max": 2.0,
       "qty_avg": 0.5577,
       "qty_unit": "kg",
       "reg_price_min": 2.26,
       "reg_price_max": 17.98,
-      "reg_price_avg": 7.27
+      "reg_price_avg": 7.27,
+      "_flags": [
+        "lb_kg_corrected_2.56x"
+      ]
     },
     {
       "name": "Brocoli couronne",
@@ -310,16 +310,16 @@
       "comparable_name": "oeuf",
       "unit_price": 0.29,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ],
       "qty_min": 1.0,
       "qty_max": 30.0,
       "qty_avg": 13.3971,
       "qty_unit": "unit",
       "reg_price_min": 1.79,
       "reg_price_max": 32.99,
-      "reg_price_avg": 8.16
+      "reg_price_avg": 8.16,
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Rôti de palette de veau de grain",
@@ -573,15 +573,15 @@
       "comparable_name": "poulet",
       "unit_price": 0.83,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 30 unité",
       "qty_min": 0.022,
       "qty_max": 2.0,
       "qty_avg": 0.5784,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 54.99,
-      "reg_price_avg": 13.45
+      "reg_price_avg": 13.45,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 30 unité"
     },
     {
       "name": "Pâte DeCecco",
@@ -920,15 +920,15 @@
       "comparable_name": "laitue",
       "unit_price": 1.0,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 3 unité",
       "qty_min": 1.0,
       "qty_max": 3.0,
       "qty_avg": 1.6628,
       "qty_unit": "unit",
       "reg_price_min": 1.99,
       "reg_price_max": 8.99,
-      "reg_price_avg": 5.52
+      "reg_price_avg": 5.52,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 3 unité"
     },
     {
       "name": "Courgettes baladi",
@@ -1057,16 +1057,16 @@
       "_flags": [
         "reg_price_nullified_84pct"
       ],
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.15,
       "qty_max": 1.3608,
       "qty_avg": 0.4953,
       "qty_unit": "kg",
       "reg_price_min": 1.58,
       "reg_price_max": 10.0,
-      "reg_price_avg": 5.33
+      "reg_price_avg": 5.33,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Concombres",
@@ -1124,15 +1124,15 @@
       "comparable_name": "avocat",
       "unit_price": 0.8,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 5 unité",
       "qty_min": 1.0,
       "qty_max": 6.0,
       "qty_avg": 3.2542,
       "qty_unit": "unit",
       "reg_price_min": 1.49,
       "reg_price_max": 11.99,
-      "reg_price_avg": 5.33
+      "reg_price_avg": 5.33,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 5 unité"
     },
     {
       "name": "Oignons jaunes",
@@ -1906,7 +1906,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 32.99,
-      "reg_price_avg": 12.59
+      "reg_price_avg": 11.87
     },
     {
       "name": "Boeuf haché extra-maigre",
@@ -1925,9 +1925,9 @@
       "qty_max": 1.8,
       "qty_avg": 0.5014,
       "qty_unit": "kg",
-      "reg_price_min": 5.88,
+      "reg_price_min": 5.44,
       "reg_price_max": 19.82,
-      "reg_price_avg": 10.56
+      "reg_price_avg": 10.4
     },
     {
       "name": "Pilons de poulet marinés",
@@ -1969,7 +1969,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Rôti ou côtelettes de porc désossées",
@@ -3182,7 +3182,7 @@
       "quantity": "113-200 g",
       "price": 4.99,
       "regular_price": 7.99,
-      "normalized_name": "Fromage havarti Castello brie",
+      "normalized_name": "Fromage havarti Castello brie camembert",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage havarti, bleu, brie ou camembert Castello",
       "comparable_name": "fromage",
@@ -3204,7 +3204,7 @@
       "quantity": "113-200 g",
       "price": 4.99,
       "regular_price": 7.99,
-      "normalized_name": "Fromage bleu Castello brie",
+      "normalized_name": "Fromage bleu Castello brie camembert havarti",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage havarti, bleu, brie ou camembert Castello",
       "comparable_name": "fromage",
@@ -3226,7 +3226,7 @@
       "quantity": "113-200 g",
       "price": 4.99,
       "regular_price": 7.99,
-      "normalized_name": "Fromage brie Castello camembert",
+      "normalized_name": "Fromage brie Castello camembert havarti",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage havarti, bleu, brie ou camembert Castello",
       "comparable_name": "fromage",
@@ -3248,7 +3248,7 @@
       "quantity": "113-200 g",
       "price": 4.99,
       "regular_price": 7.99,
-      "normalized_name": "Fromage camembert Castello brie",
+      "normalized_name": "Fromage camembert Castello brie havarti",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Fromage havarti, bleu, brie ou camembert Castello",
       "comparable_name": "fromage",
@@ -3446,7 +3446,7 @@
       "normalized_name": "Baba ghannouj Adonis",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Hummus, baba ghannouj ou sauce à l’ail Adonis",
-      "comparable_name": "baba gannouj",
+      "comparable_name": "baba ghannouj",
       "unit_price": 15.96,
       "unit_type": "$/kg",
       "qty_min": 0.227,
@@ -3513,16 +3513,16 @@
       "comparable_name": "pizza",
       "unit_price": 15.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.125,
       "qty_max": 2.0,
       "qty_avg": 0.5706,
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 50.0,
-      "reg_price_avg": 9.75
+      "reg_price_avg": 9.75,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Petites bouchées Adonis Halal",
@@ -3558,15 +3558,18 @@
       "comparable_name": "gateau",
       "unit_price": 0.33,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 12 unité",
       "qty_min": 0.0515,
       "qty_max": 1.1,
       "qty_avg": 0.4566,
       "qty_unit": "kg",
       "reg_price_min": 2.79,
       "reg_price_max": 35.99,
-      "reg_price_avg": 12.56
+      "reg_price_avg": 12.56,
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ],
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 12 unité"
     },
     {
       "name": "Gâteau Sénégal",
@@ -3581,16 +3584,16 @@
       "comparable_name": "gateau",
       "unit_price": 20.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_5.2x"
-      ],
       "qty_min": 0.0515,
       "qty_max": 1.1,
       "qty_avg": 0.4566,
       "qty_unit": "kg",
       "reg_price_min": 2.79,
       "reg_price_max": 35.99,
-      "reg_price_avg": 12.56
+      "reg_price_avg": 12.56,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_36.2x"
+      ]
     },
     {
       "name": "Pain markouk Tayeb",
@@ -3647,15 +3650,15 @@
       "comparable_name": "pain",
       "unit_price": 0.5,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 6 unité",
       "qty_min": 0.1,
       "qty_max": 1.65,
       "qty_avg": 0.5277,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 16.99,
-      "reg_price_avg": 5.45
+      "reg_price_avg": 5.45,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 6 unité"
     },
     {
       "name": "Bagels Pom",
@@ -3927,7 +3930,7 @@
       "price": 4.0,
       "regular_price": 5.29,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Miss Vickie'",
+      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
       "comparable_name": "croustille",
       "unit_price": 20.0,
       "unit_type": "$/kg",
@@ -4120,7 +4123,7 @@
       "quantity": "375-500g",
       "price": 4.99,
       "regular_price": 5.99,
-      "normalized_name": "Tartinade noisette Kraft chocolat",
+      "normalized_name": "Tartinade noisette Kraft chocolat d'arachide",
       "category": "Condiments et sauces",
       "_split_from": "Beurre d'arachide ou tartinade noisette Kraft",
       "comparable_name": "tartinade",
@@ -4364,16 +4367,16 @@
       "comparable_name": "creme glacee",
       "unit_price": 0.28,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.0x"
-      ],
       "qty_min": 0.21,
       "qty_max": 18.0,
       "qty_avg": 1.5834,
       "qty_unit": "L",
       "reg_price_min": 5.29,
       "reg_price_max": 11.99,
-      "reg_price_avg": 7.74
+      "reg_price_avg": 7.74,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Ghee végétal Aseel",

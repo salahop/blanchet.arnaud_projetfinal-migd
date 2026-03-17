@@ -81,9 +81,9 @@
       "qty_max": 1.8,
       "qty_avg": 0.5014,
       "qty_unit": "kg",
-      "reg_price_min": 5.88,
+      "reg_price_min": 5.44,
       "reg_price_max": 19.82,
-      "reg_price_avg": 10.56
+      "reg_price_avg": 10.4
     },
     {
       "name": "Tomates rouges de serre",
@@ -146,7 +146,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Portions de poulet panées La Cage",
@@ -161,16 +161,17 @@
       "comparable_name": "poulet",
       "unit_price": 8.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(ratio=5.1x)"
-      ],
       "qty_min": 0.022,
       "qty_max": 2.0,
       "qty_avg": 0.5784,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 54.99,
-      "reg_price_avg": 13.45
+      "reg_price_avg": 13.45,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_5.4x",
+        "likely_multipack(ratio=5.1x)"
+      ]
     },
     {
       "name": "Pizza croûte mince Casa di Mama Dr. Oetker",
@@ -394,16 +395,16 @@
       "comparable_name": "pate",
       "unit_price": 1.66,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.024,
       "qty_max": 3.5,
       "qty_avg": 0.4839,
       "qty_unit": "kg",
       "reg_price_min": 1.29,
       "reg_price_max": 29.99,
-      "reg_price_avg": 6.32
+      "reg_price_avg": 6.32,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Tomate en dés Selection",
@@ -1622,7 +1623,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Demi épaule de porc picnic Levesque",
@@ -1642,7 +1643,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Rôti français non bardé",
@@ -1683,7 +1684,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 32.99,
-      "reg_price_avg": 12.59
+      "reg_price_avg": 11.87
     },
     {
       "name": "Jarret d’agneau Famille Fontaine",
@@ -1741,7 +1742,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Longe de porc désossée Olymel",
@@ -1806,7 +1807,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 32.99,
-      "reg_price_avg": 12.59
+      "reg_price_avg": 11.87
     },
     {
       "name": "Poitrine de dinde désossée Olymel",
@@ -1952,7 +1953,7 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49
     },
     {
       "name": "Mini pizza aux fruits de mer surgelée",
@@ -1967,16 +1968,16 @@
       "comparable_name": "pizza",
       "unit_price": 5.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.125,
       "qty_max": 2.0,
       "qty_avg": 0.5706,
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 50.0,
-      "reg_price_avg": 9.75
+      "reg_price_avg": 9.75,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Mini pizza au saumon fumé surgelée",
@@ -1991,16 +1992,16 @@
       "comparable_name": "pizza",
       "unit_price": 5.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.125,
       "qty_max": 2.0,
       "qty_avg": 0.5706,
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 50.0,
-      "reg_price_avg": 9.75
+      "reg_price_avg": 9.75,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Rouleau de sole farci",
@@ -2015,16 +2016,16 @@
       "comparable_name": "biere",
       "unit_price": 7.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ],
       "qty_min": 0.355,
       "qty_max": 17.04,
       "qty_avg": 6.3958,
       "qty_unit": "L",
       "reg_price_min": 0.99,
       "reg_price_max": 82.29,
-      "reg_price_avg": 32.7
+      "reg_price_avg": 32.7,
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Rouleau de saumon farci",
@@ -2039,16 +2040,16 @@
       "comparable_name": "saumon",
       "unit_price": 7.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.05,
       "qty_max": 1.02,
       "qty_avg": 0.2674,
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Moules Irrésistible",
@@ -2104,16 +2105,16 @@
       "comparable_name": "calmar",
       "unit_price": 7.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.14,
       "qty_max": 0.454,
       "qty_avg": 0.3799,
       "qty_unit": "kg",
       "reg_price_min": 7.99,
       "reg_price_max": 13.99,
-      "reg_price_avg": 10.09
+      "reg_price_avg": 10.09,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Rida d’oignons et crevettes Irresistible",
@@ -2296,16 +2297,16 @@
       "comparable_name": "salade",
       "unit_price": 4.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg_$/L"
-      ],
       "qty_min": 0.1,
       "qty_max": 1.0,
       "qty_avg": 0.3518,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 33.99,
-      "reg_price_avg": 7.83
+      "reg_price_avg": 7.83,
+      "_anomaly_flags": [
+        "unit_vs_$/kg_$/L"
+      ]
     },
     {
       "name": "Saumon Atlantique fumé Irrésistible",
@@ -2326,7 +2327,7 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49
     },
     {
       "name": "Tartare Grizzly",
@@ -2347,7 +2348,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Burgers de saumon Atlantique True North",
@@ -2362,16 +2363,16 @@
       "comparable_name": "saumon",
       "unit_price": 9.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.05,
       "qty_max": 1.02,
       "qty_avg": 0.2674,
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Filets de sébaste",
@@ -2452,16 +2453,16 @@
       "comparable_name": "sauce",
       "unit_price": 43.96,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_5.3x"
-      ],
       "qty_min": 0.057,
       "qty_max": 8.52,
       "qty_avg": 0.4976,
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 6.32
+      "reg_price_avg": 6.32,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_5.3x"
+      ]
     },
     {
       "name": "Algues en flocons Océan de Saveurs",
@@ -2476,16 +2477,16 @@
       "comparable_name": "algues en flocons ocean de saveur",
       "unit_price": 399.6,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.025,
       "qty_max": 0.035,
       "qty_avg": 0.03,
       "qty_unit": "kg",
       "reg_price_min": 13.49,
       "reg_price_max": 16.99,
-      "reg_price_avg": 15.16
+      "reg_price_avg": 15.16,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Sébaste Chasse-Marée",
@@ -3124,16 +3125,16 @@
       "comparable_name": "oeuf",
       "unit_price": 0.42,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ],
       "qty_min": 1.0,
       "qty_max": 30.0,
       "qty_avg": 13.3971,
       "qty_unit": "unit",
       "reg_price_min": 1.79,
       "reg_price_max": 32.99,
-      "reg_price_avg": 8.16
+      "reg_price_avg": 8.16,
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Jus réfrigéré Oasis",
@@ -3290,16 +3291,16 @@
       "comparable_name": "melange a sauce",
       "unit_price": 67.6,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.025,
       "qty_max": 0.907,
       "qty_avg": 0.1061,
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 2.79,
-      "reg_price_avg": 2.58
+      "reg_price_avg": 2.58,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Riz Ben's Original",
@@ -3478,7 +3479,7 @@
       "price": 2.49,
       "regular_price": 3.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Stax Lay'",
+      "normalized_name": "Croustille Stax Lay' Lay' Lay' Lay'",
       "comparable_name": "croustille",
       "unit_price": 16.06,
       "unit_type": "$/kg",

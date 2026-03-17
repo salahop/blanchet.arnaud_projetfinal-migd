@@ -99,16 +99,16 @@
       "comparable_name": "crevette",
       "unit_price": 10.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.05,
       "qty_max": 1.36,
       "qty_avg": 0.4427,
       "qty_unit": "kg",
       "reg_price_min": 0.69,
       "reg_price_max": 29.99,
-      "reg_price_avg": 12.41
+      "reg_price_avg": 12.41,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pilons de poulet",
@@ -247,17 +247,17 @@
       "comparable_name": "biscuit",
       "unit_price": 0.33,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low",
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.025,
       "qty_max": 22.5,
       "qty_avg": 0.4599,
       "qty_unit": "kg",
       "reg_price_min": 1.49,
       "reg_price_max": 31.94,
-      "reg_price_avg": 5.42
+      "reg_price_avg": 5.42,
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Sirop d’érable 100% pur Bernard",
@@ -600,16 +600,16 @@
       "comparable_name": "chocolat",
       "unit_price": 0.75,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.025,
       "qty_max": 3.2,
       "qty_avg": 0.2713,
       "qty_unit": "kg",
       "reg_price_min": 1.79,
       "reg_price_max": 49.99,
-      "reg_price_avg": 9.95
+      "reg_price_avg": 9.95,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Chocolat Rocher Ferrero",
@@ -625,16 +625,16 @@
       "comparable_name": "chocolat",
       "unit_price": 0.75,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.025,
       "qty_max": 3.2,
       "qty_avg": 0.2713,
       "qty_unit": "kg",
       "reg_price_min": 1.79,
       "reg_price_max": 49.99,
-      "reg_price_avg": 9.95
+      "reg_price_avg": 9.95,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Amoretti",
@@ -2086,16 +2086,16 @@
       "comparable_name": "chou",
       "unit_price": 3.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.142,
       "qty_max": 1.0,
       "qty_avg": 0.4541,
       "qty_unit": "kg",
       "reg_price_min": 0.77,
       "reg_price_max": 5.99,
-      "reg_price_avg": 2.65
+      "reg_price_avg": 2.65,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Ananas évidé",
@@ -2191,16 +2191,16 @@
       "comparable_name": "craquelin",
       "unit_price": 3.5,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.087,
       "qty_max": 0.75,
       "qty_avg": 0.2562,
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 12.99,
-      "reg_price_avg": 4.63
+      "reg_price_avg": 4.63,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pretzel Crisps Snack Factory (Milk Chocolate Crunch)",
@@ -2215,15 +2215,18 @@
       "comparable_name": "chocolat",
       "unit_price": 0.44,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 16 unité",
       "qty_min": 0.025,
       "qty_max": 3.2,
       "qty_avg": 0.2713,
       "qty_unit": "kg",
       "reg_price_min": 1.79,
       "reg_price_max": 49.99,
-      "reg_price_avg": 9.95
+      "reg_price_avg": 9.95,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ],
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 16 unité"
     },
     {
       "name": "Trempette PC",
@@ -2459,9 +2462,9 @@
       "qty_max": 1.8,
       "qty_avg": 0.5014,
       "qty_unit": "kg",
-      "reg_price_min": 5.88,
+      "reg_price_min": 5.44,
       "reg_price_max": 19.82,
-      "reg_price_avg": 10.56
+      "reg_price_avg": 10.4
     },
     {
       "name": "Rôti d’intérieur de ronde provenant de bœuf",
@@ -2502,7 +2505,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Poulet haché PC Menu Bleu",
@@ -2650,7 +2653,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Rouleau de printemps aux légumes Kim Lam",
@@ -2768,7 +2771,7 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49
     },
     {
       "name": "Trempette à cuire et servir au saumon fumé PC",
@@ -3072,7 +3075,7 @@
       "page": 5,
       "quantity": "170-303g",
       "price": 3.5,
-      "normalized_name": "Biscuit Chips Ahoy Oreo",
+      "normalized_name": "Biscuit Chips Ahoy Oreo Christie",
       "category": "Collations et confiseries",
       "_split_from": "Biscuits Christie Oreo, Chips Ahoy, Fudgee-O ou Nutter Butter",
       "comparable_name": "biscuit",
@@ -3093,7 +3096,7 @@
       "page": 5,
       "quantity": "170-303g",
       "price": 3.5,
-      "normalized_name": "Biscuit Fudgee-O Oreo",
+      "normalized_name": "Biscuit Fudgee-O Oreo Christie",
       "category": "Collations et confiseries",
       "_split_from": "Biscuits Christie Oreo, Chips Ahoy, Fudgee-O ou Nutter Butter",
       "comparable_name": "biscuit",
@@ -3114,7 +3117,7 @@
       "page": 5,
       "quantity": "170-303g",
       "price": 3.5,
-      "normalized_name": "Biscuit Nutter Butter Oreo",
+      "normalized_name": "Biscuit Nutter Butter Oreo Christie",
       "category": "Collations et confiseries",
       "_split_from": "Biscuits Christie Oreo, Chips Ahoy, Fudgee-O ou Nutter Butter",
       "comparable_name": "biscuit",
@@ -3735,16 +3738,16 @@
       "comparable_name": "crevette",
       "unit_price": 7.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.05,
       "qty_max": 1.36,
       "qty_avg": 0.4427,
       "qty_unit": "kg",
       "reg_price_min": 0.69,
       "reg_price_max": 29.99,
-      "reg_price_avg": 12.41
+      "reg_price_avg": 12.41,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Médaillons de pétoncles",
@@ -3758,16 +3761,16 @@
       "comparable_name": "petoncle",
       "unit_price": 18.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.07,
       "qty_max": 0.7,
       "qty_avg": 0.3047,
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 16.99,
-      "reg_price_avg": 11.99
+      "reg_price_avg": 11.99,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Crevettes blanches colossales du Pacifique Seaquest",
@@ -3822,16 +3825,16 @@
       "comparable_name": "poitrine de poulet",
       "unit_price": 11.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.1,
       "qty_max": 1.66,
       "qty_avg": 0.4794,
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 32.99,
-      "reg_price_avg": 12.59
+      "reg_price_avg": 11.87,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Cubes pour fondue bourguignonne",
@@ -3852,7 +3855,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Pomme Fuji",
@@ -4395,16 +4398,16 @@
       "comparable_name": "gaufre",
       "unit_price": 4.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.268,
       "qty_max": 1.68,
       "qty_avg": 0.5004,
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 11.49,
-      "reg_price_avg": 6.14
+      "reg_price_avg": 6.14,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Crème glacée Bar laitier PC",
@@ -4418,16 +4421,16 @@
       "comparable_name": "creme glacee",
       "unit_price": 3.5,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ],
       "qty_min": 0.21,
       "qty_max": 18.0,
       "qty_avg": 1.5834,
       "qty_unit": "L",
       "reg_price_min": 5.29,
       "reg_price_max": 11.99,
-      "reg_price_avg": 7.74
+      "reg_price_avg": 7.74,
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Fruits Sans Nom",
@@ -4737,16 +4740,16 @@
       "comparable_name": "pain",
       "unit_price": 3.5,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(ratio=4.2x)"
-      ],
       "qty_min": 0.1,
       "qty_max": 1.65,
       "qty_avg": 0.5277,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 16.99,
-      "reg_price_avg": 5.45
+      "reg_price_avg": 5.45,
+      "_anomaly_flags": [
+        "likely_multipack(ratio=4.2x)"
+      ]
     },
     {
       "name": "SUMM! 6 rouleaux de printemps ou 10 quenelles gyoza",
@@ -5540,16 +5543,16 @@
       "comparable_name": "croustille",
       "unit_price": 93.62,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_5.9x"
-      ],
       "qty_min": 0.01,
       "qty_max": 0.75,
       "qty_avg": 0.2226,
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 11.99,
-      "reg_price_avg": 4.98
+      "reg_price_avg": 4.98,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_5.9x"
+      ]
     },
     {
       "name": "Croustille de tortilla Doritos",
@@ -5558,22 +5561,22 @@
       "page": 10,
       "quantity": "180-235 g",
       "price": 22.0,
-      "normalized_name": "Croustille de tortilla Doritos Ruffle",
+      "normalized_name": "Croustille de tortilla Doritos Ruffle Ruffle Ruffle Ruffle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Ruffles ou croustilles de tortilla Doritos",
       "comparable_name": "croustille",
       "unit_price": 93.62,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_5.9x"
-      ],
       "qty_min": 0.01,
       "qty_max": 0.75,
       "qty_avg": 0.2226,
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 11.99,
-      "reg_price_avg": 4.98
+      "reg_price_avg": 4.98,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_5.9x"
+      ]
     },
     {
       "name": "Pepsi",
@@ -5587,16 +5590,16 @@
       "comparable_name": "pepsi",
       "unit_price": 22.0,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_5.9x"
-      ],
       "qty_min": 1.0,
       "qty_max": 8.52,
       "qty_avg": 3.8212,
       "qty_unit": "L",
       "reg_price_min": 1.99,
       "reg_price_max": 15.99,
-      "reg_price_avg": 6.93
+      "reg_price_avg": 6.93,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_5.9x"
+      ]
     },
     {
       "name": "Gain détergent",
@@ -5746,7 +5749,7 @@
       "price": 11.0,
       "category": "Produits ménagers",
       "normalized_name": "Liquide vaisselle Dawn",
-      "comparable_name": "liquide vaisselle",
+      "comparable_name": "liquide a vaisselle",
       "unit_price": 4.17,
       "unit_type": "$/L",
       "qty_min": 0.473,

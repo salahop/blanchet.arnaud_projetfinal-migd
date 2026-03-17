@@ -259,16 +259,16 @@
       "comparable_name": "carotte",
       "unit_price": 1.09,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.34,
       "qty_max": 2.268,
       "qty_avg": 0.9585,
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 4.49,
-      "reg_price_avg": 3.24
+      "reg_price_avg": 3.24,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Oignon jaune",
@@ -308,16 +308,16 @@
       "comparable_name": "rutabaga",
       "unit_price": 1.08,
       "unit_type": "$/kg",
-      "_flags": [
-        "lb_kg_corrected_3.57x"
-      ],
       "qty_min": 0.4536,
       "qty_max": 2.268,
       "qty_avg": 0.6503,
       "qty_unit": "kg",
       "reg_price_min": 0.77,
       "reg_price_max": 5.99,
-      "reg_price_avg": 1.95
+      "reg_price_avg": 1.95,
+      "_flags": [
+        "lb_kg_corrected_3.57x"
+      ]
     },
     {
       "name": "Chou vert",
@@ -334,16 +334,16 @@
       "comparable_name": "chou",
       "unit_price": 1.08,
       "unit_type": "$/kg",
-      "_flags": [
-        "lb_kg_corrected_3.57x"
-      ],
       "qty_min": 0.142,
       "qty_max": 1.0,
       "qty_avg": 0.4541,
       "qty_unit": "kg",
       "reg_price_min": 0.77,
       "reg_price_max": 5.99,
-      "reg_price_avg": 2.65
+      "reg_price_avg": 2.65,
+      "_flags": [
+        "lb_kg_corrected_3.57x"
+      ]
     },
     {
       "name": "Papiers mouchoirs Scotties",
@@ -358,15 +358,15 @@
       "comparable_name": "papier mouchoir",
       "unit_price": 0.58,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 12 unité",
       "qty_min": 1.0,
       "qty_max": 12.0,
       "qty_avg": 3.4444,
       "qty_unit": "unit",
       "reg_price_min": 11.49,
       "reg_price_max": 16.99,
-      "reg_price_avg": 13.21
+      "reg_price_avg": 13.21,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 12 unité"
     },
     {
       "name": "Fromage Extra Cheddar Kraft",
@@ -403,15 +403,15 @@
       "comparable_name": "pain",
       "unit_price": 0.5,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 6 unité",
       "qty_min": 0.1,
       "qty_max": 1.65,
       "qty_avg": 0.5277,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 16.99,
-      "reg_price_avg": 5.45
+      "reg_price_avg": 5.45,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 6 unité"
     },
     {
       "name": "Pain à hamburger Pom Signature",
@@ -427,15 +427,15 @@
       "comparable_name": "pain",
       "unit_price": 0.5,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 6 unité",
       "qty_min": 0.1,
       "qty_max": 1.65,
       "qty_avg": 0.5277,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 16.99,
-      "reg_price_avg": 5.45
+      "reg_price_avg": 5.45,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 6 unité"
     },
     {
       "name": "Pizza lève-au-four Mike's",
@@ -491,16 +491,16 @@
       "comparable_name": "aile de poulet",
       "unit_price": 2.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(ratio=4.5x)"
-      ],
       "qty_min": 0.335,
       "qty_max": 2.0,
       "qty_avg": 0.6682,
       "qty_unit": "kg",
       "reg_price_min": 5.49,
       "reg_price_max": 22.99,
-      "reg_price_avg": 14.74
+      "reg_price_avg": 14.74,
+      "_anomaly_flags": [
+        "likely_multipack(ratio=4.5x)"
+      ]
     },
     {
       "name": "Pommes de terre McCain",
@@ -898,17 +898,17 @@
       "comparable_name": "fromage",
       "unit_price": 0.37,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low",
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.085,
       "qty_max": 1.18,
       "qty_avg": 0.3024,
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 37.99,
-      "reg_price_avg": 8.96
+      "reg_price_avg": 8.96,
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Croustilles tortilla Tostitos",
@@ -1344,16 +1344,16 @@
       "comparable_name": "pate",
       "unit_price": 1.88,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.024,
       "qty_max": 3.5,
       "qty_avg": 0.4839,
       "qty_unit": "kg",
       "reg_price_min": 1.29,
       "reg_price_max": 29.99,
-      "reg_price_avg": 6.32
+      "reg_price_avg": 6.32,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Fruits Irresistible surgelés",
@@ -1673,16 +1673,16 @@
       "comparable_name": "bleuet",
       "unit_price": 3.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.17,
       "qty_max": 0.454,
       "qty_avg": 0.27,
       "qty_unit": "kg",
       "reg_price_min": 4.99,
       "reg_price_max": 11.99,
-      "reg_price_avg": 6.96
+      "reg_price_avg": 6.96,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Oranges Navel",
@@ -2059,9 +2059,9 @@
       "qty_max": 1.8,
       "qty_avg": 0.5014,
       "qty_unit": "kg",
-      "reg_price_min": 5.88,
+      "reg_price_min": 5.44,
       "reg_price_max": 19.82,
-      "reg_price_avg": 10.56
+      "reg_price_avg": 10.4
     },
     {
       "name": "Épaule de porc picnic frais",
@@ -2078,7 +2078,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Biftecks français",
@@ -2120,7 +2120,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Boulettes Stefano",
@@ -2384,7 +2384,7 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49
     },
     {
       "name": "Tartare Shaker",
@@ -2486,7 +2486,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Lanière de poulet",
@@ -2561,16 +2561,16 @@
       "comparable_name": "eau",
       "unit_price": 0.28,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.11,
       "qty_max": 14.0,
       "qty_avg": 5.1903,
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.31
+      "reg_price_avg": 6.31,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Céréale Rice Krispies Kellogg's",
@@ -2872,16 +2872,16 @@
       "comparable_name": "gomme",
       "unit_price": 3.49,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 1.0,
       "qty_max": 1.0,
       "qty_avg": 1.0,
       "qty_unit": "unit",
       "reg_price_min": 3.99,
       "reg_price_max": 3.99,
-      "reg_price_avg": 3.99
+      "reg_price_avg": 3.99,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Chocolats Lindor Lindt",
@@ -4146,16 +4146,16 @@
       "comparable_name": "pomme",
       "unit_price": 30.66,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_7.0x"
-      ],
       "qty_min": 0.228,
       "qty_max": 3.6287,
       "qty_avg": 0.9059,
       "qty_unit": "kg",
       "reg_price_min": 1.36,
       "reg_price_max": 19.99,
-      "reg_price_avg": 4.54
+      "reg_price_avg": 4.54,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_7.0x"
+      ]
     },
     {
       "name": "Bâtonnets de fromage panés Irrésistible",
@@ -4417,16 +4417,16 @@
       "comparable_name": "croustille",
       "unit_price": 3.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.01,
       "qty_max": 0.75,
       "qty_avg": 0.2226,
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 11.99,
-      "reg_price_avg": 4.98
+      "reg_price_avg": 4.98,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Salsa Tostitos",
@@ -4517,16 +4517,16 @@
       "comparable_name": "croustille",
       "unit_price": 3.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.01,
       "qty_max": 0.75,
       "qty_avg": 0.2226,
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 11.99,
-      "reg_price_avg": 4.98
+      "reg_price_avg": 4.98,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Amuse-gueule minis Frito-Lay",
@@ -4883,16 +4883,16 @@
       "_flags": [
         "reg_price_nullified_93pct"
       ],
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.54,
       "qty_max": 4.0,
       "qty_avg": 1.6623,
       "qty_unit": "L",
       "reg_price_min": 2.69,
       "reg_price_max": 52.99,
-      "reg_price_avg": 21.05
+      "reg_price_avg": 21.05,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Vin blanc Smoky Bay",
@@ -4911,16 +4911,16 @@
       "_flags": [
         "reg_price_nullified_93pct"
       ],
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.54,
       "qty_max": 4.0,
       "qty_avg": 1.6623,
       "qty_unit": "L",
       "reg_price_min": 2.69,
       "reg_price_max": 52.99,
-      "reg_price_avg": 21.05
+      "reg_price_avg": 21.05,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Vin rouge Wallaroo Trail",
@@ -4939,16 +4939,16 @@
       "_flags": [
         "reg_price_nullified_92pct"
       ],
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.54,
       "qty_max": 4.0,
       "qty_avg": 1.6623,
       "qty_unit": "L",
       "reg_price_min": 2.69,
       "reg_price_max": 52.99,
-      "reg_price_avg": 21.05
+      "reg_price_avg": 21.05,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Vin blanc Wallaroo Trail",
@@ -4967,16 +4967,16 @@
       "_flags": [
         "reg_price_nullified_92pct"
       ],
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.54,
       "qty_max": 4.0,
       "qty_avg": 1.6623,
       "qty_unit": "L",
       "reg_price_min": 2.69,
       "reg_price_max": 52.99,
-      "reg_price_avg": 21.05
+      "reg_price_avg": 21.05,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Bière non alcoolisée Budweiser Zero",
@@ -5286,16 +5286,16 @@
       "comparable_name": "avocat",
       "unit_price": 3.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(ratio=10.1x)"
-      ],
       "qty_min": 1.0,
       "qty_max": 6.0,
       "qty_avg": 3.2542,
       "qty_unit": "unit",
       "reg_price_min": 1.49,
       "reg_price_max": 11.99,
-      "reg_price_avg": 5.33
+      "reg_price_avg": 5.33,
+      "_anomaly_flags": [
+        "likely_multipack(ratio=10.1x)"
+      ]
     },
     {
       "name": "Oignons verts",
@@ -5465,9 +5465,9 @@
       "qty_max": 1.8,
       "qty_avg": 0.5014,
       "qty_unit": "kg",
-      "reg_price_min": 5.88,
+      "reg_price_min": 5.44,
       "reg_price_max": 19.82,
-      "reg_price_avg": 10.56
+      "reg_price_avg": 10.4
     },
     {
       "name": "Patate douce",
@@ -6081,16 +6081,16 @@
       "comparable_name": "poire",
       "unit_price": 9.88,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.4536,
       "qty_max": 3.5,
       "qty_avg": 0.7997,
       "qty_unit": "kg",
       "reg_price_min": 1.13,
       "reg_price_max": 19.99,
-      "reg_price_avg": 5.14
+      "reg_price_avg": 5.14,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Chou nappa",
@@ -6180,7 +6180,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Canard entier surgelé du Lac Brome",
@@ -6350,16 +6350,16 @@
       "comparable_name": "melange a sauce",
       "unit_price": 4.36,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.025,
       "qty_max": 0.907,
       "qty_avg": 0.1061,
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 2.79,
-      "reg_price_avg": 2.58
+      "reg_price_avg": 2.58,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Rouleaux de printemps aux légumes Cedar",
@@ -6374,16 +6374,16 @@
       "comparable_name": "rouleau de printemps aux legumes",
       "unit_price": 0.44,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ],
       "qty_min": 20.0,
       "qty_max": 20.0,
       "qty_avg": 20.0,
       "qty_unit": "unit",
       "reg_price_min": 22.99,
       "reg_price_max": 22.99,
-      "reg_price_avg": 22.99
+      "reg_price_avg": 22.99,
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Nouilles asiatiques Lucky Koi",

@@ -180,9 +180,9 @@
       "qty_max": 1.8,
       "qty_avg": 0.5014,
       "qty_unit": "kg",
-      "reg_price_min": 5.88,
+      "reg_price_min": 5.44,
       "reg_price_max": 19.82,
-      "reg_price_avg": 10.56
+      "reg_price_avg": 10.4
     },
     {
       "name": "Avocats",
@@ -248,7 +248,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Poivron rouge de serre",
@@ -392,7 +392,7 @@
       "price": 2.77,
       "regular_price": 3.75,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Lay'",
+      "normalized_name": "Croustille Lay' Lay' Lay' Lay'",
       "comparable_name": "croustille",
       "unit_price": 11.79,
       "unit_type": "$/kg",
@@ -524,16 +524,16 @@
       "comparable_name": "vin",
       "unit_price": 2.0,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.54,
       "qty_max": 4.0,
       "qty_avg": 1.6623,
       "qty_unit": "L",
       "reg_price_min": 2.69,
       "reg_price_max": 52.99,
-      "reg_price_avg": 21.05
+      "reg_price_avg": 21.05,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Vin blanc",
@@ -549,16 +549,16 @@
       "comparable_name": "vin",
       "unit_price": 2.0,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.54,
       "qty_max": 4.0,
       "qty_avg": 1.6623,
       "qty_unit": "L",
       "reg_price_min": 2.69,
       "reg_price_max": 52.99,
-      "reg_price_avg": 21.05
+      "reg_price_avg": 21.05,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Corona Extra",
@@ -798,7 +798,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 32.99,
-      "reg_price_avg": 12.59
+      "reg_price_avg": 11.87
     },
     {
       "name": "Filets de poisson panés Blue Water",
@@ -898,16 +898,16 @@
       "comparable_name": "capsule de cafe",
       "unit_price": 0.5,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 1.0,
       "qty_max": 72.0,
       "qty_avg": 10.3077,
       "qty_unit": "unit",
       "reg_price_min": 7.49,
       "reg_price_max": 45.99,
-      "reg_price_avg": 21.13
+      "reg_price_avg": 21.13,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Pâtes à lasagne Primo",
@@ -1121,7 +1121,7 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49
     },
     {
       "name": "Filets de poisson surgelés Selection (morue)",
@@ -1911,16 +1911,16 @@
       "comparable_name": "concombre",
       "unit_price": 3.49,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg_$/L"
-      ],
       "qty_min": 1.0,
       "qty_max": 6.0,
       "qty_avg": 2.5556,
       "qty_unit": "unit",
       "reg_price_min": 2.49,
       "reg_price_max": 8.99,
-      "reg_price_avg": 4.67
+      "reg_price_avg": 4.67,
+      "_anomaly_flags": [
+        "unit_vs_$/kg_$/L"
+      ]
     },
     {
       "name": "Mini melon d'eau sans pépins",
@@ -1936,16 +1936,16 @@
       "comparable_name": "melon",
       "unit_price": 4.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.4536,
       "qty_max": 4.0823,
       "qty_avg": 0.6467,
       "qty_unit": "kg",
       "reg_price_min": 1.79,
       "reg_price_max": 7.99,
-      "reg_price_avg": 4.25
+      "reg_price_avg": 4.25,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Kiwis jaunes sucrés Zespri Sungold",
@@ -2093,15 +2093,15 @@
       "comparable_name": "laitue",
       "unit_price": 1.0,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 3 unité",
       "qty_min": 1.0,
       "qty_max": 3.0,
       "qty_avg": 1.6628,
       "qty_unit": "unit",
       "reg_price_min": 1.99,
       "reg_price_max": 8.99,
-      "reg_price_avg": 5.52
+      "reg_price_avg": 5.52,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 3 unité"
     },
     {
       "name": "Pommes de terre lavées Russet",
@@ -2205,16 +2205,16 @@
       "comparable_name": "salade",
       "unit_price": 4.69,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.1,
       "qty_max": 1.0,
       "qty_avg": 0.3518,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 33.99,
-      "reg_price_avg": 7.83
+      "reg_price_avg": 7.83,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Laitue Good Leaf",
@@ -2230,15 +2230,15 @@
       "comparable_name": "laitue",
       "unit_price": 1.56,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 3 unité",
       "qty_min": 1.0,
       "qty_max": 3.0,
       "qty_avg": 1.6628,
       "qty_unit": "unit",
       "reg_price_min": 1.99,
       "reg_price_max": 8.99,
-      "reg_price_avg": 5.52
+      "reg_price_avg": 5.52,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 3 unité"
     },
     {
       "name": "Poireaux en rondelles",
@@ -2277,16 +2277,16 @@
       "comparable_name": "tomate",
       "unit_price": 7.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg_$/L"
-      ],
       "qty_min": 0.15,
       "qty_max": 1.3608,
       "qty_avg": 0.4953,
       "qty_unit": "kg",
       "reg_price_min": 1.58,
       "reg_price_max": 10.0,
-      "reg_price_avg": 5.33
+      "reg_price_avg": 5.33,
+      "_anomaly_flags": [
+        "unit_vs_$/kg_$/L"
+      ]
     },
     {
       "name": "Tomate cerise trio",
@@ -2303,16 +2303,16 @@
       "comparable_name": "tomate",
       "unit_price": 7.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg_$/L"
-      ],
       "qty_min": 0.15,
       "qty_max": 1.3608,
       "qty_avg": 0.4953,
       "qty_unit": "kg",
       "reg_price_min": 1.58,
       "reg_price_max": 10.0,
-      "reg_price_avg": 5.33
+      "reg_price_avg": 5.33,
+      "_anomaly_flags": [
+        "unit_vs_$/kg_$/L"
+      ]
     },
     {
       "name": "Cuisses de poulet frais",
@@ -2374,7 +2374,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Filets de porc frais",
@@ -2662,7 +2662,7 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49
     },
     {
       "name": "Goberge sauvage à saveur de crabe Ocean Jewel",
@@ -2898,16 +2898,16 @@
       "comparable_name": "assaisonnement",
       "unit_price": 52.08,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.024,
       "qty_max": 0.12,
       "qty_avg": 0.0467,
       "qty_unit": "kg",
       "reg_price_min": 1.29,
       "reg_price_max": 1.29,
-      "reg_price_avg": 1.29
+      "reg_price_avg": 1.29,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Gaufrettes Voortman",
@@ -2961,17 +2961,17 @@
       "comparable_name": "pizza",
       "unit_price": 0.12,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low",
-        "cross_retailer_outlier_0.0x"
-      ],
       "qty_min": 0.125,
       "qty_max": 2.0,
       "qty_avg": 0.5706,
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 50.0,
-      "reg_price_avg": 9.75
+      "reg_price_avg": 9.75,
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Ragoût Cordon Bleu",
@@ -3168,7 +3168,7 @@
       "quantity": "185-200g",
       "price": 3.79,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille sel marin et vinaigre de malt Miss Vickie'",
+      "normalized_name": "Croustille sel marin et vinaigre de malt Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
       "comparable_name": "croustille",
       "unit_price": 18.95,
       "unit_type": "$/kg",
@@ -3359,17 +3359,17 @@
       "comparable_name": "pastille pour lave-vaisselle cascade",
       "unit_price": 0.33,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low",
-        "cross_retailer_outlier_0.0x"
-      ],
       "qty_min": 1.0,
       "qty_max": 48.0,
       "qty_avg": 7.7143,
       "qty_unit": "unit",
       "reg_price_min": 25.99,
       "reg_price_max": 27.99,
-      "reg_price_avg": 26.66
+      "reg_price_avg": 26.66,
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Litière agglomérante Litter Genie",
@@ -3632,15 +3632,15 @@
       "comparable_name": "pain",
       "unit_price": 0.5,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 6 unité",
       "qty_min": 0.1,
       "qty_max": 1.65,
       "qty_avg": 0.5277,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 16.99,
-      "reg_price_avg": 5.45
+      "reg_price_avg": 5.45,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 6 unité"
     },
     {
       "name": "Crémier à café Natrel",
@@ -3676,16 +3676,16 @@
       "comparable_name": "capsule de cafe",
       "unit_price": 0.5,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 1.0,
       "qty_max": 72.0,
       "qty_avg": 10.3077,
       "qty_unit": "unit",
       "reg_price_min": 7.49,
       "reg_price_max": 45.99,
-      "reg_price_avg": 21.13
+      "reg_price_avg": 21.13,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Friandises chocolatées Mars M&M",
@@ -4238,7 +4238,7 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49
     },
     {
       "name": "Soupe à l'oignon Irrésistible",
@@ -4540,7 +4540,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 32.99,
-      "reg_price_avg": 12.59
+      "reg_price_avg": 11.87
     },
     {
       "name": "Melon Santa Claus",
@@ -4686,16 +4686,16 @@
       "comparable_name": "oeuf",
       "unit_price": 0.28,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ],
       "qty_min": 1.0,
       "qty_max": 30.0,
       "qty_avg": 13.3971,
       "qty_unit": "unit",
       "reg_price_min": 1.79,
       "reg_price_max": 32.99,
-      "reg_price_avg": 8.16
+      "reg_price_avg": 8.16,
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Riz étuvé Cedar",
@@ -4753,16 +4753,16 @@
       "comparable_name": "goyave",
       "unit_price": 2.18,
       "unit_type": "$/kg",
-      "_flags": [
-        "lb_kg_corrected_2.52x"
-      ],
       "qty_min": 0.4536,
       "qty_max": 0.454,
       "qty_avg": 0.4537,
       "qty_unit": "kg",
       "reg_price_min": 1.13,
       "reg_price_max": 4.99,
-      "reg_price_avg": 2.26
+      "reg_price_avg": 2.26,
+      "_flags": [
+        "lb_kg_corrected_2.52x"
+      ]
     },
     {
       "name": "Fines herbes fraîches",
@@ -4824,9 +4824,9 @@
       "qty_max": 1.8,
       "qty_avg": 0.5014,
       "qty_unit": "kg",
-      "reg_price_min": 5.88,
+      "reg_price_min": 5.44,
       "reg_price_max": 19.82,
-      "reg_price_avg": 10.56
+      "reg_price_avg": 10.4
     },
     {
       "name": "Biscuits Crispy",
@@ -4954,7 +4954,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Bouillon en cubes halal Knorr",
@@ -5160,16 +5160,16 @@
       "comparable_name": "laitue",
       "unit_price": 2.16,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 1.0,
       "qty_max": 3.0,
       "qty_avg": 1.6628,
       "qty_unit": "unit",
       "reg_price_min": 1.99,
       "reg_price_max": 8.99,
-      "reg_price_avg": 5.52
+      "reg_price_avg": 5.52,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Bok choy",
@@ -5282,7 +5282,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Quenelles Gilly",
@@ -5718,17 +5718,17 @@
       "comparable_name": "champignon",
       "unit_price": 427.86,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high",
-        "cross_retailer_outlier_27.8x"
-      ],
       "qty_min": 0.014,
       "qty_max": 0.9072,
       "qty_avg": 0.242,
       "qty_unit": "kg",
       "reg_price_min": 1.39,
       "reg_price_max": 49.99,
-      "reg_price_avg": 4.56
+      "reg_price_avg": 4.56,
+      "_anomaly_flags": [
+        "implausible_unit_price_high",
+        "cross_retailer_outlier_27.8x"
+      ]
     },
     {
       "name": "Champignons portobellos Mieux-être biologique",
@@ -5785,17 +5785,17 @@
       "comparable_name": "champignon",
       "unit_price": 427.86,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high",
-        "cross_retailer_outlier_27.8x"
-      ],
       "qty_min": 0.014,
       "qty_max": 0.9072,
       "qty_avg": 0.242,
       "qty_unit": "kg",
       "reg_price_min": 1.39,
       "reg_price_max": 49.99,
-      "reg_price_avg": 4.56
+      "reg_price_avg": 4.56,
+      "_anomaly_flags": [
+        "implausible_unit_price_high",
+        "cross_retailer_outlier_27.8x"
+      ]
     },
     {
       "name": "Champignons sauvages shiitake",
@@ -5810,17 +5810,17 @@
       "comparable_name": "champignon",
       "unit_price": 356.43,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high",
-        "cross_retailer_outlier_23.2x"
-      ],
       "qty_min": 0.014,
       "qty_max": 0.9072,
       "qty_avg": 0.242,
       "qty_unit": "kg",
       "reg_price_min": 1.39,
       "reg_price_max": 49.99,
-      "reg_price_avg": 4.56
+      "reg_price_avg": 4.56,
+      "_anomaly_flags": [
+        "implausible_unit_price_high",
+        "cross_retailer_outlier_23.2x"
+      ]
     },
     {
       "name": "Champignons pleurotes Mieux-être biologique",
@@ -5877,17 +5877,17 @@
       "comparable_name": "champignon",
       "unit_price": 356.43,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high",
-        "cross_retailer_outlier_23.2x"
-      ],
       "qty_min": 0.014,
       "qty_max": 0.9072,
       "qty_avg": 0.242,
       "qty_unit": "kg",
       "reg_price_min": 1.39,
       "reg_price_max": 49.99,
-      "reg_price_avg": 4.56
+      "reg_price_avg": 4.56,
+      "_anomaly_flags": [
+        "implausible_unit_price_high",
+        "cross_retailer_outlier_23.2x"
+      ]
     },
     {
       "name": "Mélange de champignons sauvages pour mijoté",
@@ -5902,17 +5902,17 @@
       "comparable_name": "champignon",
       "unit_price": 427.86,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high",
-        "cross_retailer_outlier_27.8x"
-      ],
       "qty_min": 0.014,
       "qty_max": 0.9072,
       "qty_avg": 0.242,
       "qty_unit": "kg",
       "reg_price_min": 1.39,
       "reg_price_max": 49.99,
-      "reg_price_avg": 4.56
+      "reg_price_avg": 4.56,
+      "_anomaly_flags": [
+        "implausible_unit_price_high",
+        "cross_retailer_outlier_27.8x"
+      ]
     },
     {
       "name": "Champignons mélange sauté Mieux-être biologique",

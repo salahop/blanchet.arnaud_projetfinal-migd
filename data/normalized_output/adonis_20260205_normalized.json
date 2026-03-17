@@ -69,7 +69,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 32.99,
-      "reg_price_avg": 12.59
+      "reg_price_avg": 11.87
     },
     {
       "name": "Poitrine de poulet désossée marinée",
@@ -91,7 +91,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 32.99,
-      "reg_price_avg": 12.59
+      "reg_price_avg": 11.87
     },
     {
       "name": "Veau de grain haché maigre",
@@ -852,16 +852,16 @@
       "comparable_name": "olive",
       "unit_price": 2.2,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.1,
       "qty_max": 4.54,
       "qty_avg": 0.423,
       "qty_unit": "kg",
       "reg_price_min": 1.29,
       "reg_price_max": 19.99,
-      "reg_price_avg": 5.49
+      "reg_price_avg": 5.49,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Café instantané Nescafé",
@@ -896,16 +896,16 @@
       "comparable_name": "biscuit",
       "unit_price": 3.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.025,
       "qty_max": 22.5,
       "qty_avg": 0.4599,
       "qty_unit": "kg",
       "reg_price_min": 1.49,
       "reg_price_max": 31.94,
-      "reg_price_avg": 5.42
+      "reg_price_avg": 5.42,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Biscuits Balocco Ciambelle",
@@ -919,16 +919,16 @@
       "comparable_name": "biscuit",
       "unit_price": 3.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.025,
       "qty_max": 22.5,
       "qty_avg": 0.4599,
       "qty_unit": "kg",
       "reg_price_min": 1.49,
       "reg_price_max": 31.94,
-      "reg_price_avg": 5.42
+      "reg_price_avg": 5.42,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Amandes Cedar",
@@ -964,16 +964,16 @@
       "comparable_name": "riz",
       "unit_price": 9.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.062,
       "qty_max": 8.0,
       "qty_avg": 2.325,
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 23.99,
-      "reg_price_avg": 10.07
+      "reg_price_avg": 10.07,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Biscuits Balocco",
@@ -1097,16 +1097,16 @@
       "comparable_name": "creme glacee",
       "unit_price": 4.94,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ],
       "qty_min": 0.21,
       "qty_max": 18.0,
       "qty_avg": 1.5834,
       "qty_unit": "L",
       "reg_price_min": 5.29,
       "reg_price_max": 11.99,
-      "reg_price_avg": 7.74
+      "reg_price_avg": 7.74,
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Cornet glacé Nestlé",
@@ -1488,7 +1488,7 @@
       "price": 3.33,
       "regular_price": 5.29,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Miss Vickie'",
+      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
       "comparable_name": "croustille",
       "unit_price": 16.65,
       "unit_type": "$/kg",
@@ -1535,16 +1535,16 @@
       "comparable_name": "avocat",
       "unit_price": 3.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(ratio=10.1x)"
-      ],
       "qty_min": 1.0,
       "qty_max": 6.0,
       "qty_avg": 3.2542,
       "qty_unit": "unit",
       "reg_price_min": 1.49,
       "reg_price_max": 11.99,
-      "reg_price_avg": 5.33
+      "reg_price_avg": 5.33,
+      "_anomaly_flags": [
+        "likely_multipack(ratio=10.1x)"
+      ]
     },
     {
       "name": "Tomates rouges en grappes",
@@ -1648,16 +1648,16 @@
       "comparable_name": "aubergine",
       "unit_price": 2.2,
       "unit_type": "$/kg",
-      "_flags": [
-        "lb_kg_corrected_2.99x"
-      ],
       "qty_min": 0.39,
       "qty_max": 2.65,
       "qty_avg": 0.6734,
       "qty_unit": "kg",
       "reg_price_min": 1.36,
       "reg_price_max": 34.99,
-      "reg_price_avg": 4.93
+      "reg_price_avg": 4.93,
+      "_flags": [
+        "lb_kg_corrected_2.99x"
+      ]
     },
     {
       "name": "Oignons verts",
@@ -1736,15 +1736,15 @@
       "comparable_name": "laitue",
       "unit_price": 1.33,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 3 unité",
       "qty_min": 1.0,
       "qty_max": 3.0,
       "qty_avg": 1.6628,
       "qty_unit": "unit",
       "reg_price_min": 1.99,
       "reg_price_max": 8.99,
-      "reg_price_avg": 5.52
+      "reg_price_avg": 5.52,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 3 unité"
     },
     {
       "name": "Courgettes baladi",
@@ -1983,16 +1983,16 @@
       "comparable_name": "bleuet",
       "unit_price": 5.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.17,
       "qty_max": 0.454,
       "qty_avg": 0.27,
       "qty_unit": "kg",
       "reg_price_min": 4.99,
       "reg_price_max": 11.99,
-      "reg_price_avg": 6.96
+      "reg_price_avg": 6.96,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Ananas entier",
@@ -2349,15 +2349,15 @@
       "comparable_name": "concombre",
       "unit_price": 0.42,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 6 unité",
       "qty_min": 1.0,
       "qty_max": 6.0,
       "qty_avg": 2.5556,
       "qty_unit": "unit",
       "reg_price_min": 2.49,
       "reg_price_max": 8.99,
-      "reg_price_avg": 4.67
+      "reg_price_avg": 4.67,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 6 unité"
     },
     {
       "name": "Chou frisé vert",
@@ -2469,7 +2469,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Rôti de côte",
@@ -2576,7 +2576,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Jarrets de boeuf",
@@ -2597,7 +2597,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Saucisses merguez boeuf et agneau",
@@ -2639,7 +2639,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Boeuf",
@@ -2658,7 +2658,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Agneau",
@@ -2802,7 +2802,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Bacon",
@@ -2884,7 +2884,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Selection bacon",
@@ -2920,16 +2920,16 @@
       "comparable_name": "pate",
       "unit_price": 7.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg_$/L"
-      ],
       "qty_min": 0.024,
       "qty_max": 3.5,
       "qty_avg": 0.4839,
       "qty_unit": "kg",
       "reg_price_min": 1.29,
       "reg_price_max": 29.99,
-      "reg_price_avg": 6.32
+      "reg_price_avg": 6.32,
+      "_anomaly_flags": [
+        "unit_vs_$/kg_$/L"
+      ]
     },
     {
       "name": "Lanière de poulet déjeuner Halal Zabiha",
@@ -3125,7 +3125,7 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49
     },
     {
       "name": "Crevettes blanches crues 26-30 Blue Tide",
@@ -3207,16 +3207,16 @@
       "comparable_name": "oeuf",
       "unit_price": 0.48,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ],
       "qty_min": 1.0,
       "qty_max": 30.0,
       "qty_avg": 13.3971,
       "qty_unit": "unit",
       "reg_price_min": 1.79,
       "reg_price_max": 32.99,
-      "reg_price_avg": 8.16
+      "reg_price_avg": 8.16,
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Gros oeufs Prestige Burnbrae",
@@ -3231,16 +3231,16 @@
       "comparable_name": "oeuf",
       "unit_price": 0.32,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ],
       "qty_min": 1.0,
       "qty_max": 30.0,
       "qty_avg": 13.3971,
       "qty_unit": "unit",
       "reg_price_min": 1.79,
       "reg_price_max": 32.99,
-      "reg_price_avg": 8.16
+      "reg_price_avg": 8.16,
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Fromage feta Saputo",
@@ -3972,16 +3972,16 @@
       "comparable_name": "poulet",
       "unit_price": 25.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.022,
       "qty_max": 2.0,
       "qty_avg": 0.5784,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 54.99,
-      "reg_price_avg": 13.45
+      "reg_price_avg": 13.45,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Plateau sushi",
@@ -4126,16 +4126,16 @@
       "comparable_name": "salade",
       "unit_price": 7.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.1,
       "qty_max": 1.0,
       "qty_avg": 0.3518,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 33.99,
-      "reg_price_avg": 7.83
+      "reg_price_avg": 7.83,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Shawarma au boeuf",
@@ -4151,16 +4151,16 @@
       "comparable_name": "boeuf",
       "unit_price": 49.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.05,
       "qty_max": 1.0,
       "qty_avg": 0.4084,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Shawarma au poulet",
@@ -4176,16 +4176,16 @@
       "comparable_name": "poulet",
       "unit_price": 49.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.022,
       "qty_max": 2.0,
       "qty_avg": 0.5784,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 54.99,
-      "reg_price_avg": 13.45
+      "reg_price_avg": 13.45,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Pizzas moyennes Adonis",
@@ -4200,16 +4200,16 @@
       "comparable_name": "pizza",
       "unit_price": 7.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.125,
       "qty_max": 2.0,
       "qty_avg": 0.5706,
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 50.0,
-      "reg_price_avg": 9.75
+      "reg_price_avg": 9.75,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Aile de poulet frite",
@@ -4334,16 +4334,16 @@
       "comparable_name": "poulet",
       "unit_price": 9.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.022,
       "qty_max": 2.0,
       "qty_avg": 0.5784,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 54.99,
-      "reg_price_avg": 13.45
+      "reg_price_avg": 13.45,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Sandwich shawarma markouk boeuf",
@@ -4359,16 +4359,16 @@
       "comparable_name": "boeuf",
       "unit_price": 9.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.05,
       "qty_max": 1.0,
       "qty_avg": 0.4084,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Sfour",
@@ -4492,15 +4492,15 @@
       "comparable_name": "pain",
       "unit_price": 0.67,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 6 unité",
       "qty_min": 0.1,
       "qty_max": 1.65,
       "qty_avg": 0.5277,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 16.99,
-      "reg_price_avg": 5.45
+      "reg_price_avg": 5.45,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 6 unité"
     },
     {
       "name": "Pain markouk blé Saj Express",
@@ -4516,15 +4516,15 @@
       "comparable_name": "pain",
       "unit_price": 0.67,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 6 unité",
       "qty_min": 0.1,
       "qty_max": 1.65,
       "qty_avg": 0.5277,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 16.99,
-      "reg_price_avg": 5.45
+      "reg_price_avg": 5.45,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 6 unité"
     },
     {
       "name": "Pain tranché Bon Matin",
@@ -5269,7 +5269,7 @@
       "quantity": "130-235g",
       "price": 3.0,
       "regular_price": 4.99,
-      "normalized_name": "Croustille Lay'",
+      "normalized_name": "Croustille Lay' Lay' Lay' Lay'",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Lay's ou pretzels Twigz",
       "comparable_name": "croustille",
@@ -6046,16 +6046,16 @@
       "comparable_name": "datte",
       "unit_price": 10.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.2,
       "qty_max": 2.0,
       "qty_avg": 0.923,
       "qty_unit": "kg",
       "reg_price_min": 2.49,
       "reg_price_max": 39.99,
-      "reg_price_avg": 13.19
+      "reg_price_avg": 13.19,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Dattes Medjool en vrac",

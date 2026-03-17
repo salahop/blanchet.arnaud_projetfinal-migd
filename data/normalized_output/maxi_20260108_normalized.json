@@ -16,16 +16,16 @@
       "comparable_name": "oeuf",
       "unit_price": 0.25,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ],
       "qty_min": 1.0,
       "qty_max": 30.0,
       "qty_avg": 13.3971,
       "qty_unit": "unit",
       "reg_price_min": 1.79,
       "reg_price_max": 32.99,
-      "reg_price_avg": 8.16
+      "reg_price_avg": 8.16,
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Poitrine de poulet avec os",
@@ -45,7 +45,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 32.99,
-      "reg_price_avg": 12.59
+      "reg_price_avg": 11.87
     },
     {
       "name": "Ananas",
@@ -266,16 +266,16 @@
       "comparable_name": "pomme de terre",
       "unit_price": 0.22,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.4,
       "qty_max": 6.8039,
       "qty_avg": 2.5719,
       "qty_unit": "kg",
       "reg_price_min": 1.13,
       "reg_price_max": 13.99,
-      "reg_price_avg": 5.6
+      "reg_price_avg": 5.6,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Sauce BBQ St-Hubert",
@@ -500,7 +500,7 @@
       "page": 1,
       "quantity": "400g",
       "price": 6.0,
-      "regular_price": 15.38,
+      "regular_price": 6.98,
       "normalized_name": "Saumon fumé Manuk",
       "category": "Poissons et fruits de mer",
       "_split_from": "Saumon fumé Manuk ou filets de poisson SeaQuest",
@@ -513,7 +513,10 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49,
+      "_flags": [
+        "lb_kg_corrected_2.56x"
+      ]
     },
     {
       "name": "Filet de poisson SeaQuest",
@@ -522,7 +525,7 @@
       "page": 1,
       "quantity": "400g",
       "price": 6.0,
-      "regular_price": 15.38,
+      "regular_price": 6.98,
       "normalized_name": "Filet de poisson SeaQuest",
       "category": "Poissons et fruits de mer",
       "_split_from": "Saumon fumé Manuk ou filets de poisson SeaQuest",
@@ -533,9 +536,12 @@
       "qty_max": 0.4,
       "qty_avg": 0.355,
       "qty_unit": "kg",
-      "reg_price_min": 15.38,
-      "reg_price_max": 15.38,
-      "reg_price_avg": 15.38
+      "reg_price_min": 6.98,
+      "reg_price_max": 6.98,
+      "reg_price_avg": 6.98,
+      "_flags": [
+        "lb_kg_corrected_2.56x"
+      ]
     },
     {
       "name": "Détergent à lessive La Parisienne",
@@ -1095,16 +1101,16 @@
       "comparable_name": "salade",
       "unit_price": 7.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.1,
       "qty_max": 1.0,
       "qty_avg": 0.3518,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 33.99,
-      "reg_price_avg": 7.83
+      "reg_price_avg": 7.83,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Carottes Naturellement imparfaits",
@@ -1140,16 +1146,16 @@
       "comparable_name": "concombre",
       "unit_price": 5.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg_$/L"
-      ],
       "qty_min": 1.0,
       "qty_max": 6.0,
       "qty_avg": 2.5556,
       "qty_unit": "unit",
       "reg_price_min": 2.49,
       "reg_price_max": 8.99,
-      "reg_price_avg": 4.67
+      "reg_price_avg": 4.67,
+      "_anomaly_flags": [
+        "unit_vs_$/kg_$/L"
+      ]
     },
     {
       "name": "Poires Naturellement imparfaits",
@@ -2133,16 +2139,16 @@
       "comparable_name": "friandise",
       "unit_price": 7.0,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.033,
       "qty_max": 2.25,
       "qty_avg": 0.2261,
       "qty_unit": "kg",
       "reg_price_min": 1.25,
       "reg_price_max": 17.99,
-      "reg_price_avg": 6.66
+      "reg_price_avg": 6.66,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Jus 100 % PC",
@@ -2354,7 +2360,7 @@
       "origin": "Canada",
       "quantity": "170-200g ou 148/156g",
       "price": 2.5,
-      "normalized_name": "Croustille Yum Yum Pringle",
+      "normalized_name": "Croustille Yum Yum Pringle Pringle Pringle Pringle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Yum Yum ou Pringles",
       "comparable_name": "croustille",
@@ -2376,7 +2382,7 @@
       "origin": "Canada",
       "quantity": "170-200g ou 148/156g",
       "price": 2.5,
-      "normalized_name": "Croustille Pringle",
+      "normalized_name": "Croustille Pringle Pringle Pringle Pringle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Yum Yum ou Pringles",
       "comparable_name": "croustille",
@@ -2984,13 +2990,13 @@
       "comparable_name": "supplement nutritionnel ensure complete",
       "unit_price": 8.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ],
       "qty_min": 1.0,
       "qty_max": 1.0,
       "qty_avg": 1.0,
-      "qty_unit": "unit"
+      "qty_unit": "unit",
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Collation Crunchies",
@@ -3296,16 +3302,16 @@
       "comparable_name": "mayonnaise",
       "unit_price": 5.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ],
       "qty_min": 0.25,
       "qty_max": 1.42,
       "qty_avg": 0.7145,
       "qty_unit": "L",
       "reg_price_min": 4.49,
       "reg_price_max": 13.79,
-      "reg_price_avg": 7.02
+      "reg_price_avg": 7.02,
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Soupe Campbell's Chunky",

@@ -89,7 +89,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Cerises rouges",
@@ -105,16 +105,16 @@
       "comparable_name": "cerise",
       "unit_price": 6.11,
       "unit_type": "$/kg",
-      "_flags": [
-        "lb_kg_corrected_2.88x"
-      ],
       "qty_min": 0.17,
       "qty_max": 0.454,
       "qty_avg": 0.4155,
       "qty_unit": "kg",
       "reg_price_min": 3.62,
       "reg_price_max": 13.21,
-      "reg_price_avg": 7.45
+      "reg_price_avg": 7.45,
+      "_flags": [
+        "lb_kg_corrected_2.88x"
+      ]
     },
     {
       "name": "Darne de thon surgelée",
@@ -238,16 +238,16 @@
       "comparable_name": "oeuf",
       "unit_price": 0.25,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ],
       "qty_min": 1.0,
       "qty_max": 30.0,
       "qty_avg": 13.3971,
       "qty_unit": "unit",
       "reg_price_min": 1.79,
       "reg_price_max": 32.99,
-      "reg_price_avg": 8.16
+      "reg_price_avg": 8.16,
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Yogourt Liberté Grec",
@@ -347,15 +347,18 @@
       "comparable_name": "bagel",
       "unit_price": 0.24,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
-      "_quantity_corrected": "unité → 6 unité",
       "qty_min": 1.0,
       "qty_max": 6.0,
       "qty_avg": 3.6087,
       "qty_unit": "unit",
       "reg_price_min": 2.99,
       "reg_price_max": 11.29,
-      "reg_price_avg": 5.39
+      "reg_price_avg": 5.39,
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ],
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 6 unité"
     },
     {
       "name": "Muffin anglais",
@@ -921,16 +924,16 @@
       "comparable_name": "pomme de terre",
       "unit_price": 8.79,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_8.0x"
-      ],
       "qty_min": 0.4,
       "qty_max": 6.8039,
       "qty_avg": 2.5719,
       "qty_unit": "kg",
       "reg_price_min": 1.13,
       "reg_price_max": 13.99,
-      "reg_price_avg": 5.6
+      "reg_price_avg": 5.6,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_8.0x"
+      ]
     },
     {
       "name": "Concombre sans pépins",
@@ -1090,16 +1093,16 @@
       "comparable_name": "jus",
       "unit_price": 19.04,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_7.6x"
-      ],
       "qty_min": 0.2,
       "qty_max": 8.0,
       "qty_avg": 1.6655,
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 29.99,
-      "reg_price_avg": 6.13
+      "reg_price_avg": 6.13,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_7.6x"
+      ]
     },
     {
       "name": "Cactus",
@@ -1734,16 +1737,16 @@
       "comparable_name": "bacon",
       "unit_price": 122.92,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_8.8x"
-      ],
       "qty_min": 0.065,
       "qty_max": 1.0,
       "qty_avg": 0.4008,
       "qty_unit": "kg",
       "reg_price_min": 2.79,
       "reg_price_max": 22.99,
-      "reg_price_avg": 9.92
+      "reg_price_avg": 9.92,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_8.8x"
+      ]
     },
     {
       "name": "Croquette de poulet panée surgelée Prime",
@@ -1978,7 +1981,7 @@
       "quantity": "900 g ou 600 g ou 325 g ou 300 g ou 195 g",
       "price": 13.99,
       "regular_price": 17.99,
-      "normalized_name": "Fromage à raclette Monsieur Gustav brie",
+      "normalized_name": "Fromage à raclette Monsieur Gustav brie suisse",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Plateau de fromage à raclette Monsieur Gustav ou fromage brie triple crème L'Extra Fromage Signature ou fromage double crème Monsieur Gustav ou fromage en tranches L'Abbaye ou fromage gruyère Le Suisse",
       "comparable_name": "fromage",
@@ -2022,7 +2025,7 @@
       "quantity": "900 g ou 600 g ou 325 g ou 300 g ou 195 g",
       "price": 13.99,
       "regular_price": 17.99,
-      "normalized_name": "Fromage double crème Monsieur Gustav brie",
+      "normalized_name": "Fromage double crème Monsieur Gustav brie suisse",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Plateau de fromage à raclette Monsieur Gustav ou fromage brie triple crème L'Extra Fromage Signature ou fromage double crème Monsieur Gustav ou fromage en tranches L'Abbaye ou fromage gruyère Le Suisse",
       "comparable_name": "fromage",
@@ -2044,7 +2047,7 @@
       "quantity": "900 g ou 600 g ou 325 g ou 300 g ou 195 g",
       "price": 13.99,
       "regular_price": 17.99,
-      "normalized_name": "Fromage en tranches L'Abbaye brie",
+      "normalized_name": "Fromage en tranches L'Abbaye brie suisse",
       "category": "Produits laitiers et oeufs",
       "_split_from": "Plateau de fromage à raclette Monsieur Gustav ou fromage brie triple crème L'Extra Fromage Signature ou fromage double crème Monsieur Gustav ou fromage en tranches L'Abbaye ou fromage gruyère Le Suisse",
       "comparable_name": "fromage",
@@ -2557,16 +2560,16 @@
       "comparable_name": "biscuit",
       "unit_price": 5.49,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.025,
       "qty_max": 22.5,
       "qty_avg": 0.4599,
       "qty_unit": "kg",
       "reg_price_min": 1.49,
       "reg_price_max": 31.94,
-      "reg_price_avg": 5.42
+      "reg_price_avg": 5.42,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Gâteau Ricardo",
@@ -3762,9 +3765,9 @@
       "qty_max": 1.8,
       "qty_avg": 0.5014,
       "qty_unit": "kg",
-      "reg_price_min": 5.88,
+      "reg_price_min": 5.44,
       "reg_price_max": 19.82,
-      "reg_price_avg": 10.56
+      "reg_price_avg": 10.4
     },
     {
       "name": "Eddoes",
@@ -4012,16 +4015,16 @@
       "comparable_name": "farine",
       "unit_price": 4.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.45,
       "qty_max": 10.0,
       "qty_avg": 3.9712,
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 25.99,
-      "reg_price_avg": 9.55
+      "reg_price_avg": 9.55,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Tostadas",

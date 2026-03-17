@@ -108,9 +108,9 @@
       "qty_max": 1.8,
       "qty_avg": 0.5014,
       "qty_unit": "kg",
-      "reg_price_min": 5.88,
+      "reg_price_min": 5.44,
       "reg_price_max": 19.82,
-      "reg_price_avg": 10.56
+      "reg_price_avg": 10.4
     },
     {
       "name": "Citrons",
@@ -503,16 +503,16 @@
       "comparable_name": "pate",
       "unit_price": 1.98,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.024,
       "qty_max": 3.5,
       "qty_avg": 0.4839,
       "qty_unit": "kg",
       "reg_price_min": 1.29,
       "reg_price_max": 29.99,
-      "reg_price_avg": 6.32
+      "reg_price_avg": 6.32,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Pâte de tomate Unico",
@@ -528,16 +528,16 @@
       "comparable_name": "pate",
       "unit_price": 1.98,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.024,
       "qty_max": 3.5,
       "qty_avg": 0.4839,
       "qty_unit": "kg",
       "reg_price_min": 1.29,
       "reg_price_max": 29.99,
-      "reg_price_avg": 6.32
+      "reg_price_avg": 6.32,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Fromage en bloc cheddar Black Diamond",
@@ -1176,7 +1176,7 @@
       "quantity": "1lb",
       "price": 10.99,
       "regular_price": 12.25,
-      "category": "Autre",
+      "category": "Collations et confiseries",
       "normalized_name": "Makroudh aux dattes ou aux amande",
       "comparable_name": "amande",
       "unit_price": 24.23,
@@ -1369,16 +1369,16 @@
       "comparable_name": "gateau",
       "unit_price": 9.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.0515,
       "qty_max": 1.1,
       "qty_avg": 0.4566,
       "qty_unit": "kg",
       "reg_price_min": 2.79,
       "reg_price_max": 35.99,
-      "reg_price_avg": 12.56
+      "reg_price_avg": 12.56,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Aubergines",
@@ -1504,16 +1504,16 @@
       "comparable_name": "laitue",
       "unit_price": 3.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(ratio=4.0x)"
-      ],
       "qty_min": 1.0,
       "qty_max": 3.0,
       "qty_avg": 1.6628,
       "qty_unit": "unit",
       "reg_price_min": 1.99,
       "reg_price_max": 8.99,
-      "reg_price_avg": 5.52
+      "reg_price_avg": 5.52,
+      "_anomaly_flags": [
+        "likely_multipack(ratio=4.0x)"
+      ]
     },
     {
       "name": "Chou vert plat",
@@ -2336,16 +2336,16 @@
       "comparable_name": "salade",
       "unit_price": 3.5,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.1,
       "qty_max": 1.0,
       "qty_avg": 0.3518,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 33.99,
-      "reg_price_avg": 7.83
+      "reg_price_avg": 7.83,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Salade Dole",
@@ -2362,16 +2362,16 @@
       "comparable_name": "salade",
       "unit_price": 3.5,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.1,
       "qty_max": 1.0,
       "qty_avg": 0.3518,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 33.99,
-      "reg_price_avg": 7.83
+      "reg_price_avg": 7.83,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Fraises",
@@ -2585,7 +2585,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Cube de boeuf à fondue",
@@ -2607,7 +2607,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Bifteck de filet mignon",
@@ -3425,7 +3425,7 @@
       "quantity": "6x200ml",
       "price": 5.99,
       "regular_price": 8.49,
-      "normalized_name": "Lait partiellement écrémé 2% Lait’s Go 1%",
+      "normalized_name": "Lait partiellement écrémé 2% Lait’s Go 1% ecreme au chocolat",
       "category": "Boissons",
       "_split_from": "Lait au chocolat 1% ou partiellement écrémé 2% Lait’s Go",
       "comparable_name": "lait",
@@ -3935,7 +3935,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Poitrine de dinde Solmaz",
@@ -3979,7 +3979,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 32.99,
-      "reg_price_avg": 12.59
+      "reg_price_avg": 11.87
     },
     {
       "name": "Fromage tranché Saputo",
@@ -4081,16 +4081,16 @@
       "comparable_name": "salade",
       "unit_price": 25.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_7.1x"
-      ],
       "qty_min": 0.1,
       "qty_max": 1.0,
       "qty_avg": 0.3518,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 33.99,
-      "reg_price_avg": 7.83
+      "reg_price_avg": 7.83,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_7.1x"
+      ]
     },
     {
       "name": "Plat mouchabranieh au poulet avec salade et soupe",
@@ -4127,16 +4127,16 @@
       "comparable_name": "gateau",
       "unit_price": 4.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.0515,
       "qty_max": 1.1,
       "qty_avg": 0.4566,
       "qty_unit": "kg",
       "reg_price_min": 2.79,
       "reg_price_max": 35.99,
-      "reg_price_avg": 12.56
+      "reg_price_avg": 12.56,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Salade fattouche",
@@ -4356,7 +4356,7 @@
       "quantity": "500 g",
       "price": 3.99,
       "regular_price": 4.49,
-      "normalized_name": "Pain blanc afghan multigrain",
+      "normalized_name": "Pain blanc afghan multigrain multigrain multigrain multigrain",
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Pain blanc ou blé entier afghan",
       "comparable_name": "pain",
@@ -4378,7 +4378,7 @@
       "quantity": "500 g",
       "price": 3.99,
       "regular_price": 4.49,
-      "normalized_name": "Pain de blé entier afghan multigrain",
+      "normalized_name": "Pain de blé entier afghan multigrain multigrain multigrain multigrain",
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Pain blanc ou blé entier afghan",
       "comparable_name": "pain",
@@ -4522,16 +4522,16 @@
       "comparable_name": "pois",
       "unit_price": 2.77,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.2,
       "qty_max": 1.8,
       "qty_avg": 0.5549,
       "qty_unit": "kg",
       "reg_price_min": 1.89,
       "reg_price_max": 8.99,
-      "reg_price_avg": 4.71
+      "reg_price_avg": 4.71,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Légumineuses Cedar",
@@ -4690,7 +4690,7 @@
       "quantity": "504g",
       "price": 4.99,
       "regular_price": 6.49,
-      "normalized_name": "Bouillon en cube au poulet Maggi de poulet",
+      "normalized_name": "Bouillon en cube au poulet Maggi de poulet de légume de légume de légume",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Bouillon en cubes au poulet ou aux légumes Maggi",
       "comparable_name": "bouillon",
@@ -4712,7 +4712,7 @@
       "quantity": "504g",
       "price": 4.99,
       "regular_price": 6.49,
-      "normalized_name": "Bouillon en cube aux légumes Maggi de poulet",
+      "normalized_name": "Bouillon en cube aux légumes Maggi de poulet de légume de légume de légume",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Bouillon en cubes au poulet ou aux légumes Maggi",
       "comparable_name": "bouillon",
@@ -5146,16 +5146,16 @@
       "comparable_name": "creme glacee",
       "unit_price": 0.28,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.0x"
-      ],
       "qty_min": 0.21,
       "qty_max": 18.0,
       "qty_avg": 1.5834,
       "qty_unit": "L",
       "reg_price_min": 5.29,
       "reg_price_max": 11.99,
-      "reg_price_avg": 7.74
+      "reg_price_avg": 7.74,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.0x"
+      ]
     },
     {
       "name": "Brasseur de Montréal",
@@ -5293,7 +5293,7 @@
       "quantity": "180-235g",
       "price": 2.5,
       "regular_price": 5.29,
-      "normalized_name": "Croustille Doritos Ruffle",
+      "normalized_name": "Croustille Doritos Ruffle Ruffle Ruffle Ruffle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Ruffles ou Doritos",
       "comparable_name": "croustille",
@@ -5400,7 +5400,7 @@
       "price": 2.99,
       "regular_price": 3.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Pringle",
+      "normalized_name": "Croustille Pringle Pringle Pringle Pringle",
       "comparable_name": "croustille",
       "unit_price": 19.17,
       "unit_type": "$/kg",
@@ -6787,7 +6787,7 @@
       "page": 10,
       "quantity": "1,75 L",
       "category": "Boissons",
-      "normalized_name": "Jus melon d’eau et pomme Oasis Hydrate de pomme",
+      "normalized_name": "Jus melon d’eau et pomme Oasis Hydrate de pomme de fruit",
       "comparable_name": "jus",
       "qty_min": 0.2,
       "qty_max": 8.0,

@@ -127,7 +127,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 32.99,
-      "reg_price_avg": 12.59
+      "reg_price_avg": 11.87
     },
     {
       "name": "Oranges Navel sans pépins",
@@ -141,16 +141,16 @@
       "comparable_name": "orange",
       "unit_price": 0.55,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.4536,
       "qty_max": 3.6287,
       "qty_avg": 1.2162,
       "qty_unit": "kg",
       "reg_price_min": 1.13,
       "reg_price_max": 8.99,
-      "reg_price_avg": 5.43
+      "reg_price_avg": 5.43,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ]
     },
     {
       "name": "Beurre salé Selection",
@@ -192,7 +192,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Pomme Cortland",
@@ -209,19 +209,19 @@
       "comparable_name": "pomme",
       "unit_price": 0.55,
       "unit_type": "$/kg",
-      "_flags": [
-        "lb_kg_corrected_4.00x"
-      ],
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.228,
       "qty_max": 3.6287,
       "qty_avg": 0.9059,
       "qty_unit": "kg",
       "reg_price_min": 1.36,
       "reg_price_max": 19.99,
-      "reg_price_avg": 4.54
+      "reg_price_avg": 4.54,
+      "_flags": [
+        "lb_kg_corrected_4.00x"
+      ],
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Pomme McIntosh",
@@ -238,19 +238,19 @@
       "comparable_name": "pomme",
       "unit_price": 0.55,
       "unit_type": "$/kg",
-      "_flags": [
-        "lb_kg_corrected_4.00x"
-      ],
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.228,
       "qty_max": 3.6287,
       "qty_avg": 0.9059,
       "qty_unit": "kg",
       "reg_price_min": 1.36,
       "reg_price_max": 19.99,
-      "reg_price_avg": 4.54
+      "reg_price_avg": 4.54,
+      "_flags": [
+        "lb_kg_corrected_4.00x"
+      ],
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ]
     },
     {
       "name": "Mini concombres",
@@ -369,17 +369,17 @@
       "comparable_name": "oeuf",
       "unit_price": 4.88,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_14.8x",
-        "likely_multipack(ratio=19.6x)"
-      ],
       "qty_min": 1.0,
       "qty_max": 30.0,
       "qty_avg": 13.3971,
       "qty_unit": "unit",
       "reg_price_min": 1.79,
       "reg_price_max": 32.99,
-      "reg_price_avg": 8.16
+      "reg_price_avg": 8.16,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_14.8x",
+        "likely_multipack(ratio=19.6x)"
+      ]
     },
     {
       "name": "Céréales Cheerios",
@@ -394,16 +394,16 @@
       "comparable_name": "cereale",
       "unit_price": 3.33,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.127,
       "qty_max": 1.6,
       "qty_avg": 0.5253,
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 16.79,
-      "reg_price_avg": 7.63
+      "reg_price_avg": 7.63,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Céréales Rice Krispies",
@@ -418,16 +418,16 @@
       "comparable_name": "cereale",
       "unit_price": 3.33,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.127,
       "qty_max": 1.6,
       "qty_avg": 0.5253,
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 16.79,
-      "reg_price_avg": 7.63
+      "reg_price_avg": 7.63,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Boisson d'amandes Silk",
@@ -503,16 +503,16 @@
       "comparable_name": "amande",
       "unit_price": 0.11,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ],
       "qty_min": 0.17,
       "qty_max": 1.0,
       "qty_avg": 0.4026,
       "qty_unit": "kg",
       "reg_price_min": 0.8,
       "reg_price_max": 24.99,
-      "reg_price_avg": 9.99
+      "reg_price_avg": 9.99,
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Pâté impérial Wong Wing",
@@ -1170,16 +1170,17 @@
       "comparable_name": "avocat",
       "unit_price": 4.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(ratio=8.3x)"
-      ],
       "qty_min": 1.0,
       "qty_max": 6.0,
       "qty_avg": 3.2542,
       "qty_unit": "unit",
       "reg_price_min": 1.49,
       "reg_price_max": 11.99,
-      "reg_price_avg": 5.33
+      "reg_price_avg": 5.33,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_5.0x",
+        "likely_multipack(ratio=8.3x)"
+      ]
     },
     {
       "name": "Poivrons verts",
@@ -1614,7 +1615,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 29.19,
-      "reg_price_avg": 9.46
+      "reg_price_avg": 9.26
     },
     {
       "name": "Bifteck sandwich",
@@ -1658,7 +1659,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Rosettes de boeuf",
@@ -1679,7 +1680,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Biftecks français",
@@ -2458,7 +2459,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Focaccia avec bocconcini, dinde et salami piquant",
@@ -2538,7 +2539,7 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.48
+      "reg_price_avg": 15.35
     },
     {
       "name": "Casserole de poulet au gratin",
@@ -2578,7 +2579,7 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 46.27,
-      "reg_price_avg": 15.58
+      "reg_price_avg": 15.49
     },
     {
       "name": "Macaroni au fromage Oka",
@@ -2779,16 +2780,16 @@
       "comparable_name": "oeuf",
       "unit_price": 0.33,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ],
       "qty_min": 1.0,
       "qty_max": 30.0,
       "qty_avg": 13.3971,
       "qty_unit": "unit",
       "reg_price_min": 1.79,
       "reg_price_max": 32.99,
-      "reg_price_avg": 8.16
+      "reg_price_avg": 8.16,
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Crème à fouetter Sélection",
@@ -2945,16 +2946,16 @@
       "comparable_name": "pomme de terre",
       "unit_price": 10.99,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_10.0x"
-      ],
       "qty_min": 0.4,
       "qty_max": 6.8039,
       "qty_avg": 2.5719,
       "qty_unit": "kg",
       "reg_price_min": 1.13,
       "reg_price_max": 13.99,
-      "reg_price_avg": 5.6
+      "reg_price_avg": 5.6,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_10.0x"
+      ]
     },
     {
       "name": "Bouillon Loney's",
@@ -2990,16 +2991,16 @@
       "comparable_name": "bouillon",
       "unit_price": 15.96,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_6.4x"
-      ],
       "qty_min": 0.23,
       "qty_max": 225.0,
       "qty_avg": 7.3285,
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 4.99
+      "reg_price_avg": 4.99,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_6.4x"
+      ]
     },
     {
       "name": "Cocktail de légumes V8",
@@ -3216,7 +3217,7 @@
       "quantity": "235g",
       "price": 3.75,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Lay'",
+      "normalized_name": "Croustille Lay' Lay' Lay' Lay'",
       "comparable_name": "croustille",
       "unit_price": 15.96,
       "unit_type": "$/kg",
@@ -3784,7 +3785,7 @@
       "price": 4.0,
       "regular_price": 5.29,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Miss Vickie'",
+      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
       "comparable_name": "croustille",
       "unit_price": 20.0,
       "unit_type": "$/kg",
@@ -4040,16 +4041,16 @@
       "comparable_name": "friandise",
       "unit_price": 144.04,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.033,
       "qty_max": 2.25,
       "qty_avg": 0.2261,
       "qty_unit": "kg",
       "reg_price_min": 1.25,
       "reg_price_max": 17.99,
-      "reg_price_avg": 6.66
+      "reg_price_avg": 6.66,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Friandise chocolatée Coffee Crisp Nestlé",
@@ -4065,16 +4066,16 @@
       "comparable_name": "friandise",
       "unit_price": 144.04,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.033,
       "qty_max": 2.25,
       "qty_avg": 0.2261,
       "qty_unit": "kg",
       "reg_price_min": 1.25,
       "reg_price_max": 17.99,
-      "reg_price_avg": 6.66
+      "reg_price_avg": 6.66,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     }
   ],
   "_normalization_completed": true

@@ -22,6 +22,7 @@ from normalize_outputs import (
     strip_brands_from_name, degeneralize_name, classify_unit,
     flag_unit_price_anomalies, flag_cross_retailer_anomalies,
     fix_quantity_mismatches,
+    compute_quantity_stats, compute_regular_price_stats,
 )
 
 
@@ -189,8 +190,7 @@ class TestMakeComparable(unittest.TestCase):
 
     def test_accent_stripping(self):
         result = make_comparable("Crème glacée")
-        self.assertNotIn("è", result)
-        self.assertNotIn("é", result)
+        self.assertEqual(result, "creme glacee")
 
     def test_lowercase(self):
         result = make_comparable("POULET HACHÉ")
@@ -198,40 +198,44 @@ class TestMakeComparable(unittest.TestCase):
 
     def test_ligature_normalization(self):
         result = make_comparable("Bœuf")
-        self.assertIn("boeuf", result)
+        self.assertEqual(result, "boeuf")
 
     def test_fancy_quote_normalization(self):
+        # Lay's is a brand — gets stripped, leaving empty → falls back to original
         result = make_comparable("Lay\u2019s")
-        self.assertIn("lay's", result)
+        self.assertTrue(len(result) > 0)
 
     def test_empty_fallback(self):
         """If stripping removes everything, original should be kept."""
-        result = make_comparable("Bio")  # "bio" is in strip patterns
-        # Should not be empty
+        result = make_comparable("Bio")
         self.assertTrue(len(result) > 0)
 
-    def test_descriptor_stripping(self):
-        """Non-product-defining descriptors should be stripped."""
-        result = make_comparable("Poulet désossé biologique")
-        self.assertNotIn("desoss", result)
-        self.assertNotIn("bio", result)
-        self.assertIn("poulet", result)
+    def test_root_extraction_single(self):
+        """Products reduce to their root word (taxonomy level)."""
+        self.assertEqual(make_comparable("Poulet désossé biologique"), "poulet")
+        self.assertEqual(make_comparable("Yogourt grec 2%"), "yogourt")
+        self.assertEqual(make_comparable("Fromage cheddar vieilli"), "fromage")
 
-    def test_product_defining_preserved(self):
-        """Product-defining descriptors should NOT be stripped (post-improvement)."""
-        # After the STRIP_RE fix, haché/surgelé/fumé should be preserved
-        result = make_comparable("Poulet haché")
-        self.assertIn("hach", result)
+    def test_root_extraction_compound(self):
+        """Compound products keep their multi-word identity."""
+        self.assertEqual(make_comparable("Beurre d'arachide crémeux"), "beurre d'arachide")
+        self.assertEqual(make_comparable("Pomme de terre rouge"), "pomme de terre")
+        self.assertEqual(make_comparable("Crème glacée vanille"), "creme glacee")
+
+    def test_compound_beats_single(self):
+        """Compound match takes priority over single root word."""
+        # "boeuf hache" is a compound, not just "boeuf"
+        self.assertEqual(make_comparable("Boeuf haché mi-maigre"), "boeuf hache")
 
 
 class TestStripBrands(unittest.TestCase):
     """Test brand stripping from normalized names."""
 
     def test_strip_manufacturer_brand(self):
-        result = strip_brands_from_name("Yogourt Liberté")
-        self.assertNotIn("Liberté", result)
-        self.assertNotIn("Liberte", result)
-        self.assertIn("Yogourt", result)
+        # Liberté is now a kept brand (yogurt brand), test with a pure manufacturer brand
+        result = strip_brands_from_name("Détergent Tide")
+        self.assertNotIn("Tide", result)
+        self.assertIn("Détergent", result)
 
     def test_keep_product_brands(self):
         """Brands that ARE the product should not be stripped."""
@@ -514,6 +518,150 @@ class TestQuantityMismatches(unittest.TestCase):
         n_corrected, n_flagged = fix_quantity_mismatches(products)
         self.assertEqual(n_corrected, 0)
         self.assertEqual(n_flagged, 0)
+
+
+class TestComparableWithBrands(unittest.TestCase):
+    """Test that make_comparable extracts root product types, stripping brands."""
+
+    def test_detergent_tide(self):
+        # Brand stripped, compound match: "detergent a lessive"
+        result = make_comparable("Détergent à lessive liquide Tide")
+        self.assertEqual(result, "detergent a lessive")
+
+    def test_fromage_saputo(self):
+        # Brand stripped, root match: "fromage"
+        result = make_comparable("Fromage mozzarella râpé Saputo")
+        self.assertEqual(result, "fromage")
+
+    def test_cafe_maxwell(self):
+        # Brand stripped, root match: "cafe"
+        result = make_comparable("Café moulu Maxwell House")
+        self.assertEqual(result, "cafe")
+
+    def test_soupe_campbells(self):
+        # Brand stripped, root match: "soupe"
+        result = make_comparable("Soupe poulet et nouille Campbell's")
+        self.assertEqual(result, "soupe")
+
+    def test_yogourt_liberte(self):
+        # Kept brand also stripped from comparable, root match: "yogourt"
+        result = make_comparable("Yogourt grec Liberté")
+        self.assertEqual(result, "yogourt")
+
+    def test_cereale_cheerios(self):
+        # Kept brand stripped, root match: "cereale"
+        result = make_comparable("Céréale Cheerios")
+        self.assertEqual(result, "cereale")
+
+    def test_pepsi_alone(self):
+        # Pepsi is a root product (kept as product name)
+        result = make_comparable("Pepsi")
+        self.assertEqual(result, "pepsi")
+
+    def test_lait_natrel(self):
+        # Brand stripped, root match: "lait"
+        result = make_comparable("Lait 2% Natrel")
+        self.assertEqual(result, "lait")
+
+    def test_papier_hygienique(self):
+        # Compound match: "papier hygienique"
+        result = make_comparable("Papier hygiénique Charmin Ultra Doux")
+        self.assertEqual(result, "papier hygienique")
+
+
+class TestQuantityStats(unittest.TestCase):
+    """Test compute_quantity_stats function."""
+
+    def test_basic_weight_stats(self):
+        products = [
+            {'comparable_name': 'poulet', 'quantity': '500g'},
+            {'comparable_name': 'poulet', 'quantity': '1 kg'},
+            {'comparable_name': 'poulet', 'quantity': '750g'},
+        ]
+        n = compute_quantity_stats(products)
+        self.assertEqual(n, 3)
+        self.assertEqual(products[0]['qty_unit'], 'kg')
+        self.assertAlmostEqual(products[0]['qty_min'], 0.5, places=3)
+        self.assertAlmostEqual(products[0]['qty_max'], 1.0, places=3)
+
+    def test_volume_stats(self):
+        products = [
+            {'comparable_name': 'jus', 'quantity': '1L'},
+            {'comparable_name': 'jus', 'quantity': '2L'},
+        ]
+        n = compute_quantity_stats(products)
+        self.assertEqual(n, 2)
+        self.assertEqual(products[0]['qty_unit'], 'L')
+        self.assertAlmostEqual(products[0]['qty_min'], 1.0, places=3)
+        self.assertAlmostEqual(products[0]['qty_max'], 2.0, places=3)
+
+    def test_no_quantity_skipped(self):
+        products = [
+            {'comparable_name': 'poulet', 'quantity': ''},
+            {'comparable_name': 'poulet'},
+        ]
+        n = compute_quantity_stats(products)
+        self.assertEqual(n, 0)
+
+    def test_unit_count_stats(self):
+        products = [
+            {'comparable_name': 'avocat', 'quantity': '6 unité'},
+            {'comparable_name': 'avocat', 'quantity': '4 unité'},
+        ]
+        n = compute_quantity_stats(products)
+        self.assertEqual(n, 2)
+        self.assertEqual(products[0]['qty_unit'], 'unit')
+        self.assertAlmostEqual(products[0]['qty_min'], 4.0, places=3)
+        self.assertAlmostEqual(products[0]['qty_max'], 6.0, places=3)
+
+
+class TestRegularPriceStats(unittest.TestCase):
+    """Test compute_regular_price_stats function."""
+
+    def test_basic_stats(self):
+        products = [
+            {'comparable_name': 'lait', 'regular_price': 5.99},
+            {'comparable_name': 'lait', 'regular_price': 6.49},
+            {'comparable_name': 'lait', 'regular_price': 5.49},
+        ]
+        n = compute_regular_price_stats(products)
+        self.assertEqual(n, 3)
+        self.assertEqual(products[0]['reg_price_min'], 5.49)
+        self.assertEqual(products[0]['reg_price_max'], 6.49)
+        self.assertAlmostEqual(products[0]['reg_price_avg'], 5.99, places=2)
+
+    def test_missing_regular_price_skipped(self):
+        products = [
+            {'comparable_name': 'pain', 'regular_price': None},
+            {'comparable_name': 'pain'},
+        ]
+        n = compute_regular_price_stats(products)
+        self.assertEqual(n, 0)
+
+    def test_zero_regular_price_skipped(self):
+        products = [
+            {'comparable_name': 'eau', 'regular_price': 0},
+            {'comparable_name': 'eau', 'regular_price': 2.99},
+        ]
+        n = compute_regular_price_stats(products)
+        self.assertEqual(n, 2)
+        self.assertEqual(products[1]['reg_price_min'], 2.99)
+        self.assertEqual(products[1]['reg_price_max'], 2.99)
+
+    def test_different_products_separate_stats(self):
+        products = [
+            {'comparable_name': 'lait', 'regular_price': 5.99},
+            {'comparable_name': 'pain', 'regular_price': 3.99},
+            {'comparable_name': 'lait', 'regular_price': 6.49},
+        ]
+        n = compute_regular_price_stats(products)
+        self.assertEqual(n, 3)
+        # lait stats
+        self.assertEqual(products[0]['reg_price_min'], 5.99)
+        self.assertEqual(products[0]['reg_price_max'], 6.49)
+        # pain stats
+        self.assertEqual(products[1]['reg_price_min'], 3.99)
+        self.assertEqual(products[1]['reg_price_max'], 3.99)
 
 
 if __name__ == "__main__":

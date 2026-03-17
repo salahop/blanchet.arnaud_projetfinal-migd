@@ -179,7 +179,9 @@ def _compute_metrics(products, files_loaded):
             'total_products': 0,
             'unique_comparable_names': 0,
             'files_loaded': files_loaded,
-            'cross_retailer': {'at_2': 0, 'at_4': 0, 'at_6': 0},
+            'cross_retailer_comparable': {'at_2': 0, 'at_3': 0, 'at_4': 0, 'at_5': 0, 'at_6': 0},
+            'cross_retailer_normalized': {'at_2': 0, 'at_3': 0, 'at_4': 0, 'at_5': 0, 'at_6': 0},
+            'unique_normalized_names': 0,
             'empty_names': 0,
             'unit_price_coverage': 0,
             'category_distribution': {},
@@ -188,7 +190,7 @@ def _compute_metrics(products, files_loaded):
             'top_false_merges': [],
         }
 
-    # Group by comparable_name
+    # Group by comparable_name (taxonomy-level)
     groups = defaultdict(list)
     for p in products:
         cn = p.get('comparable_name', '')
@@ -197,15 +199,38 @@ def _compute_metrics(products, files_loaded):
 
     unique_names = len(groups)
 
-    # Cross-retailer counts
-    retailer_counts = {}
+    # Cross-retailer counts for comparable_name
+    retailer_counts_comp = {}
     for cn, items in groups.items():
         distinct_retailers = len(set(p.get('retailer', '') for p in items))
-        retailer_counts[cn] = distinct_retailers
+        retailer_counts_comp[cn] = distinct_retailers
 
-    at_2 = sum(1 for v in retailer_counts.values() if v >= 2)
-    at_4 = sum(1 for v in retailer_counts.values() if v >= 4)
-    at_6 = sum(1 for v in retailer_counts.values() if v >= 6)
+    comp_at_2 = sum(1 for v in retailer_counts_comp.values() if v >= 2)
+    comp_at_3 = sum(1 for v in retailer_counts_comp.values() if v >= 3)
+    comp_at_4 = sum(1 for v in retailer_counts_comp.values() if v >= 4)
+    comp_at_5 = sum(1 for v in retailer_counts_comp.values() if v >= 5)
+    comp_at_6 = sum(1 for v in retailer_counts_comp.values() if v >= 6)
+
+    # Group by normalized_name (specific product-level)
+    norm_groups = defaultdict(list)
+    for p in products:
+        nn = p.get('normalized_name', '')
+        if nn:
+            norm_groups[nn].append(p)
+
+    unique_normalized = len(norm_groups)
+
+    # Cross-retailer counts for normalized_name
+    retailer_counts_norm = {}
+    for nn, items in norm_groups.items():
+        distinct_retailers = len(set(p.get('retailer', '') for p in items))
+        retailer_counts_norm[nn] = distinct_retailers
+
+    norm_at_2 = sum(1 for v in retailer_counts_norm.values() if v >= 2)
+    norm_at_3 = sum(1 for v in retailer_counts_norm.values() if v >= 3)
+    norm_at_4 = sum(1 for v in retailer_counts_norm.values() if v >= 4)
+    norm_at_5 = sum(1 for v in retailer_counts_norm.values() if v >= 5)
+    norm_at_6 = sum(1 for v in retailer_counts_norm.values() if v >= 6)
 
     # Empty names
     empty_names = sum(1 for p in products if not (p.get('normalized_name') or '').strip())
@@ -218,15 +243,14 @@ def _compute_metrics(products, files_loaded):
     cat_counter = Counter(p.get('category', 'Inconnu') for p in products)
     category_distribution = dict(cat_counter.most_common())
 
-    # Price ratio analysis (for groups with 2+ retailers and valid prices)
+    # Price ratio analysis using normalized_name groups (specific products).
     # Exclude groups where the min median price is below $2 — low-priced items
-    # (cans, single-serve, small spice packets) naturally have high ratios
-    # without being false merges (e.g. $0.33 vs $1.00 = 3x but plausible).
+    # naturally have high ratios without being false merges.
     _MIN_PRICE_FOR_RATIO = 2.0
     ratio_buckets = {'le_2x': 0, '2_3x': 0, '3_5x': 0, '5_10x': 0, 'gt_10x': 0}
     false_merge_candidates = []
 
-    for cn, items in groups.items():
+    for nn, items in norm_groups.items():
         # Group prices by (unit_type, retailer) for fair comparison.
         # Treat $/kg and $/L as equivalent (density ≈ 1.0 for most grocery items).
         by_unit_type = defaultdict(lambda: defaultdict(list))
@@ -236,17 +260,14 @@ def _compute_metrics(products, files_loaded):
             ut = p.get('unit_type', '$/unit')
             retailer = p.get('retailer', '')
             if price and price > 0 and retailer:
-                # Merge $/kg and $/L into one comparable group
                 compare_ut = '$/mass_vol' if ut in ('$/kg', '$/L') else ut
                 by_unit_type[compare_ut][retailer].append(price)
                 all_unit_types.add(ut)
 
-        # Unit mismatch = has $/unit alongside $/kg or $/L (truly incompatible)
         has_measurable = any(ut in ('$/kg', '$/L') for ut in all_unit_types)
         has_unit = '$/unit' in all_unit_types
         has_unit_mismatch = has_measurable and has_unit
 
-        # Compute ratio within EACH unit_type, take the worst
         best_ratio = 1.0
         best_min_p = 0
         best_max_p = 0
@@ -289,28 +310,22 @@ def _compute_metrics(products, files_loaded):
         else:
             ratio_buckets['gt_10x'] += 1
 
-        # Track potential false merges (ratio > 3x)
         if ratio > 3:
-            distinct_names = list(set(
-                p.get('normalized_name', p.get('name', ''))
-                for p in items
-            ))
             price_range = f"${best_min_p:.2f} - ${best_max_p:.2f}"
             false_merge_candidates.append({
-                'comparable_name': cn,
+                'comparable_name': nn,
                 'ratio': round(ratio, 1),
                 'retailer_count': best_retailer_count,
-                'distinct_names': distinct_names[:5],
+                'distinct_names': [nn],
                 'price_range': price_range,
                 'unit_types': sorted(all_unit_types),
                 'has_unit_mismatch': has_unit_mismatch,
             })
 
-    # Sort false merges by ratio descending, take top 15
     false_merge_candidates.sort(key=lambda x: x['ratio'], reverse=True)
     top_false_merges = false_merge_candidates[:15]
 
-    # Precision estimate: fraction of multi-retailer groups with ratio <= 3x
+    # Precision estimate: fraction of multi-retailer normalized_name groups with ratio <= 3x
     total_multi = sum(ratio_buckets.values())
     good_matches = ratio_buckets['le_2x'] + ratio_buckets['2_3x']
     precision_estimate = round(good_matches / total_multi * 100, 1) if total_multi else 0
@@ -318,8 +333,16 @@ def _compute_metrics(products, files_loaded):
     return {
         'total_products': total,
         'unique_comparable_names': unique_names,
+        'unique_normalized_names': unique_normalized,
         'files_loaded': files_loaded,
-        'cross_retailer': {'at_2': at_2, 'at_4': at_4, 'at_6': at_6},
+        'cross_retailer_comparable': {
+            'at_2': comp_at_2, 'at_3': comp_at_3, 'at_4': comp_at_4,
+            'at_5': comp_at_5, 'at_6': comp_at_6,
+        },
+        'cross_retailer_normalized': {
+            'at_2': norm_at_2, 'at_3': norm_at_3, 'at_4': norm_at_4,
+            'at_5': norm_at_5, 'at_6': norm_at_6,
+        },
         'empty_names': empty_names,
         'unit_price_coverage': unit_price_coverage,
         'category_distribution': category_distribution,

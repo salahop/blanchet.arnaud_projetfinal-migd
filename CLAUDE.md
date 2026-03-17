@@ -281,36 +281,43 @@ python3 normalize_outputs.py --reprocess
 **Phase 2 — Local post-processing** (free, deterministic, ~5 seconds):
 - **Singularization**: Deterministic French singularization rules (regular -s, -eaux→-eau, -aux→-al, -es→-e, invariable words)
 - **De-generalization**: Rule-based enrichment of over-generic names (17 categories: yogourt→grec/à boire/skyr, fromage→cheddar/feta/mozzarella, etc.)
-- **Brand stripping**: Remove manufacturer brands while keeping product-defining brands (Pepsi, Nutella, K-Cup)
 - **Unit prices**: `parse_weight_kg()`, `parse_volume_litre()`, `compute_unit_price()` → $/kg, $/L, or $/unit
-- **comparable_name**: Coarser name for cross-retailer matching
-  1. Lowercase + accent stripping + ligature normalization (œ→oe)
-  2. Strip non-essential descriptors (désossé, bio, marinée — but NOT product-defining ones like haché, surgelé)
-  3. Fuzzy grouping within category (SequenceMatcher ≥ 0.90 → same canonical name)
-  4. Cross-category matching at higher threshold (0.95)
-- **Confusable blacklist**: 20 product pairs blocked from fuzzy merging despite high similarity
+- **comparable_name**: Taxonomy-level root for maximum cross-retailer matching via `make_comparable()`:
+  1. Strip ALL brands (both BRANDS_TO_STRIP and BRANDS_TO_KEEP)
+  2. Match against COMPOUND_PRODUCTS (longest prefix, ~40 entries like "macaroni au fromage")
+  3. Match against PRODUCT_ROOTS (any word, ~80 entries like "fromage", "yogourt")
+  4. Fallback to BRAND_ROOT_MAP (~30 entries like "Heineken"→"biere")
+- **Quantity/price stats**: `compute_quantity_stats()` and `compute_regular_price_stats()` add min/max/avg fields per comparable_name
 - Use `--reprocess` to re-run this phase without LLM calls
 
-### Product Name Hierarchy
+### Product Name Hierarchy (Three-Tier)
 
 | Field | Purpose | Example |
 |-------|---------|---------|
 | `name` | Original extracted name | "Filet de saumon de l'Atlantique régulier ou mariné" |
-| `normalized_name` | LLM-cleaned generic name | "Filet de saumon de l'Atlantique" |
-| `comparable_name` | Local-processed for matching | "filet de saumon" |
+| `normalized_name` | Brand-rich display name (LLM + kept brands) | "Filet de saumon de l'Atlantique mariné" |
+| `comparable_name` | Taxonomy-level root for max matching | "saumon" |
 | `unit_price` | Normalized price ($/kg, $/L, or raw) | 13.18 |
 | `unit_type` | Unit type for price comparison | "$/kg" |
 
-### Normalization Results (2026-02-28)
+The three tiers serve different purposes:
+- **`category`** (16 categories): Broad grouping for UI filters (e.g., "Viandes et volailles")
+- **`comparable_name`** (taxonomy root): Maximum cross-retailer matching — a consumer looking for "any cheese" sees all options (e.g., "fromage")
+- **`normalized_name`** (brand-rich display): Exact product identification with brand, format, descriptors (e.g., "Fromage cheddar Black Diamond")
+
+`comparable_name` is computed by `make_comparable()` using: COMPOUND_PRODUCTS (longest prefix match, ~40 entries) → PRODUCT_ROOTS (any-word match, ~80 entries) → BRAND_ROOT_MAP (fallback for brand-only names, ~30 entries).
+
+### Normalization Results (2026-03-16)
 
 | Metric | Value |
 |--------|-------|
-| Input products | 13,336 |
-| Normalized products | ~17,000 (from splits) |
-| Unique comparable_names | 4,978 |
-| Cross-retailer matches (4+ retailers) | 436 products |
-| Cross-retailer matches (6 retailers) | 123 products |
-| Products with unit prices | 16,346 (~95%) |
+| Normalized products | 23,437 (13 weeks, 78 files) |
+| Unique comparable_names | 2,770 |
+| Unique normalized_names | ~8,500 |
+| Cross-retailer (comparable, 2+) | 615 products |
+| Cross-retailer (comparable, 4+) | 239 products |
+| Cross-retailer (comparable, 6) | 136 products |
+| Products with unit prices | ~95% |
 | Empty normalized names | 0 (100% recovered) |
 
 ### Normalization Evaluation
@@ -464,6 +471,16 @@ All 72 flyers (6 retailers x 12 weeks) extracted successfully. 18,228 normalized
 | **Total** | **72** | **~18,200** |
 
 ## Development History
+
+### 2026-03-16 - Brand-rich normalization, taxonomy comparable_name, quantity/price stats, deploy skill
+
+- **Brand-rich `normalized_name`** (`normalize_outputs.py`): Changed LLM prompt from "strip to generic" to "keep maximum detail". `normalized_name` now preserves brands, formats, descriptors (e.g., "Fromage cheddar Black Diamond" instead of "Fromage cheddar"). Removed `strip_brands_from_products()` calls from both `normalize_file()` and `reprocess_local()`. Removed `enrich_generic_with_brand()` recovery blocks (no longer needed)
+- **Taxonomy-level `comparable_name`** (`normalize_outputs.py`): Rewrote `make_comparable()` with root-product extraction for maximum cross-retailer matching. Three-tier hierarchy: category → comparable_name (taxonomy root like "fromage") → normalized_name (brand-rich display). New data structures: `COMPOUND_PRODUCTS` (~40 multi-word entries like "macaroni au fromage", "beurre d'amande"), `PRODUCT_ROOTS` (~80 single-word roots like "fromage", "yogourt", "biere"), `BRAND_ROOT_MAP` (~30 brand→root mappings for brand-only products like "Heineken"→"biere"). Apostrophe-safe matching: match form uses spaces, display form preserves apostrophes
+- **Quantity & price stats** (`normalize_outputs.py`): Added `compute_quantity_stats()` and `compute_regular_price_stats()` — compute min/max/avg per `comparable_name` across all data, enrich each product with `qty_min`, `qty_max`, `qty_avg`, `qty_unit`, `reg_price_min`, `reg_price_max`, `reg_price_avg`
+- **Dedup fix** (`normalize_outputs.py`): Changed deduplication grouping from `comparable_name` to `normalized_name` to prevent cascading product loss (taxonomy-level names were merging different products from same retailer/date)
+- **Normalization dashboard** (`src/api/normalization.py`, `src/templates/normalization.html`): Dual cross-retailer stats showing both `comparable_name` (taxonomy) and `normalized_name` (specific product) breakdowns side by side. Precision now computed on `normalized_name` groups (more meaningful). False merges table uses `normalized_name`
+- **Custom skills** (`.claude/skills/`): Created `/deploy` skill (load DBs + Railway deploy + restart viz + update CLAUDE.md/JOURNAL.md/README.md) and `/push` skill (commit + push to origin, create branch if needed)
+- **Results**: 23,437 products (13 weeks), 2,770 unique comparable names, 615 at 2+, 336 at 3+, 239 at 4+, 189 at 5+, 136 at all 6 retailers
 
 ### 2026-03-15 - Dual DPI pipeline, new test set, project cleanup
 

@@ -472,6 +472,14 @@ All 72 flyers (6 retailers x 12 weeks) extracted successfully. 18,228 normalized
 
 ## Development History
 
+### 2026-03-16 - DB parity fix, lb/kg correction for meat/seafood, orphan cleanup
+
+- **unit_price/unit_type stored in fact_price** (`src/load_db.py`): Added `unit_price NUMERIC(10,4)` and `unit_type TEXT` columns to `fact_price` schema. Production DB was recomputing unit prices via `parse_quantity()` instead of using pre-computed values from normalized JSON, causing precision estimate divergence (local vs production). Now both environments read the same stored values
+- **Orphan dim_product cleanup** (`src/load_db.py`): After each load, deletes `dim_product` rows not referenced by any `fact_price` record. Previous normalizations accumulated ~12,000 stale entries per DB
+- **Normalization API uses stored unit_price** (`src/api/normalization.py`): `_load_from_db()` now SELECTs `fp.unit_price, fp.unit_type` directly instead of recomputing. Removed `parse_quantity` import
+- **Improved lb/kg regular price correction** (`normalize_outputs.py`): `fix_lb_kg_regular_prices()` now detects lb/kg confusion in meat/seafood categories ("Viandes et volailles", "Poissons et fruits de mer") even when quantity doesn't contain "lb". Uses ratio range [2.2, 2.95] with minimum 5% corrected discount to avoid false positives. Fixes 9 additional products (e.g., Maple Leaf Prime chicken $30.99 → $14.06 regular price)
+- **Results**: 133 total lb/kg corrections (124 existing lb-based + 9 new non-lb meat/seafood). Both DBs now show identical metrics: 90.6% precision, 23,437 products, 2,770 comparable names
+
 ### 2026-03-16 - Brand-rich normalization, taxonomy comparable_name, quantity/price stats, deploy skill
 
 - **Brand-rich `normalized_name`** (`normalize_outputs.py`): Changed LLM prompt from "strip to generic" to "keep maximum detail". `normalized_name` now preserves brands, formats, descriptors (e.g., "Fromage cheddar Black Diamond" instead of "Fromage cheddar"). Removed `strip_brands_from_products()` calls from both `normalize_file()` and `reprocess_local()`. Removed `enrich_generic_with_brand()` recovery blocks (no longer needed)

@@ -116,6 +116,8 @@ CREATE TABLE IF NOT EXISTS fact_price (
     quantity TEXT,
     price NUMERIC(10,2),
     regular_price NUMERIC(10,2),
+    unit_price NUMERIC(10,4),
+    unit_type TEXT,
     page INT,
     loaded_at TIMESTAMP DEFAULT NOW()
 );
@@ -358,6 +360,8 @@ def load_products(conn):
                     p.get("quantity"),
                     p.get("price"),
                     p.get("regular_price"),
+                    p.get("unit_price"),
+                    p.get("unit_type"),
                     p.get("page"),
                 ))
 
@@ -366,7 +370,8 @@ def load_products(conn):
                     cur,
                     """INSERT INTO fact_price
                        (product_id, retailer_id, date_id, name, normalized_name,
-                        origin, quantity, price, regular_price, page)
+                        origin, quantity, price, regular_price, unit_price,
+                        unit_type, page)
                        VALUES %s""",
                     fact_rows,
                 )
@@ -391,6 +396,18 @@ def load_products(conn):
 
     if files_skipped:
         logger.info(f"  Skipped {files_skipped} unchanged files")
+
+    # Clean up orphaned dimension rows (left over from previous normalizations)
+    if files_new or files_updated:
+        with conn.cursor() as cur:
+            cur.execute("""
+                DELETE FROM dim_product
+                WHERE product_id NOT IN (SELECT DISTINCT product_id FROM fact_price)
+            """)
+            orphaned = cur.rowcount
+            if orphaned:
+                logger.info(f"  Cleaned up {orphaned} orphaned dim_product rows")
+        conn.commit()
 
     return total_inserted, files_new, files_updated
 

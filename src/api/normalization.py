@@ -11,7 +11,7 @@ from flask import Blueprint, jsonify, request
 from pathlib import Path
 from collections import Counter, defaultdict
 from psycopg2.extras import RealDictCursor
-from src.helpers import get_db_connection, parse_quantity
+from src.helpers import get_db_connection
 import json
 import re
 import time
@@ -78,7 +78,7 @@ def _load_from_db(date_filter=None):
             if date_filter:
                 cur.execute("""
                     SELECT fp.name, fp.normalized_name, fp.quantity, fp.price,
-                           fp.regular_price, fp.origin,
+                           fp.regular_price, fp.origin, fp.unit_price, fp.unit_type,
                            p.comparable_name, p.category,
                            r.name as retailer,
                            TO_CHAR(d.date, 'YYYYMMDD') as date_str
@@ -91,7 +91,7 @@ def _load_from_db(date_filter=None):
             else:
                 cur.execute("""
                     SELECT fp.name, fp.normalized_name, fp.quantity, fp.price,
-                           fp.regular_price, fp.origin,
+                           fp.regular_price, fp.origin, fp.unit_price, fp.unit_type,
                            p.comparable_name, p.category,
                            r.name as retailer,
                            TO_CHAR(d.date, 'YYYYMMDD') as date_str
@@ -104,18 +104,8 @@ def _load_from_db(date_filter=None):
 
         products = []
         for r in rows:
-            # Compute unit price from quantity
-            qty_parsed = parse_quantity(r.get('quantity'))
-            unit_price = None
-            unit_type = '$/unit'
-            if r.get('price'):
-                price = float(r['price'])
-                if qty_parsed and qty_parsed[0] and qty_parsed[0] > 0:
-                    unit_price = price / qty_parsed[0]
-                    unit_map = {'kg': '$/kg', 'lb': '$/kg', 'L': '$/L', 'unité': '$/unit'}
-                    unit_type = unit_map.get(qty_parsed[1], '$/unit')
-                else:
-                    unit_price = price
+            unit_price = float(r['unit_price']) if r.get('unit_price') else None
+            unit_type = r.get('unit_type', '$/unit')
 
             products.append({
                 'name': r['name'],

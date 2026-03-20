@@ -439,12 +439,14 @@
     }
     .monmart-stats {
       gap: 0.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
     }
     .monmart-stat {
       min-width: 0;
-      flex: 1;
-      padding: 0.6rem 0.75rem;
+      padding: 0.5rem 0.6rem;
       gap: 0.5rem;
+      overflow: hidden;
     }
     .monmart-stat-icon {
       width: 28px;
@@ -452,7 +454,16 @@
       font-size: 0.75rem;
     }
     .monmart-stat-value {
-      font-size: 1.1rem;
+      font-size: 1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .monmart-stat-label {
+      font-size: 0.55rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .type-pills {
       flex-wrap: wrap;

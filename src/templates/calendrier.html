@@ -3,6 +3,10 @@
 {% block title %}Quand acheter?{% endblock %}
 {% block page_title %}Calendrier des promotions{% endblock %}
 
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
 {% block extra_styles %}
   .cal-search-section {
     text-align: center;
@@ -190,6 +194,120 @@
     margin-right: 0.5rem;
   }
 
+  /* Substitutes section */
+  .family-section {
+    margin-top: 0.5rem;
+  }
+  .family-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--primary);
+    padding: 0.6rem 0;
+    border: none;
+    background: none;
+    transition: all 150ms;
+  }
+  .family-toggle:hover { color: var(--primary-hover); }
+  .family-toggle i { font-size: 0.7rem; transition: transform 200ms; }
+  .family-toggle.open i { transform: rotate(90deg); }
+  .family-content { display: none; }
+  .family-content.open { display: block; }
+
+  /* Substitute product grid */
+  .sub-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+  .sub-product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.85rem;
+    cursor: pointer;
+    transition: all 200ms var(--ease-out);
+  }
+  .sub-product-card:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
+  }
+  .sub-product-name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+  }
+  .sub-product-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .sub-product-price {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .sub-product-retailer {
+    font-size: 0.68rem;
+    font-weight: 600;
+    background: var(--surface-dim);
+    color: var(--secondary);
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-full);
+    text-transform: capitalize;
+  }
+  .sub-product-unit {
+    font-size: 0.68rem;
+    color: var(--muted);
+  }
+
+  /* Back button */
+  .sub-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.4rem 0;
+    margin-bottom: 0.75rem;
+    transition: color 150ms;
+  }
+  .sub-back-btn:hover { color: var(--primary-hover); }
+  .sub-detail-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 1rem;
+  }
+
+  /* Verdict badge (used in recommendation card) */
+  .verdict-badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: var(--radius-full);
+    font-weight: 800;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .verdict-badge.excellent { background: #059669; color: white; }
+  .verdict-badge.good { background: #0D9488; color: white; }
+  .verdict-badge.average { background: #94A3B8; color: white; }
+  .verdict-badge.bad { background: #DC2626; color: white; }
+
   @media (max-width: 576px) {
     .cal-search-section { padding: 1.5rem 0.5rem 1rem; }
     .cal-search-section h2 { font-size: 1.2rem; }
@@ -202,6 +320,8 @@
     .promo-row-label { font-size: 0.6rem; padding: 0.3rem 0.25rem; }
     .promo-cell { font-size: 0.55rem; padding: 0.25rem 0.1rem; }
     .legend-item { font-size: 0.62rem; }
+    .sub-product-grid { grid-template-columns: 1fr; }
+    .sub-back-btn { font-size: 0.75rem; }
   }
 {% endblock %}
 
@@ -227,8 +347,21 @@
 
   <!-- Results (hidden until search) -->
   <div id="calResults" style="display: none;">
-    <!-- Recommendation -->
+    <!-- Recommendation + Verdict Badge (above chart) -->
     <div id="recommendationCard"></div>
+
+    <!-- Price History Chart -->
+    <div class="card border-0 shadow-sm mb-4" id="priceHistoryCard" style="display: none;">
+      <div class="card-header">
+        <h6 class="card-title mb-0">
+          <span class="section-icon bg-primary-soft"><i class="fas fa-chart-line"></i></span>
+          <span id="priceChartTitle">Historique des prix</span>
+        </h6>
+      </div>
+      <div class="card-body" style="min-height: 280px;">
+        <canvas id="priceHistoryChart"></canvas>
+      </div>
+    </div>
 
     <!-- Prediction -->
     <div id="predictionCard"></div>
@@ -259,11 +392,54 @@
         Non disponible
       </div>
     </div>
+
+    <!-- Substitute Products -->
+    <div class="family-section" id="familySection" style="display: none;">
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+          <button class="family-toggle" id="familyToggle" onclick="toggleFamily()">
+            <i class="fas fa-chevron-right"></i>
+            <i class="fas fa-exchange-alt"></i>
+            <span id="familyToggleText">Produits substituts</span>
+          </button>
+          <div class="family-content" id="familyContent">
+            <!-- Step 1: Product list -->
+            <div id="substitutesListView">
+              <div id="substitutesList" class="sub-product-grid"></div>
+            </div>
+            <!-- Step 2: Substitute detail -->
+            <div id="substituteDetailView" style="display: none;">
+              <button class="sub-back-btn" onclick="backToSubstitutes()">
+                <i class="fas fa-arrow-left"></i> Retour aux substituts
+              </button>
+              <div class="sub-detail-title" id="subDetailTitle"></div>
+              <div id="subRecoCard"></div>
+              <div class="card border-0 shadow-sm mb-4" id="subPriceHistoryCard" style="display: none;">
+                <div class="card-header">
+                  <h6 class="card-title mb-0">
+                    <span class="section-icon bg-primary-soft"><i class="fas fa-chart-line"></i></span>
+                    <span id="subPriceChartTitle">Historique des prix</span>
+                  </h6>
+                </div>
+                <div class="card-body" style="min-height: 250px;">
+                  <canvas id="subPriceHistoryChart"></canvas>
+                </div>
+              </div>
+              <div id="subPredictionCard"></div>
+              <div id="subCalendarGrid" style="overflow-x: auto;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 {% endblock %}
 
 {% block scripts %}
 <script>
+  const priceChartColors = ['#0D9488', '#6366F1', '#F59E0B', '#DC2626', '#8B5CF6', '#EC4899'];
+  let priceChart = null;
+
   document.addEventListener('DOMContentLoaded', () => {
     initAutocomplete({
       inputId: 'calSearch',
@@ -273,6 +449,7 @@
   });
 
   let currentCalProduct = '';
+  let priceHistoryData = null;
 
   async function loadCalendar(name) {
     try {
@@ -291,9 +468,19 @@
       currentCalProduct = name;
       results.style.display = 'block';
       document.getElementById('gridTitle').textContent = `Historique des promotions — ${data.display_name || data.product_name}`;
+
+      // Reset and load price history
+      priceHistoryData = null;
       renderRecommendation(data);
+      loadPriceHistory(data.product_name || name);
       renderPrediction(data.prediction);
       renderGrid(data);
+
+      // Scroll to results
+      document.getElementById('recommendationCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Load family promotion data (exclude the current product)
+      loadFamilyData(name, data.display_name || data.product_name);
     } catch(e) {
       console.error('Error loading calendar:', e);
     }
@@ -310,16 +497,12 @@
       ? `<button class="reco-action-btn" onclick="addToBasketGlobal('${esc}')"><i class="fas fa-cart-plus"></i>Ajouter</button>`
       : '';
 
-    let extraInfo = '';
-    if (data.best_price_ever) extraInfo += `<span style="font-size:0.72rem; color:var(--secondary);">Plus bas prix: ${formatPrice(data.best_price_ever)}</span>`;
-    if (data.avg_discount_when_on_promo) extraInfo += `<span style="font-size:0.72rem; color:var(--secondary); margin-left:0.75rem;">Rabais moyen en promo: -${data.avg_discount_when_on_promo}%</span>`;
-
     card.innerHTML = `
       <div class="reco-card ${actionClass}">
         <div class="reco-icon"><i class="fas fa-${reco.icon}"></i></div>
         <div class="reco-text">
           <strong>${reco.text}</strong>
-          ${extraInfo ? '<br>' + extraInfo : ''}
+          <div id="recoDealInfo" style="margin-top: 0.4rem;"></div>
         </div>
         ${addBtn}
       </div>
@@ -375,6 +558,337 @@
 
     html += '</div>';
     container.innerHTML = html;
+  }
+
+  // ===== Price History =====
+  async function loadPriceHistory(name) {
+    try {
+      const res = await fetch(`/api/historique/product/${encodeURIComponent(name)}`);
+      const data = await res.json();
+      if (!data.history || data.history.length === 0) {
+        document.getElementById('priceHistoryCard').style.display = 'none';
+        return;
+      }
+      priceHistoryData = data;
+      updateRecommendationWithDeal();
+      renderPriceChart(data);
+    } catch(e) {
+      console.error('Error loading price history:', e);
+    }
+  }
+
+  function updateRecommendationWithDeal() {
+    const el = document.getElementById('recoDealInfo');
+    if (!el || !priceHistoryData || !priceHistoryData.good_deal) return;
+    const gd = priceHistoryData.good_deal;
+    if (!gd) return;
+    const verdictLabels = { excellent: 'Excellent prix', good: 'Bon prix', average: 'Prix moyen', bad: 'Prix eleve' };
+    el.innerHTML = `
+      <span class="verdict-badge ${gd.verdict}" style="font-size: 0.72rem; padding: 0.2rem 0.7rem;">${verdictLabels[gd.verdict]}</span>
+      <span style="font-size: 0.78rem; color: var(--secondary); margin-left: 0.4rem;">${gd.text}</span>
+    `;
+  }
+
+  function renderPriceChart(data) {
+    const card = document.getElementById('priceHistoryCard');
+    document.getElementById('priceChartTitle').textContent = `Historique des prix — ${data.display_name || data.product_name}`;
+    card.style.display = 'block';
+
+    const retailers = {};
+    const allDates = new Set();
+    data.history.forEach(h => {
+      if (!retailers[h.retailer]) retailers[h.retailer] = {};
+      retailers[h.retailer][h.date] = h.price;
+      allDates.add(h.date);
+    });
+    const sortedDates = [...allDates].sort();
+    const labels = sortedDates.map(d => {
+      const dt = new Date(d);
+      return dt.toLocaleDateString('fr-CA', { day: 'numeric', month: 'short' });
+    });
+
+    const datasets = Object.keys(retailers).map((r, i) => ({
+      label: r,
+      data: sortedDates.map(d => retailers[r][d] || null),
+      borderColor: priceChartColors[i % priceChartColors.length],
+      backgroundColor: priceChartColors[i % priceChartColors.length] + '15',
+      fill: true,
+      tension: 0.35,
+      spanGaps: true,
+      pointRadius: 4,
+      pointHoverRadius: 6,
+      borderWidth: 2,
+    }));
+
+    if (data.avg_all_weeks) {
+      datasets.push({
+        label: 'Moyenne historique',
+        data: sortedDates.map(() => data.avg_all_weeks),
+        borderColor: '#94A3B8',
+        borderDash: [6, 4],
+        borderWidth: 2,
+        pointRadius: 0,
+        fill: false,
+      });
+    }
+
+    if (priceChart) priceChart.destroy();
+    const ctx = document.getElementById('priceHistoryChart').getContext('2d');
+    priceChart = new Chart(ctx, {
+      type: 'line',
+      data: { labels, datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { font: { size: 11, family: "'Plus Jakarta Sans'" }, usePointStyle: true, pointStyleWidth: 8, padding: 12 } },
+          tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y != null ? formatPrice(ctx.parsed.y) : 'N/A'}` } }
+        },
+        scales: {
+          y: { ticks: { callback: v => formatPrice(v) }, grid: { color: 'rgba(0,0,0,0.04)' } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+  }
+
+  // ===== Substitute Products =====
+  let familyData = null;
+  let subPriceChart = null;
+  let currentProductName = '';
+
+  async function loadFamilyData(name, excludeName) {
+    const section = document.getElementById('familySection');
+    currentProductName = excludeName || '';
+    try {
+      const res = await fetch(`/api/calendrier/family/${encodeURIComponent(name)}`);
+      familyData = await res.json();
+      // Filter out the current product
+      const allProducts = familyData.products || [];
+      familyData.filteredProducts = allProducts.filter(p => p.name !== currentProductName);
+      const products = familyData.filteredProducts;
+      if (products.length > 0) {
+        section.style.display = 'block';
+        document.getElementById('familyToggleText').textContent = `Produits substituts (${products.length})`;
+        document.getElementById('substitutesListView').style.display = 'block';
+        document.getElementById('substituteDetailView').style.display = 'none';
+        renderSubstitutesList();
+      } else {
+        section.style.display = 'none';
+      }
+    } catch(e) {
+      console.error('Error loading family data:', e);
+      section.style.display = 'none';
+    }
+  }
+
+  function toggleFamily() {
+    const toggle = document.getElementById('familyToggle');
+    const content = document.getElementById('familyContent');
+    toggle.classList.toggle('open');
+    content.classList.toggle('open');
+  }
+
+  function renderSubstitutesList() {
+    const el = document.getElementById('substitutesList');
+    const products = familyData.filteredProducts || [];
+    let html = '';
+    products.forEach(p => {
+      const esc = p.name.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+      const unitLabel = p.unit_type ? p.unit_type.replace('$/', '') : '';
+      html += `
+        <div class="sub-product-card" onclick="loadSubstituteDetail('${esc}')">
+          <div class="sub-product-name">${p.name}</div>
+          <div class="sub-product-meta">
+            <span class="sub-product-price">${formatPrice(p.price)}</span>
+            <span class="sub-product-retailer">${p.retailer}</span>
+            ${p.unit_price ? `<span class="sub-product-unit">${formatPrice(p.unit_price)}/${unitLabel}</span>` : ''}
+          </div>
+        </div>`;
+    });
+    el.innerHTML = html;
+  }
+
+  async function loadSubstituteDetail(name) {
+    document.getElementById('substitutesListView').style.display = 'none';
+    document.getElementById('substituteDetailView').style.display = 'block';
+    document.getElementById('subDetailTitle').textContent = name;
+
+    // Reset previous state
+    document.getElementById('subRecoCard').innerHTML = '<div style="text-align:center;padding:1rem;color:var(--muted);"><i class="fas fa-spinner fa-spin"></i> Chargement...</div>';
+    document.getElementById('subPriceHistoryCard').style.display = 'none';
+    document.getElementById('subPredictionCard').innerHTML = '';
+    document.getElementById('subCalendarGrid').innerHTML = '';
+
+    // Fetch both endpoints in parallel
+    try {
+      const [calRes, histRes] = await Promise.all([
+        fetch(`/api/calendrier/product/${encodeURIComponent(name)}`),
+        fetch(`/api/historique/product/${encodeURIComponent(name)}`)
+      ]);
+      const calData = await calRes.json();
+      const histData = await histRes.json();
+
+      // Render recommendation + verdict
+      renderSubRecommendation(calData, histData);
+      // Render price history chart
+      renderSubPriceChart(histData);
+      // Render prediction
+      renderSubPrediction(calData.prediction);
+      // Render promotion grid
+      if (calData.dates && calData.dates.length > 0) {
+        renderSubGrid(calData);
+      }
+    } catch(e) {
+      console.error('Error loading substitute detail:', e);
+      document.getElementById('subRecoCard').innerHTML = '<div class="alert alert-secondary">Erreur lors du chargement.</div>';
+    }
+  }
+
+  function renderSubRecommendation(calData, histData) {
+    const card = document.getElementById('subRecoCard');
+    const reco = calData.recommendation;
+    if (!reco) { card.innerHTML = ''; return; }
+
+    const actionClass = reco.action === 'buy' ? 'buy' : reco.action === 'wait' ? 'wait' : 'neutral';
+    const esc = (calData.product_name || '').replace(/'/g, "\\'");
+    const addBtn = reco.action === 'buy'
+      ? `<button class="reco-action-btn" onclick="addToBasketGlobal('${esc}')"><i class="fas fa-cart-plus"></i>Ajouter</button>`
+      : '';
+
+    let verdictHtml = '';
+    if (histData && histData.good_deal) {
+      const gd = histData.good_deal;
+      const verdictLabels = { excellent: 'Excellent prix', good: 'Bon prix', average: 'Prix moyen', bad: 'Prix eleve' };
+      verdictHtml = `<div style="margin-top: 0.4rem;">
+        <span class="verdict-badge ${gd.verdict}" style="font-size: 0.72rem; padding: 0.2rem 0.7rem;">${verdictLabels[gd.verdict]}</span>
+        <span style="font-size: 0.78rem; color: var(--secondary); margin-left: 0.4rem;">${gd.text}</span>
+      </div>`;
+    }
+
+    card.innerHTML = `
+      <div class="reco-card ${actionClass}">
+        <div class="reco-icon"><i class="fas fa-${reco.icon}"></i></div>
+        <div class="reco-text">
+          <strong>${reco.text}</strong>
+          ${verdictHtml}
+        </div>
+        ${addBtn}
+      </div>`;
+  }
+
+  function renderSubPriceChart(data) {
+    if (!data.history || data.history.length === 0) {
+      document.getElementById('subPriceHistoryCard').style.display = 'none';
+      return;
+    }
+    const card = document.getElementById('subPriceHistoryCard');
+    document.getElementById('subPriceChartTitle').textContent = `Historique des prix — ${data.display_name || data.product_name}`;
+    card.style.display = 'block';
+
+    const retailers = {};
+    const allDates = new Set();
+    data.history.forEach(h => {
+      if (!retailers[h.retailer]) retailers[h.retailer] = {};
+      retailers[h.retailer][h.date] = h.price;
+      allDates.add(h.date);
+    });
+    const sortedDates = [...allDates].sort();
+    const labels = sortedDates.map(d => {
+      const dt = new Date(d);
+      return dt.toLocaleDateString('fr-CA', { day: 'numeric', month: 'short' });
+    });
+
+    const datasets = Object.keys(retailers).map((r, i) => ({
+      label: r,
+      data: sortedDates.map(d => retailers[r][d] || null),
+      borderColor: priceChartColors[i % priceChartColors.length],
+      backgroundColor: priceChartColors[i % priceChartColors.length] + '15',
+      fill: true,
+      tension: 0.35,
+      spanGaps: true,
+      pointRadius: 4,
+      pointHoverRadius: 6,
+      borderWidth: 2,
+    }));
+
+    if (data.avg_all_weeks) {
+      datasets.push({
+        label: 'Moyenne historique',
+        data: sortedDates.map(() => data.avg_all_weeks),
+        borderColor: '#94A3B8',
+        borderDash: [6, 4],
+        borderWidth: 2,
+        pointRadius: 0,
+        fill: false,
+      });
+    }
+
+    if (subPriceChart) subPriceChart.destroy();
+    const ctx = document.getElementById('subPriceHistoryChart').getContext('2d');
+    subPriceChart = new Chart(ctx, {
+      type: 'line',
+      data: { labels, datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { font: { size: 11, family: "'Plus Jakarta Sans'" }, usePointStyle: true, pointStyleWidth: 8, padding: 12 } },
+          tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y != null ? formatPrice(ctx.parsed.y) : 'N/A'}` } }
+        },
+        scales: {
+          y: { ticks: { callback: v => formatPrice(v) }, grid: { color: 'rgba(0,0,0,0.04)' } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+  }
+
+  function renderSubPrediction(pred) {
+    const card = document.getElementById('subPredictionCard');
+    if (!pred) { card.innerHTML = ''; return; }
+    card.innerHTML = `
+      <div class="prediction-card">
+        <div class="prediction-icon"><i class="fas fa-chart-simple"></i></div>
+        <div class="prediction-text"><strong>${pred.text}</strong></div>
+        <div class="prediction-pct">${pred.promo_pct}%</div>
+      </div>`;
+  }
+
+  function renderSubGrid(data) {
+    const container = document.getElementById('subCalendarGrid');
+    const { dates, retailers, grid } = data;
+    const dateLabels = dates.map(d => {
+      const dt = new Date(d);
+      return dt.toLocaleDateString('fr-CA', { day: 'numeric', month: 'short' });
+    });
+
+    let html = `<div class="promo-grid" style="grid-template-columns: 100px repeat(${dates.length}, 1fr);">`;
+    html += '<div class="promo-header"></div>';
+    dateLabels.forEach(d => { html += `<div class="promo-header">${d}</div>`; });
+
+    retailers.forEach(ret => {
+      html += `<div class="promo-row-label">${ret}</div>`;
+      dates.forEach(date => {
+        const cell = grid[ret] && grid[ret][date];
+        if (!cell) {
+          html += '<div class="promo-cell empty" title="Non disponible">—</div>';
+        } else if (cell.on_promo) {
+          html += `<div class="promo-cell on-sale" title="${formatPrice(cell.price)} (rabais ${cell.discount_pct}%)">-${cell.discount_pct}%</div>`;
+        } else {
+          html += `<div class="promo-cell no-sale" title="${formatPrice(cell.price)}">${formatPrice(cell.price)}</div>`;
+        }
+      });
+    });
+
+    html += '</div>';
+    container.innerHTML = html;
+  }
+
+  function backToSubstitutes() {
+    document.getElementById('substituteDetailView').style.display = 'none';
+    document.getElementById('substitutesListView').style.display = 'block';
+    if (subPriceChart) { subPriceChart.destroy(); subPriceChart = null; }
   }
 </script>
 {% endblock %}

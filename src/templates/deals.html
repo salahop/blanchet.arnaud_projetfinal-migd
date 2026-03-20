@@ -365,6 +365,22 @@
     margin-top: 0.5rem;
   }
 
+  /* ===== ALTERNATIVES LINK ===== */
+  .deal-card .alt-link {
+    display: block;
+    text-align: center;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: none;
+    padding: 0.35rem 0 0;
+    margin-top: 0.35rem;
+    border-top: 1px dashed var(--border-light);
+    transition: color 200ms;
+  }
+  .deal-card .alt-link:hover { color: var(--primary-dark); }
+  .deal-card .alt-link i { margin-right: 0.3rem; font-size: 0.6rem; }
+
   /* ===== FAUX RABAIS RIBBON ===== */
   .faux-rabais-ribbon {
     position: absolute;
@@ -888,6 +904,9 @@
                   <i class="fas fa-store"></i> ${deal.retailer}
                 </span>
               </div>
+              <a href="/compare?q=${encodeURIComponent(deal.name)}" class="alt-link" onclick="event.stopPropagation();">
+                <i class="fas fa-shuffle"></i> Voir alternatives
+              </a>
             </div>
           </div>
         `;

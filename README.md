@@ -19,7 +19,7 @@ Un système complet pour collecter automatiquement les circulaires d'épiceries 
 
 - **Téléchargement automatique** des circulaires PDF depuis les sites web des 6 détaillants
 - **Extraction par VLM** (GPT-5.2) en 6 étapes : noms, origines, quantités, prix de vente, prix réguliers, validation croisée
-- **Normalisation cross-détaillants** (Mistral Large 3) : catégorisation, noms normalisés, prix unitaires, correspondance inter-magasins
+- **Normalisation cross-détaillants** (Mistral Large 3) : catégorisation, noms normalisés riches en marques, `comparable_name` taxonomique pour correspondance maximale, prix unitaires, statistiques de quantité/prix
 - **Tableau de bord Flask** responsive avec 10 pages : aubaines, comparateur, panier, tendances, historique, calendrier des promotions, changements de prix, normalisation, admin, indicateurs économiques
 - **Panier d'épicerie intelligent** : choix du détaillant par produit, quantités ajustables, prix réguliers estimés pour les produits hors circulaire, calcul d'économies, indicateur de meilleur prix
 - **Chatbot IA** intégré (GPT-4.1-mini, function calling, 10 outils) pour naviguer et interagir en langage naturel
@@ -199,10 +199,12 @@ GPT-5.4 a aussi été testé mais donne des résultats inférieurs (83-92% vs 92
 | Métrique | Valeur |
 |----------|--------|
 | Circulaires | 78 (6 détaillants x 13 semaines) |
-| Produits extraits | ~16 500 |
-| Produits normalisés | ~19 500 (après splits « ou ») |
-| Noms comparables uniques | ~5 000 |
-| Correspondances cross-détaillants (4+) | ~436 produits |
+| Produits normalisés | 23 437 (après splits « ou ») |
+| Noms comparables uniques (taxonomie) | 2 770 |
+| Noms normalisés uniques (avec marques) | ~8 500 |
+| Correspondances cross-détaillants (2+) | 615 produits |
+| Correspondances cross-détaillants (4+) | 239 produits |
+| Correspondances cross-détaillants (6) | 136 produits |
 | Produits avec prix unitaire | ~95% |
 
 ## Format de sortie
@@ -230,15 +232,22 @@ Les données extraites sont sauvegardées en JSON, un fichier par circulaire (`d
 }
 ```
 
-Après normalisation (`data/normalized_output/{détaillant}_{date}_normalized.json`), chaque produit reçoit des champs supplémentaires :
+Après normalisation (`data/normalized_output/{détaillant}_{date}_normalized.json`), chaque produit reçoit des champs supplémentaires. Le `normalized_name` garde les marques et détails pour l'affichage, le `comparable_name` est la racine taxonomique pour la correspondance inter-détaillants :
 
 ```json
 {
-  "normalized_name": "Avocat",
+  "normalized_name": "Avocat biologique",
   "comparable_name": "avocat",
   "category": "Fruits et légumes",
   "unit_price": 2.99,
-  "unit_type": "$/unit"
+  "unit_type": "$/unit",
+  "qty_min": 0.15,
+  "qty_max": 1.0,
+  "qty_avg": 0.45,
+  "qty_unit": "kg",
+  "reg_price_min": 1.99,
+  "reg_price_max": 5.99,
+  "reg_price_avg": 3.49
 }
 ```
 
@@ -257,7 +266,7 @@ projetfinal-migd/
 │   ├── evaluate_normalization.py
 │   └── evaluate_advanced.py
 ├── tests/                         # Tests unitaires et d'intégration
-│   ├── test_normalization.py      # 75 tests (singularisation, parsing, prix unitaires, etc.)
+│   ├── test_normalization.py      # 93 tests (singularisation, parsing, prix unitaires, stats, etc.)
 │   ├── test_load_db.py
 │   ├── test_pipeline_e2e.py
 │   └── test_viz_service.py

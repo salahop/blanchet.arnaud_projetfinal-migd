@@ -1527,3 +1527,141 @@ Suppression de tous les artefacts du pipeline CropFirst (approche manuelle d'ext
 - Benchmarks : `scripts/benchmark_accuracy_cropfirst.py`, `scripts/extract_single_page.py`, `scripts/extract_test_pages_improved.py`, `scripts/compare_*.py`
 - Données : `data/output_raw/`, `data/output_ocr/`, `data/ocr_sections/`, résultats cropfirst/gpt4o/improved
 - Caches : `__pycache__/` (25+ fichiers .pyc de modules supprimés), `.DS_Store`
+
+## Phase 20 : Normalisation enrichie — marques dans les noms, taxonomie comparable, statistiques (16 mars 2026)
+
+### Problème
+
+Les noms de produits affichés aux utilisateurs étaient trop génériques — « Pain tranché », « Papier hygiénique », « Fromage cheddar » — sans aucune marque, rendant impossible l'identification du produit exact. Parallèlement, le `comparable_name` gardait trop de détails (sous-types comme « cheddar » vs « mozzarella ») ce qui limitait les correspondances inter-détaillants. Enfin, il n'y avait aucune information statistique sur les quantités typiques ou les prix réguliers habituels pour un produit donné.
+
+### Solution : hiérarchie à trois niveaux
+
+Nous avons restructuré la hiérarchie des noms de produits :
+
+| Champ | Avant | Après | Exemple |
+|-------|-------|-------|---------|
+| `normalized_name` | Générique (marques retirées) | **Riche en détails** (marques, formats, descripteurs) | "Fromage cheddar Black Diamond" |
+| `comparable_name` | Semi-spécifique (sous-types gardés) | **Racine taxonomique** (maximum de correspondances) | "fromage" |
+
+Le `comparable_name` est désormais le **type de produit le plus simple possible** — un consommateur qui cherche « n'importe quel fromage » verra toutes les options à travers les 6 détaillants.
+
+### Changements au `normalized_name`
+
+Le prompt Mistral Large 3 a été modifié pour garder le maximum de détails :
+
+```
+RÈGLES POUR LE NOM NORMALISÉ:
+a) GARDE le maximum de détails — marque, format, descripteurs
+b) RETIRE SEULEMENT: taille/poids (675g, 1L), origines, marketing redondant
+c) SINGULIER français
+d) Structure: [Produit] [Sous-type] [Descripteur] [Marque]
+```
+
+Les appels à `strip_brands_from_products()` ont été supprimés de `normalize_file()` et `reprocess_local()`. Le bloc de récupération de marques `enrich_generic_with_brand()` a aussi été retiré puisque les marques sont désormais présentes dès la sortie du LLM.
+
+### Réécriture de `make_comparable()`
+
+La fonction `make_comparable()` a été complètement réécrite avec une approche d'extraction de racine :
+
+1. **Retrait de TOUTES les marques** (BRANDS_TO_STRIP + BRANDS_TO_KEEP)
+2. **Correspondance composée** (`COMPOUND_PRODUCTS`, ~40 entrées) : préfixe le plus long d'abord
+   - Exemples : « macaroni au fromage », « beurre d'amande », « noix de cajou », « crème de champignon »
+3. **Correspondance de racine** (`PRODUCT_ROOTS`, ~80 entrées) : n'importe quel mot
+   - Exemples : « fromage », « yogourt », « bière », « café », « huile »
+4. **Correspondance de marque** (`BRAND_ROOT_MAP`, ~30 entrées) : pour les produits dont le nom est la marque
+   - Exemples : « Heineken » → « biere », « Canada Dry » → « boisson gazeuse »
+
+La gestion des apostrophes utilise deux formes : une forme de correspondance (apostrophes → espaces) et une forme d'affichage (apostrophes préservées) pour que « beurre d'amande » s'affiche correctement.
+
+### Statistiques de quantité et de prix régulier
+
+Deux nouvelles fonctions calculent des statistiques par `comparable_name` à travers toutes les données :
+
+- `compute_quantity_stats()` : min/max/avg de la quantité parsée (en kg, L ou unité)
+- `compute_regular_price_stats()` : min/max/avg du prix régulier
+
+Champs ajoutés : `qty_min`, `qty_max`, `qty_avg`, `qty_unit`, `reg_price_min`, `reg_price_max`, `reg_price_avg`.
+
+### Correction de la déduplication
+
+Un bug critique a été découvert : la déduplication groupait par `comparable_name`, ce qui fusionnait des produits différents partageant la même racine taxonomique (ex: « Fromage cheddar » et « Fromage mozzarella » → tous les deux « fromage »). Exécuter `--reprocess` plusieurs fois causait des pertes en cascade (de 23 000 à 12 500 produits).
+
+**Correction** : la déduplication groupe maintenant par `normalized_name` (nom spécifique avec marque), ce qui préserve les produits distincts.
+
+### Tableau de bord de normalisation
+
+Le tableau de bord (`/normalization`) affiche maintenant deux sections de correspondances inter-détaillants côte à côte :
+- **Par `comparable_name`** (taxonomie) : correspondances larges
+- **Par `normalized_name`** (produit spécifique) : correspondances exactes
+
+La précision est maintenant calculée sur les groupes `normalized_name` (plus significatif qu'avec les groupes taxonomiques). La table des fusions suspectes utilise aussi `normalized_name`.
+
+### Compétences personnalisées Claude Code
+
+Deux compétences (skills) ont été créées dans `.claude/skills/` :
+- `/deploy` : charge les BDs, déploie sur Railway, redémarre viz-service, met à jour CLAUDE.md, JOURNAL.md et README.md
+- `/push` : commit + push vers origin (crée la branche distante si nécessaire)
+
+### Résultats
+
+| Métrique | Valeur |
+|----------|--------|
+| Produits normalisés | 23 437 (13 semaines) |
+| Noms comparables uniques | 2 770 |
+| Correspondances 2+ détaillants | 615 |
+| Correspondances 3+ détaillants | 336 |
+| Correspondances 4+ détaillants | 239 |
+| Correspondances 5+ détaillants | 189 |
+| Correspondances 6 détaillants | 136 |
+
+### Leçons apprises
+
+1. **Le niveau d'abstraction du nom détermine tout** : un `comparable_name` trop spécifique limite les correspondances inter-détaillants, trop générique crée des comparaisons de prix trompeuses. La solution est de séparer clairement affichage (détaillé) et correspondance (taxonomique)
+2. **La déduplication doit utiliser le nom le plus spécifique** : grouper par nom taxonomique pour dédupliquer supprime des produits légitimes
+3. **Les métriques de qualité doivent suivre l'abstraction** : la précision basée sur les ratios de prix n'a de sens que sur des groupes de produits spécifiques, pas sur des taxonomies larges
+
+---
+
+## Phase 18 : Parité BD local/production et correction lb/kg élargie (16 mars 2026)
+
+### Divergence de précision entre environnements
+
+En comparant le tableau de bord de normalisation local et en production, une divergence de la précision estimée a été observée. L'investigation a révélé la cause racine : en local, l'API lit les fichiers JSON normalisés qui contiennent des `unit_price` et `unit_type` pré-calculés. En production (sans accès aux fichiers), l'API recalculait les prix unitaires via `parse_quantity()` avec des résultats différents.
+
+**Correction** : ajout des colonnes `unit_price NUMERIC(10,4)` et `unit_type TEXT` dans la table `fact_price`. Le loader (`src/load_db.py`) stocke maintenant les valeurs pré-calculées des fichiers JSON. L'API (`src/api/normalization.py`) lit ces valeurs directement au lieu de recalculer.
+
+### Nettoyage des lignes orphelines
+
+Les normalisations successives accumulaient des lignes orphelines dans `dim_product` (~12 000 par BD) — des produits dont le nom avait changé entre normalisations mais dont l'ancienne entrée persistait via `ON CONFLICT DO NOTHING`. Ajout d'un nettoyage automatique après chaque chargement :
+
+```sql
+DELETE FROM dim_product
+WHERE product_id NOT IN (SELECT DISTINCT product_id FROM fact_price)
+```
+
+### Correction lb/kg élargie aux viandes et fruits de mer
+
+En investiguant un rabais suspect sur « Poitrine de poulet désossée fraîche Maple Leaf Prime » chez IGA (prix $10.99, prix régulier $30.99, rabais apparent de 64.5%), trois erreurs ont été identifiées :
+
+1. **Quantité erronée** : le VLM a extrait « 4 unité » au lieu de « 1 lb » (confusion avec « Emballage de 4 »)
+2. **Prix régulier en $/kg vs prix de vente en $/lb** : IGA affiche les deux unités, le VLM prend parfois la mauvaise
+3. **Les corrections existantes exigeaient "lb" dans la quantité** : si le VLM extrait mal la quantité, la correction ne s'applique pas
+
+**Amélioration** : `fix_lb_kg_regular_prices()` détecte maintenant la confusion lb/kg même sans "lb" dans la quantité, pour les catégories « Viandes et volailles » et « Poissons et fruits de mer ». Ratio cible [2.2, 2.95] avec rabais corrigé minimum de 5%.
+
+### Résultats
+
+| Métrique | Avant | Après |
+|----------|-------|-------|
+| Corrections lb/kg (avec lb) | 124 | 124 |
+| Corrections lb/kg (sans lb) | 0 | 9 |
+| Maple Leaf Prime reg. | $30.99 (64.5%) | $14.06 (21.8%) |
+| Précision local | 90.6% | 90.6% |
+| Précision production | différente | 90.6% (identique) |
+| Lignes orphelines nettoyées | 0 | ~12 000/BD |
+
+### Leçons apprises
+
+1. **Toujours matérialiser les valeurs calculées** : recalculer en production avec une logique légèrement différente crée des divergences silencieuses. Mieux vaut stocker une fois et lire partout
+2. **Les corrections en cascade dépendent de données en amont** : si l'extraction se trompe sur la quantité, les corrections basées sur la quantité ne s'appliquent pas. Il faut des heuristiques complémentaires basées sur d'autres signaux (catégorie, ratio de prix)
+3. **Restreindre les heuristiques par catégorie** : une première tentative appliquait la correction à toutes les catégories, produisant des faux positifs (papier hygiénique, bière, détergent). Restreindre aux catégories vendues au lb élimine ces erreurs

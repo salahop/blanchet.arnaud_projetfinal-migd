@@ -98,74 +98,183 @@ def _parse_json(content):
 # Local post-processing: comparable_name (no LLM, free, deterministic)
 # ---------------------------------------------------------------------------
 
-# Descriptors to strip for coarser comparison
-STRIP_PATTERNS = [
-    # Preparation / cut modifiers (non-product-defining)
-    r'\bd[ée]soss[ée]e?s?\b',
-    r'\bsans (peau|os|p[ée]pins?|gluten|sucre|sel|lactose)\b',
-    r'\bavec (dos|os|peau)\b',
-    r'\br[ée]guli[eè]re?s?\b',
-    r'\bmarin[ée]e?s?\b',
-    r'\bbiologique\b', r'\bbio\b',
-    # Size / quality
-    r'\bgros(?:se)?s?\b',
-    r'\bpetite?s?\b',
-    r'\bmoyenne?s?\b',
-    r'\bnaturellement imparfaite?s?\b',
-    # Brand remnants
-    r'\bd[ée]lices du march[ée]\b',
-    r'\bsans nom\b',
-    # Origin remnants
-    r'\bdu (qu[ée]bec|canada|mexique|chili|p[ée]rou|br[ée]sil)\b',
-    r"\bde l'atlantique\b",
-    r'\bdu (march[ée]|jardin|jour)\b',
-    # Quality / style modifiers
-    r'\b(original|classique|traditionnel|premium|deluxe)\b',
-    r'\b(enrichi|fortifi[ée])e?s?\b',
-    # Filler words
-    r'\bstyle\b',
-    r'\btype\b',
-    r'\bformat\b',
-    r'\bsaveur\b',
-    r'\bassort[ié]e?s?\b',
-    r'\bvari[ée]e?s?\b',
-    r'\bs[ée]lection(n[ée]e?s?)?\b',
-    # Parenthetical content (OCR artifacts)
-    r'\s*\([^)]*\)\s*',
-    # Trailing numbers (extraction artifacts)
-    r'\s+\d+\s*$',
+def strip_accents(s):
+    """Remove accents but keep base characters (é→e, ô→o, etc.)."""
+    nfkd = unicodedata.normalize('NFKD', s)
+    return ''.join(c for c in nfkd if not unicodedata.combining(c))
+
+
+# ---------------------------------------------------------------------------
+# Root-product extraction: reduces product names to their core product type
+# for maximum cross-retailer matching. Acts as a taxonomy level between
+# category and specific product.
+#
+# Compound nouns checked first (longest match wins), then single root words.
+# ---------------------------------------------------------------------------
+
+# Compound product nouns — products whose identity requires 2+ words.
+# Checked as prefix match against the brand-stripped name (longest first).
+COMPOUND_PRODUCTS = [
+    # Dairy compounds
+    "beurre d'arachide", "beurre de noix", "creme glacee", "creme sure",
+    "fromage a la creme", "fromage cottage", "lait au chocolat",
+    "lait de poule",
+    # Meat compounds
+    "boeuf hache", "porc hache", "veau hache", "dinde hachee",
+    "poulet hache", "agneau hache",
+    "poitrine de poulet", "cuisse de poulet", "haut de cuisse de poulet",
+    "aile de poulet", "pilon de poulet",
+    "poitrine de dinde", "cuisse de dinde",
+    "filet de porc", "cote de porc", "longe de porc",
+    "filet mignon", "bifteck",
+    # Seafood compounds
+    "filet de saumon", "filet de sole", "filet de tilapia",
+    "filet de morue", "filet de truite",
+    "fruit de mer", "crevette",
+    # Produce compounds
+    "pomme de terre", "patate douce",
+    # Household compounds
+    "papier hygienique", "essuie-tout", "papier mouchoir",
+    "sac a ordure", "sac a poubelle",
+    "detergent a lessive", "detergent a vaisselle",
+    "detergent pour lave-vaisselle",
+    "assouplissant textile", "assouplisseur de tissu",
+    # Bakery compounds
+    "creme patissiere", "pate feuilletee", "pate a tarte",
+    # Oil compounds
+    "huile d'olive", "huile de canola", "huile vegetale",
+    # Beverage compounds
+    "boisson gazeuse", "boisson energisante", "boisson energetique",
+    "the glace",
+    # Coffee compounds
+    "capsule de cafe",
+    # Mix / prepared compounds
+    "melange a soupe", "melange a muffin", "melange a sauce",
+    "melange a gateau", "melange a crepe", "melange a pancake",
+    # Dairy compounds
+    "boisson d'avoine", "boisson de soya", "boisson d'amande",
+    # Additional meat compounds
+    "cote de dos de porc",
+    # Nut butter compounds (distinct from dairy butter)
+    "beurre d'amande",
+    # Dairy alternatives
+    "lait de coco",
+    # Prepared/pantry compounds
+    "macaroni au fromage",
+    "creme de champignon", "creme de brocoli", "creme de tomate",
+    "creme de legume", "creme de poireaux",
+    "noix de cajou", "noix de coco", "noix de grenoble",
+    "pomme de cajou",
+    # Household compounds
+    "serviette de table",
+    "ecran solaire",
+    # Health
+    "solution de detartrage",
+]
+# Sort longest-first for prefix matching
+COMPOUND_PRODUCTS.sort(key=len, reverse=True)
+# Pre-process: (match_form, display_form) — match_form has apostrophes→spaces for
+# robust matching, display_form keeps apostrophes for proper display in the app.
+_COMPOUND_PRODUCTS_NORMALIZED = [
+    (strip_accents(c.lower()).replace("'", " ").replace("\u2019", " "),
+     strip_accents(c.lower()))
+    for c in COMPOUND_PRODUCTS
 ]
 
+# Single root words — when no compound matches, use the first word if it's
+# a known product root. This handles "yogourt grec" → "yogourt", etc.
+PRODUCT_ROOTS = {
+    # Dairy
+    "yogourt", "fromage", "lait", "beurre", "creme", "margarine", "kefir",
+    # Meat
+    "poulet", "porc", "boeuf", "veau", "agneau", "dinde", "dindon",
+    "saucisse", "bacon", "jambon", "steak", "roti",
+    # Seafood
+    "saumon", "crevette", "thon", "morue", "tilapia", "truite",
+    "sardine", "homard", "crabe", "petoncle", "calmar", "pangasius",
+    "sole", "moule",
+    # Fruits & vegetables
+    "pomme", "banane", "orange", "citron", "fraise", "bleuet", "framboise",
+    "raisin", "mangue", "ananas", "melon", "avocat", "kiwi", "poire",
+    "peche", "cerise", "canneberge", "lime", "pamplemousse", "clementine",
+    "mandarine", "litchi", "grenade", "figue", "datte", "olive",
+    "tomate", "oignon", "ail", "poivron", "concombre", "carotte",
+    "brocoli", "chou", "laitue", "celeri", "champignon", "courgette",
+    "aubergine", "epinard", "haricot", "pois", "mais", "radis",
+    "betterave", "navet", "artichaut", "asperge", "fenouil", "persil",
+    "coriandre", "basilic", "menthe", "ciboulette", "echalote",
+    "cantaloup", "nectarine", "abricot", "rutabaga", "pitahaya",
+    "pomelo", "mure", "chou-fleur",
+    "legume", "fruit", "salade", "legumineuse",
+    # Bakery
+    "pain", "bagel", "croissant", "muffin", "brioche", "beignet", "crouton", "toast",
+    "gateau", "tarte", "baguette", "tortilla", "pita", "naan",
+    # Pantry / pasta
+    "pate", "riz", "cereale", "soupe", "sauce", "bouillon", "nouille",
+    "conserve", "confiture", "miel", "sirop", "vinaigre", "moutarde",
+    "ketchup", "mayonnaise", "vinaigrette",
+    "sucre", "farine", "huile", "sel",
+    "macaroni", "spaghetti", "lasagne", "penne", "fusilli", "rotini", "tortellini",
+    "puree", "coulis", "gelee", "compote",
+    "galette", "barre", "granola",
+    # Deli / prepared
+    "hummus", "cretons", "tzatziki", "guacamole",
+    "trempette", "tartinade", "bologne", "charcuterie",
+    "friandise", "gaufre", "potage",
+    # Snacks
+    "croustille", "biscuit", "craquelin", "chocolat", "bonbon",
+    "gomme", "noix", "amande", "arachide", "pistache",
+    # Beverages
+    "jus", "nectar", "eau", "cafe", "the", "tisane",
+    "biere", "vin", "cidre", "kombucha",
+    "pepsi", "coca-cola", "sprite", "7up",
+    # Frozen
+    "pizza", "frite", "croquette", "burrito",
+    # Household
+    "detergent", "nettoyant", "desinfectant", "javellisant", "detachant", "lessive",
+    "lingette", "savon", "shampoing", "dentifrice",
+    "deodorant", "rasoir", "mouchoir", "serviette",
+    # Baby
+    "couche",
+    # Eggs
+    "oeuf",
+    # Pet
+    "nourriture",
+    # Other common
+    "capsule", "sachet", "repas",
+}
+
+# Brand-to-root mapping: when a brand IS the entire product name (e.g., "Heineken"),
+# after brand stripping the name is empty. This map tells us the product type.
+BRAND_ROOT_MAP = {
+    # Beer brands → biere
+    "heineken": "biere", "budweiser": "biere", "corona": "biere",
+    "coors": "biere", "miller": "biere", "stella artois": "biere",
+    "michelob": "biere", "molson": "biere", "labatt": "biere",
+    "sleeman": "biere", "moosehead": "biere", "guinness": "biere",
+    "pabst": "biere", "sapporo": "biere", "smirnoff": "biere",
+    "kronenbourg": "biere", "archibald": "biere", "unibroue": "biere",
+    "modelo": "biere", "sol": "biere", "boreale": "biere",
+    "brasseur de montreal": "biere", "alexander keith": "biere",
+    "rickard's": "biere", "rickards": "biere",
+    # Seltzers → biere (alcoholic beverages)
+    "white claw": "biere", "coors seltzer": "biere",
+    "twisted tea": "biere", "palm bay": "biere",
+    "mikes hard": "biere", "mike's hard": "biere",
+    # Soda brands → boisson gazeuse
+    "canada dry": "boisson gazeuse", "coke": "boisson gazeuse",
+}
+
+# Patterns to strip BEFORE root extraction (clean up noise)
+STRIP_PATTERNS = [
+    # Parenthetical content
+    r'\s*\([^)]*\)\s*',
+    # Trailing numbers
+    r'\s+\d+\s*$',
+    # Percentages
+    r'\b\d+([.,]\d+)?%\b',
+]
 STRIP_RE = [re.compile(p, re.IGNORECASE) for p in STRIP_PATTERNS]
-
-# Brand-related patterns (indices in STRIP_PATTERNS) — stripped for most products
-# but preserved for generic names where the brand IS the distinguishing info.
-_BRAND_STRIP_PATTERNS = {
-    r'\bd[ée]lices du march[ée]\b',
-    r'\bsans nom\b',
-    r'\bs[ée]lection(n[ée]e?s?)?\b',
-    r'\bdu (march[ée]|jardin|jour)\b',  # "du marché" is part of "Délices du Marché" brand
-}
-STRIP_RE_NO_BRANDS = [re.compile(p, re.IGNORECASE) for p in STRIP_PATTERNS
-                      if p not in _BRAND_STRIP_PATTERNS]
-
-# Generic comparable_names that need brand differentiation.
-# When make_comparable() would reduce a name to one of these, it preserves
-# brand info so that e.g. "Bacon Selection" stays "bacon selection" instead of "bacon".
-GENERIC_NAMES_NEEDING_BRAND = {
-    'jus', 'lait', 'chocolat', 'croustille', 'yogourt', 'cereale',
-    'creme glacee', 'pain', 'gateau', 'muffin', 'riz', 'beurre',
-    'biscuit', 'sauce', 'soupe', 'the glace', 'bacon', 'fromage',
-    'boisson', 'pizza', 'pate', 'nectar', 'eau', 'biere', 'cafe',
-    'vin rouge', 'vin blanc', 'detergent', 'nettoyant',
-    # Compound generics that group different brands/products
-    'jus de fruit', 'jus 100 %', 'jus d\'orange', 'jus de pomme',
-    'jus de tomate', 'jus de grenade',
-    'boisson gazeuse', 'boisson energisante',
-    'cafe moulu', 'cafe instantane',
-    'the vert', 'the',
-    'lait au chocolat',
-}
 
 # Pairs that SequenceMatcher scores >= 0.85 but are NOT the same product.
 CONFUSABLE_BLACKLIST = {
@@ -275,37 +384,64 @@ def filter_non_products(products):
     return filtered, len(removed)
 
 
-def strip_accents(s):
-    """Remove accents but keep base characters (é→e, ô→o, etc.)."""
-    nfkd = unicodedata.normalize('NFKD', s)
-    return ''.join(c for c in nfkd if not unicodedata.combining(c))
-
-
 def make_comparable(name):
-    """Create a coarser product name for cross-retailer matching.
+    """Reduce a product name to its root product type for maximum matching.
 
-    When full stripping produces a generic name (e.g. 'bacon', 'jus'),
-    re-strips without brand patterns so that store brands like Selection,
-    sans nom, Délices du Marché are preserved for differentiation.
+    Acts as a taxonomy level: "Yogourt grec 2% Liberté" → "yogourt",
+    "Pain blanc Villaggio" → "pain", "Bière Molson Export" → "biere".
+    Brands, subtypes, descriptors, and modifiers are all stripped.
     """
     original = name.lower().strip()
     original = strip_accents(original)
     original = original.replace('œ', 'oe').replace('Œ', 'Oe').replace('æ', 'ae').replace('Æ', 'Ae')
     original = original.replace('\u2019', "'").replace('\u2018', "'").replace('\u201c', '"').replace('\u201d', '"')
     result = original
+
+    # Strip ALL brands
+    for brand_lower, _ in _brand_patterns:
+        if brand_lower in result:
+            result = re.sub(r'\b' + re.escape(brand_lower) + r"(?:'s)?\b", '', result)
+    for kept in sorted(BRANDS_TO_KEEP, key=len, reverse=True):
+        if kept in result:
+            result = re.sub(r'\b' + re.escape(kept) + r"(?:'s)?\b", '', result)
+    result = re.sub(r'\s+', ' ', result).strip()
+
+    # Strip noise patterns (parentheticals, percentages, trailing numbers)
     for pattern in STRIP_RE:
         result = pattern.sub('', result)
     result = re.sub(r'\s+', ' ', result).strip()
+
+    # If brand stripping emptied the name, check if the brand maps to a root
     if not result:
+        for brand_key, root in BRAND_ROOT_MAP.items():
+            if re.search(r'\b' + re.escape(brand_key) + r'\b', original):
+                return root
         return original
-    # If stripping made the name too generic, redo without brand patterns
-    if result in GENERIC_NAMES_NEEDING_BRAND:
-        result_with_brands = original
-        for pattern in STRIP_RE_NO_BRANDS:
-            result_with_brands = pattern.sub('', result_with_brands)
-        result_with_brands = re.sub(r'\s+', ' ', result_with_brands).strip()
-        if result_with_brands and result_with_brands != result:
-            return result_with_brands
+
+    # Try compound product match first (longest prefix wins)
+    # Normalize apostrophes for matching (d'amande vs d amande)
+    result_for_compound = result.replace("'", " ").replace("\u2019", " ")
+    result_for_compound = re.sub(r'\s+', ' ', result_for_compound).strip()
+    for compound_match, compound_display in _COMPOUND_PRODUCTS_NORMALIZED:
+        if result_for_compound.startswith(compound_match):
+            return compound_display  # return with apostrophes preserved
+
+    # Try single root word match (any word, first match wins)
+    # Also try singularized form for plural words (nouilles → nouille)
+    words = result.split() if result else []
+    for word in words:
+        if word in PRODUCT_ROOTS:
+            return word
+        singular = singularize_french(word).lower()
+        if singular != word and singular in PRODUCT_ROOTS:
+            return singular
+
+    # No known root — check if original had a brand that maps to a product type
+    for brand_key, root in BRAND_ROOT_MAP.items():
+        if re.search(r'\b' + re.escape(brand_key) + r'\b', original):
+            return root
+
+    # Fallback: return the cleaned result as-is
     return result
 
 
@@ -893,6 +1029,26 @@ BRANDS_TO_STRIP = [
     "Head & Shoulders", "Head and Shoulders", "Irish Spring", "Listerine",
     "Nivea", "Old Spice", "Oral-B", "Oral B", "Pantene", "Secret",
     "Sensodyne", "Speed Stick", "St. Ives", "St Ives", "Vaseline",
+    # Beer / alcohol brands
+    "Coors", "Coors Light", "Bud Light", "Budweiser", "Stella Artois",
+    "Corona", "Corona Extra", "Michelob Ultra", "Michelob", "Miller Lite",
+    "Miller", "Heineken", "Heineken Silver", "Molson", "Molson Canadian",
+    "Molson Export", "Labatt", "Labatt Blue", "Sleeman", "Sleeman Clear",
+    "Moosehead", "Alexander Keith", "Keith's", "Boreale", "Boréale",
+    "Rickard's", "Rickards", "Sapporo", "Guinness", "Pabst",
+    "Brasseur de Montreal", "Brasseur de Montréal",
+    "Smirnoff", "White Claw", "Coors Seltzer", "Twisted Tea",
+    "Mikes Hard", "Mike's Hard", "Palm Bay",
+    "Archibald", "Unibroue", "Modelo", "Kronenbourg", "Sol",
+    "Fontaine Santé", "Fontaine Sante",
+    # Frozen brands
+    "Arctic Gardens", "Arctic Garden",
+    # Flour / sugar brands
+    "Five Roses", "Five Rose",
+    # Deli brands
+    "Norel",
+    # Coffee brands
+    "Van Houtte", "Starbucks", "Tim Horton", "Folgers", "Nescafé", "Nescafe",
     # Beverage brands (keep as product name, NOT stripped)
     # "Pepsi", "Coca-Cola", "7Up", "Sprite", "Dr Pepper",
     # "Canada Dry", "Mountain Dew", "Fanta",
@@ -1022,28 +1178,21 @@ def build_mistral_prompt(products_batch):
    - Fromage (en barre, râpé, cream cheese, feta, brie, cheddar) → "Produits laitiers et oeufs" (PAS Charcuterie)
    - Couches, mouchoirs → "Produits ménagers"
 
-3. Donner un "normalized_name" générique pour comparer entre épiceries.
+3. Donner un "normalized_name" DESCRIPTIF pour l'affichage aux utilisateurs.
 
 RÈGLES POUR LE NOM NORMALISÉ:
 
-a) MARQUES — Retire la marque du fabricant, mais GARDE les marques qui distinguent un type de produit:
-   - Retire la marque fabricant: "Yogourt Oikos" → "Yogourt grec", "Chocolat Lindt" → "Chocolat"
-   - Garde si la marque EST le produit: "Pepsi" → "Pepsi", "Nutella" → "Nutella"
-   - Garde si la marque distingue un format/système: "Capsule K-Cup" (≠ Nespresso), "Café Nespresso" (≠ K-Cup)
-   - CÉRÉALES: TOUJOURS garder la marque car c'est le seul différenciateur: "Céréales Kellogg's" → "Céréale Kellogg's", "Céréales Cheerios" → "Céréale Cheerios" (JAMAIS juste "Céréale")
-   - PAINS: TOUJOURS garder le type ET la marque: "Pain blanc Villaggio" → "Pain blanc Villaggio", "Pain hamburger POM" → "Pain hamburger Pom", "Pain tranché Bon Matin" → "Pain tranché Bon Matin" (JAMAIS juste "Pain" ou "Pain blanc" sans marque)
-   - JUS/NECTARS: TOUJOURS garder le type de jus ET la marque: "Jus d'orange Tropicana" → "Jus d'orange Tropicana", "Nectar de mangue Oasis" → "Nectar de mangue Oasis", "Jus de pomme Nestlé" → "Jus de pomme Nestlé" (JAMAIS juste "Jus" ou "Jus d'orange" sans marque)
-   Si tu gardes la marque, N'AJOUTE PAS de préfixe générique redondant:
-   - "Boissons PepsiCo" → "Pepsi" (pas "Boisson gazeuse Pepsi")
+a) GARDE le maximum de détails — marque, format, descripteurs:
+   - "Tisane en sachet Celestial" → "Tisane en sachet Celestial"
+   - "Détergent à lessive liquide Tide" → "Détergent à lessive liquide Tide"
+   - "Fromage cheddar Black Diamond" → "Fromage cheddar Black Diamond"
+   - "Papier hygiénique Charmin Ultra Doux" → "Papier hygiénique Charmin Ultra Doux"
 
-b) COHÉRENCE — Utilise toujours la même structure pour le même produit:
-   - Structure: [Produit] [Sous-type] [Variété si pertinent]
-   - "Capsule de café K-Cup Starbucks", "Café en capsule K-Cup", "Café K-Cup" → toujours "Capsule de café K-Cup"
-   - "Jus d'orange Tropicana", "Jus Tropicana" → toujours "Jus d'orange Tropicana"
+b) RETIRE SEULEMENT: taille/poids (675g, 1L, 500ml), origines (du Québec), marketing redondant (premium, sélection du chef)
 
 c) SINGULIER français: "Avocat" pas "Avocats"
 
-d) RETIRE: taille/poids, format/contenant (sachet, pot, boîte, cannette), origines/provenances, marques fabricant, descripteurs marketing (naturel, artisanal, premium, sélection)
+d) Structure cohérente: [Produit] [Sous-type] [Descripteur] [Marque]
 
 e) GARDE OBLIGATOIREMENT ces attributs qui distinguent des produits différents:
    - Sous-type de produit: "Yogourt grec" ≠ "Yogourt à boire" ≠ "Yogourt nature"
@@ -1054,49 +1203,48 @@ e) GARDE OBLIGATOIREMENT ces attributs qui distinguent des produits différents:
    - Préparation: "haché", "fumé", "surgelé", "cru", "cuit", "pané"
    - Type de café: "Café moulu" ≠ "Café en grains" ≠ "Capsule de café"
    - Type de pain: "Pain blanc" ≠ "Pain de blé entier" ≠ "Pain hamburger"
-   - Type de soupe: "Soupe poulet et nouille" ≠ "Soupe tomate" ≠ "Soupe minestrone"
-   - Format si ça change le produit: "Thon en conserve" ≠ "Thon frais"
 
-   ATTENTION: NE JAMAIS normaliser à juste "Yogourt", "Fromage", "Soupe", "Croustille", "Céréale", "Pain", "Pâte", "Pizza", "Lait" ou "Jus" sans sous-type. Si le nom original ne donne pas assez de détails, garde le maximum d'information disponible.
+   ATTENTION: NE JAMAIS normaliser à juste "Yogourt", "Fromage", "Soupe", "Croustille", "Céréale", "Pain", "Pâte", "Pizza", "Lait" ou "Jus" sans sous-type.
 
 EXEMPLES:
-   "Tisane en sachet Celestial" → "Tisane"
-   "Biscuit Oreo" → "Biscuit Oreo" (Oreo est le produit)
-   "Détergent à lessive liquide Tide" → "Détergent à lessive"
+   "Tisane en sachet Celestial" → "Tisane en sachet Celestial"
+   "Biscuit Oreo" → "Biscuit Oreo"
+   "Détergent à lessive liquide Tide" → "Détergent à lessive liquide Tide"
    "Filet de saumon de l'Atlantique" → "Filet de saumon"
-   "Yogourt grec Liberté 2%" → "Yogourt grec Liberté 2%"
+   "Yogourt grec Liberté 2%" → "Yogourt grec 2% Liberté"
    "Yogourt Activia probiotique" → "Yogourt probiotique Activia"
    "Yogourt à boire DanActive" → "Yogourt à boire DanActive"
    "Yogourt Iögo nature" → "Yogourt nature Iögo"
-   "Lait Natrel 2%" → "Lait 2%"
+   "Lait Natrel 2%" → "Lait 2% Natrel"
    "Lait au chocolat" → "Lait au chocolat"
-   "Fromage cheddar Black Diamond" → "Fromage cheddar"
-   "Fromage brie Président" → "Fromage brie"
-   "Fromage à la crème Philadelphia" → "Fromage à la crème"
-   "Fromage mozzarella râpé Saputo" → "Fromage mozzarella"
-   "Fromage Puck" → "Fromage blanc" (Puck est un fabricant, produit = fromage blanc)
-   "Capsule de café Starbucks K-Cup" → "Capsule de café K-Cup"
-   "Café Nespresso Starbucks" → "Capsule de café Nespresso"
-   "Café moulu Maxwell House" → "Café moulu"
+   "Fromage cheddar Black Diamond" → "Fromage cheddar Black Diamond"
+   "Fromage brie Président" → "Fromage brie Président"
+   "Fromage à la crème Philadelphia" → "Fromage à la crème Philadelphia"
+   "Fromage mozzarella râpé Saputo" → "Fromage mozzarella râpé Saputo"
+   "Fromage Puck" → "Fromage blanc Puck"
+   "Capsule de café Starbucks K-Cup" → "Capsule de café K-Cup Starbucks"
+   "Café Nespresso Starbucks" → "Capsule de café Nespresso Starbucks"
+   "Café moulu Maxwell House" → "Café moulu Maxwell House"
    "Pomme Gala biologique" → "Pomme Gala"
-   "Céréales Kellogg's Frosted Flakes" → "Céréale Frosted Flake"
-   "Céréales Cheerios" → "Céréale Cheerio"
-   "Eau pétillante Montellier" → "Eau pétillante"
-   "Soupe poulet et nouille Campbell's" → "Soupe poulet et nouille"
-   "Soupe tomate Habitant" → "Soupe tomate"
-   "Croustille Lay's nature" → "Croustille nature"
-   "Croustille Ruffles crème sure et oignon" → "Croustille crème sure et oignon"
-   "Pizza Delissio garnie" → "Pizza garnie surgelée"
+   "Céréales Kellogg's Frosted Flakes" → "Céréale Frosted Flake Kellogg's"
+   "Céréales Cheerios" → "Céréale Cheerios"
+   "Eau pétillante Montellier" → "Eau pétillante Montellier"
+   "Soupe poulet et nouille Campbell's" → "Soupe poulet et nouille Campbell's"
+   "Soupe tomate Habitant" → "Soupe tomate Habitant"
+   "Croustille Lay's nature" → "Croustille nature Lay's"
+   "Croustille Ruffles crème sure et oignon" → "Croustille crème sure et oignon Ruffles"
+   "Pizza Delissio garnie" → "Pizza garnie surgelée Delissio"
    "Pain blanc Villaggio" → "Pain blanc Villaggio"
    "Pain hamburger POM" → "Pain hamburger Pom"
    "Pain tranché Bon Matin" → "Pain tranché Bon Matin"
    "Pain La Récolte de St-Méthode" → "Pain multigrains St-Méthode"
-   "Pâtes spaghetti Catelli" → "Pâte spaghetti"
+   "Pâtes spaghetti Catelli" → "Pâte spaghetti Catelli"
    "Pâté de foie" → "Pâté de foie"
    "Jus d'orange Tropicana" → "Jus d'orange Tropicana"
    "Jus de pomme Oasis" → "Jus de pomme Oasis"
    "Nectar de mangue Del Monte" → "Nectar de mangue Del Monte"
    "Jus réfrigéré Minute Maid" → "Jus d'orange Minute Maid"
+   "Papier hygiénique Charmin Ultra Doux" → "Papier hygiénique Charmin Ultra Doux"
 
 SÉPARATION — Quand tu sépares, la marque EST le nom si c'est une boisson/bière:
    - "Bière Budweiser ou Coors Light" → "Budweiser", "Coors Light" (PAS "Bière Budweiser")
@@ -1279,12 +1427,7 @@ def normalize_file(input_path, output_path):
     if n_filtered:
         print(f"    Filtered {n_filtered} non-product entries")
 
-    # Local post-processing step 1: strip brands from normalized_name
-    n_stripped = strip_brands_from_products(normalized_products)
-    if n_stripped:
-        print(f"    Brands stripped from {n_stripped} products")
-
-    # Local post-processing step 2: add comparable_name (shared with GPT pipeline)
+    # Local post-processing: add comparable_name (shared with GPT pipeline)
     post_process_names(normalized_products)
 
     # Write normalized file
@@ -1710,6 +1853,97 @@ def flag_cross_retailer_anomalies(all_products):
     return n_flagged
 
 
+def flag_price_outliers(all_products):
+    """Flag products whose sale price is an extreme outlier vs history.
+
+    Three-tier comparison:
+    1. normalized_name history (3+ obs): price < 10% of median → suspect
+    2. comparable_name history (10+ obs): price < 5% of median → suspect
+    3. comparable_name P5 floor (5+ obs): price < 25% of 5th percentile → suspect
+       (catches products with no nn history but absurdly below the cheapest-ever
+       variant in their family, e.g. $3 wine when cheapest wine is $10)
+
+    All tiers are conservative because even same-name products come in
+    different formats (1 avocado vs bag of 6, single can vs 12-pack).
+
+    Sets p['_price_suspect'] = True on flagged products.
+    Returns count of flagged products.
+    """
+    # Build price distributions
+    prices_by_nn = defaultdict(list)  # normalized_name → prices
+    prices_by_cn = defaultdict(list)  # comparable_name → prices
+    for p in all_products:
+        cn = p.get('comparable_name', '')
+        nn = p.get('normalized_name', '')
+        price = p.get('price')
+        if isinstance(price, (int, float)) and price > 0:
+            if cn:
+                prices_by_cn[cn].append(price)
+            if nn:
+                prices_by_nn[nn].append(price)
+
+    # Compute medians for Tier 1
+    nn_median = {}
+    for nn, prices in prices_by_nn.items():
+        if len(prices) >= 3:
+            sorted_p = sorted(prices)
+            nn_median[nn] = sorted_p[len(sorted_p) // 2]
+
+    # Compute median + P5 for Tiers 2 & 3
+    cn_stats = {}  # cn → (median, p5)
+    for cn, prices in prices_by_cn.items():
+        sorted_p = sorted(prices)
+        n = len(sorted_p)
+        if n >= 5:
+            median = sorted_p[n // 2]
+            p5 = sorted_p[max(0, n // 20)]  # 5th percentile
+            cn_stats[cn] = (median, p5)
+
+    n_flagged = 0
+    for p in all_products:
+        cn = p.get('comparable_name', '')
+        nn = p.get('normalized_name', '')
+        price = p.get('price')
+        if not isinstance(price, (int, float)) or price <= 0:
+            continue
+
+        suspect = False
+        reason = ''
+
+        # Tier 1: normalized_name check (conservative, same product)
+        if nn in nn_median:
+            median = nn_median[nn]
+            if price < median * 0.10:
+                suspect = True
+                reason = f'nn_outlier_{price:.2f}_vs_median_{median:.2f}'
+
+        # Tier 2: comparable_name median check (very loose, mixed formats)
+        if not suspect and cn in cn_stats:
+            median, p5 = cn_stats[cn]
+            if len(prices_by_cn.get(cn, [])) >= 10 and price < median * 0.05:
+                suspect = True
+                reason = f'cn_outlier_{price:.2f}_vs_median_{median:.2f}'
+
+        # Tier 3: below 25% of comparable_name 5th percentile
+        # Catches products with no nn history that are absurdly cheap
+        # relative to even the cheapest variant in their family.
+        # Very conservative (25%) because cn groups mix formats (fresh vs canned,
+        # single vs multi-pack), so P5 may already be much higher than small items.
+        if not suspect and nn not in nn_median and cn in cn_stats:
+            median, p5 = cn_stats[cn]
+            if p5 > 0 and price < p5 * 0.25:
+                suspect = True
+                reason = f'below_p5_{price:.2f}_vs_p5_{p5:.2f}'
+
+        if suspect:
+            p['_price_suspect'] = True
+            flags = p.setdefault('_anomaly_flags', [])
+            flags.append(reason)
+            n_flagged += 1
+
+    return n_flagged
+
+
 # ── lb/kg regular price confusion ────────────────────────────
 # Quebec flyers show both $/lb and $/kg prices. The VLM sometimes reads the
 # $/kg regular price instead of the $/lb regular price, inflating the discount.
@@ -1726,11 +1960,25 @@ def fix_lb_kg_regular_prices(all_products):
     The VLM sometimes reads the $/kg crossed-out price as the regular price
     when the sale price is in $/lb, making discounts appear ~2.2x larger.
 
-    Only corrects when ratio >= 2.5 (high confidence) and the corrected
-    regular price is still above the sale price.
+    Two detection modes:
+    1. Quantity contains "lb": ratio >= 2.5 (original, high confidence)
+    2. Quantity does NOT contain "lb" BUT product is in a per-lb category
+       (meat, poultry, seafood): ratio in [2.2, 2.95] AND corrected discount
+       >= 5%. This catches cases where the VLM also mis-extracted the quantity
+       (e.g., "Emballage de 4" read as "4 unité" instead of "1lb").
 
     Returns n_corrected.
     """
+    # Categories where products are commonly sold per lb in Quebec flyers.
+    # Flyers show both $/lb and $/kg — the VLM can pick the wrong unit.
+    PER_LB_CATEGORIES = {'Viandes et volailles', 'Poissons et fruits de mer'}
+
+    # Tighter range for non-lb products (closer to actual 2.2046 factor)
+    NON_LB_RATIO_LOW = 2.2
+    NON_LB_RATIO_HIGH = 2.95
+    MIN_CORRECTED_DISCOUNT = 5.0  # % — corrected discount must be meaningful
+    MIN_PRICE_FOR_NON_LB = 3.0   # $ — skip cheap items where 2x is natural
+
     n_corrected = 0
     for p in all_products:
         price = p.get('price')
@@ -1739,16 +1987,32 @@ def fix_lb_kg_regular_prices(all_products):
 
         if not price or not reg or reg <= price:
             continue
-        if 'lb' not in qty:
-            continue
 
         ratio = reg / price
-        if ratio < LB_KG_RATIO_THRESHOLD:
-            continue
+
+        if 'lb' in qty:
+            # Original mode: broad ratio threshold
+            if ratio < LB_KG_RATIO_THRESHOLD:
+                continue
+        else:
+            # Non-lb mode: only for per-lb categories, tighter ratio range
+            cat = p.get('category', '')
+            if cat not in PER_LB_CATEGORIES:
+                continue
+            if price < MIN_PRICE_FOR_NON_LB:
+                continue
+            if not (NON_LB_RATIO_LOW <= ratio <= NON_LB_RATIO_HIGH):
+                continue
 
         corrected_reg = round(reg / LB_KG_FACTOR, 2)
         if corrected_reg <= price:
             continue  # Safety: don't create invalid prices
+
+        # For non-lb products, require a meaningful corrected discount
+        if 'lb' not in qty:
+            corrected_discount = (1 - price / corrected_reg) * 100
+            if corrected_discount < MIN_CORRECTED_DISCOUNT:
+                continue
 
         p['regular_price'] = corrected_reg
         p.setdefault('_flags', []).append(f'lb_kg_corrected_{ratio:.2f}x')
@@ -1955,6 +2219,73 @@ def _apply_cross_category_merges(canonical_map, all_products, threshold=0.95):
     return n_merges
 
 
+def compute_quantity_stats(all_products):
+    """Compute min/max/avg parsed quantity per comparable_name across all data."""
+    qty_by_cn = defaultdict(list)
+    for p in all_products:
+        cn = p.get('comparable_name', '')
+        qty_str = p.get('quantity', '')
+        if not cn or not qty_str:
+            continue
+        kg = parse_weight_kg(qty_str)
+        if kg and kg > 0:
+            qty_by_cn[cn].append(('kg', kg))
+            continue
+        litre = parse_volume_litre(qty_str)
+        if litre and litre > 0:
+            qty_by_cn[cn].append(('L', litre))
+            continue
+        # Count-based parsing
+        m = re.match(r'(\d+)\s*unit', qty_str.lower())
+        qty_by_cn[cn].append(('unit', float(m.group(1)) if m else 1.0))
+
+    stats = {}
+    for cn, entries in qty_by_cn.items():
+        dominant_unit = Counter(e[0] for e in entries).most_common(1)[0][0]
+        values = [e[1] for e in entries if e[0] == dominant_unit]
+        if values:
+            stats[cn] = (round(min(values), 4), round(max(values), 4),
+                         round(sum(values) / len(values), 4), dominant_unit)
+
+    n = 0
+    for p in all_products:
+        cn = p.get('comparable_name', '')
+        if cn in stats:
+            mn, mx, avg, unit = stats[cn]
+            p['qty_min'] = mn
+            p['qty_max'] = mx
+            p['qty_avg'] = avg
+            p['qty_unit'] = unit
+            n += 1
+    return n
+
+
+def compute_regular_price_stats(all_products):
+    """Compute min/max/avg regular_price per comparable_name across all data."""
+    reg_by_cn = defaultdict(list)
+    for p in all_products:
+        cn = p.get('comparable_name', '')
+        reg = p.get('regular_price')
+        if cn and isinstance(reg, (int, float)) and reg > 0:
+            reg_by_cn[cn].append(reg)
+
+    stats = {}
+    for cn, prices in reg_by_cn.items():
+        stats[cn] = (round(min(prices), 2), round(max(prices), 2),
+                     round(sum(prices) / len(prices), 2))
+
+    n = 0
+    for p in all_products:
+        cn = p.get('comparable_name', '')
+        if cn in stats:
+            mn, mx, avg = stats[cn]
+            p['reg_price_min'] = mn
+            p['reg_price_max'] = mx
+            p['reg_price_avg'] = avg
+            n += 1
+    return n
+
+
 def reprocess_local(retailer_filter=None, use_llm_validation=False, use_embeddings=False):
     """Re-run local post-processing on existing Mistral normalized files."""
     print("=" * 60)
@@ -1975,7 +2306,6 @@ def reprocess_local(retailer_filter=None, use_llm_validation=False, use_embeddin
 
     all_products = []
     file_data = []
-    total_stripped = 0
     n_empty_recovered = 0
     n_filtered_total = 0
     for f in files:
@@ -1993,16 +2323,12 @@ def reprocess_local(retailer_filter=None, use_llm_validation=False, use_embeddin
                     recovered = strip_brands_from_name(original)
                     p['normalized_name'] = recovered if recovered else original
                     n_empty_recovered += 1
-        # Re-strip brands
-        n = strip_brands_from_products(products)
-        total_stripped += n
         file_data.append((f, data, products))
         all_products.extend(products)
 
     print(f"Total products: {len(all_products)}")
     print(f"Non-products filtered: {n_filtered_total}")
     print(f"Empty names recovered: {n_empty_recovered}")
-    print(f"Brands stripped: {total_stripped}")
 
     # Recategorize Autre products using keyword rules
     n_recat, recat_counts = recategorize_autre(all_products)
@@ -2023,47 +2349,6 @@ def reprocess_local(retailer_filter=None, use_llm_validation=False, use_embeddin
                 p['normalized_name'] = enriched
                 n_degen += 1
     print(f"De-generalized: {n_degen}")
-
-    # Enrich still-generic names with brand from original name
-    n_brand_enriched = 0
-    for p in all_products:
-        nn = p.get('normalized_name', '')
-        original = p.get('_split_from', p.get('name', ''))
-        if nn and original:
-            temp_comparable = make_comparable(nn)
-            enriched = enrich_generic_with_brand(nn, original, temp_comparable)
-            if enriched != nn:
-                p['normalized_name'] = enriched
-                n_brand_enriched += 1
-    print(f"Brand-enriched generic names: {n_brand_enriched}")
-
-    # Brand recovery: if normalized_name is a single generic word, use original name
-    GENERIC_SINGLE_WORDS = {
-        'produit', 'lingette', 'repas', 'collation', 'mélange',
-        'detergent', 'nettoyant', 'boisson', 'breuvage', 'confiture',
-        'conserve', 'dessert', 'aliment', 'article', 'item',
-        # Category words that degeneralize may miss (brand-only, no subtype)
-        'fromage', 'sauce', 'soupe', 'bouillon', 'tartinade',
-        'friandise', 'craquelin', 'pâte', 'pate',
-        # Multi-word generics
-        'jus', 'lait', 'chocolat', 'yogourt', 'crème glacée', 'creme glacee',
-        'pain', 'gâteau', 'gateau', 'muffin', 'riz', 'beurre', 'biscuit',
-        'thé glacé', 'the glace', 'bacon', 'céréale', 'cereale',
-        'croustille', 'pizza', 'café', 'cafe', 'bière', 'biere', 'eau',
-        'vin rouge', 'vin blanc',
-    }
-    n_brand_recovered = 0
-    for p in all_products:
-        nn = p.get('normalized_name', '').strip()
-        nn_lower = nn.lower()
-        if nn_lower in GENERIC_SINGLE_WORDS:
-            original = p.get('name', '')
-            if original and len(original) > len(nn):
-                recovered = original[:50].strip()
-                if recovered:
-                    p['normalized_name'] = recovered
-                    n_brand_recovered += 1
-    print(f"Brand-recovered generic names: {n_brand_recovered}")
 
     # Singularize normalized_name (last word only)
     if ENABLE_SINGULARIZATION:
@@ -2114,11 +2399,12 @@ def reprocess_local(retailer_filter=None, use_llm_validation=False, use_embeddin
                 p['unit_type'] = ut
                 n_unit_prices += 1
 
-        # Deduplicate within same (retailer, date, comparable_name)
-        # Each file is one retailer+date, so just group by comparable_name
+        # Deduplicate within same (retailer, date, normalized_name)
+        # Uses normalized_name (detailed) not comparable_name (taxonomy)
+        # to avoid merging different products that share a root type
         seen = defaultdict(list)
         for p in products:
-            seen[p.get('comparable_name', '')].append(p)
+            seen[p.get('normalized_name', p.get('name', ''))].append(p)
         deduped = []
         for cn, group in seen.items():
             if len(group) == 1:
@@ -2139,6 +2425,7 @@ def reprocess_local(retailer_filter=None, use_llm_validation=False, use_embeddin
     all_deduped = [p for _, data, _ in file_data for p in data['products']]
     for p in all_deduped:
         p.pop('_anomaly_flags', None)
+        p.pop('_price_suspect', None)
         # Restore original quantity if previously corrected (allows re-evaluation)
         orig_qty = p.pop('_original_quantity', None)
         if p.pop('_quantity_corrected', None) and orig_qty:
@@ -2149,8 +2436,10 @@ def reprocess_local(retailer_filter=None, use_llm_validation=False, use_embeddin
     n_plausibility = flag_unit_price_anomalies(all_deduped)
     n_cross = flag_cross_retailer_anomalies(all_deduped)
     n_corrected, n_qty_flagged = fix_quantity_mismatches(all_deduped)
+    n_price_outliers = flag_price_outliers(all_deduped)
     total_flagged = sum(1 for p in all_deduped if p.get('_anomaly_flags'))
     total_corrected = sum(1 for p in all_deduped if p.get('_quantity_corrected'))
+    total_suspect = sum(1 for p in all_deduped if p.get('_price_suspect'))
 
     print(f"Anomaly validation:")
     print(f"  lb/kg reg price fix:     {n_lb_kg} corrected")
@@ -2159,11 +2448,20 @@ def reprocess_local(retailer_filter=None, use_llm_validation=False, use_embeddin
     print(f"  Cross-retailer outliers: {n_cross} flagged")
     print(f"  Quantity corrected:      {n_corrected} (strong evidence)")
     print(f"  Quantity flagged:        {n_qty_flagged} (suspicious only)")
+    print(f"  Price outliers:          {n_price_outliers} suspect")
     print(f"  Total products flagged:  {total_flagged}")
     print(f"  Total qty corrected:     {total_corrected}")
+    print(f"  Total price suspect:     {total_suspect}")
     print()
 
-    # Write all files (with anomaly flags)
+    # Compute quantity and regular price stats across all data
+    n_qty_stats = compute_quantity_stats(all_deduped)
+    n_reg_stats = compute_regular_price_stats(all_deduped)
+    print(f"Quantity stats: {n_qty_stats} products enriched")
+    print(f"Regular price stats: {n_reg_stats} products enriched")
+    print()
+
+    # Write all files (with anomaly flags and stats)
     for filepath, data, _ in file_data:
         filepath.write_text(json.dumps(data, indent=2, ensure_ascii=False))
 

@@ -168,6 +168,15 @@ PER_UNIT_CATEGORIES = {
     'Boulangerie et pâtisserie',
 }
 
+# Specific comparable_names where per-unit pricing makes more sense than $/kg.
+# These are prepared/packaged foods sold as individual items despite having gram weights.
+PER_UNIT_PRODUCTS = {
+    'pizza', 'lasagne', 'repas', 'gateau', 'gaufre', 'frite',
+    'galette', 'croquette', 'pate', 'quiche', 'tourtiere',
+    'pot pie', 'burrito', 'calzone', 'panini',
+    'aile de poulet', 'pain',
+}
+
 
 def enrich_with_unit_prices(prices):
     """Add unit_price, unit_label, unit_count to a list of price dicts.
@@ -177,8 +186,12 @@ def enrich_with_unit_prices(prices):
     Entries with an incompatible unit_type are flagged with unit_mismatch=True.
     Categories in PER_UNIT_CATEGORIES always use per-unit pricing.
     """
-    # Force per-unit for certain categories (e.g. bread sold by loaf)
-    force_unit = any(p.get('category') in PER_UNIT_CATEGORIES for p in prices)
+    # Force per-unit for certain categories or specific product types
+    force_unit = any(
+        p.get('category') in PER_UNIT_CATEGORIES
+        or p.get('comparable_name', '').lower() in PER_UNIT_PRODUCTS
+        for p in prices
+    )
 
     parsed = []
     for p in prices:

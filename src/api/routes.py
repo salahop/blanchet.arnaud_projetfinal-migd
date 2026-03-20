@@ -1029,8 +1029,13 @@ def compare_product(product_name):
             # Intelligence de marché — unit_price-based historical range
             # Determine dominant unit_type from current prices for fair comparison
             market_intelligence = None
-            current_unit_types = [p.get('unit_type') for p in all_prices if p.get('unit_type')]
-            dominant_unit_type = max(set(current_unit_types), key=current_unit_types.count) if current_unit_types else None
+            from src.helpers import PER_UNIT_PRODUCTS
+            force_unit = comparable_name and comparable_name.lower() in PER_UNIT_PRODUCTS
+            if force_unit:
+                dominant_unit_type = 'unité'
+            else:
+                current_unit_types = [p.get('unit_type') for p in all_prices if p.get('unit_type')]
+                dominant_unit_type = max(set(current_unit_types), key=current_unit_types.count) if current_unit_types else None
             # Map enriched short labels back to DB format for filtering
             label_to_db = {'unité': '$/unit', 'kg': '$/kg', 'lb': '$/kg', 'L': '$/L'}
             db_unit_type = label_to_db.get(dominant_unit_type, dominant_unit_type)
@@ -2314,9 +2319,16 @@ def explorer_categories():
     try:
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
             cur.execute("""
+                WITH latest_date AS (
+                    SELECT MAX(d.date) as max_date
+                    FROM dim_date d JOIN fact_price fp ON d.date_id = fp.date_id
+                )
                 SELECT p.category, COUNT(DISTINCT p.comparable_name) as product_count
                 FROM dim_product p
                 JOIN fact_price fp ON fp.product_id = p.product_id
+                JOIN dim_date d ON fp.date_id = d.date_id
+                CROSS JOIN latest_date ld
+                WHERE d.date = ld.max_date AND fp.price IS NOT NULL AND fp.is_price_suspect = false
                 GROUP BY p.category
                 ORDER BY product_count DESC
             """)
@@ -2360,15 +2372,22 @@ def explorer_category(category):
                 GROUP BY p.comparable_name
                 ORDER BY retailer_count DESC, variant_count DESC
             """, (category,))
+            from src.helpers import PER_UNIT_PRODUCTS
             products = []
             for r in cur.fetchall():
+                cn = r['comparable_name']
+                unit_type = r.get('unit_type')
+                best_price = round(float(r['best_price']), 2) if r['best_price'] else None
+                # Override unit_type for prepared foods
+                if cn in PER_UNIT_PRODUCTS and unit_type and unit_type != '$/unit':
+                    unit_type = '$/unit'
                 products.append({
-                    'comparable_name': r['comparable_name'],
-                    'best_price': round(float(r['best_price']), 2) if r['best_price'] else None,
+                    'comparable_name': cn,
+                    'best_price': best_price,
                     'variant_count': r['variant_count'],
                     'retailer_count': r['retailer_count'],
                     'best_unit_price': round(float(r['best_unit_price']), 2) if r.get('best_unit_price') else None,
-                    'unit_type': r.get('unit_type'),
+                    'unit_type': unit_type,
                     'best_retailer': r.get('best_retailer'),
                 })
 
@@ -2402,6 +2421,123 @@ def explorer_category(category):
         return jsonify({'category': category, 'products': products})
     except Exception as e:
         logger.error(f"Error in /api/explorer: {e}")
+        return jsonify({'error': str(e)}), 500
+    finally:
+        if conn:
+            conn.close()
+
+
+@api_bp.route('/api/explorer-products/<path:comparable_name>')
+def explorer_products(comparable_name):
+    """All individual products (normalized_names) for a comparable_name, current + estimated."""
+    comparable_name = comparable_name.lower().strip()
+    conn = get_db_connection()
+    if conn is None:
+        return jsonify({'error': 'Database connection failed'}), 500
+    try:
+        with conn.cursor(cursor_factory=RealDictCursor) as cur:
+            # Current week products — one row per normalized_name (cheapest)
+            cur.execute("""
+                WITH latest_per_retailer AS (
+                    SELECT fp.retailer_id, MAX(d.date) as max_date
+                    FROM fact_price fp JOIN dim_date d ON fp.date_id = d.date_id
+                    GROUP BY fp.retailer_id
+                )
+                SELECT DISTINCT ON (fp.normalized_name)
+                    fp.normalized_name as name,
+                    fp.price, fp.regular_price, fp.unit_price, fp.unit_type,
+                    fp.quantity, r.name as retailer, d.date,
+                    CASE WHEN fp.regular_price IS NOT NULL AND fp.regular_price > fp.price
+                         THEN ROUND((1 - fp.price / fp.regular_price) * 100)
+                         ELSE NULL END as discount_pct
+                FROM fact_price fp
+                JOIN dim_product p ON fp.product_id = p.product_id
+                JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                JOIN dim_date d ON fp.date_id = d.date_id
+                JOIN latest_per_retailer lpr ON fp.retailer_id = lpr.retailer_id AND d.date = lpr.max_date
+                WHERE p.comparable_name = %s AND fp.price IS NOT NULL AND fp.is_price_suspect = false
+                ORDER BY fp.normalized_name, fp.price ASC
+            """, (comparable_name,))
+            current = cur.fetchall()
+
+            current_names = {r['name'] for r in current}
+            products = []
+            for r in current:
+                products.append({
+                    'name': r['name'],
+                    'price': round(float(r['price']), 2) if r['price'] else None,
+                    'regular_price': round(float(r['regular_price']), 2) if r.get('regular_price') else None,
+                    'unit_price': round(float(r['unit_price']), 2) if r.get('unit_price') else None,
+                    'unit_type': r.get('unit_type'),
+                    'quantity': r.get('quantity'),
+                    'retailer': r.get('retailer'),
+                    'discount_pct': int(r['discount_pct']) if r.get('discount_pct') is not None else None,
+                    'is_estimated': False,
+                    'date': str(r['date']),
+                })
+
+            # Estimated prices for normalized_names NOT in current week
+            if current_names:
+                placeholders = ','.join(['%s'] * len(current_names))
+                cur.execute(f"""
+                    SELECT DISTINCT ON (fp.normalized_name)
+                        fp.normalized_name as name,
+                        COALESCE(fp.regular_price, fp.price) as price,
+                        fp.regular_price, fp.unit_price, fp.unit_type,
+                        fp.quantity, r.name as retailer, d.date
+                    FROM fact_price fp
+                    JOIN dim_product p ON fp.product_id = p.product_id
+                    JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                    JOIN dim_date d ON fp.date_id = d.date_id
+                    WHERE p.comparable_name = %s
+                        AND fp.normalized_name NOT IN ({placeholders})
+                        AND fp.price IS NOT NULL AND fp.is_price_suspect = false
+                    ORDER BY fp.normalized_name, d.date DESC, fp.price ASC
+                """, (comparable_name, *current_names))
+            else:
+                cur.execute("""
+                    SELECT DISTINCT ON (fp.normalized_name)
+                        fp.normalized_name as name,
+                        COALESCE(fp.regular_price, fp.price) as price,
+                        fp.regular_price, fp.unit_price, fp.unit_type,
+                        fp.quantity, r.name as retailer, d.date
+                    FROM fact_price fp
+                    JOIN dim_product p ON fp.product_id = p.product_id
+                    JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                    JOIN dim_date d ON fp.date_id = d.date_id
+                    WHERE p.comparable_name = %s
+                        AND fp.price IS NOT NULL AND fp.is_price_suspect = false
+                    ORDER BY fp.normalized_name, d.date DESC, fp.price ASC
+                """, (comparable_name,))
+
+            for r in cur.fetchall():
+                products.append({
+                    'name': r['name'],
+                    'price': round(float(r['price']), 2) if r['price'] else None,
+                    'regular_price': round(float(r['regular_price']), 2) if r.get('regular_price') else None,
+                    'unit_price': round(float(r['unit_price']), 2) if r.get('unit_price') else None,
+                    'unit_type': r.get('unit_type'),
+                    'quantity': r.get('quantity'),
+                    'retailer': r.get('retailer'),
+                    'discount_pct': None,
+                    'is_estimated': True,
+                    'date': str(r['date']),
+                })
+
+            # Override unit_type for products that should be per-unit
+            from src.helpers import PER_UNIT_PRODUCTS
+            if comparable_name in PER_UNIT_PRODUCTS:
+                for p in products:
+                    if p.get('unit_type') and p['unit_type'] != '$/unit':
+                        p['unit_price'] = p['price']
+                        p['unit_type'] = '$/unit'
+
+            # Sort: current first, then estimated; within each group by price ASC
+            products.sort(key=lambda x: (x['is_estimated'], x['price'] if x['price'] else float('inf')))
+
+        return jsonify({'comparable_name': comparable_name, 'products': products})
+    except Exception as e:
+        logger.error(f"Error in /api/explorer/products: {e}")
         return jsonify({'error': str(e)}), 500
     finally:
         if conn:
@@ -2473,13 +2609,43 @@ def calendrier_family(comparable_name):
                 else:
                     recommendation = f"{comparable_name.title()} est rarement en promotion. Achetez quand vous en avez besoin."
 
+            # Individual products in the family with current best price
+            cur.execute("""
+                WITH latest_per_retailer AS (
+                    SELECT fp.retailer_id, MAX(d.date) as max_date
+                    FROM fact_price fp JOIN dim_date d ON fp.date_id = d.date_id
+                    GROUP BY fp.retailer_id
+                )
+                SELECT DISTINCT ON (fp.normalized_name)
+                    fp.normalized_name as name,
+                    fp.price, fp.unit_price, fp.unit_type,
+                    fp.quantity, r.name as retailer
+                FROM fact_price fp
+                JOIN dim_product p ON fp.product_id = p.product_id
+                JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                JOIN dim_date d ON fp.date_id = d.date_id
+                JOIN latest_per_retailer lpr ON fp.retailer_id = lpr.retailer_id AND d.date = lpr.max_date
+                WHERE p.comparable_name = %s AND fp.price IS NOT NULL AND fp.is_price_suspect = false
+                ORDER BY fp.normalized_name, fp.unit_price ASC NULLS LAST
+            """, (comparable_name,))
+            products_raw = cur.fetchall()
+            products = sorted([{
+                'name': p['name'],
+                'price': float(p['price']) if p['price'] else None,
+                'unit_price': float(p['unit_price']) if p['unit_price'] else None,
+                'unit_type': p['unit_type'],
+                'quantity': p['quantity'],
+                'retailer': p['retailer']
+            } for p in products_raw], key=lambda x: x['unit_price'] or float('inf'))
+
         return jsonify({
             'comparable_name': comparable_name,
             'dates': sorted(dates),
             'retailers': sorted(grid.keys()),
             'grid': grid,
             'retailer_summary': retailer_summary,
-            'recommendation': recommendation
+            'recommendation': recommendation,
+            'products': products
         })
     except Exception as e:
         logger.error(f"Error in /api/calendrier/family: {e}")

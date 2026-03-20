@@ -1665,3 +1665,57 @@ En investiguant un rabais suspect sur « Poitrine de poulet désossée fraîche 
 1. **Toujours matérialiser les valeurs calculées** : recalculer en production avec une logique légèrement différente crée des divergences silencieuses. Mieux vaut stocker une fois et lire partout
 2. **Les corrections en cascade dépendent de données en amont** : si l'extraction se trompe sur la quantité, les corrections basées sur la quantité ne s'appliquent pas. Il faut des heuristiques complémentaires basées sur d'autres signaux (catégorie, ratio de prix)
 3. **Restreindre les heuristiques par catégorie** : une première tentative appliquait la correction à toutes les catégories, produisant des faux positifs (papier hygiénique, bière, détergent). Restreindre aux catégories vendues au lb élimine ces erreurs
+
+## Phase 21 : Correctifs chatbot, nouvelles pages et déploiement (20 mars 2026)
+
+Cette phase corrige un bug critique dans le flux chatbot→panier et ajoute de nouvelles pages à l'application.
+
+### Problème chatbot : mauvais produits dans le panier
+
+Le chatbot NutriPrix avait un bug fondamental dans le flux « meilleurs deals → ajouter au panier ». Quand l'utilisateur demandait les meilleures aubaines puis disait « ajoute-les au panier », le panier montrait des produits complètement différents. Par exemple :
+
+| Deal affiché | Produit dans le panier |
+|---|---|
+| Pain tranché — 2,10$ chez Metro | Pain tranché La Baguetterie — 3,50$ chez Maxi |
+| Essuie-tout Sponge Towels Ultra — 4,99$ chez Metro | Essuie-tout Compliments Ultra — 17,99$ chez Maxi |
+| Papier hygiénique Cashmere — 4,99$ chez Metro | Papier hygiénique Compliments géant — 25,98$ chez Metro |
+
+**Cause racine** : le champ `_add_all_to_basket` de `get_deals` envoyait uniquement le `comparable_name` (ex: "pain", "essuie-tout") — un identifiant taxonomique trop générique. Le panier cherchait alors n'importe quel produit correspondant à cette catégorie, trouvant un produit aléatoire chez un détaillant aléatoire.
+
+**Correctif** : `_add_all_to_basket` inclut maintenant le `name` (normalized_name spécifique, ex: "Pain tranché"), le `comparable_name` et le `retailer`. `_tool_add_to_basket` utilise le `name` comme identifiant pour le panier, permettant à `/api/compare/{name}` de trouver le produit exact.
+
+### Bug de normalisation des tirets
+
+Un deuxième bug empêchait la résolution de produits contenant des tirets. La fonction `_normalize_name()` convertissait les tirets en espaces ("essuie-tout" → "essuie tout"), mais la BD stocke `comparable_name = "essuie-tout"` avec tiret. Résultat : même quand le LLM envoyait le bon nom, la correspondance exacte échouait.
+
+**Correctifs multiples** :
+- `_resolve_comparable_name()` : essaie le nom brut d'abord (préserve les tirets), ajoute `REPLACE(comparable_name, '-', ' ')` pour correspondance flexible
+- Frontend `addToBasketGlobal()` et `addItem()` : ne supprime plus les tirets des noms
+- `/api/compare` : gère les deux variantes (tiret et espace)
+
+### Règles anti-substitution du chatbot
+
+L'ancienne fonction `_resolve_product_name()` faisait un fallback agressif sur les mots individuels, causant des substitutions silencieuses (ex: "crème glacée vanille" → produit "vanille"). Remplacée par `_resolve_comparable_name()` avec des stratégies sûres : correspondance exacte brute → exacte normalisée → tiret flexible → ILIKE inverse → correspondance via normalized_name. Le prompt système interdit explicitement la substitution automatique.
+
+### Nouvelles pages
+
+- **Explorateur** (`/explorer`) : navigation hiérarchique en 3 niveaux — catégorie → produits comparables → produits individuels avec prix, détaillants, badges de rabais et prix estimés
+- **Mon Mart** (`/monmart`) : tableau de bord personnalisé avec meilleures aubaines par catégorie et suggestions
+- **Calendrier redesigné** (`/calendrier`) : fusion avec l'historique, cartes produits avec graphique d'historique de prix
+- Pages supprimées : `changements.html` et `dashboard.html`
+
+### Résultats
+
+| Métrique | Avant | Après |
+|----------|-------|-------|
+| Produits dans le panier | Mauvais produit/détaillant | Exact (même normalized_name, même détaillant) |
+| Résolution "essuie-tout" | Échec (tiret supprimé) | Succès (3 stratégies) |
+| Substitution automatique | Fréquente et silencieuse | Interdite, confirmation requise |
+| Pages web | 10 | 9 (2 supprimées, 3 ajoutées) |
+| Produits en BD | 23 437 | 23 408 |
+
+### Leçons apprises
+
+1. **Les identifiants génériques causent des erreurs silencieuses** : utiliser un `comparable_name` taxonomique ("pain") comme identifiant de panier semblait logique mais se résolvait en un produit aléatoire. Il faut toujours utiliser l'identifiant le plus spécifique possible (`normalized_name`)
+2. **La normalisation doit être réversible** : supprimer les tirets dans le frontend pour "simplifier" les noms brise la correspondance avec la BD. Les caractères significatifs doivent être préservés dans toute la chaîne
+3. **Les LLM ne suivent pas toujours les instructions** : malgré des instructions explicites dans le prompt système, GPT-4.1-mini continuait parfois à appeler `search_products` au lieu d'utiliser `_add_all_to_basket`. Il faut donc que le code backend soit robuste et produise le bon résultat même si le LLM ne suit pas le chemin optimal

@@ -20,7 +20,7 @@ Un système complet pour collecter automatiquement les circulaires d'épiceries 
 - **Téléchargement automatique** des circulaires PDF depuis les sites web des 6 détaillants
 - **Extraction par VLM** (GPT-5.2) en 6 étapes : noms, origines, quantités, prix de vente, prix réguliers, validation croisée
 - **Normalisation cross-détaillants** (Mistral Large 3) : catégorisation, noms normalisés riches en marques, `comparable_name` taxonomique pour correspondance maximale, prix unitaires, statistiques de quantité/prix
-- **Tableau de bord Flask** responsive avec 10 pages : aubaines, comparateur, panier, tendances, historique, calendrier des promotions, changements de prix, normalisation, admin, indicateurs économiques
+- **Tableau de bord Flask** responsive avec 9 pages : aubaines, comparateur, panier, tendances, explorateur (drill-down 3 niveaux), calendrier des promotions, Mon Mart, normalisation, admin
 - **Panier d'épicerie intelligent** : choix du détaillant par produit, quantités ajustables, prix réguliers estimés pour les produits hors circulaire, calcul d'économies, indicateur de meilleur prix
 - **Chatbot IA** intégré (GPT-4.1-mini, function calling, 10 outils) pour naviguer et interagir en langage naturel
 - **Benchmarking** automatisé avec comparaison floue contre des fichiers de vérité terrain manuellement vérifiés
@@ -199,8 +199,8 @@ GPT-5.4 a aussi été testé mais donne des résultats inférieurs (83-92% vs 92
 | Métrique | Valeur |
 |----------|--------|
 | Circulaires | 78 (6 détaillants x 13 semaines) |
-| Produits normalisés | 23 437 (après splits « ou ») |
-| Noms comparables uniques (taxonomie) | 2 770 |
+| Produits normalisés | 23 408 (après splits « ou ») |
+| Noms comparables uniques (taxonomie) | 3 072 |
 | Noms normalisés uniques (avec marques) | ~8 500 |
 | Correspondances cross-détaillants (2+) | 615 produits |
 | Correspondances cross-détaillants (4+) | 239 produits |
@@ -297,7 +297,7 @@ projetfinal-migd/
 │   │   ├── quality_gates.py       # Validation entre étapes
 │   │   ├── notifications.py      # Notifications email (SMTP)
 │   │   └── smoke_tests.py        # Tests HTTP + pytest
-│   └── templates/                 # Templates Jinja2 (10 pages)
+│   └── templates/                 # Templates Jinja2 (9 pages)
 ├── data/
 │   ├── flyers/                    # 72 circulaires PDF
 │   ├── output/                    # 72 extractions JSON

@@ -155,15 +155,14 @@ projetfinal-migd/
 | Page | URL | Description |
 |------|-----|-------------|
 | Aubaines | `/deals` | Deal cards with emoji headers, discount badges, market/faux-rabais badges, origin badges, sorting (discount/market/unit price/faux rabais), category, retailer & origin filters, search |
-| Comparateur | `/compare` | Search a product, see current + estimated regular prices at all 6 retailers, selectable cards, price history chart, related products |
+| Comparateur | `/compare` | Search a product, see current + estimated regular prices at all 6 retailers, selectable cards, price history chart, related products, substitutes, market intelligence |
 | Mon Panier | `/basket` | Build a shopping list with retailer choice, estimated regular prices for non-sale items, savings vs regular price, better-price indicator |
 | Tendances | `/trends` | Category x retailer heatmap, retailer ranking (overall & by category), 14+ auto-generated insights |
-| Historique | `/historique` | Search a product, see 12-week price history chart, good-deal indicator vs average, category inflation trends |
-| Quand acheter? | `/calendrier` | Search a product, see promotion calendar grid (retailers x weeks), promotion frequency prediction |
-| Changements | `/changements` | Week-over-week price changes with unified unit comparison |
+| Explorateur | `/explorer` | 3-level drill-down: category → comparable products → individual products (normalized_names) with prices, discount badges, estimated prices |
+| Quand acheter? | `/calendrier` | Promotion calendar with search, product cards, weekly grid (retailers x dates), frequency prediction, price history chart |
+| Mon Mart | `/monmart` | Personalized grocery dashboard: best deals by category, price alerts, shopping suggestions |
 | Normalisation | `/normalization` | Normalization quality metrics: cross-retailer stats, precision estimate, false merges, category distribution |
 | Admin BD | `/admin` | Browse all products with search, category/retailer/date filters, pagination |
-| Tableau de Bord | `/dashboard` | Economic indicators (CPI, food inflation) from Statistics Canada |
 
 ### Key API Endpoints
 
@@ -471,6 +470,18 @@ All 72 flyers (6 retailers x 12 weeks) extracted successfully. 18,228 normalized
 | **Total** | **72** | **~18,200** |
 
 ## Development History
+
+### 2026-03-20 - Chatbot deals→basket fix, hyphen normalization, Explorer/MonMart/Calendrier pages
+
+- **Chatbot deals→basket flow fixed** (`src/api/chat.py`): When user asked for best deals then "add to cart", the chatbot was adding WRONG products — it passed generic `comparable_name` (e.g., "pain") instead of specific `normalized_name` (e.g., "Pain tranché"), causing the basket to find a random product in that category at a random retailer. Fix: `_add_all_to_basket` now includes `name` (normalized_name), `comparable_name`, and `retailer`. `_tool_add_to_basket` prioritizes the specific `name` for basket actions. Tool definition updated to accept `name` as primary field
+- **Hyphen normalization mismatch fixed** (`src/api/chat.py`, `src/api/routes.py`, `src/templates/base.html`, `src/templates/basket.html`): `_normalize_name()` converted hyphens to spaces ("essuie-tout" → "essuie tout") but DB `comparable_name` stores hyphens. This caused exact match failures even when the LLM correctly passed the DB value. Fix: `_resolve_comparable_name()` now tries raw name first (preserves hyphens), adds `REPLACE(comparable_name, '-', ' ')` flexible matching. Frontend `addToBasketGlobal` and `addItem` no longer strip hyphens. `/api/compare` endpoint also handles hyphen/space mismatches
+- **Chatbot anti-substitution rules** (`src/api/chat.py`): Removed aggressive `_resolve_product_name()` that fell back to individual word matching (caused "crème glacée vanille" → "vanille"). New `_resolve_comparable_name()` uses safe strategies: raw exact → normalized exact → flexible hyphen → reverse ILIKE → normalized_name match. System prompt explicitly forbids auto-substitution, requires user confirmation for partial matches
+- **Explorer page** (`src/templates/explorer.html`, `src/api/routes.py`): New 3-level drill-down page: category dropdown → comparable products grid → individual products (normalized_names) with prices, retailers, discount badges, estimated price indicators. New endpoint `/api/explorer/products/<comparable_name>`
+- **Mon Mart page** (`src/templates/monmart.html`): Personalized grocery dashboard with best deals by category, price alerts, shopping suggestions
+- **Calendrier page redesign** (`src/templates/calendrier.html`): Merged historique functionality, added product cards with price history chart, improved promotion calendar grid
+- **Removed pages**: Deleted `changements.html` (price changes) and `dashboard.html` (economic indicators) — functionality consolidated elsewhere
+- **Per-unit pricing for prepared foods** (`src/helpers.py`): Added `aile de poulet` and `pain` to `PER_UNIT_PRODUCTS` for correct $/unit comparison instead of $/kg
+- **Results**: 23,408 products loaded, chatbot now correctly adds exact deal products to basket with correct retailer and price
 
 ### 2026-03-16 - DB parity fix, lb/kg correction for meat/seafood, orphan cleanup
 

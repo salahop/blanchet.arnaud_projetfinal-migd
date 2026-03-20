@@ -482,6 +482,7 @@ All 72 flyers (6 retailers x 12 weeks) extracted successfully. 18,228 normalized
 - **Removed pages**: Deleted `changements.html` (price changes) and `dashboard.html` (economic indicators) — functionality consolidated elsewhere
 - **Per-unit pricing for prepared foods** (`src/helpers.py`): Added `aile de poulet` and `pain` to `PER_UNIT_PRODUCTS` for correct $/unit comparison instead of $/kg
 - **Results**: 23,408 products loaded, chatbot now correctly adds exact deal products to basket with correct retailer and price
+- **Mon Mart mobile fix** (`src/templates/monmart.html`): Hero stats cards overflowed on mobile (text/numbers breaking out of containers). Changed from `flex` row to `grid-template-columns: 1fr 1fr` (2x2 grid) on screens <768px, reduced font sizes, added `white-space: nowrap` + `text-overflow: ellipsis`
 
 ### 2026-03-16 - DB parity fix, lb/kg correction for meat/seafood, orphan cleanup
 

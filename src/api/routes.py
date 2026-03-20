@@ -848,9 +848,10 @@ def compare_product(product_name):
 
     try:
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
-            # Normalize: hyphens/underscores → spaces
+            # Keep original for flexible matching, normalize spaces only
             import re as _re
-            product_name = product_name.replace('-', ' ').replace('_', ' ')
+            raw_name = product_name.strip()
+            product_name = product_name.replace('_', ' ')
             product_name = _re.sub(r'\s+', ' ', product_name).strip()
 
             # Resolve to a valid normalized_name
@@ -859,15 +860,17 @@ def compare_product(product_name):
             if row:
                 product_name = row['normalized_name']
             else:
+                # Also try with hyphens→spaces for inputs that already stripped them
+                name_no_hyphen = product_name.replace('-', ' ')
                 # Try case-insensitive match, then substring
-                singular = product_name
+                singular = name_no_hyphen
                 if singular.endswith('es') and len(singular) > 3:
                     singular = singular[:-1]
                 elif singular.endswith('s') and not singular.endswith('ss'):
                     singular = singular[:-1]
 
                 found = False
-                for attempt in [product_name, singular]:
+                for attempt in [product_name, name_no_hyphen, singular]:
                     # Prefer exact start match, then shortest containing match
                     cur.execute("""
                         SELECT normalized_name FROM fact_price
@@ -882,14 +885,40 @@ def compare_product(product_name):
                         product_name = match['normalized_name']
                         found = True
                         break
-                # If still not found, try comparable_name for backward compat
+                # If still not found, try comparable_name (exact, then flexible hyphen, then ILIKE)
+                if not found:
+                    for attempt in [product_name, name_no_hyphen]:
+                        cur.execute("""
+                            SELECT DISTINCT fp.normalized_name FROM fact_price fp
+                            JOIN dim_product p ON fp.product_id = p.product_id
+                            WHERE p.comparable_name = %s
+                            ORDER BY fp.normalized_name LIMIT 1
+                        """, (attempt,))
+                        match = cur.fetchone()
+                        if match:
+                            product_name = match['normalized_name']
+                            found = True
+                            break
+                # Flexible hyphen: "essuie tout" matches "essuie-tout"
+                if not found:
+                    cur.execute("""
+                        SELECT DISTINCT fp.normalized_name FROM fact_price fp
+                        JOIN dim_product p ON fp.product_id = p.product_id
+                        WHERE REPLACE(p.comparable_name, '-', ' ') = %s
+                        ORDER BY fp.normalized_name LIMIT 1
+                    """, (name_no_hyphen,))
+                    match = cur.fetchone()
+                    if match:
+                        product_name = match['normalized_name']
+                        found = True
+                # Last resort: ILIKE on comparable_name
                 if not found:
                     cur.execute("""
                         SELECT DISTINCT fp.normalized_name FROM fact_price fp
                         JOIN dim_product p ON fp.product_id = p.product_id
                         WHERE p.comparable_name ILIKE %s
                         ORDER BY fp.normalized_name LIMIT 1
-                    """, (f'%{product_name}%',))
+                    """, (f'%{name_no_hyphen}%',))
                     match = cur.fetchone()
                     if match:
                         product_name = match['normalized_name']

@@ -108,12 +108,12 @@ Regles:
 - Sois concis et utile. Pas de paragraphes inutiles.
 - Formate les prix en style quebecois: 3,99$.
 - Quand tu ajoutes des produits au panier, confirme chaque produit avec son prix et detaillant.
-- Pour ajouter au panier, utilise EXACTEMENT le champ "comparable_name" retourne par search_products ou get_deals. N'utilise PAS le champ "name". N'utilise PAS de tirets (-) dans les noms.
-- IMPORTANT: Si tu as DEJA les comparable_name d'un appel precedent (get_deals, search_products, get_price), utilise-les directement dans add_to_basket SANS rappeler search_products.
-- IMPORTANT: Quand l'utilisateur demande d'ajouter des produits provenant des deals/aubaines, passe AUSSI le champ "retailer" de chaque deal dans add_to_basket. Le detaillant fait partie du deal — ne le remplace pas par un autre.
-- Appelle search_products UNIQUEMENT quand tu n'as pas deja le comparable_name (ex: l'utilisateur tape un nom de produit a la main).
+- IMPORTANT: Quand l'utilisateur demande d'ajouter des aubaines/deals au panier, utilise DIRECTEMENT le champ "_add_all_to_basket" retourne par get_deals comme parametre "items" de add_to_basket. Passe le tableau TEL QUEL sans modifier les champs. NE CHERCHE PAS les produits a nouveau avec search_products.
+- Chaque item de _add_all_to_basket contient {name, comparable_name, retailer}. Passe-les TOUS a add_to_basket sans rien changer.
+- Pour les recherches manuelles (search_products), utilise le champ "name" du resultat pour add_to_basket.
 - Dans tes reponses textuelles, utilise le champ "name" qui est plus lisible pour l'utilisateur.
-- Quand un produit n'est pas trouve exactement, cherche des alternatives similaires avec search_products.
+- IMPORTANT: Ne substitue JAMAIS un produit automatiquement. Si search_products retourne des resultats avec match_quality "partial" ou "approximate", presente-les comme suggestions et demande a l'utilisateur de confirmer son choix AVANT de continuer.
+- Si aucun resultat n'est trouve, dis-le clairement: "Je n'ai pas trouve de produit correspondant a X dans notre base de donnees."
 - Ne dis pas "je vais chercher" — fais-le directement avec les outils.
 """
 
@@ -150,7 +150,7 @@ TOOLS = [
         "type": "function",
         "function": {
             "name": "add_to_basket",
-            "description": "Ajouter un ou plusieurs produits au panier de l'utilisateur. IMPORTANT: utilise le champ 'comparable_name' retourne par search_products ou get_deals, PAS le champ 'name'.",
+            "description": "Ajouter un ou plusieurs produits au panier de l'utilisateur. Utilise EXACTEMENT les champs retournes par _add_all_to_basket de get_deals.",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -159,10 +159,11 @@ TOOLS = [
                         "items": {
                             "type": "object",
                             "properties": {
-                                "comparable_name": {"type": "string", "description": "Le comparable_name exact du produit tel que retourne par search_products ou get_deals"},
-                                "retailer": {"type": "string", "description": "Detaillant optionnel (si non specifie, le meilleur prix sera choisi)"}
+                                "name": {"type": "string", "description": "Le nom specifique du produit (normalized_name) tel que retourne par get_deals ou search_products"},
+                                "comparable_name": {"type": "string", "description": "Le comparable_name du produit (categorie generique)"},
+                                "retailer": {"type": "string", "description": "Detaillant specifique"}
                             },
-                            "required": ["comparable_name"]
+                            "required": ["name"]
                         },
                         "description": "Liste des produits a ajouter"
                     }
@@ -281,64 +282,66 @@ TOOLS = [
 ]
 
 
-def _resolve_product_name(cur, raw_name):
-    """Resolve a product name to a valid comparable_name in the DB.
-    Tries: exact → singular → ILIKE normalized → ILIKE singular.
-    Returns (comparable_name, normalized_name) or (None, None)."""
+def _resolve_comparable_name(cur, raw_name):
+    """Resolve a product name to a comparable_name using safe strategies.
+    Tries: raw exact → normalized exact → reverse ILIKE → normalized_name match.
+    Returns comparable_name or None. Never falls back to unrelated products."""
+    # Step 0: Try raw name as-is (preserves hyphens like "essuie-tout")
+    raw_lower = raw_name.lower().strip()
+    cur.execute("SELECT comparable_name FROM dim_product WHERE comparable_name = %s LIMIT 1", (raw_lower,))
+    row = cur.fetchone()
+    if row:
+        return row['comparable_name']
+
     normalized = _normalize_name(raw_name)
     singular = _simple_singularize(normalized)
 
-    # 1. Exact match on comparable_name
+    # 1. Exact match (normalized: hyphens→spaces, accent-stripped)
     for attempt in [normalized, singular]:
         cur.execute("SELECT comparable_name FROM dim_product WHERE comparable_name = %s LIMIT 1", (attempt,))
         row = cur.fetchone()
         if row:
-            return row['comparable_name'], None
+            return row['comparable_name']
 
-    # 2. ILIKE on comparable_name — prefer shorter names (more specific match)
-    for attempt in [normalized, singular]:
+    # 1b. Flexible hyphen match: try replacing spaces with hyphens
+    # "essuie tout" → "essuie-tout" (DB stores hyphens)
+    cur.execute("""
+        SELECT comparable_name FROM dim_product
+        WHERE REPLACE(comparable_name, '-', ' ') = %s LIMIT 1
+    """, (normalized,))
+    row = cur.fetchone()
+    if row:
+        return row['comparable_name']
+
+    # 2. Reverse ILIKE: query contains the comparable_name
+    # "pain tranché" → finds "pain" because "pain tranche" contains "pain"
+    # Try both with hyphens (raw_lower) and without (normalized)
+    for attempt in [raw_lower, normalized, singular]:
         cur.execute("""
             SELECT comparable_name FROM dim_product
-            WHERE comparable_name ILIKE %s AND comparable_name NOT LIKE '%% ou %%'
-            ORDER BY LENGTH(comparable_name), comparable_name LIMIT 1
+            WHERE %s ILIKE '%%' || comparable_name || '%%'
+              AND LENGTH(comparable_name) >= 3
+              AND comparable_name NOT LIKE '%% ou %%'
+            ORDER BY LENGTH(comparable_name) DESC LIMIT 1
+        """, (attempt,))
+        row = cur.fetchone()
+        if row:
+            return row['comparable_name']
+
+    # 3. Match via normalized_name (display name)
+    for attempt in [raw_lower, normalized, singular]:
+        cur.execute("""
+            SELECT p.comparable_name FROM dim_product p
+            JOIN fact_price fp ON fp.product_id = p.product_id
+            WHERE fp.normalized_name ILIKE %s
+              AND p.comparable_name NOT LIKE '%% ou %%'
+            ORDER BY fp.date_id DESC LIMIT 1
         """, (f'%{attempt}%',))
         row = cur.fetchone()
         if row:
-            return row['comparable_name'], None
+            return row['comparable_name']
 
-    # 3. Multi-word AND: match products containing ALL significant words (handles extra/missing words)
-    words = [w for w in singular.split() if len(w) > 2]
-    if len(words) >= 2:
-        # Try all words first, then drop one word at a time
-        for drop in range(min(len(words), 3)):
-            combos = [words] if drop == 0 else [words[:i] + words[i+1:] for i in range(len(words))]
-            for combo in combos:
-                if len(combo) < 2:
-                    continue
-                where_clauses = " AND ".join(["comparable_name ILIKE %s"] * len(combo))
-                params = [f'%{w}%' for w in combo]
-                cur.execute(f"""
-                    SELECT comparable_name FROM dim_product
-                    WHERE {where_clauses} AND comparable_name NOT LIKE '%% ou %%'
-                    ORDER BY LENGTH(comparable_name), comparable_name LIMIT 1
-                """, params)
-                row = cur.fetchone()
-                if row:
-                    return row['comparable_name'], None
-
-    # 4. Try individual words (longest first) — last resort
-    if words:
-        for w in sorted(words, key=len, reverse=True)[:2]:
-            cur.execute("""
-                SELECT comparable_name FROM dim_product
-                WHERE comparable_name ILIKE %s AND comparable_name NOT LIKE '%% ou %%'
-                ORDER BY LENGTH(comparable_name), comparable_name LIMIT 1
-            """, (f'%{w}%',))
-            row = cur.fetchone()
-            if row:
-                return row['comparable_name'], None
-
-    return None, None
+    return None
 
 
 # ===== TOOL EXECUTION =====
@@ -385,28 +388,70 @@ def _tool_search(args):
         return {"error": "Connexion BD echouee"}
     try:
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
+            raw_lower = query.lower().strip()
             normalized = _normalize_name(query)
             singular = _simple_singularize(normalized)
 
-            # Try multiple query forms until we get results
             results = []
-            for attempt in [normalized, singular]:
+            match_quality = "exact"  # exact, partial, approximate
+
+            # 1. Exact match on comparable_name (try raw first to preserve hyphens)
+            for attempt in [raw_lower, normalized, singular]:
                 cur.execute("""
                     SELECT DISTINCT ON (p.comparable_name)
                         p.comparable_name, p.category, fp.normalized_name as name
                     FROM dim_product p
                     JOIN fact_price fp ON fp.product_id = p.product_id
-                    WHERE p.comparable_name ILIKE %s
+                    WHERE p.comparable_name = %s
                       AND p.comparable_name NOT LIKE '%% ou %%'
                     ORDER BY p.comparable_name, fp.date_id DESC
                     LIMIT 15
-                """, (f'%{attempt}%',))
+                """, (attempt,))
                 results = [dict(r) for r in cur.fetchall()]
                 if results:
                     break
 
-            # Fallback: multi-word AND (handles queries with extra words not in DB)
+            # 2a. ILIKE substring: DB comparable_name contains query
             if not results:
+                match_quality = "partial"
+                for attempt in [normalized, singular]:
+                    cur.execute("""
+                        SELECT DISTINCT ON (p.comparable_name)
+                            p.comparable_name, p.category, fp.normalized_name as name
+                        FROM dim_product p
+                        JOIN fact_price fp ON fp.product_id = p.product_id
+                        WHERE p.comparable_name ILIKE %s
+                          AND p.comparable_name NOT LIKE '%% ou %%'
+                        ORDER BY p.comparable_name, fp.date_id DESC
+                        LIMIT 15
+                    """, (f'%{attempt}%',))
+                    results = [dict(r) for r in cur.fetchall()]
+                    if results:
+                        break
+
+            # 2b. Reverse ILIKE: query contains the comparable_name
+            # e.g. "pain tranché" matches comparable_name "pain"
+            if not results:
+                match_quality = "partial"
+                for attempt in [normalized, singular]:
+                    cur.execute("""
+                        SELECT DISTINCT ON (p.comparable_name)
+                            p.comparable_name, p.category, fp.normalized_name as name
+                        FROM dim_product p
+                        JOIN fact_price fp ON fp.product_id = p.product_id
+                        WHERE %s ILIKE '%%' || p.comparable_name || '%%'
+                          AND LENGTH(p.comparable_name) >= 3
+                          AND p.comparable_name NOT LIKE '%% ou %%'
+                        ORDER BY p.comparable_name, fp.date_id DESC
+                        LIMIT 15
+                    """, (attempt,))
+                    results = [dict(r) for r in cur.fetchall()]
+                    if results:
+                        break
+
+            # 3. Multi-word AND (handles queries with extra words not in DB)
+            if not results:
+                match_quality = "approximate"
                 words = [w for w in singular.split() if len(w) > 2]
                 if len(words) >= 2:
                     for drop in range(min(len(words), 3)):
@@ -432,8 +477,27 @@ def _tool_search(args):
                             if results:
                                 break
 
-            # Last resort: individual words
+            # 4. Search on normalized_name (display name) — the LLM often sends these
             if not results:
+                match_quality = "partial"
+                for attempt in [normalized, singular]:
+                    cur.execute("""
+                        SELECT DISTINCT ON (p.comparable_name)
+                            p.comparable_name, p.category, fp.normalized_name as name
+                        FROM dim_product p
+                        JOIN fact_price fp ON fp.product_id = p.product_id
+                        WHERE fp.normalized_name ILIKE %s
+                          AND p.comparable_name NOT LIKE '%% ou %%'
+                        ORDER BY p.comparable_name, fp.date_id DESC
+                        LIMIT 15
+                    """, (f'%{attempt}%',))
+                    results = [dict(r) for r in cur.fetchall()]
+                    if results:
+                        break
+
+            # 5. Last resort: individual words on comparable_name
+            if not results:
+                match_quality = "approximate"
                 words = sorted([w for w in singular.split() if len(w) > 2], key=len, reverse=True)
                 for w in words[:2]:
                     cur.execute("""
@@ -450,11 +514,18 @@ def _tool_search(args):
                     if results:
                         break
 
-        return {
+        response = {
             "products": results,
             "count": len(results),
-            "_hint": "Pour add_to_basket, utilise le champ 'comparable_name' de chaque produit, PAS le champ 'name'."
+            "match_quality": match_quality,
+            "query": query,
+            "_hint": "Pour add_to_basket, utilise le champ 'name' de chaque produit (nom specifique)."
         }
+        if match_quality != "exact":
+            response["_warning"] = f"Aucun produit ne correspond exactement a '{query}'. Les resultats ci-dessous sont des suggestions approximatives. DEMANDE CONFIRMATION a l'utilisateur avant d'utiliser ces produits."
+        if not results:
+            response["_warning"] = f"Aucun produit trouve pour '{query}'. Informe l'utilisateur."
+        return response
     finally:
         conn.close()
 
@@ -466,10 +537,12 @@ def _tool_get_price(args):
         return {"error": "Connexion BD echouee"}
     try:
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
-            # Resolve to valid comparable_name
-            resolved, _ = _resolve_product_name(cur, product_name)
+            resolved = _resolve_comparable_name(cur, product_name)
             if resolved:
                 product_name = resolved
+            else:
+                return {"product": product_name, "prices": [],
+                        "message": f"Produit '{product_name}' non trouve. Utilise search_products pour trouver le bon nom."}
 
             cur.execute("""
                 WITH latest_per_retailer AS (
@@ -526,41 +599,74 @@ def _tool_add_to_basket(args):
     items = args.get("items", [])
     actions = []
     results = []
+    not_found = []
     conn = get_db_connection()
 
     try:
         for item in items:
-            raw_name = (item.get("comparable_name") or item.get("name") or "").strip()
+            specific_name = item.get("name", "").strip()  # Specific product (normalized_name)
+            comparable = item.get("comparable_name", "").strip()  # Generic category
             retailer = item.get("retailer")
-
-            normalized = _normalize_name(raw_name)
-            resolved_name = normalized
-            display_name = None
 
             if conn:
                 with conn.cursor(cursor_factory=RealDictCursor) as cur:
-                    # Use shared resolver
-                    resolved, _ = _resolve_product_name(cur, raw_name)
-                    if resolved:
-                        resolved_name = resolved
-                        # Get display name
+                    # If we have a specific product name (from deals), use it directly
+                    # The basket will call /api/compare/{name} which resolves normalized_names
+                    if specific_name:
+                        # Verify the product exists in DB
                         cur.execute("""
                             SELECT fp.normalized_name FROM fact_price fp
-                            JOIN dim_product p ON fp.product_id = p.product_id
-                            WHERE p.comparable_name = %s
-                            ORDER BY fp.date_id DESC LIMIT 1
-                        """, (resolved_name,))
+                            WHERE fp.normalized_name = %s LIMIT 1
+                        """, (specific_name,))
                         row = cur.fetchone()
                         if row:
-                            display_name = row['normalized_name']
+                            basket_name = row['normalized_name']
+                            actions.append({"action": "add_to_basket", "name": basket_name, "displayName": basket_name, "retailer": retailer})
+                            results.append({"name": basket_name, "comparable_name": comparable or basket_name, "retailer": retailer, "added": True})
+                            continue
+                        # Try case-insensitive match
+                        cur.execute("""
+                            SELECT fp.normalized_name FROM fact_price fp
+                            WHERE fp.normalized_name ILIKE %s LIMIT 1
+                        """, (specific_name,))
+                        row = cur.fetchone()
+                        if row:
+                            basket_name = row['normalized_name']
+                            actions.append({"action": "add_to_basket", "name": basket_name, "displayName": basket_name, "retailer": retailer})
+                            results.append({"name": basket_name, "comparable_name": comparable or basket_name, "retailer": retailer, "added": True})
+                            continue
 
-            actions.append({"action": "add_to_basket", "name": resolved_name, "displayName": display_name or resolved_name, "retailer": retailer})
-            results.append({"name": display_name or resolved_name, "comparable_name": resolved_name, "retailer": retailer, "added": bool(display_name)})
+                    # Fallback: resolve via comparable_name
+                    resolve_input = comparable or specific_name
+                    if resolve_input:
+                        resolved_name = _resolve_comparable_name(cur, resolve_input)
+                        if resolved_name:
+                            cur.execute("""
+                                SELECT fp.normalized_name FROM fact_price fp
+                                JOIN dim_product p ON fp.product_id = p.product_id
+                                WHERE p.comparable_name = %s
+                                ORDER BY fp.date_id DESC LIMIT 1
+                            """, (resolved_name,))
+                            row = cur.fetchone()
+                            display_name = row['normalized_name'] if row else resolved_name
+
+                            actions.append({"action": "add_to_basket", "name": display_name, "displayName": display_name, "retailer": retailer})
+                            results.append({"name": display_name, "comparable_name": resolved_name, "retailer": retailer, "added": True})
+                            continue
+
+                    not_found.append(specific_name or comparable)
+                    results.append({"name": specific_name or comparable, "retailer": retailer, "added": False,
+                                    "error": f"Produit '{specific_name or comparable}' non trouve."})
+            else:
+                not_found.append(specific_name or comparable)
     finally:
         if conn:
             conn.close()
 
-    return {"items_added": results}, actions
+    response = {"items_added": results}
+    if not_found:
+        response["_warning"] = f"Produits non trouves: {', '.join(not_found)}. Utilise search_products pour trouver les bons noms et demande confirmation a l'utilisateur."
+    return response, actions
 
 
 def _tool_get_deals(args):
@@ -615,10 +721,15 @@ def _tool_get_deals(args):
                     "category": r["category"],
                 })
 
+        # Pre-format basket items so the LLM can pass them directly to add_to_basket
+        # Include BOTH name (specific product) and comparable_name (generic category)
+        basket_items = [{"name": d["name"], "comparable_name": d["comparable_name"], "retailer": d["retailer"]} for d in deals]
+
         return {
             "deals": deals,
             "count": len(deals),
-            "_hint": "Pour add_to_basket, utilise 'comparable_name' ET 'retailer' de chaque deal. Le detaillant fait partie du deal, ne le change pas."
+            "_add_all_to_basket": basket_items,
+            "_hint": "IMPORTANT: Si l'utilisateur demande d'ajouter ces deals au panier, appelle add_to_basket({items: _add_all_to_basket}) avec le tableau TEL QUEL. Chaque item a deja name, comparable_name et retailer. N'appelle PAS search_products."
         }
     finally:
         conn.close()
@@ -631,9 +742,11 @@ def _tool_get_price_history(args):
         return {"error": "Connexion BD echouee"}
     try:
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
-            resolved, _ = _resolve_product_name(cur, product_name)
+            resolved = _resolve_comparable_name(cur, product_name)
             if resolved:
                 product_name = resolved
+            else:
+                return {"product": product_name, "message": f"Produit '{product_name}' non trouve. Utilise search_products pour trouver le bon nom."}
             # Average across all weeks
             cur.execute("""
                 SELECT AVG(fp.price) as avg_price
@@ -694,9 +807,11 @@ def _tool_get_promotion_calendar(args):
         return {"error": "Connexion BD echouee"}
     try:
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
-            resolved, _ = _resolve_product_name(cur, product_name)
+            resolved = _resolve_comparable_name(cur, product_name)
             if resolved:
                 product_name = resolved
+            else:
+                return {"product": product_name, "message": f"Produit '{product_name}' non trouve. Utilise search_products pour trouver le bon nom."}
             cur.execute("""
                 SELECT r.name as retailer, d.date, fp.price,
                        CASE WHEN fp.regular_price IS NOT NULL AND fp.regular_price > fp.price
@@ -751,10 +866,14 @@ def _tool_compare_basket(args):
             retailer_totals = {}
             item_best = {}
 
+            not_found = []
             for item_name in items:
-                resolved, _ = _resolve_product_name(cur, item_name)
+                resolved = _resolve_comparable_name(cur, item_name)
                 if resolved:
                     item_name = resolved
+                else:
+                    not_found.append(item_name)
+                    continue
                 cur.execute("""
                     WITH latest_per_retailer AS (
                         SELECT fp.retailer_id, MAX(d.date) as max_date
@@ -795,11 +914,14 @@ def _tool_compare_basket(args):
 
             split_total = round(sum(v["price"] for v in item_best.values()), 2)
 
-        return {
+        response = {
             "retailers": retailers,
             "split_shopping": {"total": split_total, "items": item_best},
             "items_requested": len(items)
         }
+        if not_found:
+            response["_warning"] = f"Produits non trouves et exclus du calcul: {', '.join(not_found)}. Utilise search_products pour trouver les bons noms."
+        return response
     finally:
         conn.close()
 

@@ -1287,7 +1287,7 @@
       }
 
       function addToBasketGlobal(name, retailer, displayName) {
-        name = name.toLowerCase().trim().replace(/-/g, ' ').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+        name = name.toLowerCase().trim().replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
         retailer = retailer || null;
         displayName = displayName || null;
         if (!name) return;

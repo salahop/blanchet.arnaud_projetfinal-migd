@@ -737,7 +737,7 @@
   }
 
   function addItem(name, retailer) {
-    name = name.toLowerCase().trim().replace(/-/g, ' ').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+    name = name.toLowerCase().trim().replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
     retailer = retailer || null;
     if (!name) return;
     const existing = basketItems.find(i => i.name === name);
@@ -1164,7 +1164,7 @@
     const item = basketItems.find(i => i.name === oldName);
     if (!item) return;
     // Swap the product
-    item.name = newName.toLowerCase().trim().replace(/-/g, ' ').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+    item.name = newName.toLowerCase().trim().replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
     item.displayName = newName;
     item.retailer = newRetailer;
     item.loading = true;

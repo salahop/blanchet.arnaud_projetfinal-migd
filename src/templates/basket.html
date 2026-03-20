@@ -502,6 +502,86 @@
   .basket-item:hover .btn-change-retailer { opacity: 1; }
   .btn-change-retailer:hover { color: var(--primary); background: var(--primary-soft); }
 
+  /* ===== SUBSTITUTIONS ===== */
+  .subs-toggle {
+    grid-column: 1 / -1;
+    font-size: 0.65rem;
+    color: var(--primary);
+    padding: 0.15rem 0 0.1rem 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    opacity: 0.8;
+  }
+  .subs-toggle:hover { opacity: 1; text-decoration: underline; }
+  .subs-toggle i { font-size: 0.55rem; transition: transform 200ms; }
+  .subs-toggle.open i { transform: rotate(90deg); }
+  .subs-panel {
+    grid-column: 1 / -1;
+    padding: 0.25rem 0 0.35rem 24px;
+    display: none;
+  }
+  .subs-panel.open { display: block; }
+  .sub-card {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    margin-bottom: 0.3rem;
+    font-size: 0.75rem;
+    background: var(--surface);
+    transition: all 150ms;
+  }
+  .sub-card:hover { border-color: var(--primary-light); background: var(--primary-soft); }
+  .sub-name { flex: 1; font-weight: 500; color: var(--dark); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sub-price { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: var(--dark); white-space: nowrap; }
+  .sub-unit { font-size: 0.6rem; color: var(--primary-dark); background: var(--primary-soft); padding: 0.05rem 0.3rem; border-radius: var(--radius-full); white-space: nowrap; }
+  .sub-retailer { font-size: 0.6rem; color: var(--secondary); white-space: nowrap; }
+  .btn-replace {
+    border: none;
+    background: var(--primary);
+    color: white;
+    font-size: 0.62rem;
+    font-weight: 600;
+    padding: 0.25rem 0.55rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 150ms;
+  }
+  .btn-replace:hover { background: var(--primary-hover); }
+  .subs-savings-card {
+    border-radius: var(--radius-lg);
+    padding: 0.85rem 1.1rem;
+    margin-top: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+    border: 1.5px solid #93C5FD;
+  }
+  .subs-savings-card .subs-amount {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: #2563EB;
+  }
+  .subs-savings-card .subs-label {
+    font-size: 0.72rem;
+    color: var(--secondary);
+  }
+  @media (max-width: 576px) {
+    .subs-toggle { padding-left: 0; font-size: 0.6rem; }
+    .subs-panel { padding-left: 0; }
+    .sub-card { flex-wrap: wrap; gap: 0.3rem; padding: 0.35rem 0.4rem; }
+    .sub-name { flex-basis: 100%; }
+    .btn-replace { width: 100%; text-align: center; padding: 0.35rem; }
+    .subs-savings-card { flex-direction: column; text-align: center; padding: 0.65rem; }
+  }
+
   /* ===== EMPTY STATE ===== */
   .empty-basket-msg {
     text-align: center;
@@ -595,6 +675,9 @@
 
     <!-- Savings vs regular price -->
     <div id="savingsCard" style="display: none;"></div>
+
+    <!-- Substitution savings -->
+    <div id="subsSavingsCard" style="display: none;"></div>
   </div>
 {% endblock %}
 
@@ -603,6 +686,8 @@
   let basketItems = [];
   let sortMode = 'order';
   let allPriceData = {}; // stores all retailer prices for savings calc
+  let basketSubs = {}; // substitution alternatives per comparable_name
+  let subsPotentialSavings = 0;
 
   document.addEventListener('DOMContentLoaded', () => {
     initAutocomplete({
@@ -774,6 +859,11 @@
     item.loading = false;
     persistToStorage();
     renderBasket();
+
+    // Once all items are loaded, fetch substitutions
+    if (basketItems.every(i => !i.loading)) {
+      fetchSubstitutions();
+    }
   }
 
   function removeItem(name) {
@@ -920,6 +1010,7 @@
       controls.style.display = 'none';
       summary.style.display = 'none';
       document.getElementById('savingsCard').style.display = 'none';
+      document.getElementById('subsSavingsCard').style.display = 'none';
       return;
     }
 
@@ -1022,6 +1113,69 @@
     }
   }
 
+  async function fetchSubstitutions() {
+    const validItems = basketItems.filter(i => !i.loading && i.bestPrice != null);
+    if (validItems.length === 0) return;
+    const itemsPayload = validItems.map(i => ({ name: i.name, displayName: i.displayName || null }));
+    try {
+      const res = await fetch('/api/basket/compare', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ items: validItems.map(i => i.name), item_details: itemsPayload })
+      });
+      const data = await res.json();
+      basketSubs = data.substitutions || {};
+      subsPotentialSavings = data.potential_savings || 0;
+      renderSubsSavings();
+      // Re-render to show toggles (only if items haven't changed)
+      renderBasket();
+    } catch(e) {
+      console.error('Error fetching substitutions:', e);
+    }
+  }
+
+  function renderSubsSavings() {
+    const card = document.getElementById('subsSavingsCard');
+    if (subsPotentialSavings > 0.01) {
+      card.innerHTML = `
+        <div class="subs-savings-card">
+          <div><i class="fas fa-lightbulb" style="font-size: 1.3rem; color: #2563EB;"></i></div>
+          <div style="flex: 1;">
+            <div class="subs-amount">${formatPrice(subsPotentialSavings)} d'economies potentielles</div>
+            <div class="subs-label">En remplacant par des alternatives moins cheres dans la meme famille</div>
+          </div>
+        </div>`;
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  }
+
+  function toggleSubs(name) {
+    const id = 'subs-' + name.replace(/[^a-z0-9]/g, '_');
+    const panel = document.getElementById(id);
+    const toggle = document.getElementById('toggle-' + id);
+    if (!panel || !toggle) return;
+    panel.classList.toggle('open');
+    toggle.classList.toggle('open');
+  }
+
+  function replaceWithSub(oldName, newName, newRetailer) {
+    const item = basketItems.find(i => i.name === oldName);
+    if (!item) return;
+    // Swap the product
+    item.name = newName.toLowerCase().trim().replace(/-/g, ' ').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+    item.displayName = newName;
+    item.retailer = newRetailer;
+    item.loading = true;
+    // Clear old data
+    delete allPriceData[oldName];
+    delete basketSubs[oldName];
+    persistToStorage();
+    renderBasket();
+    fetchBestPrice(item);
+  }
+
   function renderItemRow(item, showRetailer) {
     const esc = item.name.replace(/'/g, "\\'");
     const displayName = item.displayName || item.name;
@@ -1097,6 +1251,29 @@
       }
     }
 
+    // Substitutions toggle + panel
+    const subs = basketSubs[item.name] || [];
+    const subsId = 'subs-' + esc.replace(/[^a-z0-9]/g, '_');
+    let subsHtml = '';
+    if (subs.length > 0 && !item.loading && item.bestPrice != null) {
+      subsHtml += `<div class="subs-toggle" id="toggle-${subsId}" onclick="toggleSubs('${esc}')"><i class="fas fa-chevron-right"></i>${subs.length} alternative${subs.length > 1 ? 's' : ''} moins chere${subs.length > 1 ? 's' : ''}</div>`;
+      subsHtml += `<div class="subs-panel" id="${subsId}">`;
+      subs.forEach(s => {
+        const sEsc = (s.name || '').replace(/'/g, "\\'");
+        const rEsc = (s.retailer || '').replace(/'/g, "\\'");
+        const unitInfo = s.unit_price && s.unit_type ? `<span class="sub-unit">${formatPrice(s.unit_price)} ${s.unit_type}</span>` : '';
+        subsHtml += `
+          <div class="sub-card">
+            <span class="sub-name">${s.name}</span>
+            <span class="sub-retailer">${s.retailer}</span>
+            ${unitInfo}
+            <span class="sub-price">${formatPrice(s.price)}</span>
+            <button class="btn-replace" onclick="replaceWithSub('${esc}', '${sEsc}', '${rEsc}')"><i class="fas fa-shuffle me-1"></i>Remplacer</button>
+          </div>`;
+      });
+      subsHtml += '</div>';
+    }
+
     return `
       <div class="basket-item-wrapper">
         <div class="basket-item${checkedClass}">
@@ -1105,6 +1282,7 @@
           ${retailerHtml}${qtyHtml}${priceHtml}
           <button class="remove-btn" onclick="removeItem('${esc}')"><i class="fas fa-xmark"></i></button>
           ${betterPriceHtml}
+          ${subsHtml}
         </div>
         <div class="item-picker-slot" id="picker-${esc.replace(/[^a-z0-9]/g, '_')}"></div>
       </div>

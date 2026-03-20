@@ -119,6 +119,7 @@ CREATE TABLE IF NOT EXISTS fact_price (
     unit_price NUMERIC(10,4),
     unit_type TEXT,
     page INT,
+    is_price_suspect BOOLEAN DEFAULT FALSE,
     loaded_at TIMESTAMP DEFAULT NOW()
 );
 
@@ -147,6 +148,12 @@ CREATE INDEX IF NOT EXISTS idx_fact_price_date ON fact_price(date_id);
 CREATE INDEX IF NOT EXISTS idx_fact_price_product ON fact_price(product_id);
 CREATE INDEX IF NOT EXISTS idx_fact_price_retailer_date ON fact_price(retailer_id, date_id);
 CREATE INDEX IF NOT EXISTS idx_dim_product_comparable ON dim_product(comparable_name);
+
+-- Migration: add is_price_suspect column if missing (for existing DBs)
+DO $$ BEGIN
+    ALTER TABLE fact_price ADD COLUMN is_price_suspect BOOLEAN DEFAULT FALSE;
+EXCEPTION WHEN duplicate_column THEN NULL;
+END $$;
 """
 
 DROP_SQL = """
@@ -363,6 +370,7 @@ def load_products(conn):
                     p.get("unit_price"),
                     p.get("unit_type"),
                     p.get("page"),
+                    bool(p.get("_price_suspect")),
                 ))
 
             if fact_rows:
@@ -371,7 +379,7 @@ def load_products(conn):
                     """INSERT INTO fact_price
                        (product_id, retailer_id, date_id, name, normalized_name,
                         origin, quantity, price, regular_price, unit_price,
-                        unit_type, page)
+                        unit_type, page, is_price_suspect)
                        VALUES %s""",
                     fact_rows,
                 )

@@ -1,0 +1,829 @@
+{% extends "base.html" %}
+
+{% block title %}Le coin de Mon Mart{% endblock %}
+{% block page_title %}Le coin de Mon Mart{% endblock %}
+
+{% block head_extra %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+{% endblock %}
+
+{% block extra_styles %}
+  /* ===== HERO — WARM AMBER/GOLD GRADIENT ===== */
+  .monmart-hero-wrapper {
+    background: linear-gradient(145deg, #451a03 0%, #78350f 25%, #92400e 50%, #b45309 80%, #f59e0b 100%);
+    border-radius: var(--radius-xl);
+    position: relative;
+    overflow: hidden;
+    padding: 2.5rem 2.5rem 2rem;
+    color: white;
+  }
+  .monmart-hero-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .monmart-hero-wrapper::after {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -15%;
+    width: 55%;
+    height: 180%;
+    background: radial-gradient(ellipse, rgba(251, 191, 36, 0.25) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .monmart-hero {
+    position: relative;
+    z-index: 1;
+  }
+  .monmart-hero-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .monmart-mascot {
+    flex-shrink: 0;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2));
+  }
+  .monmart-hero-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin: 0;
+  }
+  .monmart-hero-title .highlight {
+    background: linear-gradient(90deg, #FDE68A, #FBBF24, #FCD34D);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .monmart-hero-subtitle {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.15rem;
+    color: #FDE68A;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    line-height: 1.4;
+    max-width: 560px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    letter-spacing: 0.01em;
+  }
+
+  /* ===== STATS STRIP ===== */
+  .monmart-stats {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .monmart-stat {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: var(--radius-lg);
+    padding: 0.85rem 1.25rem;
+    min-width: 0;
+    flex: 1 1 120px;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    transition: all 300ms var(--ease-out);
+  }
+  .monmart-stat:hover {
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.18);
+    transform: translateY(-1px);
+  }
+  .monmart-stat-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+  }
+  .monmart-stat-icon.beer-icon { background: rgba(251, 191, 36, 0.2); }
+  .monmart-stat-icon.price-icon { background: rgba(167, 139, 250, 0.2); }
+  .monmart-stat-icon.wine-icon { background: rgba(244, 114, 182, 0.2); }
+  .monmart-stat-icon.cider-icon { background: rgba(110, 231, 183, 0.2); }
+  .monmart-stat-text { line-height: 1.2; }
+  .monmart-stat-value {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: white;
+  }
+  .monmart-stat-label {
+    font-size: 0.62rem;
+    color: rgba(255,255,255,0.45);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 0.15rem;
+  }
+
+  /* ===== TYPE PILLS ===== */
+  .type-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .type-pill {
+    border: none;
+    background: var(--surface-dim);
+    color: var(--secondary);
+    padding: 0.45rem 1.1rem;
+    border-radius: var(--radius-full);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 200ms var(--ease-in-out);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+  }
+  .type-pill:hover {
+    background: var(--surface);
+    color: var(--dark);
+    box-shadow: var(--shadow-xs);
+  }
+  .type-pill.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 2px 8px rgba(13, 148, 136, 0.3);
+  }
+  .type-pill .pill-emoji {
+    font-size: 0.9rem;
+    line-height: 1;
+  }
+
+  /* ===== FILTER BAR ===== */
+  .monmart-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding: 0.85rem 1.15rem;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-xs);
+  }
+  .monmart-filters .form-select {
+    font-size: 0.78rem;
+    padding: 0.35rem 2rem 0.35rem 0.65rem;
+    border-radius: var(--radius-full);
+    min-width: 0;
+    width: auto;
+  }
+  .monmart-filters .filters-label {
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 0.82rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .filter-separator {
+    width: 1px;
+    height: 24px;
+    background: var(--border);
+    flex-shrink: 0;
+  }
+
+  /* ===== PRODUCT COUNT ===== */
+  .monmart-count {
+    font-size: 0.78rem;
+    color: var(--secondary);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  .monmart-count strong {
+    color: var(--dark);
+    font-weight: 700;
+  }
+
+  /* ===== PRODUCT GRID ===== */
+  .monmart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+    gap: 1.25rem;
+  }
+
+  /* ===== PRODUCT CARD ===== */
+  .monmart-card {
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    transition: all 300ms var(--ease-out);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  .monmart-card:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+    border-color: var(--border-light);
+  }
+
+  /* Card top accent bar */
+  .monmart-card-accent {
+    height: 5px;
+    width: 100%;
+  }
+  .monmart-card-accent.type-biere { background: linear-gradient(90deg, #D97706, #F59E0B); }
+  .monmart-card-accent.type-vin { background: linear-gradient(90deg, #9F1239, #E11D48); }
+  .monmart-card-accent.type-cidre { background: linear-gradient(90deg, #059669, #34D399); }
+  .monmart-card-accent.type-default { background: linear-gradient(90deg, #6366F1, #818CF8); }
+
+  .monmart-card-body {
+    padding: 1rem 1.15rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  /* Type emoji + name row */
+  .monmart-card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-bottom: 0.5rem;
+  }
+  .monmart-type-emoji {
+    font-size: 1.6rem;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .monmart-product-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--dark);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    flex: 1;
+    min-width: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Quantity / meta */
+  .monmart-meta {
+    font-size: 0.72rem;
+    color: var(--tertiary);
+    margin-bottom: 0.65rem;
+  }
+
+  /* Price area */
+  .monmart-price-section {
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+  .monmart-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+  .monmart-sale-price {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 900;
+    color: var(--dark);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .monmart-sale-price .dollars {
+    font-size: 1.85rem;
+  }
+  .monmart-sale-price .cents {
+    font-size: 0.95rem;
+    vertical-align: super;
+    margin-left: -2px;
+  }
+  .monmart-sale-price .currency {
+    font-size: 0.95rem;
+    margin-left: 1px;
+  }
+  .monmart-reg-price {
+    font-size: 0.82rem;
+    color: var(--tertiary);
+    text-decoration: line-through;
+    text-decoration-color: #DC2626;
+    text-decoration-thickness: 2px;
+  }
+
+  /* Discount badge */
+  .monmart-discount-badge {
+    position: absolute;
+    top: 14px;
+    right: 10px;
+    width: 44px;
+    height: 44px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #DC2626;
+    border-radius: 50%;
+  }
+  .monmart-discount-badge .discount-text {
+    color: white;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+
+  /* Unit price pill */
+  .monmart-unit-price {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    background: var(--primary-soft);
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(13, 148, 136, 0.15);
+  }
+
+  /* Card footer */
+  .monmart-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-light);
+    margin-top: 0.5rem;
+  }
+
+  /* ===== EMPTY / LOADING ===== */
+  .monmart-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 1rem;
+    color: var(--tertiary);
+  }
+  .monmart-empty i {
+    font-size: 2.5rem;
+    opacity: 0.2;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .monmart-loading {
+    text-align: center;
+    padding: 4rem 0;
+  }
+  .monmart-spinner {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: mm-spin 0.8s linear infinite;
+    margin: 0 auto 1rem;
+  }
+  @keyframes mm-spin { to { transform: rotate(360deg); } }
+
+  /* ===== PAGINATION ===== */
+  .monmart-pagination .page-link {
+    font-size: 0.78rem;
+    color: var(--secondary);
+    border-color: var(--border);
+  }
+  .monmart-pagination .page-item.active .page-link {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .monmart-hero-wrapper {
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+    }
+    .monmart-mascot svg {
+      width: 40px;
+      height: 40px;
+    }
+    .monmart-hero-title {
+      font-size: 1.4rem;
+    }
+    .monmart-hero-subtitle {
+      font-size: 0.78rem;
+    }
+    .monmart-stats {
+      gap: 0.5rem;
+    }
+    .monmart-stat {
+      min-width: 0;
+      flex: 1;
+      padding: 0.6rem 0.75rem;
+      gap: 0.5rem;
+    }
+    .monmart-stat-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 0.75rem;
+    }
+    .monmart-stat-value {
+      font-size: 1.1rem;
+    }
+    .type-pills {
+      flex-wrap: wrap;
+    }
+    .monmart-filters {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+    .monmart-filters .form-select {
+      width: 100%;
+    }
+    .filter-separator {
+      display: none;
+    }
+    .monmart-grid {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+    .monmart-card-body {
+      padding: 0.85rem 1rem 1rem;
+    }
+    .monmart-product-name {
+      font-size: 0.82rem;
+    }
+    .monmart-sale-price .dollars {
+      font-size: 1.5rem;
+    }
+    .monmart-sale-price .cents {
+      font-size: 0.8rem;
+    }
+    .monmart-discount-badge {
+      width: 36px;
+      height: 36px;
+      top: 10px;
+      right: 8px;
+    }
+    .monmart-discount-badge .discount-text {
+      font-size: 0.65rem;
+    }
+  }
+{% endblock %}
+
+{% block content %}
+  <!-- Hero Section -->
+  <div class="monmart-hero-wrapper mb-4">
+    <div class="monmart-hero">
+      <div class="monmart-hero-header">
+        <div class="monmart-mascot">
+          <svg width="60" height="60" viewBox="0 0 48 48">
+            <!-- Hair (dark spiky) -->
+            <path d="M10 20 Q10 8 24 6 Q38 8 38 20" fill="#1E293B"/>
+            <path d="M10 14 L7 8 M14 10 L12 4 M19 8 L18 2 M24 7 L24 1 M29 8 L30 2 M34 10 L36 4 M38 14 L41 8" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Face -->
+            <ellipse cx="24" cy="24" rx="14" ry="15" fill="#FDDCB5"/>
+            <!-- Eyes (round with glasses) -->
+            <circle cx="18" cy="22" r="3.5" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+            <circle cx="30" cy="22" r="3.5" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+            <line x1="21.5" y1="22" x2="26.5" y2="22" stroke="#1E293B" stroke-width="1.2"/>
+            <circle cx="18" cy="22" r="1.5" fill="#1E293B"/>
+            <circle cx="30" cy="22" r="1.5" fill="#1E293B"/>
+            <!-- Mustache -->
+            <path d="M16 28 Q18 26 24 28 Q30 26 32 28" stroke="#1E293B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <!-- Smile under mustache -->
+            <path d="M18 31 Q24 35 30 31" stroke="#1E293B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <!-- Blue shirt collar -->
+            <path d="M12 38 Q24 42 36 38" fill="#3B82F6"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="monmart-hero-title">
+            <span class="highlight">Le coin de Mon Mart</span>
+          </h2>
+          <p class="monmart-hero-subtitle" style="margin-bottom: 0;">
+            Comparez les prix des bieres, vins et cidres en special cette semaine
+          </p>
+        </div>
+      </div>
+
+      <div class="monmart-stats" id="monmartStats">
+        <div class="monmart-stat">
+          <div class="monmart-stat-icon beer-icon">&#127866;</div>
+          <div class="monmart-stat-text">
+            <div class="monmart-stat-value" id="statTotal">--</div>
+            <div class="monmart-stat-label">Produits</div>
+          </div>
+        </div>
+        <div class="monmart-stat">
+          <div class="monmart-stat-icon price-icon">&#128176;</div>
+          <div class="monmart-stat-text">
+            <div class="monmart-stat-value" id="statAvgPrice">--</div>
+            <div class="monmart-stat-label">Prix moyen</div>
+          </div>
+        </div>
+        <div class="monmart-stat">
+          <div class="monmart-stat-icon wine-icon">&#127863;</div>
+          <div class="monmart-stat-text">
+            <div class="monmart-stat-value" id="statBeer">--</div>
+            <div class="monmart-stat-label">Bieres</div>
+          </div>
+        </div>
+        <div class="monmart-stat">
+          <div class="monmart-stat-icon cider-icon">&#127823;</div>
+          <div class="monmart-stat-text">
+            <div class="monmart-stat-value" id="statWineCider">--</div>
+            <div class="monmart-stat-label">Vins & Cidres</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="monmart-filters">
+    <span class="filters-label"><i class="fas fa-sliders me-1" style="font-size: 0.72rem; opacity: 0.6;"></i>Filtres</span>
+
+    <div class="type-pills" id="typePills">
+      <button class="type-pill active" data-type="all">
+        <span class="pill-emoji">&#127867;</span> Tout
+      </button>
+      <button class="type-pill" data-type="biere">
+        <span class="pill-emoji">&#127866;</span> Biere
+      </button>
+      <button class="type-pill" data-type="vin">
+        <span class="pill-emoji">&#127863;</span> Vin
+      </button>
+      <button class="type-pill" data-type="cidre">
+        <span class="pill-emoji">&#127823;</span> Cidre
+      </button>
+    </div>
+
+    <div class="filter-separator"></div>
+
+    <select class="form-select form-select-sm" id="retailerFilter" onchange="onFilterChange()">
+      <option value="">Tous les detaillants</option>
+    </select>
+
+    <select class="form-select form-select-sm" id="sortFilter" onchange="onFilterChange()">
+      <option value="unit_price">Prix unitaire</option>
+      <option value="price">Prix</option>
+      <option value="discount">Rabais</option>
+      <option value="name">Nom</option>
+    </select>
+  </div>
+
+  <!-- Product Count -->
+  <div class="monmart-count" id="monmartCount" style="display: none;"></div>
+
+  <!-- Loading -->
+  <div id="monmartLoading" class="monmart-loading">
+    <div class="monmart-spinner"></div>
+    <p class="text-muted" style="font-size: 0.85rem;">Chargement des produits...</p>
+  </div>
+
+  <!-- Product Grid -->
+  <div class="monmart-grid" id="monmartGrid" style="display: none;"></div>
+
+  <!-- Pagination -->
+  <div class="d-flex justify-content-center mt-4 monmart-pagination" id="monmartPagination"></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  let currentPage = 1;
+  let currentType = 'all';
+  const LIMIT = 30;
+
+  function formatPrice(v) {
+    if (v == null) return '\u2014';
+    return v.toFixed(2).replace('.', ',') + '$';
+  }
+
+  function getTypeEmoji(type) {
+    if (!type) return '\u{1F37B}';
+    const t = type.toLowerCase();
+    if (t.includes('biere') || t.includes('bi\u00e8re')) return '\u{1F37A}';
+    if (t.includes('vin')) return '\u{1F377}';
+    if (t.includes('cidre')) return '\u{1F34F}';
+    return '\u{1F37B}';
+  }
+
+  function getTypeAccentClass(type) {
+    if (!type) return 'type-default';
+    const t = type.toLowerCase();
+    if (t.includes('biere') || t.includes('bi\u00e8re')) return 'type-biere';
+    if (t.includes('vin')) return 'type-vin';
+    if (t.includes('cidre')) return 'type-cidre';
+    return 'type-default';
+  }
+
+  function formatPriceSplit(n) {
+    if (n == null) return null;
+    const parts = n.toFixed(2).split('.');
+    return { dollars: parts[0], cents: parts[1] };
+  }
+
+  // ===== TYPE PILL CLICKS =====
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.type-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.type-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        currentType = pill.dataset.type;
+        currentPage = 1;
+        loadProducts();
+      });
+    });
+
+    loadStats();
+    loadProducts();
+  });
+
+  function onFilterChange() {
+    currentPage = 1;
+    loadProducts();
+  }
+
+  // ===== LOAD STATS =====
+  async function loadStats() {
+    try {
+      const res = await fetch('/api/monmart/stats');
+      const data = await res.json();
+
+      // Total products
+      animateValue(document.getElementById('statTotal'), 0, data.total || 0, 800);
+
+      // Average price
+      const avgEl = document.getElementById('statAvgPrice');
+      if (data.avg_price != null) {
+        avgEl.textContent = formatPrice(data.avg_price);
+      }
+
+      // Type breakdown
+      let beerCount = 0;
+      let wineCiderCount = 0;
+      if (data.type_stats) {
+        data.type_stats.forEach(ts => {
+          const t = (ts.type || '').toLowerCase();
+          if (t.includes('biere') || t.includes('bi\u00e8re')) beerCount = ts.count;
+          else wineCiderCount += ts.count;
+        });
+      }
+      animateValue(document.getElementById('statBeer'), 0, beerCount, 800);
+      animateValue(document.getElementById('statWineCider'), 0, wineCiderCount, 800);
+
+      // Populate retailer dropdown
+      if (data.retailers) {
+        const sel = document.getElementById('retailerFilter');
+        data.retailers.forEach(r => {
+          const opt = document.createElement('option');
+          opt.value = r.retailer;
+          opt.textContent = r.retailer.charAt(0).toUpperCase() + r.retailer.slice(1) + ' (' + r.count + ')';
+          sel.appendChild(opt);
+        });
+      }
+    } catch (e) {
+      console.error('Error loading monmart stats:', e);
+    }
+  }
+
+  // ===== LOAD PRODUCTS =====
+  async function loadProducts(page) {
+    if (page) currentPage = page;
+
+    const grid = document.getElementById('monmartGrid');
+    const loading = document.getElementById('monmartLoading');
+    const countEl = document.getElementById('monmartCount');
+
+    loading.style.display = 'block';
+    grid.style.display = 'none';
+    countEl.style.display = 'none';
+
+    const retailer = document.getElementById('retailerFilter').value;
+    const sort = document.getElementById('sortFilter').value;
+
+    let url = `/api/monmart?page=${currentPage}&limit=${LIMIT}&type=${currentType}&sort=${sort}`;
+    if (retailer) url += `&retailer=${encodeURIComponent(retailer)}`;
+
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+
+      // Count label
+      countEl.innerHTML = `<strong>${data.total}</strong> produit${data.total > 1 ? 's' : ''} &middot; Page ${data.page} / ${data.pages}`;
+      countEl.style.display = 'block';
+
+      // Build cards
+      grid.innerHTML = '';
+      if (!data.products || data.products.length === 0) {
+        grid.innerHTML = '<div class="monmart-empty"><i class="fas fa-wine-bottle"></i>Aucun produit trouve pour ces filtres.</div>';
+        grid.style.display = 'grid';
+        loading.style.display = 'none';
+        renderPagination(1, 1);
+        return;
+      }
+
+      data.products.forEach(p => {
+        const priceSplit = formatPriceSplit(p.price);
+        const hasDiscount = p.discount_pct != null && p.discount_pct > 0;
+        const typeEmoji = getTypeEmoji(p.type);
+        const accentClass = getTypeAccentClass(p.type);
+        const retClass = getRetailerClass(p.retailer || '');
+
+        const esc = (p.name || '').replace(/'/g, "\\'").toLowerCase();
+
+        grid.innerHTML += `
+          <div class="monmart-card">
+            <div class="monmart-card-accent ${accentClass}"></div>
+            ${hasDiscount ? `
+              <div class="monmart-discount-badge">
+                <span class="discount-text">-${p.discount_pct}%</span>
+              </div>
+            ` : ''}
+            <div class="monmart-card-body">
+              <div class="monmart-card-top">
+                <span class="monmart-type-emoji">${typeEmoji}</span>
+                <div class="monmart-product-name">${p.name || 'Produit inconnu'}</div>
+              </div>
+              <div class="monmart-meta">${p.quantity || ''}</div>
+              <div class="monmart-price-section">
+                <div class="monmart-price-row">
+                  ${priceSplit ? `
+                    <span class="monmart-sale-price">
+                      <span class="dollars">${priceSplit.dollars}</span><span class="cents">,${priceSplit.cents}</span><span class="currency">$</span>
+                    </span>
+                  ` : '<span class="text-muted">Prix non disponible</span>'}
+                  ${p.regular_price ? `<span class="monmart-reg-price">${formatPrice(p.regular_price)}</span>` : ''}
+                </div>
+                ${p.unit_price ? `
+                  <span class="monmart-unit-price">
+                    <i class="fas fa-balance-scale" style="font-size: 0.55rem;"></i>
+                    ${formatPrice(p.unit_price)} / ${p.unit_type || 'u'}
+                  </span>
+                ` : ''}
+              </div>
+              <div class="monmart-card-footer">
+                <span class="badge-retailer ${retClass}">
+                  <i class="fas fa-store"></i> ${p.retailer || ''}
+                </span>
+                <button class="deal-add-basket" onclick="event.stopPropagation(); addToBasketGlobal('${esc}')" title="Ajouter au panier">
+                  <i class="fas fa-cart-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      renderPagination(data.page, data.pages);
+      loading.style.display = 'none';
+      grid.style.display = 'grid';
+    } catch (e) {
+      console.error('Error loading monmart products:', e);
+      loading.style.display = 'none';
+      grid.innerHTML = '<div class="monmart-empty"><i class="fas fa-exclamation-triangle"></i>Erreur lors du chargement.</div>';
+      grid.style.display = 'grid';
+    }
+  }
+
+  // ===== PAGINATION =====
+  function renderPagination(page, totalPages) {
+    const el = document.getElementById('monmartPagination');
+    if (totalPages <= 1) { el.innerHTML = ''; return; }
+    let html = '<nav><ul class="pagination pagination-sm">';
+    html += `<li class="page-item ${page <= 1 ? 'disabled' : ''}"><button class="page-link" onclick="loadProducts(${page - 1})"><i class="fas fa-chevron-left"></i></button></li>`;
+    for (let i = Math.max(1, page - 2); i <= Math.min(totalPages, page + 2); i++) {
+      html += `<li class="page-item ${i === page ? 'active' : ''}"><button class="page-link" onclick="loadProducts(${i})">${i}</button></li>`;
+    }
+    html += `<li class="page-item ${page >= totalPages ? 'disabled' : ''}"><button class="page-link" onclick="loadProducts(${page + 1})"><i class="fas fa-chevron-right"></i></button></li>`;
+    html += '</ul></nav>';
+    el.innerHTML = html;
+  }
+</script>
+{% endblock %}

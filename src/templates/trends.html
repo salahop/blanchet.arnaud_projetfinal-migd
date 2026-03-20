@@ -228,43 +228,39 @@
     </div>
   </div>
 
-  <!-- Charts Row -->
-  <div class="row g-3 mb-4">
-    <div class="col-lg-6">
-      <div class="card border-0 shadow-sm">
-        <div class="card-header d-flex justify-content-between align-items-center">
-          <h6 class="card-title mb-0">
-            <span class="section-icon bg-primary-soft"><i class="fas fa-chart-line"></i></span>
-            Prix moyens par detaillant
-          </h6>
-          <select id="retailerTimeHorizon" class="form-select trends-select">
-            <option value="all">Tout</option>
-            <option value="1">1 mois</option>
-            <option value="3">3 mois</option>
-          </select>
-        </div>
-        <div class="card-body">
-          <div class="chart-container" style="height: 320px;"><canvas id="retailerTrendChart"></canvas></div>
-        </div>
-      </div>
+  <!-- Prix moyens par détaillant -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h6 class="card-title mb-0">
+        <span class="section-icon bg-primary-soft"><i class="fas fa-chart-line"></i></span>
+        Prix moyens par detaillant
+      </h6>
+      <select id="retailerTimeHorizon" class="form-select trends-select">
+        <option value="all">Tout</option>
+        <option value="1">1 mois</option>
+        <option value="3">3 mois</option>
+      </select>
     </div>
-    <div class="col-lg-6">
-      <div class="card border-0 shadow-sm">
-        <div class="card-header d-flex justify-content-between align-items-center">
-          <h6 class="card-title mb-0">
-            <span class="section-icon bg-danger-soft"><i class="fas fa-chart-bar"></i></span>
-            Inflation par categorie
-          </h6>
-          <select id="inflationTimeHorizon" class="form-select trends-select">
-            <option value="all">Tout</option>
-            <option value="1">1 mois</option>
-            <option value="3">3 mois</option>
-          </select>
-        </div>
-        <div class="card-body">
-          <div class="chart-container" style="height: 320px;"><canvas id="inflationChart"></canvas></div>
-        </div>
-      </div>
+    <div class="card-body">
+      <div class="chart-container" style="height: 320px;"><canvas id="retailerTrendChart"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Inflation par catégorie -->
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h6 class="card-title mb-0">
+        <span class="section-icon bg-danger-soft"><i class="fas fa-chart-bar"></i></span>
+        Inflation par categorie
+      </h6>
+      <select id="inflationTimeHorizon" class="form-select trends-select">
+        <option value="all">Tout</option>
+        <option value="1">1 mois</option>
+        <option value="3">3 mois</option>
+      </select>
+    </div>
+    <div class="card-body">
+      <div class="chart-container" style="height: 400px;"><canvas id="inflationChart"></canvas></div>
     </div>
   </div>
 
@@ -326,12 +322,14 @@
     const data = await res.json();
     const sel = document.getElementById('rankingCategory');
     const catSel = document.getElementById('categorySelect');
+    catSel.innerHTML = '';
     data.categories.forEach(c => {
       sel.innerHTML += `<option value="${c}">${c}</option>`;
       catSel.innerHTML += `<option value="${c}">${c}</option>`;
     });
     if (data.categories.length > 0) {
       catSel.value = data.categories[0];
+      updateCategoryChart();
     }
   }
 

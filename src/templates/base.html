@@ -203,15 +203,14 @@
         color: #E2E8F0;
         background: rgba(255,255,255,0.05);
       }
-      .nav-link:hover i { opacity: 1; }
+      .nav-link:hover i, .nav-link:hover svg { opacity: 1; }
 
       .nav-link.active {
         color: #CCFBF1;
         background: rgba(13, 148, 136, 0.15);
         font-weight: 600;
       }
-      .nav-link.active i {
-        color: #5EEAD4;
+      .nav-link.active i, .nav-link.active svg {
         opacity: 1;
       }
       .nav-link.active::before {
@@ -1100,13 +1099,7 @@
                 <span>Tendances</span>
               </a>
             </li>
-            <li class="nav-item">
-              <a href="/historique" class="nav-link {% if active_page == 'historique' %}active{% endif %}">
-                <i class="fas fa-clock-rotate-left"></i>
-                <span>Historique</span>
-              </a>
-            </li>
-            <li class="nav-item">
+<li class="nav-item">
               <a href="/calendrier" class="nav-link {% if active_page == 'calendrier' %}active{% endif %}">
                 <i class="fas fa-calendar-days"></i>
                 <span>Quand acheter?</span>
@@ -1116,6 +1109,36 @@
               <a href="/changements" class="nav-link {% if active_page == 'changements' %}active{% endif %}">
                 <i class="fas fa-arrow-right-arrow-left"></i>
                 <span>Changements</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="/explorer" class="nav-link {% if active_page == 'explorer' %}active{% endif %}">
+                <i class="fas fa-compass"></i>
+                <span>Explorer</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="/monmart" class="nav-link {% if active_page == 'monmart' %}active{% endif %}">
+                <svg width="20" height="20" viewBox="0 0 48 48" style="width:20px;margin-right:0.7rem;opacity:0.65;flex-shrink:0;">
+                  <!-- Hair (dark spiky) -->
+                  <path d="M10 20 Q10 8 24 6 Q38 8 38 20" fill="#1E293B"/>
+                  <path d="M10 14 L7 8 M14 10 L12 4 M19 8 L18 2 M24 7 L24 1 M29 8 L30 2 M34 10 L36 4 M38 14 L41 8" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Face -->
+                  <ellipse cx="24" cy="24" rx="14" ry="15" fill="#FDDCB5"/>
+                  <!-- Eyes (round with glasses) -->
+                  <circle cx="18" cy="22" r="3.5" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+                  <circle cx="30" cy="22" r="3.5" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+                  <line x1="21.5" y1="22" x2="26.5" y2="22" stroke="#1E293B" stroke-width="1.2"/>
+                  <circle cx="18" cy="22" r="1.5" fill="#1E293B"/>
+                  <circle cx="30" cy="22" r="1.5" fill="#1E293B"/>
+                  <!-- Mustache -->
+                  <path d="M16 28 Q18 26 24 28 Q30 26 32 28" stroke="#1E293B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                  <!-- Smile under mustache -->
+                  <path d="M18 31 Q24 35 30 31" stroke="#1E293B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                  <!-- Blue shirt collar -->
+                  <path d="M12 38 Q24 42 36 38" fill="#3B82F6"/>
+                </svg>
+                <span>Le coin de Mon Mart</span>
               </a>
             </li>
           </ul>

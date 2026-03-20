@@ -167,6 +167,9 @@ COMPOUND_PRODUCTS = [
     "pomme de cajou",
     # Household compounds
     "serviette de table",
+    "ecran solaire",
+    # Health
+    "solution de detartrage",
 ]
 # Sort longest-first for prefix matching
 COMPOUND_PRODUCTS.sort(key=len, reverse=True)
@@ -189,6 +192,7 @@ PRODUCT_ROOTS = {
     # Seafood
     "saumon", "crevette", "thon", "morue", "tilapia", "truite",
     "sardine", "homard", "crabe", "petoncle", "calmar", "pangasius",
+    "sole", "moule",
     # Fruits & vegetables
     "pomme", "banane", "orange", "citron", "fraise", "bleuet", "framboise",
     "raisin", "mangue", "ananas", "melon", "avocat", "kiwi", "poire",
@@ -203,14 +207,14 @@ PRODUCT_ROOTS = {
     "pomelo", "mure", "chou-fleur",
     "legume", "fruit", "salade", "legumineuse",
     # Bakery
-    "pain", "bagel", "croissant", "muffin", "brioche", "beignet",
+    "pain", "bagel", "croissant", "muffin", "brioche", "beignet", "crouton", "toast",
     "gateau", "tarte", "baguette", "tortilla", "pita", "naan",
     # Pantry / pasta
-    "pate", "riz", "cereale", "soupe", "sauce", "bouillon",
+    "pate", "riz", "cereale", "soupe", "sauce", "bouillon", "nouille",
     "conserve", "confiture", "miel", "sirop", "vinaigre", "moutarde",
     "ketchup", "mayonnaise", "vinaigrette",
     "sucre", "farine", "huile", "sel",
-    "macaroni", "spaghetti", "lasagne", "penne", "fusilli", "rotini",
+    "macaroni", "spaghetti", "lasagne", "penne", "fusilli", "rotini", "tortellini",
     "puree", "coulis", "gelee", "compote",
     "galette", "barre", "granola",
     # Deli / prepared
@@ -227,7 +231,7 @@ PRODUCT_ROOTS = {
     # Frozen
     "pizza", "frite", "croquette", "burrito",
     # Household
-    "detergent", "nettoyant", "desinfectant", "javellisant",
+    "detergent", "nettoyant", "desinfectant", "javellisant", "detachant", "lessive",
     "lingette", "savon", "shampoing", "dentifrice",
     "deodorant", "rasoir", "mouchoir", "serviette",
     # Baby
@@ -410,7 +414,7 @@ def make_comparable(name):
     # If brand stripping emptied the name, check if the brand maps to a root
     if not result:
         for brand_key, root in BRAND_ROOT_MAP.items():
-            if brand_key in original:
+            if re.search(r'\b' + re.escape(brand_key) + r'\b', original):
                 return root
         return original
 
@@ -423,14 +427,18 @@ def make_comparable(name):
             return compound_display  # return with apostrophes preserved
 
     # Try single root word match (any word, first match wins)
+    # Also try singularized form for plural words (nouilles → nouille)
     words = result.split() if result else []
     for word in words:
         if word in PRODUCT_ROOTS:
             return word
+        singular = singularize_french(word).lower()
+        if singular != word and singular in PRODUCT_ROOTS:
+            return singular
 
     # No known root — check if original had a brand that maps to a product type
     for brand_key, root in BRAND_ROOT_MAP.items():
-        if brand_key in original:
+        if re.search(r'\b' + re.escape(brand_key) + r'\b', original):
             return root
 
     # Fallback: return the cleaned result as-is
@@ -1845,6 +1853,97 @@ def flag_cross_retailer_anomalies(all_products):
     return n_flagged
 
 
+def flag_price_outliers(all_products):
+    """Flag products whose sale price is an extreme outlier vs history.
+
+    Three-tier comparison:
+    1. normalized_name history (3+ obs): price < 10% of median → suspect
+    2. comparable_name history (10+ obs): price < 5% of median → suspect
+    3. comparable_name P5 floor (5+ obs): price < 25% of 5th percentile → suspect
+       (catches products with no nn history but absurdly below the cheapest-ever
+       variant in their family, e.g. $3 wine when cheapest wine is $10)
+
+    All tiers are conservative because even same-name products come in
+    different formats (1 avocado vs bag of 6, single can vs 12-pack).
+
+    Sets p['_price_suspect'] = True on flagged products.
+    Returns count of flagged products.
+    """
+    # Build price distributions
+    prices_by_nn = defaultdict(list)  # normalized_name → prices
+    prices_by_cn = defaultdict(list)  # comparable_name → prices
+    for p in all_products:
+        cn = p.get('comparable_name', '')
+        nn = p.get('normalized_name', '')
+        price = p.get('price')
+        if isinstance(price, (int, float)) and price > 0:
+            if cn:
+                prices_by_cn[cn].append(price)
+            if nn:
+                prices_by_nn[nn].append(price)
+
+    # Compute medians for Tier 1
+    nn_median = {}
+    for nn, prices in prices_by_nn.items():
+        if len(prices) >= 3:
+            sorted_p = sorted(prices)
+            nn_median[nn] = sorted_p[len(sorted_p) // 2]
+
+    # Compute median + P5 for Tiers 2 & 3
+    cn_stats = {}  # cn → (median, p5)
+    for cn, prices in prices_by_cn.items():
+        sorted_p = sorted(prices)
+        n = len(sorted_p)
+        if n >= 5:
+            median = sorted_p[n // 2]
+            p5 = sorted_p[max(0, n // 20)]  # 5th percentile
+            cn_stats[cn] = (median, p5)
+
+    n_flagged = 0
+    for p in all_products:
+        cn = p.get('comparable_name', '')
+        nn = p.get('normalized_name', '')
+        price = p.get('price')
+        if not isinstance(price, (int, float)) or price <= 0:
+            continue
+
+        suspect = False
+        reason = ''
+
+        # Tier 1: normalized_name check (conservative, same product)
+        if nn in nn_median:
+            median = nn_median[nn]
+            if price < median * 0.10:
+                suspect = True
+                reason = f'nn_outlier_{price:.2f}_vs_median_{median:.2f}'
+
+        # Tier 2: comparable_name median check (very loose, mixed formats)
+        if not suspect and cn in cn_stats:
+            median, p5 = cn_stats[cn]
+            if len(prices_by_cn.get(cn, [])) >= 10 and price < median * 0.05:
+                suspect = True
+                reason = f'cn_outlier_{price:.2f}_vs_median_{median:.2f}'
+
+        # Tier 3: below 25% of comparable_name 5th percentile
+        # Catches products with no nn history that are absurdly cheap
+        # relative to even the cheapest variant in their family.
+        # Very conservative (25%) because cn groups mix formats (fresh vs canned,
+        # single vs multi-pack), so P5 may already be much higher than small items.
+        if not suspect and nn not in nn_median and cn in cn_stats:
+            median, p5 = cn_stats[cn]
+            if p5 > 0 and price < p5 * 0.25:
+                suspect = True
+                reason = f'below_p5_{price:.2f}_vs_p5_{p5:.2f}'
+
+        if suspect:
+            p['_price_suspect'] = True
+            flags = p.setdefault('_anomaly_flags', [])
+            flags.append(reason)
+            n_flagged += 1
+
+    return n_flagged
+
+
 # ── lb/kg regular price confusion ────────────────────────────
 # Quebec flyers show both $/lb and $/kg prices. The VLM sometimes reads the
 # $/kg regular price instead of the $/lb regular price, inflating the discount.
@@ -2326,6 +2425,7 @@ def reprocess_local(retailer_filter=None, use_llm_validation=False, use_embeddin
     all_deduped = [p for _, data, _ in file_data for p in data['products']]
     for p in all_deduped:
         p.pop('_anomaly_flags', None)
+        p.pop('_price_suspect', None)
         # Restore original quantity if previously corrected (allows re-evaluation)
         orig_qty = p.pop('_original_quantity', None)
         if p.pop('_quantity_corrected', None) and orig_qty:
@@ -2336,8 +2436,10 @@ def reprocess_local(retailer_filter=None, use_llm_validation=False, use_embeddin
     n_plausibility = flag_unit_price_anomalies(all_deduped)
     n_cross = flag_cross_retailer_anomalies(all_deduped)
     n_corrected, n_qty_flagged = fix_quantity_mismatches(all_deduped)
+    n_price_outliers = flag_price_outliers(all_deduped)
     total_flagged = sum(1 for p in all_deduped if p.get('_anomaly_flags'))
     total_corrected = sum(1 for p in all_deduped if p.get('_quantity_corrected'))
+    total_suspect = sum(1 for p in all_deduped if p.get('_price_suspect'))
 
     print(f"Anomaly validation:")
     print(f"  lb/kg reg price fix:     {n_lb_kg} corrected")
@@ -2346,8 +2448,10 @@ def reprocess_local(retailer_filter=None, use_llm_validation=False, use_embeddin
     print(f"  Cross-retailer outliers: {n_cross} flagged")
     print(f"  Quantity corrected:      {n_corrected} (strong evidence)")
     print(f"  Quantity flagged:        {n_qty_flagged} (suspicious only)")
+    print(f"  Price outliers:          {n_price_outliers} suspect")
     print(f"  Total products flagged:  {total_flagged}")
     print(f"  Total qty corrected:     {total_corrected}")
+    print(f"  Total price suspect:     {total_suspect}")
     print()
 
     # Compute quantity and regular price stats across all data

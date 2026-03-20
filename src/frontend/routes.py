@@ -98,11 +98,6 @@ def admin():
     return render_template('admin.html', active_page='admin')
 
 
-@frontend_bp.route('/historique')
-def historique():
-    """Price history page — per-product and category trends"""
-    return render_template('historique.html', active_page='historique')
-
 
 @frontend_bp.route('/calendrier')
 def calendrier():
@@ -120,3 +115,15 @@ def changements():
 def normalization():
     """Normalization quality dashboard"""
     return render_template('normalization.html', active_page='normalization')
+
+
+@frontend_bp.route('/explorer')
+def explorer():
+    """Category deep-dive explorer"""
+    return render_template('explorer.html', active_page='explorer')
+
+
+@frontend_bp.route('/monmart')
+def monmart():
+    """Le coin de Mon Mart — alcoholic beverages"""
+    return render_template('monmart.html', active_page='monmart')

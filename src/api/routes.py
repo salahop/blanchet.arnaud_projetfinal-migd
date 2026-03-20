@@ -10,7 +10,7 @@ from psycopg2.extras import RealDictCursor
 from datetime import datetime
 import logging
 
-from src.helpers import get_db_connection, parse_quantity, UNIT_LABELS, enrich_with_unit_prices, check_unit_price_plausibility
+from src.helpers import get_db_connection, parse_quantity, UNIT_LABELS, PER_UNIT_CATEGORIES, enrich_with_unit_prices, check_unit_price_plausibility
 
 logger = logging.getLogger(__name__)
 
@@ -32,7 +32,7 @@ def get_analysis_data():
                 FROM fact_price fp
                 JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
                 JOIN dim_date d ON fp.date_id = d.date_id
-                WHERE fp.price IS NOT NULL
+                WHERE fp.price IS NOT NULL AND fp.is_price_suspect = false
                 GROUP BY r.name, d.date
                 ORDER BY d.date
             """)
@@ -105,7 +105,7 @@ def get_analysis_data():
                 FROM fact_price fp
                 JOIN dim_product p ON fp.product_id = p.product_id
                 WHERE fp.date_id = (SELECT MAX(date_id) FROM fact_price)
-                  AND fp.price IS NOT NULL
+                  AND fp.price IS NOT NULL AND fp.is_price_suspect = false
                   AND p.category != 'Autre'
                 GROUP BY p.category
                 ORDER BY avg_price DESC
@@ -123,7 +123,7 @@ def get_analysis_data():
                 JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
                 JOIN dim_product p ON fp.product_id = p.product_id
                 JOIN dim_date d ON fp.date_id = d.date_id
-                WHERE fp.price IS NOT NULL
+                WHERE fp.price IS NOT NULL AND fp.is_price_suspect = false
                   AND p.category != 'Autre'
                 GROUP BY r.name, p.category, d.date
                 ORDER BY d.date
@@ -139,7 +139,7 @@ def get_analysis_data():
                 FROM fact_price fp
                 JOIN dim_product p ON fp.product_id = p.product_id
                 JOIN dim_date d ON fp.date_id = d.date_id
-                WHERE fp.price IS NOT NULL
+                WHERE fp.price IS NOT NULL AND fp.is_price_suspect = false
                   AND p.category != 'Autre'
                 GROUP BY p.category, d.date
                 ORDER BY d.date
@@ -373,18 +373,21 @@ def get_suggestions():
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
             # Search ALL products in DB (not just current week) so users
             # can find items at regular price that aren't on sale this week.
-            # Return normalized_name for display and comparable_name for lookups.
+            # Return normalized_name for both display and lookup.
             cur.execute("""
-                SELECT DISTINCT ON (p.comparable_name)
-                    p.comparable_name, fp.normalized_name
-                FROM dim_product p
-                JOIN fact_price fp ON fp.product_id = p.product_id
-                WHERE p.comparable_name ILIKE %s
-                  AND p.comparable_name NOT LIKE '%% ou %%'
-                ORDER BY p.comparable_name, fp.date_id DESC
+                SELECT normalized_name FROM (
+                    SELECT DISTINCT fp.normalized_name
+                    FROM dim_product p
+                    JOIN fact_price fp ON fp.product_id = p.product_id
+                    WHERE fp.normalized_name ILIKE %s
+                      AND fp.normalized_name NOT LIKE '%% ou %%'
+                ) sub
+                ORDER BY
+                    CASE WHEN normalized_name ILIKE %s THEN 0 ELSE 1 END,
+                    LENGTH(normalized_name)
                 LIMIT 10
-            """, (f'%{query_text}%',))
-            suggestions = [{'value': row['comparable_name'], 'label': row['normalized_name'] or row['comparable_name']} for row in cur.fetchall()]
+            """, (f'%{query_text}%', f'{query_text}%'))
+            suggestions = [{'value': row['normalized_name'], 'label': row['normalized_name']} for row in cur.fetchall()]
 
         return jsonify({'suggestions': suggestions})
     except Exception as e:
@@ -578,7 +581,7 @@ def get_deals():
                 JOIN dim_date d ON fp.date_id = d.date_id
                 CROSS JOIN latest_date ld
                 WHERE d.date = ld.max_date
-                  AND fp.price IS NOT NULL
+                  AND fp.price IS NOT NULL AND fp.is_price_suspect = false
                   AND p.category != 'Autre'
                 GROUP BY p.comparable_name
                 HAVING COUNT(DISTINCT r.name) >= 3
@@ -588,7 +591,7 @@ def get_deals():
                        MIN(fp.price) as min_price_ever
                 FROM fact_price fp
                 JOIN dim_product p ON fp.product_id = p.product_id
-                WHERE fp.price IS NOT NULL AND p.category != 'Autre'
+                WHERE fp.price IS NOT NULL AND fp.is_price_suspect = false AND p.category != 'Autre'
                 GROUP BY p.comparable_name
             ),
             deals AS (
@@ -612,7 +615,7 @@ def get_deals():
                 WHERE d.date = ld.max_date
                   AND fp.regular_price IS NOT NULL
                   AND fp.regular_price > fp.price
-                  AND fp.price IS NOT NULL
+                  AND fp.price IS NOT NULL AND fp.is_price_suspect = false
                   AND fp.regular_price / fp.price <= 4.0
                   AND p.category != 'Autre'
         """
@@ -752,7 +755,7 @@ def get_deals_stats():
                     WHERE d.date = ld.max_date
                       AND fp.regular_price IS NOT NULL
                       AND fp.regular_price > fp.price
-                      AND fp.price IS NOT NULL
+                      AND fp.price IS NOT NULL AND fp.is_price_suspect = false
                       AND fp.regular_price / fp.price <= 4.0
                   AND p.category != 'Autre'
                 )
@@ -838,7 +841,7 @@ def get_deals_stats():
 
 @api_bp.route('/api/compare/<path:product_name>')
 def compare_product(product_name):
-    """Cross-retailer price comparison for a product"""
+    """Cross-retailer price comparison for a specific normalized_name"""
     conn = get_db_connection()
     if conn is None:
         return jsonify({'error': 'Database connection failed'}), 500
@@ -850,28 +853,59 @@ def compare_product(product_name):
             product_name = product_name.replace('-', ' ').replace('_', ' ')
             product_name = _re.sub(r'\s+', ' ', product_name).strip()
 
-            # Resolve product_name to a valid comparable_name if needed
-            cur.execute("SELECT 1 FROM dim_product WHERE comparable_name = %s LIMIT 1", (product_name,))
-            if not cur.fetchone():
-                # Try basic French singularization
+            # Resolve to a valid normalized_name
+            cur.execute("SELECT normalized_name FROM fact_price WHERE normalized_name = %s LIMIT 1", (product_name,))
+            row = cur.fetchone()
+            if row:
+                product_name = row['normalized_name']
+            else:
+                # Try case-insensitive match, then substring
                 singular = product_name
                 if singular.endswith('es') and len(singular) > 3:
                     singular = singular[:-1]
                 elif singular.endswith('s') and not singular.endswith('ss'):
                     singular = singular[:-1]
 
+                found = False
                 for attempt in [product_name, singular]:
+                    # Prefer exact start match, then shortest containing match
                     cur.execute("""
-                        SELECT comparable_name FROM dim_product
-                        WHERE comparable_name ILIKE %s AND comparable_name NOT LIKE '%% ou %%'
-                        ORDER BY comparable_name LIMIT 1
-                    """, (f'%{attempt}%',))
+                        SELECT normalized_name FROM fact_price
+                        WHERE normalized_name ILIKE %s AND normalized_name NOT LIKE '%% ou %%'
+                        ORDER BY
+                            CASE WHEN normalized_name ILIKE %s THEN 0 ELSE 1 END,
+                            LENGTH(normalized_name)
+                        LIMIT 1
+                    """, (f'%{attempt}%', f'{attempt}%'))
                     match = cur.fetchone()
                     if match:
-                        product_name = match['comparable_name']
+                        product_name = match['normalized_name']
+                        found = True
                         break
+                # If still not found, try comparable_name for backward compat
+                if not found:
+                    cur.execute("""
+                        SELECT DISTINCT fp.normalized_name FROM fact_price fp
+                        JOIN dim_product p ON fp.product_id = p.product_id
+                        WHERE p.comparable_name ILIKE %s
+                        ORDER BY fp.normalized_name LIMIT 1
+                    """, (f'%{product_name}%',))
+                    match = cur.fetchone()
+                    if match:
+                        product_name = match['normalized_name']
 
-            # Current prices (only from each retailer's latest flyer)
+            # Look up the comparable_name for this normalized_name (for substitutes)
+            cur.execute("""
+                SELECT p.comparable_name, p.category
+                FROM fact_price fp
+                JOIN dim_product p ON fp.product_id = p.product_id
+                WHERE fp.normalized_name = %s LIMIT 1
+            """, (product_name,))
+            meta = cur.fetchone()
+            comparable_name = meta['comparable_name'] if meta else product_name
+            category = meta['category'] if meta else None
+
+            # Current prices for this normalized_name (one per retailer, latest flyer)
             cur.execute("""
                 WITH latest_per_retailer AS (
                     SELECT fp.retailer_id, MAX(d.date) as max_date
@@ -879,7 +913,7 @@ def compare_product(product_name):
                     JOIN dim_date d ON fp.date_id = d.date_id
                     GROUP BY fp.retailer_id
                 )
-                SELECT
+                SELECT DISTINCT ON (r.name)
                     r.name as retailer,
                     fp.normalized_name as name,
                     p.category,
@@ -896,8 +930,8 @@ def compare_product(product_name):
                 JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
                 JOIN dim_date d ON fp.date_id = d.date_id
                 JOIN latest_per_retailer lpr ON fp.retailer_id = lpr.retailer_id AND d.date = lpr.max_date
-                WHERE p.comparable_name = %s
-                ORDER BY fp.price ASC
+                WHERE fp.normalized_name = %s AND fp.price IS NOT NULL AND fp.is_price_suspect = false
+                ORDER BY r.name, fp.price ASC
             """, (product_name,))
             current = cur.fetchall()
 
@@ -910,7 +944,7 @@ def compare_product(product_name):
                     p['discount_pct'] = int(p['discount_pct'])
                 p['is_estimated'] = False
 
-            # Estimated regular prices for retailers NOT in current flyers
+            # Estimated prices for retailers NOT in current flyers
             current_retailers = {p['retailer'] for p in current}
             if current_retailers:
                 placeholders = ','.join(['%s'] * len(current_retailers))
@@ -929,13 +963,12 @@ def compare_product(product_name):
                     JOIN dim_product p ON fp.product_id = p.product_id
                     JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
                     JOIN dim_date d ON fp.date_id = d.date_id
-                    WHERE p.comparable_name = %s
+                    WHERE fp.normalized_name = %s
                       AND r.name NOT IN ({placeholders})
-                      AND fp.price IS NOT NULL
+                      AND fp.price IS NOT NULL AND fp.is_price_suspect = false
                     ORDER BY r.name, d.date DESC
                 """, (product_name, *current_retailers))
             else:
-                # No current prices at all — get last known for every retailer
                 cur.execute("""
                     SELECT DISTINCT ON (r.name)
                         r.name as retailer,
@@ -951,8 +984,8 @@ def compare_product(product_name):
                     JOIN dim_product p ON fp.product_id = p.product_id
                     JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
                     JOIN dim_date d ON fp.date_id = d.date_id
-                    WHERE p.comparable_name = %s
-                      AND fp.price IS NOT NULL
+                    WHERE fp.normalized_name = %s
+                      AND fp.price IS NOT NULL AND fp.is_price_suspect = false
                     ORDER BY r.name, d.date DESC
                 """, (product_name,))
 
@@ -966,27 +999,24 @@ def compare_product(product_name):
                 p['discount_pct'] = None
                 p['is_estimated'] = True
 
-            # Merge current + estimated, then enrich with unit prices together
             all_prices = current + estimated
             enrich_with_unit_prices(all_prices)
             for p in all_prices:
                 check_unit_price_plausibility(p)
 
-            # Drop estimated prices that are unreliable (unit mismatch or anomaly)
             all_prices = [p for p in all_prices
                           if not p.get('is_estimated')
                           or (not p.get('unit_mismatch') and not p.get('anomaly_warning'))]
 
-            # Price history (all dates, all retailers)
+            # Price history for this normalized_name
             cur.execute("""
-                SELECT r.name as retailer, d.date, AVG(fp.price) as avg_price,
-                       AVG(fp.regular_price) as avg_regular_price
+                SELECT r.name as retailer, d.date, fp.price as avg_price,
+                       fp.regular_price as avg_regular_price
                 FROM fact_price fp
                 JOIN dim_product p ON fp.product_id = p.product_id
                 JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
                 JOIN dim_date d ON fp.date_id = d.date_id
-                WHERE p.comparable_name = %s AND fp.price IS NOT NULL
-                GROUP BY r.name, d.date
+                WHERE fp.normalized_name = %s AND fp.price IS NOT NULL AND fp.is_price_suspect = false
                 ORDER BY d.date
             """, (product_name,))
             history = cur.fetchall()
@@ -996,7 +1026,148 @@ def compare_product(product_name):
                 h['avg_price'] = float(h['avg_price'])
                 h['avg_regular_price'] = float(h['avg_regular_price']) if h.get('avg_regular_price') else None
 
-            # Related products (same category, most popular)
+            # Intelligence de marché — unit_price-based historical range
+            # Determine dominant unit_type from current prices for fair comparison
+            market_intelligence = None
+            current_unit_types = [p.get('unit_type') for p in all_prices if p.get('unit_type')]
+            dominant_unit_type = max(set(current_unit_types), key=current_unit_types.count) if current_unit_types else None
+            # Map enriched short labels back to DB format for filtering
+            label_to_db = {'unité': '$/unit', 'kg': '$/kg', 'lb': '$/kg', 'L': '$/L'}
+            db_unit_type = label_to_db.get(dominant_unit_type, dominant_unit_type)
+            # Group $/kg and $/L as compatible (density ≈ 1.0)
+            compatible_types = [db_unit_type] if db_unit_type else []
+            if db_unit_type in ('$/kg', '$/L'):
+                compatible_types = ['$/kg', '$/L']
+
+            if compatible_types:
+                type_placeholders = ','.join(['%s'] * len(compatible_types))
+                cur.execute(f"""
+                    SELECT
+                        PERCENTILE_CONT(0.05) WITHIN GROUP (ORDER BY fp.unit_price) as all_time_min,
+                        PERCENTILE_CONT(0.95) WITHIN GROUP (ORDER BY fp.unit_price) as all_time_max,
+                        PERCENTILE_CONT(0.25) WITHIN GROUP (ORDER BY fp.unit_price) as p25,
+                        PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY fp.unit_price) as median,
+                        PERCENTILE_CONT(0.75) WITHIN GROUP (ORDER BY fp.unit_price) as p75,
+                        COUNT(*) as observation_count
+                    FROM fact_price fp
+                    WHERE fp.normalized_name = %s
+                      AND fp.unit_price IS NOT NULL AND fp.unit_price > 0
+                      AND fp.unit_type IN ({type_placeholders})
+                      AND fp.is_price_suspect = false
+                """, (product_name, *compatible_types))
+            else:
+                cur.execute("""
+                    SELECT
+                        PERCENTILE_CONT(0.05) WITHIN GROUP (ORDER BY fp.unit_price) as all_time_min,
+                        PERCENTILE_CONT(0.95) WITHIN GROUP (ORDER BY fp.unit_price) as all_time_max,
+                        PERCENTILE_CONT(0.25) WITHIN GROUP (ORDER BY fp.unit_price) as p25,
+                        PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY fp.unit_price) as median,
+                        PERCENTILE_CONT(0.75) WITHIN GROUP (ORDER BY fp.unit_price) as p75,
+                        COUNT(*) as observation_count
+                    FROM fact_price fp
+                    WHERE fp.normalized_name = %s
+                      AND fp.unit_price IS NOT NULL AND fp.unit_price > 0
+                      AND fp.is_price_suspect = false
+                """, (product_name,))
+            mi_row = cur.fetchone()
+            # Prefer non-estimated prices, fall back to estimated if all are estimated
+            current_cheapest_up = min(
+                (p['unit_price'] for p in all_prices if p.get('unit_price') and p['unit_price'] > 0 and not p.get('is_estimated')),
+                default=None
+            )
+            if current_cheapest_up is None:
+                current_cheapest_up = min(
+                    (p['unit_price'] for p in all_prices if p.get('unit_price') and p['unit_price'] > 0),
+                    default=None
+                )
+            if mi_row and mi_row['observation_count'] and mi_row['observation_count'] >= 3 and current_cheapest_up:
+                median_val = float(mi_row['median'])
+                p25_val = float(mi_row['p25'])
+                p75_val = float(mi_row['p75'])
+                if current_cheapest_up <= p25_val:
+                    verdict = 'excellent'
+                elif current_cheapest_up <= median_val:
+                    verdict = 'bon'
+                elif current_cheapest_up <= p75_val:
+                    verdict = 'moyen'
+                else:
+                    verdict = 'cher'
+                unit_type = dominant_unit_type or ''
+                market_intelligence = {
+                    'current_cheapest': round(current_cheapest_up, 2),
+                    'all_time_min': round(float(mi_row['all_time_min']), 2),
+                    'all_time_max': round(float(mi_row['all_time_max']), 2),
+                    'p25': round(p25_val, 2),
+                    'median': round(median_val, 2),
+                    'p75': round(p75_val, 2),
+                    'observation_count': mi_row['observation_count'],
+                    'verdict': verdict,
+                    'unit_type': unit_type,
+                    'comparable_name': comparable_name,
+                }
+
+            # Substitutes — other normalized_names sharing the same comparable_name
+            cur.execute("""
+                WITH latest_per_retailer AS (
+                    SELECT fp.retailer_id, MAX(d.date) as max_date
+                    FROM fact_price fp JOIN dim_date d ON fp.date_id = d.date_id
+                    GROUP BY fp.retailer_id
+                )
+                SELECT DISTINCT ON (fp.normalized_name, r.name)
+                    fp.normalized_name as name,
+                    fp.price, fp.regular_price, fp.quantity,
+                    fp.unit_price, fp.unit_type,
+                    r.name as retailer
+                FROM fact_price fp
+                JOIN dim_product p ON fp.product_id = p.product_id
+                JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                JOIN dim_date d ON fp.date_id = d.date_id
+                JOIN latest_per_retailer lpr ON fp.retailer_id = lpr.retailer_id AND d.date = lpr.max_date
+                WHERE p.comparable_name = %s
+                  AND fp.normalized_name != %s
+                  AND fp.price IS NOT NULL AND fp.is_price_suspect = false
+                ORDER BY fp.normalized_name, r.name, fp.unit_price ASC NULLS LAST
+            """, (comparable_name, product_name))
+            sub_rows = cur.fetchall()
+
+            # Group by normalized_name, collect all retailer prices
+            # For PER_UNIT_CATEGORIES (e.g. bread), override to per-unit pricing
+            force_unit = category in PER_UNIT_CATEGORIES
+            variants = {}
+            for r in sub_rows:
+                nn = r['name']
+                up = float(r['unit_price']) if r.get('unit_price') else None
+                ut = r.get('unit_type')
+                if force_unit:
+                    up = float(r['price']) if r['price'] else None
+                    ut = '$/unit'
+                entry = {
+                    'price': float(r['price']) if r['price'] else None,
+                    'unit_price': up,
+                    'unit_type': ut,
+                    'retailer': r['retailer'],
+                }
+                if nn not in variants:
+                    variants[nn] = {'name': nn, 'quantity': r.get('quantity'), 'retailers': []}
+                variants[nn]['retailers'].append(entry)
+
+            substitutes = []
+            for nn, v in variants.items():
+                by_up = sorted(v['retailers'], key=lambda x: x.get('unit_price') or x.get('price') or float('inf'))
+                best = by_up[0]
+                substitutes.append({
+                    'name': nn,
+                    'price': best['price'],
+                    'unit_price': best.get('unit_price'),
+                    'unit_type': best.get('unit_type'),
+                    'quantity': v.get('quantity'),
+                    'retailer': best['retailer'],
+                    'retailers': by_up,
+                })
+            substitutes.sort(key=lambda x: x.get('unit_price') or x.get('price') or float('inf'))
+            substitutes = substitutes[:30]
+
+            # Related products (same category, different comparable_name)
             cur.execute("""
                 WITH product_cat AS (
                     SELECT category FROM dim_product WHERE comparable_name = %s LIMIT 1
@@ -1010,14 +1181,17 @@ def compare_product(product_name):
                 GROUP BY p.comparable_name
                 ORDER BY retailer_count DESC
                 LIMIT 8
-            """, (product_name, product_name))
+            """, (comparable_name, comparable_name))
             related = [dict(r) for r in cur.fetchall()]
 
         return jsonify({
             'product_name': product_name,
+            'comparable_name': comparable_name,
             'current_prices': all_prices,
             'price_history': history,
-            'related': related
+            'related': related,
+            'market_intelligence': market_intelligence,
+            'substitutes': substitutes,
         })
     except Exception as e:
         logger.error(f"Error in /api/compare: {e}")
@@ -1064,7 +1238,7 @@ def compare_basket():
                     JOIN dim_date d ON fp.date_id = d.date_id
                     JOIN latest_per_retailer lpr ON fp.retailer_id = lpr.retailer_id AND d.date = lpr.max_date
                     WHERE p.comparable_name IN ({placeholders})
-                      AND fp.price IS NOT NULL
+                      AND fp.price IS NOT NULL AND fp.is_price_suspect = false
                 )
                 SELECT * FROM basket
                 ORDER BY retailer, comparable_name
@@ -1144,6 +1318,87 @@ def compare_basket():
                     split_by_retailer[ret]['subtotal'] + info['price'], 2
                 )
 
+            # --- Feature 4: Substitutions per basket item ---
+            # Build map of comparable_name -> normalized_name from frontend
+            item_details = data.get('item_details', [])
+            item_display_map = {}
+            for detail in item_details:
+                if detail.get('name') and detail.get('displayName'):
+                    item_display_map[detail['name']] = detail['displayName']
+
+            substitutions = {}
+            potential_savings = 0
+            for item_name in items:
+                cur.execute("""
+                    WITH latest_per_retailer AS (
+                        SELECT fp.retailer_id, MAX(d.date) as max_date
+                        FROM fact_price fp JOIN dim_date d ON fp.date_id = d.date_id
+                        GROUP BY fp.retailer_id
+                    )
+                    SELECT DISTINCT ON (fp.normalized_name, r.name)
+                        fp.normalized_name as name, p.comparable_name, p.category,
+                        fp.price, fp.regular_price, fp.quantity,
+                        fp.unit_price, fp.unit_type,
+                        r.name as retailer
+                    FROM fact_price fp
+                    JOIN dim_product p ON fp.product_id = p.product_id
+                    JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                    JOIN dim_date d ON fp.date_id = d.date_id
+                    JOIN latest_per_retailer lpr ON fp.retailer_id = lpr.retailer_id AND d.date = lpr.max_date
+                    WHERE p.comparable_name = %s AND fp.price IS NOT NULL AND fp.is_price_suspect = false
+                    ORDER BY fp.normalized_name, r.name, fp.unit_price ASC NULLS LAST
+                """, (item_name,))
+                sub_rows = cur.fetchall()
+
+                # Enrich with unit prices for fair comparison
+                for sr in sub_rows:
+                    for f in ('price', 'regular_price', 'unit_price'):
+                        if sr.get(f) is not None:
+                            sr[f] = float(sr[f])
+                enrich_with_unit_prices(sub_rows)
+
+                # Group by normalized_name, pick cheapest per product by unit_price
+                seen = {}
+                for sr in sub_rows:
+                    nn = sr['name']
+                    up = sr.get('unit_price') or sr.get('price') or float('inf')
+                    if nn not in seen or up < (seen[nn].get('unit_price') or seen[nn].get('price') or float('inf')):
+                        seen[nn] = sr
+
+                # Determine current item's normalized_name and unit_price
+                current_nn = item_display_map.get(item_name)
+                # Fallback: find it from retailer_items
+                if not current_nn:
+                    for ret_items in retailer_items.values():
+                        if item_name in ret_items:
+                            current_nn = ret_items[item_name].get('name')
+                            break
+                current_up = None
+                if current_nn and current_nn in seen:
+                    current_up = seen[current_nn].get('unit_price') or seen[current_nn].get('price')
+                elif item_name in best_per_item:
+                    current_up = best_per_item[item_name].get('price')
+
+                # Filter: exclude the current item, only keep cheaper by unit_price
+                alts = []
+                for nn, v in seen.items():
+                    if current_nn and nn.lower() == current_nn.lower():
+                        continue
+                    alt_up = v.get('unit_price') or v.get('price')
+                    if current_up and alt_up and alt_up >= current_up:
+                        continue
+                    alts.append(v)
+                alts.sort(key=lambda x: x.get('unit_price') or x.get('price') or float('inf'))
+                top_alts = alts[:3]
+
+                if top_alts:
+                    substitutions[item_name] = top_alts
+                    # Calculate savings based on unit_price difference
+                    if current_up and top_alts[0].get('unit_price'):
+                        saving = current_up - top_alts[0]['unit_price']
+                        if saving > 0:
+                            potential_savings += round(saving, 2)
+
         return jsonify({
             'retailers': retailers_summary,
             'split_shopping': {
@@ -1151,7 +1406,9 @@ def compare_basket():
                 'by_retailer': split_by_retailer,
                 'per_item': best_per_item
             },
-            'items_requested': items
+            'items_requested': items,
+            'substitutions': substitutions,
+            'potential_savings': round(potential_savings, 2)
         })
     except Exception as e:
         logger.error(f"Error in /api/basket/compare: {e}")
@@ -1183,7 +1440,7 @@ def get_trends_heatmap():
                 JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
                 JOIN dim_date d ON fp.date_id = d.date_id
                 CROSS JOIN latest_date ld
-                WHERE d.date = ld.max_date AND fp.price IS NOT NULL
+                WHERE d.date = ld.max_date AND fp.price IS NOT NULL AND fp.is_price_suspect = false
                   AND p.category != 'Autre'
                 GROUP BY r.name, p.category
                 ORDER BY p.category, avg_price
@@ -1224,7 +1481,7 @@ def get_trends_ranking():
                 JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
                 JOIN dim_date d ON fp.date_id = d.date_id
                 CROSS JOIN latest_date ld
-                WHERE d.date = ld.max_date AND fp.price IS NOT NULL
+                WHERE d.date = ld.max_date AND fp.price IS NOT NULL AND fp.is_price_suspect = false
                   AND p.category != 'Autre'
             """
             params = []
@@ -1270,7 +1527,7 @@ def get_trends_insights():
                     JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
                     JOIN dim_date d ON fp.date_id = d.date_id
                     CROSS JOIN latest_date ld
-                    WHERE d.date = ld.max_date AND fp.price IS NOT NULL
+                    WHERE d.date = ld.max_date AND fp.price IS NOT NULL AND fp.is_price_suspect = false
                       AND p.category != 'Autre'
                     GROUP BY r.name
                 )
@@ -1304,7 +1561,7 @@ def get_trends_insights():
                     JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
                     JOIN dim_date d ON fp.date_id = d.date_id
                     CROSS JOIN latest_date ld
-                    WHERE d.date = ld.max_date AND fp.price IS NOT NULL
+                    WHERE d.date = ld.max_date AND fp.price IS NOT NULL AND fp.is_price_suspect = false
                       AND p.category != 'Autre'
                     GROUP BY p.category, r.name
                 )
@@ -1332,7 +1589,7 @@ def get_trends_insights():
                     JOIN dim_product p ON fp.product_id = p.product_id
                     JOIN dim_date d ON fp.date_id = d.date_id
                     CROSS JOIN dates dt
-                    WHERE d.date = dt.first_date AND fp.price IS NOT NULL
+                    WHERE d.date = dt.first_date AND fp.price IS NOT NULL AND fp.is_price_suspect = false
                       AND p.category != 'Autre'
                     GROUP BY p.category
                 ),
@@ -1342,7 +1599,7 @@ def get_trends_insights():
                     JOIN dim_product p ON fp.product_id = p.product_id
                     JOIN dim_date d ON fp.date_id = d.date_id
                     CROSS JOIN dates dt
-                    WHERE d.date = dt.last_date AND fp.price IS NOT NULL
+                    WHERE d.date = dt.last_date AND fp.price IS NOT NULL AND fp.is_price_suspect = false
                       AND p.category != 'Autre'
                     GROUP BY p.category
                 )
@@ -1382,7 +1639,7 @@ def get_trends_insights():
                         JOIN dim_product p ON fp.product_id = p.product_id
                         JOIN dim_date d ON fp.date_id = d.date_id
                         CROSS JOIN dates dt
-                        WHERE d.date = dt.latest AND fp.price IS NOT NULL
+                        WHERE d.date = dt.latest AND fp.price IS NOT NULL AND fp.is_price_suspect = false
                         GROUP BY p.comparable_name, p.category
                     ),
                     prev_prices AS (
@@ -1391,7 +1648,7 @@ def get_trends_insights():
                         JOIN dim_product p ON fp.product_id = p.product_id
                         JOIN dim_date d ON fp.date_id = d.date_id
                         CROSS JOIN dates dt
-                        WHERE d.date = dt.previous AND fp.price IS NOT NULL
+                        WHERE d.date = dt.previous AND fp.price IS NOT NULL AND fp.is_price_suspect = false
                         GROUP BY p.comparable_name
                     )
                     SELECT lp.comparable_name, lp.category,
@@ -1430,7 +1687,7 @@ def get_trends_insights():
                     JOIN dim_product p ON fp.product_id = p.product_id
                     JOIN dim_date d ON fp.date_id = d.date_id
                     CROSS JOIN latest_date ld
-                    WHERE d.date = ld.max_date AND fp.price IS NOT NULL AND p.category != 'Autre'
+                    WHERE d.date = ld.max_date AND fp.price IS NOT NULL AND fp.is_price_suspect = false AND p.category != 'Autre'
                     GROUP BY p.category
                     HAVING COUNT(*) >= 10
                     ORDER BY promo_pct DESC
@@ -1535,7 +1792,7 @@ def get_trends_insights():
                            ROUND((STDDEV(fp.price) / AVG(fp.price) * 100)::numeric, 1) as cv_pct
                     FROM fact_price fp
                     JOIN dim_product p ON fp.product_id = p.product_id
-                    WHERE fp.price IS NOT NULL AND p.category != 'Autre'
+                    WHERE fp.price IS NOT NULL AND fp.is_price_suspect = false AND p.category != 'Autre'
                     GROUP BY p.comparable_name, p.category
                     HAVING COUNT(DISTINCT fp.date_id) >= 5 AND AVG(fp.price) > 1
                     ORDER BY cv_pct DESC
@@ -1605,7 +1862,7 @@ def price_changes():
                 JOIN dim_product p ON fp.product_id = p.product_id
                 JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
                 JOIN dim_date d ON fp.date_id = d.date_id
-                WHERE d.date IN (%s, %s) AND fp.price IS NOT NULL AND p.category != 'Autre'
+                WHERE d.date IN (%s, %s) AND fp.price IS NOT NULL AND fp.is_price_suspect = false AND p.category != 'Autre'
             """, (latest_date, previous_date))
             rows = cur.fetchall()
 
@@ -1713,23 +1970,52 @@ def historique_product(product_name):
 
     try:
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
-            # Fetch normalized_name for display
-            cur.execute("""
-                SELECT fp.normalized_name FROM fact_price fp
-                JOIN dim_product p ON fp.product_id = p.product_id
-                WHERE p.comparable_name = %s LIMIT 1
-            """, (product_name,))
-            dn = cur.fetchone()
-            display_name = dn['normalized_name'] if dn else product_name
+            # Resolve to normalized_name (same logic as compare endpoint)
+            cur.execute("SELECT normalized_name FROM fact_price WHERE normalized_name = %s LIMIT 1", (product_name,))
+            row = cur.fetchone()
+            if row:
+                product_name = row['normalized_name']
+            else:
+                singular = product_name
+                if singular.endswith('es') and len(singular) > 3:
+                    singular = singular[:-1]
+                elif singular.endswith('s') and not singular.endswith('ss'):
+                    singular = singular[:-1]
+                found = False
+                for attempt in [product_name, singular]:
+                    cur.execute("""
+                        SELECT normalized_name FROM fact_price
+                        WHERE normalized_name ILIKE %s AND normalized_name NOT LIKE '%% ou %%'
+                        ORDER BY
+                            CASE WHEN normalized_name ILIKE %s THEN 0 ELSE 1 END,
+                            LENGTH(normalized_name)
+                        LIMIT 1
+                    """, (f'%{attempt}%', f'{attempt}%'))
+                    match = cur.fetchone()
+                    if match:
+                        product_name = match['normalized_name']
+                        found = True
+                        break
+                if not found:
+                    cur.execute("""
+                        SELECT DISTINCT fp.normalized_name FROM fact_price fp
+                        JOIN dim_product p ON fp.product_id = p.product_id
+                        WHERE p.comparable_name ILIKE %s
+                        ORDER BY fp.normalized_name LIMIT 1
+                    """, (f'%{product_name}%',))
+                    match = cur.fetchone()
+                    if match:
+                        product_name = match['normalized_name']
 
-            # Full price history
+            display_name = product_name
+
+            # Full price history by normalized_name
             cur.execute("""
                 SELECT r.name as retailer, d.date, fp.price, fp.regular_price
                 FROM fact_price fp
-                JOIN dim_product p ON fp.product_id = p.product_id
                 JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
                 JOIN dim_date d ON fp.date_id = d.date_id
-                WHERE p.comparable_name = %s AND fp.price IS NOT NULL
+                WHERE fp.normalized_name = %s AND fp.price IS NOT NULL AND fp.is_price_suspect = false
                 ORDER BY d.date, r.name
             """, (product_name,))
             rows = cur.fetchall()
@@ -1749,11 +2035,10 @@ def historique_product(product_name):
                 )
                 SELECT fp.price, r.name as retailer, d.date
                 FROM fact_price fp
-                JOIN dim_product p ON fp.product_id = p.product_id
                 JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
                 JOIN dim_date d ON fp.date_id = d.date_id
                 CROSS JOIN latest_date ld
-                WHERE p.comparable_name = %s AND d.date = ld.max_date AND fp.price IS NOT NULL
+                WHERE fp.normalized_name = %s AND d.date = ld.max_date AND fp.price IS NOT NULL AND fp.is_price_suspect = false
                 ORDER BY fp.price ASC
                 LIMIT 1
             """, (product_name,))
@@ -1816,7 +2101,7 @@ def historique_category_trends():
                 FROM fact_price fp
                 JOIN dim_product p ON fp.product_id = p.product_id
                 JOIN dim_date d ON fp.date_id = d.date_id
-                WHERE fp.price IS NOT NULL AND p.category != 'Autre'
+                WHERE fp.price IS NOT NULL AND fp.is_price_suspect = false AND p.category != 'Autre'
                 GROUP BY p.category, d.date
                 ORDER BY p.category, d.date
             """)
@@ -1862,14 +2147,44 @@ def calendrier_product(product_name):
 
     try:
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
-            # Fetch normalized_name for display
-            cur.execute("""
-                SELECT fp.normalized_name FROM fact_price fp
-                JOIN dim_product p ON fp.product_id = p.product_id
-                WHERE p.comparable_name = %s LIMIT 1
-            """, (product_name,))
-            dn = cur.fetchone()
-            display_name = dn['normalized_name'] if dn else product_name
+            # Resolve to normalized_name (same logic as compare/historique)
+            cur.execute("SELECT normalized_name FROM fact_price WHERE normalized_name = %s LIMIT 1", (product_name,))
+            row = cur.fetchone()
+            if row:
+                product_name = row['normalized_name']
+            else:
+                singular = product_name
+                if singular.endswith('es') and len(singular) > 3:
+                    singular = singular[:-1]
+                elif singular.endswith('s') and not singular.endswith('ss'):
+                    singular = singular[:-1]
+                found = False
+                for attempt in [product_name, singular]:
+                    cur.execute("""
+                        SELECT normalized_name FROM fact_price
+                        WHERE normalized_name ILIKE %s AND normalized_name NOT LIKE '%% ou %%'
+                        ORDER BY
+                            CASE WHEN normalized_name ILIKE %s THEN 0 ELSE 1 END,
+                            LENGTH(normalized_name)
+                        LIMIT 1
+                    """, (f'%{attempt}%', f'{attempt}%'))
+                    match = cur.fetchone()
+                    if match:
+                        product_name = match['normalized_name']
+                        found = True
+                        break
+                if not found:
+                    cur.execute("""
+                        SELECT DISTINCT fp.normalized_name FROM fact_price fp
+                        JOIN dim_product p ON fp.product_id = p.product_id
+                        WHERE p.comparable_name ILIKE %s
+                        ORDER BY fp.normalized_name LIMIT 1
+                    """, (f'%{product_name}%',))
+                    match = cur.fetchone()
+                    if match:
+                        product_name = match['normalized_name']
+
+            display_name = product_name
 
             cur.execute("""
                 SELECT r.name as retailer, d.date, fp.price, fp.regular_price,
@@ -1879,10 +2194,9 @@ def calendrier_product(product_name):
                             THEN ROUND((1 - fp.price / fp.regular_price) * 100)::int
                             ELSE NULL END as discount_pct
                 FROM fact_price fp
-                JOIN dim_product p ON fp.product_id = p.product_id
                 JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
                 JOIN dim_date d ON fp.date_id = d.date_id
-                WHERE p.comparable_name = %s AND fp.price IS NOT NULL
+                WHERE fp.normalized_name = %s AND fp.price IS NOT NULL AND fp.is_price_suspect = false
                 ORDER BY d.date, r.name
             """, (product_name,))
             rows = cur.fetchall()
@@ -1983,6 +2297,379 @@ def calendrier_product(product_name):
         })
     except Exception as e:
         logger.error(f"Error in /api/calendrier/product: {e}")
+        return jsonify({'error': str(e)}), 500
+    finally:
+        if conn:
+            conn.close()
+
+
+# ===== Feature 3: Category Explorer =====
+
+@api_bp.route('/api/explorer/categories')
+def explorer_categories():
+    """List categories with product counts."""
+    conn = get_db_connection()
+    if conn is None:
+        return jsonify({'error': 'Database connection failed'}), 500
+    try:
+        with conn.cursor(cursor_factory=RealDictCursor) as cur:
+            cur.execute("""
+                SELECT p.category, COUNT(DISTINCT p.comparable_name) as product_count
+                FROM dim_product p
+                JOIN fact_price fp ON fp.product_id = p.product_id
+                GROUP BY p.category
+                ORDER BY product_count DESC
+            """)
+            cats = [{'category': r['category'], 'count': r['product_count']} for r in cur.fetchall()]
+        return jsonify({'categories': cats})
+    except Exception as e:
+        logger.error(f"Error in /api/explorer/categories: {e}")
+        return jsonify({'error': str(e)}), 500
+    finally:
+        if conn:
+            conn.close()
+
+
+@api_bp.route('/api/explorer/<path:category>')
+def explorer_category(category):
+    """All comparable_name groups within a category with sparkline data."""
+    conn = get_db_connection()
+    if conn is None:
+        return jsonify({'error': 'Database connection failed'}), 500
+    try:
+        with conn.cursor(cursor_factory=RealDictCursor) as cur:
+            # Current week snapshot
+            cur.execute("""
+                WITH latest_date AS (
+                    SELECT MAX(d.date) as max_date
+                    FROM dim_date d JOIN fact_price fp ON d.date_id = fp.date_id
+                )
+                SELECT p.comparable_name,
+                       MIN(fp.price) as best_price,
+                       COUNT(DISTINCT fp.normalized_name) as variant_count,
+                       COUNT(DISTINCT r.name) as retailer_count,
+                       MIN(fp.unit_price) FILTER (WHERE fp.unit_price > 0) as best_unit_price,
+                       MODE() WITHIN GROUP (ORDER BY fp.unit_type) as unit_type,
+                       (array_agg(r.name ORDER BY fp.price ASC))[1] as best_retailer
+                FROM fact_price fp
+                JOIN dim_product p ON fp.product_id = p.product_id
+                JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                JOIN dim_date d ON fp.date_id = d.date_id
+                CROSS JOIN latest_date ld
+                WHERE d.date = ld.max_date AND p.category = %s AND fp.price IS NOT NULL AND fp.is_price_suspect = false
+                GROUP BY p.comparable_name
+                ORDER BY retailer_count DESC, variant_count DESC
+            """, (category,))
+            products = []
+            for r in cur.fetchall():
+                products.append({
+                    'comparable_name': r['comparable_name'],
+                    'best_price': round(float(r['best_price']), 2) if r['best_price'] else None,
+                    'variant_count': r['variant_count'],
+                    'retailer_count': r['retailer_count'],
+                    'best_unit_price': round(float(r['best_unit_price']), 2) if r.get('best_unit_price') else None,
+                    'unit_type': r.get('unit_type'),
+                    'best_retailer': r.get('best_retailer'),
+                })
+
+            # 13-week sparkline data
+            cur.execute("""
+                SELECT p.comparable_name, d.date, MIN(fp.price) as min_price
+                FROM fact_price fp
+                JOIN dim_product p ON fp.product_id = p.product_id
+                JOIN dim_date d ON fp.date_id = d.date_id
+                WHERE p.category = %s AND fp.price IS NOT NULL AND fp.is_price_suspect = false
+                GROUP BY p.comparable_name, d.date
+                ORDER BY p.comparable_name, d.date
+            """, (category,))
+            sparklines = {}
+            for r in cur.fetchall():
+                cn = r['comparable_name']
+                if cn not in sparklines:
+                    sparklines[cn] = []
+                sparklines[cn].append({'date': str(r['date']), 'price': round(float(r['min_price']), 2)})
+
+        # Compute trend for each product
+        for p in products:
+            sp = sparklines.get(p['comparable_name'], [])
+            p['sparkline'] = sp
+            if len(sp) >= 2:
+                first, last = sp[0]['price'], sp[-1]['price']
+                p['trend_pct'] = round((last - first) / first * 100, 1) if first > 0 else 0
+            else:
+                p['trend_pct'] = 0
+
+        return jsonify({'category': category, 'products': products})
+    except Exception as e:
+        logger.error(f"Error in /api/explorer: {e}")
+        return jsonify({'error': str(e)}), 500
+    finally:
+        if conn:
+            conn.close()
+
+
+# ===== Feature 5: Family Promotion Frequency =====
+
+@api_bp.route('/api/calendrier/family/<path:comparable_name>')
+def calendrier_family(comparable_name):
+    """Promotion frequency for all products sharing a comparable_name."""
+    comparable_name = comparable_name.lower().strip()
+    conn = get_db_connection()
+    if conn is None:
+        return jsonify({'error': 'Database connection failed'}), 500
+    try:
+        with conn.cursor(cursor_factory=RealDictCursor) as cur:
+            # Grid data: retailer x date with promo counts
+            cur.execute("""
+                SELECT r.name as retailer, d.date,
+                       COUNT(*) as total_products,
+                       COUNT(*) FILTER (WHERE fp.regular_price IS NOT NULL AND fp.regular_price > fp.price) as promo_count
+                FROM fact_price fp
+                JOIN dim_product p ON fp.product_id = p.product_id
+                JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                JOIN dim_date d ON fp.date_id = d.date_id
+                WHERE p.comparable_name = %s AND fp.price IS NOT NULL AND fp.is_price_suspect = false
+                GROUP BY r.name, d.date
+                ORDER BY d.date, r.name
+            """, (comparable_name,))
+            rows = cur.fetchall()
+
+            grid = {}
+            dates = set()
+            for r in rows:
+                retailer = r['retailer']
+                date = str(r['date'])
+                dates.add(date)
+                if retailer not in grid:
+                    grid[retailer] = {}
+                total = r['total_products']
+                promo = r['promo_count']
+                grid[retailer][date] = {
+                    'total': total,
+                    'promo': promo,
+                    'pct': round(promo / total * 100) if total > 0 else 0
+                }
+
+            # Per-retailer summary
+            retailer_summary = []
+            for retailer, date_data in grid.items():
+                weeks = len(date_data)
+                weeks_on_promo = sum(1 for d in date_data.values() if d['promo'] > 0)
+                pct = round(weeks_on_promo / weeks * 100) if weeks > 0 else 0
+                retailer_summary.append({
+                    'retailer': retailer,
+                    'weeks_present': weeks,
+                    'weeks_on_promo': weeks_on_promo,
+                    'promo_pct': pct
+                })
+            retailer_summary.sort(key=lambda x: x['promo_pct'], reverse=True)
+
+            # Recommendation
+            recommendation = None
+            if retailer_summary:
+                best = retailer_summary[0]
+                if best['promo_pct'] >= 30:
+                    recommendation = f"{comparable_name.title()} est le plus souvent en promo chez {best['retailer']} ({best['promo_pct']}% des semaines)."
+                else:
+                    recommendation = f"{comparable_name.title()} est rarement en promotion. Achetez quand vous en avez besoin."
+
+        return jsonify({
+            'comparable_name': comparable_name,
+            'dates': sorted(dates),
+            'retailers': sorted(grid.keys()),
+            'grid': grid,
+            'retailer_summary': retailer_summary,
+            'recommendation': recommendation
+        })
+    except Exception as e:
+        logger.error(f"Error in /api/calendrier/family: {e}")
+        return jsonify({'error': str(e)}), 500
+    finally:
+        if conn:
+            conn.close()
+
+
+# ===== Feature 6: Le coin de Mon Mart =====
+
+ALCOHOL_ROOTS = ('biere', 'vin', 'cidre')
+ALCOHOL_CATEGORIES = ('Boissons', 'Autre')
+
+
+@api_bp.route('/api/monmart')
+def monmart_products():
+    """Alcoholic beverage products filtered by type."""
+    conn = get_db_connection()
+    if conn is None:
+        return jsonify({'error': 'Database connection failed'}), 500
+    try:
+        drink_type = request.args.get('type', 'all')
+        sort = request.args.get('sort', 'unit_price')
+        retailer_filter = request.args.get('retailer', '')
+        page = max(1, int(request.args.get('page', 1)))
+        limit = min(100, max(1, int(request.args.get('limit', 30))))
+
+        with conn.cursor(cursor_factory=RealDictCursor) as cur:
+            conditions = ["p.comparable_name IN %s", "p.category IN %s", "fp.price IS NOT NULL AND fp.is_price_suspect = false"]
+            params = [ALCOHOL_ROOTS, ALCOHOL_CATEGORIES]
+
+            if drink_type in ALCOHOL_ROOTS:
+                conditions.append("p.comparable_name = %s")
+                params.append(drink_type)
+            if retailer_filter:
+                conditions.append("r.name = %s")
+                params.append(retailer_filter)
+
+            where = " AND ".join(conditions)
+
+            # Sort mapping
+            order_map = {
+                'price': 'fp.price ASC',
+                'unit_price': 'fp.unit_price ASC NULLS LAST',
+                'discount': 'discount_pct DESC NULLS LAST',
+                'name': 'fp.normalized_name ASC',
+            }
+            order = order_map.get(sort, 'fp.unit_price ASC NULLS LAST')
+
+            # Count total
+            cur.execute(f"""
+                WITH latest_per_retailer AS (
+                    SELECT fp.retailer_id, MAX(d.date) as max_date
+                    FROM fact_price fp JOIN dim_date d ON fp.date_id = d.date_id
+                    GROUP BY fp.retailer_id
+                )
+                SELECT COUNT(*) as total
+                FROM fact_price fp
+                JOIN dim_product p ON fp.product_id = p.product_id
+                JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                JOIN dim_date d ON fp.date_id = d.date_id
+                JOIN latest_per_retailer lpr ON fp.retailer_id = lpr.retailer_id AND d.date = lpr.max_date
+                WHERE {where}
+            """, params)
+            total = cur.fetchone()['total']
+
+            # Fetch products
+            cur.execute(f"""
+                WITH latest_per_retailer AS (
+                    SELECT fp.retailer_id, MAX(d.date) as max_date
+                    FROM fact_price fp JOIN dim_date d ON fp.date_id = d.date_id
+                    GROUP BY fp.retailer_id
+                )
+                SELECT fp.normalized_name as name, p.comparable_name,
+                       fp.price, fp.regular_price, fp.quantity,
+                       fp.unit_price, fp.unit_type,
+                       r.name as retailer,
+                       CASE WHEN fp.regular_price IS NOT NULL AND fp.regular_price > fp.price
+                            THEN ROUND((1 - fp.price / fp.regular_price) * 100)
+                            ELSE NULL END as discount_pct
+                FROM fact_price fp
+                JOIN dim_product p ON fp.product_id = p.product_id
+                JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                JOIN dim_date d ON fp.date_id = d.date_id
+                JOIN latest_per_retailer lpr ON fp.retailer_id = lpr.retailer_id AND d.date = lpr.max_date
+                WHERE {where}
+                ORDER BY {order}
+                LIMIT %s OFFSET %s
+            """, params + [limit, (page - 1) * limit])
+            products = []
+            for r in cur.fetchall():
+                products.append({
+                    'name': r['name'],
+                    'type': r['comparable_name'],
+                    'price': float(r['price']) if r['price'] else None,
+                    'regular_price': float(r['regular_price']) if r.get('regular_price') else None,
+                    'quantity': r.get('quantity'),
+                    'unit_price': float(r['unit_price']) if r.get('unit_price') else None,
+                    'unit_type': r.get('unit_type'),
+                    'retailer': r['retailer'],
+                    'discount_pct': int(r['discount_pct']) if r.get('discount_pct') else None,
+                })
+
+        import math
+        return jsonify({
+            'products': products,
+            'total': total,
+            'page': page,
+            'pages': math.ceil(total / limit) if total > 0 else 1,
+            'limit': limit,
+        })
+    except Exception as e:
+        logger.error(f"Error in /api/monmart: {e}")
+        return jsonify({'error': str(e)}), 500
+    finally:
+        if conn:
+            conn.close()
+
+
+@api_bp.route('/api/monmart/stats')
+def monmart_stats():
+    """Stats for the alcohol page."""
+    conn = get_db_connection()
+    if conn is None:
+        return jsonify({'error': 'Database connection failed'}), 500
+    try:
+        with conn.cursor(cursor_factory=RealDictCursor) as cur:
+            cur.execute("""
+                WITH latest_per_retailer AS (
+                    SELECT fp.retailer_id, MAX(d.date) as max_date
+                    FROM fact_price fp JOIN dim_date d ON fp.date_id = d.date_id
+                    GROUP BY fp.retailer_id
+                )
+                SELECT p.comparable_name as type,
+                       COUNT(*) as count,
+                       ROUND(AVG(fp.price)::numeric, 2) as avg_price,
+                       ROUND(MIN(fp.price)::numeric, 2) as min_price
+                FROM fact_price fp
+                JOIN dim_product p ON fp.product_id = p.product_id
+                JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                JOIN dim_date d ON fp.date_id = d.date_id
+                JOIN latest_per_retailer lpr ON fp.retailer_id = lpr.retailer_id AND d.date = lpr.max_date
+                WHERE p.comparable_name IN %s AND p.category IN %s AND fp.price IS NOT NULL AND fp.is_price_suspect = false
+                GROUP BY p.comparable_name
+                ORDER BY count DESC
+            """, (ALCOHOL_ROOTS, ALCOHOL_CATEGORIES))
+            type_stats = []
+            total = 0
+            for r in cur.fetchall():
+                total += r['count']
+                type_stats.append({
+                    'type': r['type'],
+                    'count': r['count'],
+                    'avg_price': float(r['avg_price']) if r['avg_price'] else 0,
+                    'min_price': float(r['min_price']) if r['min_price'] else 0,
+                })
+
+            # Retailer breakdown
+            cur.execute("""
+                WITH latest_per_retailer AS (
+                    SELECT fp.retailer_id, MAX(d.date) as max_date
+                    FROM fact_price fp JOIN dim_date d ON fp.date_id = d.date_id
+                    GROUP BY fp.retailer_id
+                )
+                SELECT r.name as retailer, COUNT(*) as count
+                FROM fact_price fp
+                JOIN dim_product p ON fp.product_id = p.product_id
+                JOIN dim_retailer r ON fp.retailer_id = r.retailer_id
+                JOIN dim_date d ON fp.date_id = d.date_id
+                JOIN latest_per_retailer lpr ON fp.retailer_id = lpr.retailer_id AND d.date = lpr.max_date
+                WHERE p.comparable_name IN %s AND p.category IN %s AND fp.price IS NOT NULL AND fp.is_price_suspect = false
+                GROUP BY r.name
+                ORDER BY count DESC
+            """, (ALCOHOL_ROOTS, ALCOHOL_CATEGORIES))
+            retailers = [{'retailer': r['retailer'], 'count': r['count']} for r in cur.fetchall()]
+
+        # Weighted average price across all types
+        avg_price = None
+        if total > 0:
+            avg_price = round(sum(t['avg_price'] * t['count'] for t in type_stats) / total, 2)
+
+        return jsonify({
+            'total': total,
+            'avg_price': avg_price,
+            'type_stats': type_stats,
+            'retailers': retailers,
+        })
+    except Exception as e:
+        logger.error(f"Error in /api/monmart/stats: {e}")
         return jsonify({'error': str(e)}), 500
     finally:
         if conn:

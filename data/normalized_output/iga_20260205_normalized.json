@@ -475,7 +475,7 @@
       "price": 2.33,
       "regular_price": 4.79,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
+      "normalized_name": "Croustille Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
       "comparable_name": "croustille",
       "unit_price": 13.16,
       "unit_type": "$/kg",
@@ -613,7 +613,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Bière Heineken Silver",
@@ -633,7 +633,11 @@
       "qty_unit": "L",
       "reg_price_min": 3.49,
       "reg_price_max": 82.29,
-      "reg_price_avg": 33.53
+      "reg_price_avg": 33.53,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.04_vs_median_4.46_$/L"
+      ]
     },
     {
       "name": "Bière Sapporo",
@@ -653,7 +657,11 @@
       "qty_unit": "L",
       "reg_price_min": 3.49,
       "reg_price_max": 82.29,
-      "reg_price_avg": 33.53
+      "reg_price_avg": 33.53,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.04_vs_median_4.46_$/L"
+      ]
     },
     {
       "name": "Bière Corona Extra",
@@ -673,7 +681,11 @@
       "qty_unit": "L",
       "reg_price_min": 3.49,
       "reg_price_max": 82.29,
-      "reg_price_avg": 33.53
+      "reg_price_avg": 33.53,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.04_vs_median_4.46_$/L"
+      ]
     },
     {
       "name": "Pizza surgelée Casa di Mama Dr. Oetker",
@@ -1147,6 +1159,7 @@
         "implausible_unit_price_low",
         "cross_retailer_outlier_0.0x"
       ],
+      "_price_suspect": true,
       "_original_quantity": "unité",
       "_quantity_corrected": "unité → 12 unité"
     },
@@ -1414,8 +1427,10 @@
       "reg_price_max": 50.0,
       "reg_price_avg": 9.82,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_2.14_vs_median_10.38_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Dinde hachée extra maigre Maple Leaf Prime ou poulet haché extra maigre Maple Leaf Prime",
@@ -3676,8 +3691,10 @@
       "reg_price_avg": 6.4,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.95_vs_median_9.40_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Tourtière surgelée St-Hubert",
@@ -6297,6 +6314,7 @@
         "implausible_unit_price_low",
         "cross_retailer_outlier_0.0x"
       ],
+      "_price_suspect": true,
       "_original_quantity": "unité",
       "_quantity_corrected": "unité → 12 unité"
     },
@@ -7744,8 +7762,10 @@
       "reg_price_max": 37.99,
       "reg_price_avg": 9.06,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_2.59_vs_median_24.95_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Yogourt Tubes Yoplait",
@@ -8425,7 +8445,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Soupe Campbell's",

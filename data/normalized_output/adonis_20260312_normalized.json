@@ -418,8 +418,10 @@
       "reg_price_max": 37.99,
       "reg_price_avg": 9.06,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_4.39_vs_median_24.95_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Fromage akawie Cedar",
@@ -444,8 +446,10 @@
       "reg_price_max": 37.99,
       "reg_price_avg": 9.06,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_4.39_vs_median_24.95_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Fromage ricotta Tre Stelle",
@@ -921,7 +925,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.33_vs_median_1.35_$/L"
+      ]
     },
     {
       "name": "Gaufrette Balocco",
@@ -4345,7 +4353,7 @@
       "quantity": "177-285 g",
       "price": 2.5,
       "regular_price": 5.49,
-      "normalized_name": "Croustille Doritos Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
+      "normalized_name": "Croustille Doritos Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Lay's ou Doritos",
       "comparable_name": "croustille",
@@ -5478,7 +5486,7 @@
       "qty_unit": "kg",
       "reg_price_min": 10.99,
       "reg_price_max": 11.99,
-      "reg_price_avg": 11.11
+      "reg_price_avg": 11.12
     },
     {
       "name": "Anise",
@@ -5679,7 +5687,8 @@
       "reg_price_avg": 12.75,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Thym Al'ard",
@@ -6115,7 +6124,8 @@
       "reg_price_avg": 8.97,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pâtisserie katayef à la kashta",

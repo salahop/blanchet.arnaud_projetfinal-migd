@@ -268,7 +268,8 @@
       "reg_price_avg": 3.33,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Oignon jaune",
@@ -908,7 +909,8 @@
       "_anomaly_flags": [
         "implausible_unit_price_low",
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Croustilles tortilla Tostitos",
@@ -1352,8 +1354,10 @@
       "reg_price_max": 29.99,
       "reg_price_avg": 6.4,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_1.88_vs_median_9.40_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Fruits Irresistible surgelés",
@@ -2569,8 +2573,10 @@
       "reg_price_max": 14.99,
       "reg_price_avg": 6.4,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_0.28_vs_median_1.35_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Céréale Rice Krispies Kellogg's",
@@ -4047,7 +4053,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Thé glacé Lipton",
@@ -4069,7 +4075,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Pizza aux tomates Rustica",
@@ -4891,8 +4897,10 @@
       "reg_price_max": 52.99,
       "reg_price_avg": 20.65,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.88_vs_median_12.99_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Vin blanc Smoky Bay",
@@ -4919,8 +4927,10 @@
       "reg_price_max": 52.99,
       "reg_price_avg": 20.65,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.88_vs_median_12.99_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Vin rouge Wallaroo Trail",
@@ -4947,8 +4957,10 @@
       "reg_price_max": 52.99,
       "reg_price_avg": 20.65,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.00_vs_median_12.99_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Vin blanc Wallaroo Trail",
@@ -4975,8 +4987,10 @@
       "reg_price_max": 52.99,
       "reg_price_avg": 20.65,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.00_vs_median_12.99_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Bière non alcoolisée Budweiser Zero",
@@ -6045,7 +6059,11 @@
       "qty_unit": "kg",
       "reg_price_min": 2.3,
       "reg_price_max": 48.99,
-      "reg_price_avg": 13.37
+      "reg_price_avg": 13.37,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_5.98_vs_median_24.23_$/kg"
+      ]
     },
     {
       "name": "Olives Unico",
@@ -6358,8 +6376,10 @@
       "reg_price_max": 2.79,
       "reg_price_avg": 2.57,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_4.36_vs_median_34.58_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Rouleaux de printemps aux légumes Cedar",
@@ -6384,7 +6404,8 @@
       "_anomaly_flags": [
         "implausible_unit_price_low",
         "cross_retailer_outlier_0.0x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Nouilles asiatiques Lucky Koi",

@@ -439,8 +439,10 @@
       "reg_price_max": 49.99,
       "reg_price_avg": 10.01,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_2.50_vs_median_37.84_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Hors-d'oeuvre Mieux-être Irrésistible",
@@ -1126,7 +1128,8 @@
       "reg_price_avg": 2.95,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Patates douces",
@@ -2262,7 +2265,8 @@
       "reg_price_avg": 5.4,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Mini-éclairs Irresistible",
@@ -2306,7 +2310,8 @@
       "reg_price_avg": 7.34,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Muffin style Montréal",
@@ -3142,7 +3147,7 @@
       "qty_unit": "kg",
       "reg_price_min": 5.29,
       "reg_price_max": 7.99,
-      "reg_price_avg": 6.31
+      "reg_price_avg": 6.32
     },
     {
       "name": "Craquelins Crisps Dare",
@@ -3327,7 +3332,7 @@
       "quantity": "180-235g",
       "price": 4.25,
       "regular_price": 5.29,
-      "normalized_name": "Croustille Doritos Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
+      "normalized_name": "Croustille Doritos Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Doritos ou Ruffles",
       "comparable_name": "croustille",
@@ -3412,7 +3417,7 @@
       "quantity": "200g",
       "price": 4.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
+      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
       "comparable_name": "croustille",
       "unit_price": 22.45,
       "unit_type": "$/kg",
@@ -3872,7 +3877,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.25,
       "reg_price_max": 54.99,
-      "reg_price_avg": 6.77
+      "reg_price_avg": 6.77,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.61_vs_median_3.73_$/L"
+      ]
     },
     {
       "name": "Rôti de haut de surlonge désossé",
@@ -4078,7 +4087,7 @@
       "quantity": "unité",
       "price": 3.0,
       "regular_price": 4.79,
-      "normalized_name": "Croustille Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
+      "normalized_name": "Croustille Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Lay's ou bretzels Rold Gold",
       "comparable_name": "croustille",

@@ -411,8 +411,10 @@
       "reg_price_max": 14.99,
       "reg_price_avg": 6.4,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_0.25_vs_median_1.35_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Champignons Sélection",
@@ -663,7 +665,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.79,
       "reg_price_max": 19.95,
-      "reg_price_avg": 9.05
+      "reg_price_avg": 9.05,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.99_vs_median_7.71_$/kg"
+      ]
     },
     {
       "name": "Jambon Sélection",
@@ -858,7 +864,8 @@
       "reg_price_avg": 2.57,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Mini pain calabrese",
@@ -906,8 +913,10 @@
       "reg_price_max": 11.49,
       "reg_price_avg": 6.18,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_1.77_vs_median_9.80_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pizza pochette McCain",
@@ -934,8 +943,10 @@
       "reg_price_max": 50.0,
       "reg_price_avg": 9.82,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_1.77_vs_median_10.38_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Biscuits Tradition Leclerc",
@@ -1453,7 +1464,11 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 16.99,
-      "reg_price_avg": 5.4
+      "reg_price_avg": 5.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.24_vs_median_7.48_$/kg"
+      ]
     },
     {
       "name": "Pains à sous-marins à l’ail, au fromage et aux fines herbes",
@@ -1953,6 +1968,7 @@
       "_anomaly_flags": [
         "cross_retailer_outlier_0.0x"
       ],
+      "_price_suspect": true,
       "_original_quantity": "8x",
       "_quantity_corrected": "8x → 40 unité"
     },
@@ -4463,7 +4479,7 @@
       "unit_type": "$/kg",
       "qty_min": 0.4,
       "qty_max": 0.477,
-      "qty_avg": 0.4452,
+      "qty_avg": 0.4453,
       "qty_unit": "kg",
       "reg_price_min": 6.49,
       "reg_price_max": 8.99,
@@ -4484,7 +4500,7 @@
       "unit_type": "$/unit",
       "qty_min": 0.038,
       "qty_max": 0.594,
-      "qty_avg": 0.3602,
+      "qty_avg": 0.3603,
       "qty_unit": "kg",
       "reg_price_min": 5.99,
       "reg_price_max": 7.99,
@@ -4759,7 +4775,7 @@
       "unit_type": "$/kg",
       "qty_min": 0.038,
       "qty_max": 0.594,
-      "qty_avg": 0.3602,
+      "qty_avg": 0.3603,
       "qty_unit": "kg",
       "reg_price_min": 5.99,
       "reg_price_max": 7.99,
@@ -6249,7 +6265,7 @@
       "price": 4.49,
       "regular_price": 5.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
+      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
       "comparable_name": "croustille",
       "unit_price": 22.45,
       "unit_type": "$/kg",
@@ -6291,7 +6307,7 @@
       "price": 2.99,
       "regular_price": 5.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
+      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
       "comparable_name": "croustille",
       "unit_price": 15.41,
       "unit_type": "$/kg",
@@ -8228,7 +8244,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.33_vs_median_1.35_$/L"
+      ]
     },
     {
       "name": "Atypique Mocktails",

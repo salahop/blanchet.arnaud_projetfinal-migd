@@ -659,8 +659,10 @@
       "reg_price_max": 52.99,
       "reg_price_avg": 20.65,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_2.00_vs_median_12.99_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Corona",
@@ -1973,7 +1975,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 8.99,
-      "reg_price_avg": 4.37
+      "reg_price_avg": 4.37,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.42_vs_median_12.04_$/L"
+      ]
     },
     {
       "name": "Soupe Tim Hortons",
@@ -2201,7 +2207,8 @@
       "reg_price_avg": 8.56,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.0x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Tisane PC",
@@ -2225,7 +2232,8 @@
       "reg_price_avg": 6.99,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.0x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Perogies Cheemo",
@@ -2384,7 +2392,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Thé glacé Peace Tea",
@@ -2405,7 +2413,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Café en grains espresso Café William",

@@ -46,8 +46,10 @@
       "reg_price_max": 28.99,
       "reg_price_avg": 10.49,
       "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ]
+        "implausible_unit_price_low",
+        "unit_price_outlier_0.16_vs_median_4.39_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Dindon surgelé Cavalier",
@@ -71,8 +73,10 @@
       "reg_price_max": 28.99,
       "reg_price_avg": 10.49,
       "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ]
+        "implausible_unit_price_low",
+        "unit_price_outlier_0.16_vs_median_4.39_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Sucre granulé Lantic",
@@ -1027,7 +1031,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Yogourt classique Liberté",
@@ -1122,7 +1126,7 @@
       "quantity": "177-235g",
       "price": 3.33,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
+      "normalized_name": "Croustille Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
       "comparable_name": "croustille",
       "unit_price": 14.17,
       "unit_type": "$/kg",
@@ -1273,7 +1277,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.32_vs_median_1.35_$/L"
+      ]
     },
     {
       "name": "Eau de source Eska",
@@ -1295,7 +1303,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.32_vs_median_1.35_$/L"
+      ]
     },
     {
       "name": "Riz basmati Tilda",
@@ -4987,7 +4999,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.25,
       "reg_price_max": 36.99,
-      "reg_price_avg": 7.58
+      "reg_price_avg": 7.58,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_6.61_vs_median_27.45_$/kg"
+      ]
     },
     {
       "name": "Friandise Jolly Rancher",
@@ -5008,7 +5024,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.25,
       "reg_price_max": 36.99,
-      "reg_price_avg": 7.58
+      "reg_price_avg": 7.58,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_6.61_vs_median_27.45_$/kg"
+      ]
     },
     {
       "name": "Yogourt à boire nano iÖGO",
@@ -6372,7 +6392,8 @@
       "reg_price_avg": 8.56,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Produit à la crème Nordex",
@@ -6855,8 +6876,10 @@
       "reg_price_max": 14.99,
       "reg_price_avg": 6.51,
       "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ]
+        "implausible_unit_price_low",
+        "unit_price_outlier_0.38_vs_median_1.60_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Boulgour Quality",
@@ -7103,7 +7126,7 @@
       "page": 11,
       "quantity": "306-460 g",
       "price": 8.0,
-      "normalized_name": "Céréale All Bran Kellogg's Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat",
+      "normalized_name": "Céréale All Bran Kellogg's Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Kellogg’s All Bran, Raisin Bran, Vector, Spécial K ou Mini-Wheats",
       "comparable_name": "cereale",
@@ -7124,7 +7147,7 @@
       "page": 11,
       "quantity": "306-460 g",
       "price": 8.0,
-      "normalized_name": "Céréale Raisin Bran Kellogg's Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat",
+      "normalized_name": "Céréale Raisin Bran Kellogg's Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Kellogg’s All Bran, Raisin Bran, Vector, Spécial K ou Mini-Wheats",
       "comparable_name": "cereale",
@@ -7145,7 +7168,7 @@
       "page": 11,
       "quantity": "306-460 g",
       "price": 8.0,
-      "normalized_name": "Céréale Vector Kellogg's Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat",
+      "normalized_name": "Céréale Vector Kellogg's Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Kellogg’s All Bran, Raisin Bran, Vector, Spécial K ou Mini-Wheats",
       "comparable_name": "cereale",
@@ -7166,7 +7189,7 @@
       "page": 11,
       "quantity": "306-460 g",
       "price": 8.0,
-      "normalized_name": "Céréale Spécial K Kellogg's Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat",
+      "normalized_name": "Céréale Spécial K Kellogg's Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Kellogg’s All Bran, Raisin Bran, Vector, Spécial K ou Mini-Wheats",
       "comparable_name": "cereale",
@@ -7462,7 +7485,7 @@
       "quantity": "180-200g",
       "price": 4.0,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
+      "normalized_name": "Croustille Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
       "comparable_name": "croustille",
       "unit_price": 20.0,
       "unit_type": "$/kg",
@@ -7622,7 +7645,7 @@
       "page": 13,
       "quantity": "148/156 g ou 191/200 g",
       "price": 2.5,
-      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
+      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Pringles ou craquelins Cheez-It",
       "comparable_name": "croustille",

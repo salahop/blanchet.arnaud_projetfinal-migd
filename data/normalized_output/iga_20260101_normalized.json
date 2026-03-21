@@ -65,8 +65,10 @@
       "reg_price_max": 21.99,
       "reg_price_avg": 15.98,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.47_vs_median_16.74_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Ailes de poulet",
@@ -2368,7 +2370,11 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 19.99,
-      "reg_price_avg": 8.35
+      "reg_price_avg": 8.35,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_4.98_vs_median_19.98_$/kg"
+      ]
     },
     {
       "name": "Dinde rôtie au four Compliments",
@@ -2412,8 +2418,10 @@
       "reg_price_max": 19.99,
       "reg_price_avg": 8.35,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_3.98_vs_median_19.98_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Salamis tranché Compliments",
@@ -2990,7 +2998,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Goûters au fromage P'tit Québec",

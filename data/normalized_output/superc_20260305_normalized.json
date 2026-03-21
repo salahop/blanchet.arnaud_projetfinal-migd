@@ -993,7 +993,8 @@
       "reg_price_avg": 8.56,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Boulettes Irresistible",
@@ -2007,7 +2008,11 @@
       "qty_unit": "kg",
       "reg_price_min": 2.3,
       "reg_price_max": 48.99,
-      "reg_price_avg": 13.37
+      "reg_price_avg": 13.37,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_4.99_vs_median_24.23_$/kg"
+      ]
     },
     {
       "name": "Filet de saumon Atlantique frais",
@@ -2458,8 +2463,10 @@
       "reg_price_max": 14.99,
       "reg_price_avg": 6.4,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_0.27_vs_median_1.35_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Yogourt à boire Iögo Nanö",
@@ -2804,7 +2811,7 @@
       "quantity": "unité",
       "price": 5.5,
       "category": "Pâtes, riz et céréales",
-      "normalized_name": "Céréale Frosted Flake Kellogg's Frosted Flake Frosted Flake Frosted Flake Frosted Flake Frosted Flake Frosted Flake Frosted Flake Frosted Flake Frosted Flake Frosted Flake Frosted Flake Frosted Flake Frosted Flake",
+      "normalized_name": "Céréale Frosted Flake Kellogg's Frosted Flake Frosted Flake Frosted Flake Frosted Flake Frosted Flake Frosted Flake Frosted Flake Frosted Flake Frosted Flake Frosted Flake Frosted Flake Frosted Flake Frosted Flake Frosted Flake",
       "comparable_name": "cereale",
       "unit_price": 5.5,
       "unit_type": "$/unit",
@@ -4107,7 +4114,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Tortilla Takis",

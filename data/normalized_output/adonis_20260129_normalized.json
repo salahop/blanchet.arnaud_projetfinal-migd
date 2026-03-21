@@ -509,6 +509,7 @@
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
       ],
+      "_price_suspect": true,
       "_original_quantity": "unité",
       "_quantity_corrected": "unité → 30 unité"
     },
@@ -695,7 +696,7 @@
       "quantity": "504 g",
       "price": 3.99,
       "regular_price": 6.49,
-      "normalized_name": "Bouillon de poulet en cubes Maggi de légume de légume de légume de légume de légume de légume de légume de légume",
+      "normalized_name": "Bouillon de poulet en cubes Maggi de légume de légume de légume de légume de légume de légume de légume de légume de légume",
       "category": "Conserves et prêt-à-manger",
       "_split_from": "Bouillon de poulet ou légumes en cubes Maggi",
       "comparable_name": "bouillon",
@@ -1475,7 +1476,8 @@
       "reg_price_avg": 14.83,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Crème de pistaches Favuzzi",
@@ -3283,7 +3285,7 @@
       "qty_unit": "kg",
       "reg_price_min": 10.99,
       "reg_price_max": 11.99,
-      "reg_price_avg": 11.11
+      "reg_price_avg": 11.12
     },
     {
       "name": "Mulet frais",
@@ -4792,8 +4794,10 @@
       "reg_price_max": 14.99,
       "reg_price_avg": 6.4,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_0.25_vs_median_1.35_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pepsi",
@@ -4869,7 +4873,7 @@
       "quantity": "180-205g",
       "price": 2.5,
       "regular_price": 5.29,
-      "normalized_name": "Croustille Sun Chips Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
+      "normalized_name": "Croustille Sun Chips Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Ruffles ou Sun Chips",
       "comparable_name": "croustille",

@@ -1528,7 +1528,7 @@
       "price": 3.88,
       "regular_price": 5.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
+      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
       "comparable_name": "croustille",
       "unit_price": 19.4,
       "unit_type": "$/kg",
@@ -2111,7 +2111,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.33_vs_median_1.35_$/L"
+      ]
     },
     {
       "name": "Bacon fumé Sélection",
@@ -2699,7 +2703,7 @@
       "price": 2.47,
       "regular_price": 3.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
+      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
       "comparable_name": "croustille",
       "unit_price": 15.83,
       "unit_type": "$/kg",
@@ -4624,7 +4628,8 @@
       "reg_price_avg": 9.1,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Brochettes de poitrines de poulet Olymel",
@@ -5138,7 +5143,8 @@
       "reg_price_avg": 11.73,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Crevettes à la noix de coco Blue Water",
@@ -5321,8 +5327,10 @@
       "reg_price_avg": 12.5,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.63_vs_median_23.30_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Crevettes sauvages de l'Argentine non cuites",
@@ -5346,8 +5354,10 @@
       "reg_price_avg": 12.5,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.63_vs_median_23.30_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Crevettes du Pacifique cuites",
@@ -5371,8 +5381,10 @@
       "reg_price_avg": 12.5,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.63_vs_median_23.30_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Crevettes de l’Argentine non cuites",
@@ -5397,8 +5409,10 @@
       "reg_price_avg": 12.5,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.63_vs_median_23.30_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Crevettes d’eau douce non cuites",
@@ -5461,7 +5475,11 @@
       "qty_unit": "kg",
       "reg_price_min": 0.69,
       "reg_price_max": 29.99,
-      "reg_price_avg": 12.5
+      "reg_price_avg": 12.5,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_5.38_vs_median_23.30_$/kg"
+      ]
     },
     {
       "name": "Tarte tourbillon sirop d'érable St-Donat",
@@ -6927,8 +6945,10 @@
       "reg_price_max": 52.99,
       "reg_price_avg": 20.65,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.25_vs_median_12.99_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Riz Dainty",
@@ -6972,8 +6992,10 @@
       "reg_price_max": 52.99,
       "reg_price_avg": 20.65,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.75_vs_median_12.99_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Vin Revolution Blanc",
@@ -6995,8 +7017,10 @@
       "reg_price_max": 52.99,
       "reg_price_avg": 20.65,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.75_vs_median_12.99_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Riz conditionné Dainty",
@@ -7304,7 +7328,8 @@
       "reg_price_avg": 21.42,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.0x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Coeurs de palmier Irrésistible",

@@ -291,7 +291,7 @@
       "price": 2.97,
       "regular_price": 4.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
+      "normalized_name": "Croustille Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
       "comparable_name": "croustille",
       "unit_price": 14.85,
       "unit_type": "$/kg",
@@ -1708,7 +1708,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.33_vs_median_1.35_$/L"
+      ]
     },
     {
       "name": "Sauce chili Heinz",
@@ -4405,7 +4409,7 @@
       "unit_type": "$/kg",
       "qty_min": 0.4,
       "qty_max": 0.477,
-      "qty_avg": 0.4452,
+      "qty_avg": 0.4453,
       "qty_unit": "kg",
       "reg_price_min": 6.49,
       "reg_price_max": 8.99,
@@ -4646,8 +4650,10 @@
       "reg_price_max": 7.99,
       "reg_price_avg": 5.25,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_2.34_vs_median_11.74_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Bologne Lesters",
@@ -5515,7 +5521,7 @@
       "quantity": "311-375g",
       "price": 3.99,
       "regular_price": 5.99,
-      "normalized_name": "Céréale Honeycomb Post Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie",
+      "normalized_name": "Céréale Honeycomb Post Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Post Honeycomb ou Shreddies",
       "comparable_name": "cereale",
@@ -5677,7 +5683,8 @@
       "reg_price_avg": 6.99,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.0x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Mélange à chocolat chaud Carnation Nestlé",
@@ -6078,7 +6085,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 39.29,
-      "reg_price_avg": 6.06
+      "reg_price_avg": 6.06,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_3.93_vs_median_16.64_$/kg"
+      ]
     },
     {
       "name": "Sauce poutine Selection",
@@ -6100,7 +6111,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 39.29,
-      "reg_price_avg": 6.06
+      "reg_price_avg": 6.06,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_3.93_vs_median_16.64_$/kg"
+      ]
     },
     {
       "name": "Maïs en crème Selection",

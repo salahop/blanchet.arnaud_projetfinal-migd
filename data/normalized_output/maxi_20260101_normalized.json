@@ -608,7 +608,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Boisson Fruité",
@@ -2277,7 +2277,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Barre Choco Max",
@@ -2424,7 +2424,11 @@
       "qty_unit": "kg",
       "reg_price_min": 0.69,
       "reg_price_max": 19.99,
-      "reg_price_avg": 5.86
+      "reg_price_avg": 5.86,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.50_vs_median_11.00_$/L"
+      ]
     },
     {
       "name": "Barres de chocolat format familial Cadbury",

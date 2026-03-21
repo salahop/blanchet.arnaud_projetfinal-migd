@@ -703,8 +703,10 @@
       "reg_price_max": 35.99,
       "reg_price_avg": 12.52,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_2.98_vs_median_15.69_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pain tranché POM",
@@ -1768,8 +1770,10 @@
       "reg_price_max": 52.99,
       "reg_price_avg": 20.65,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.88_vs_median_12.99_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Skyr Siggi's",
@@ -3048,8 +3052,10 @@
       "reg_price_max": 54.99,
       "reg_price_avg": 13.32,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_2.50_vs_median_16.98_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Boeuf haché maigre Famille Fontaine",
@@ -3263,6 +3269,7 @@
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
       ],
+      "_price_suspect": true,
       "_original_quantity": "unité",
       "_quantity_corrected": "unité → 8 unité"
     },
@@ -3558,7 +3565,7 @@
       "unit_type": "$/kg",
       "qty_min": 0.1,
       "qty_max": 1.0,
-      "qty_avg": 0.6668,
+      "qty_avg": 0.6667,
       "qty_unit": "kg",
       "reg_price_min": 10.99,
       "reg_price_max": 11.99,
@@ -3768,8 +3775,10 @@
       "reg_price_max": 14.99,
       "reg_price_avg": 6.58,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_1.33_vs_median_6.98_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Ensemble à tacos Old El Paso",
@@ -3870,7 +3879,8 @@
       "reg_price_avg": 6.4,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Fromage à la crème Philadelphia",
@@ -4037,8 +4047,10 @@
       "reg_price_max": 37.99,
       "reg_price_avg": 9.06,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_3.00_vs_median_24.95_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Fromage en bloc P'tit Québec",
@@ -4061,8 +4073,10 @@
       "reg_price_max": 37.99,
       "reg_price_avg": 9.06,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_3.00_vs_median_24.95_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Filets de saumon Atlantique frais",
@@ -4961,7 +4975,7 @@
       "unit_type": "$/kg",
       "qty_min": 0.038,
       "qty_max": 0.594,
-      "qty_avg": 0.3602,
+      "qty_avg": 0.3603,
       "qty_unit": "kg",
       "reg_price_min": 5.99,
       "reg_price_max": 7.99,
@@ -5670,7 +5684,7 @@
       "unit_type": "$/kg",
       "qty_min": 0.1,
       "qty_max": 1.0,
-      "qty_avg": 0.6668,
+      "qty_avg": 0.6667,
       "qty_unit": "kg",
       "reg_price_min": 10.99,
       "reg_price_max": 11.99,
@@ -5797,7 +5811,8 @@
       "reg_price_avg": 10.77,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Smoothie Evive",
@@ -8169,7 +8184,7 @@
       "price": 12.99,
       "regular_price": 14.99,
       "category": "Boissons",
-      "normalized_name": "Jus d’ananas Lakewood d'anana d'anana d'anana d'anana d'anana d'anana d'anana d'anana d'anana d'anana d'anana d'anana d'anana",
+      "normalized_name": "Jus d’ananas Lakewood d'anana d'anana d'anana d'anana d'anana d'anana d'anana d'anana d'anana d'anana d'anana d'anana d'anana d'anana",
       "comparable_name": "jus",
       "unit_price": 13.73,
       "unit_type": "$/L",

@@ -401,7 +401,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.29,
       "reg_price_max": 29.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.66_vs_median_9.40_$/kg"
+      ]
     },
     {
       "name": "Tomate en dés Selection",
@@ -3473,7 +3477,7 @@
       "price": 2.49,
       "regular_price": 3.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Stax Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
+      "normalized_name": "Croustille Stax Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
       "comparable_name": "croustille",
       "unit_price": 16.06,
       "unit_type": "$/kg",

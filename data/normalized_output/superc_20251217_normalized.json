@@ -74,8 +74,10 @@
       "reg_price_max": 52.99,
       "reg_price_avg": 20.65,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_2.00_vs_median_12.99_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Vin blanc",
@@ -102,8 +104,10 @@
       "reg_price_max": 52.99,
       "reg_price_avg": 20.65,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_2.00_vs_median_12.99_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Vin rosé",
@@ -853,7 +857,8 @@
       "reg_price_avg": 9.29,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Cantaloup",

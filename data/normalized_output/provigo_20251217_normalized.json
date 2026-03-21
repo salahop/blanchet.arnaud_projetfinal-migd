@@ -424,7 +424,8 @@
       "reg_price_avg": 5.28,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pâtes Barilla",
@@ -947,7 +948,8 @@
       "reg_price_avg": 5.65,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Patate douce",
@@ -2174,7 +2176,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.25,
       "reg_price_max": 36.99,
-      "reg_price_avg": 7.58
+      "reg_price_avg": 7.58,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_6.67_vs_median_27.45_$/kg"
+      ]
     },
     {
       "name": "Pâte à tarte Tenderflake",
@@ -2194,7 +2200,7 @@
       "qty_unit": "kg",
       "reg_price_min": 5.29,
       "reg_price_max": 7.99,
-      "reg_price_avg": 6.31
+      "reg_price_avg": 6.32
     },
     {
       "name": "Liberté Méditerranée",

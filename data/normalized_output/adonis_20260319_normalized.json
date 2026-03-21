@@ -451,16 +451,16 @@
       "comparable_name": "poulet",
       "unit_price": 7.5,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.022,
       "qty_max": 2.0,
       "qty_avg": 0.5905,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 54.99,
-      "reg_price_avg": 13.32
+      "reg_price_avg": 13.32,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Sandwich shawarma boeuf",
@@ -476,16 +476,16 @@
       "comparable_name": "boeuf",
       "unit_price": 7.5,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.05,
       "qty_max": 1.0,
       "qty_avg": 0.4057,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.39
+      "reg_price_avg": 15.39,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Mini maamoul mixte",
@@ -529,7 +529,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.49,
       "reg_price_max": 12.49,
-      "reg_price_avg": 5.28
+      "reg_price_avg": 5.28,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.47_vs_median_12.50_$/kg"
+      ]
     },
     {
       "name": "Trempette de pois chiches Cedar",
@@ -552,7 +556,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 21.49,
-      "reg_price_avg": 6.36
+      "reg_price_avg": 6.36,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.47_vs_median_13.96_$/kg"
+      ]
     },
     {
       "name": "Champignon en morceaux Cedar",
@@ -575,7 +583,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.39,
       "reg_price_max": 49.99,
-      "reg_price_avg": 4.48
+      "reg_price_avg": 4.48,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.47_vs_median_11.01_$/kg"
+      ]
     },
     {
       "name": "Huile d’olive extra vierge Cleopatra",
@@ -613,16 +625,16 @@
       "comparable_name": "creme glacee",
       "unit_price": 56.14,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_5.3x"
-      ],
       "qty_min": 0.088,
       "qty_max": 18.0,
       "qty_avg": 1.5327,
       "qty_unit": "L",
       "reg_price_min": 5.29,
       "reg_price_max": 14.79,
-      "reg_price_avg": 7.9
+      "reg_price_avg": 7.9,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_5.3x"
+      ]
     },
     {
       "name": "Tablette de chocolat Ritter Sport",
@@ -873,16 +885,18 @@
       "comparable_name": "tomate",
       "unit_price": 0.88,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.15,
       "qty_max": 1.3608,
       "qty_avg": 0.4889,
       "qty_unit": "kg",
       "reg_price_min": 1.58,
       "reg_price_max": 10.0,
-      "reg_price_avg": 5.33
+      "reg_price_avg": 5.33,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.88_vs_median_6.61_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Concombre anglais",
@@ -946,16 +960,16 @@
       "comparable_name": "ananas",
       "unit_price": 3.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ],
       "qty_min": 1.0,
       "qty_max": 1.0,
       "qty_avg": 1.0,
       "qty_unit": "unit",
       "reg_price_min": 2.79,
       "reg_price_max": 6.99,
-      "reg_price_avg": 5.62
+      "reg_price_avg": 5.62,
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Ananas décortiqué",
@@ -973,16 +987,16 @@
       "comparable_name": "ananas",
       "unit_price": 3.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ],
       "qty_min": 1.0,
       "qty_max": 1.0,
       "qty_avg": 1.0,
       "qty_unit": "unit",
       "reg_price_min": 2.79,
       "reg_price_max": 6.99,
-      "reg_price_avg": 5.62
+      "reg_price_avg": 5.62,
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Asperges",
@@ -1021,16 +1035,16 @@
       "comparable_name": "chou-fleur",
       "unit_price": 3.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 1.0,
       "qty_max": 1.0,
       "qty_avg": 1.0,
       "qty_unit": "unit",
       "reg_price_min": 4.49,
       "reg_price_max": 7.79,
-      "reg_price_avg": 5.65
+      "reg_price_avg": 5.65,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Raisin rouge",
@@ -1416,16 +1430,16 @@
       "comparable_name": "fruit",
       "unit_price": 14.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L_$/kg"
-      ],
       "qty_min": 0.05,
       "qty_max": 2.3,
       "qty_avg": 0.7258,
       "qty_unit": "kg",
       "reg_price_min": 1.13,
       "reg_price_max": 29.99,
-      "reg_price_avg": 9.29
+      "reg_price_avg": 9.29,
+      "_anomaly_flags": [
+        "unit_vs_$/L_$/kg"
+      ]
     },
     {
       "name": "Pomme Granny Smith",
@@ -1708,16 +1722,16 @@
       "comparable_name": "poulet",
       "unit_price": 3.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.022,
       "qty_max": 2.0,
       "qty_avg": 0.5905,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 54.99,
-      "reg_price_avg": 13.32
+      "reg_price_avg": 13.32,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Brochette de poitrine de poulet shish taouk sauce pesto",
@@ -1733,16 +1747,16 @@
       "comparable_name": "poulet",
       "unit_price": 3.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.022,
       "qty_max": 2.0,
       "qty_avg": 0.5905,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 54.99,
-      "reg_price_avg": 13.32
+      "reg_price_avg": 13.32,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Kafta de boeuf",
@@ -1998,16 +2012,16 @@
       "comparable_name": "oeuf",
       "unit_price": 0.37,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ],
       "qty_min": 1.0,
       "qty_max": 30.0,
       "qty_avg": 13.1875,
       "qty_unit": "unit",
       "reg_price_min": 1.79,
       "reg_price_max": 32.99,
-      "reg_price_avg": 7.92
+      "reg_price_avg": 7.92,
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Yogourt grec Liberté",
@@ -2242,16 +2256,16 @@
       "comparable_name": "fromage a la creme",
       "unit_price": 3.49,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.102,
       "qty_max": 0.54,
       "qty_avg": 0.2391,
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 8.49,
-      "reg_price_avg": 5.77
+      "reg_price_avg": 5.77,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Fromage La Vache qui rit",
@@ -2719,7 +2733,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 37.99,
-      "reg_price_avg": 9.06
+      "reg_price_avg": 9.06,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_5.49_vs_median_24.95_$/kg"
+      ]
     },
     {
       "name": "Fromage Jarlsberg",
@@ -2910,16 +2928,16 @@
       "comparable_name": "poulet",
       "unit_price": 7.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.022,
       "qty_max": 2.0,
       "qty_avg": 0.5905,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 54.99,
-      "reg_price_avg": 13.32
+      "reg_price_avg": 13.32,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Sushi",
@@ -2935,16 +2953,16 @@
       "comparable_name": "sushi",
       "unit_price": 49.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 1.0,
       "qty_max": 1.0,
       "qty_avg": 1.0,
       "qty_unit": "unit",
       "reg_price_min": 28.99,
       "reg_price_max": 54.99,
-      "reg_price_avg": 41.99
+      "reg_price_avg": 41.99,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Shawarma boeuf",
@@ -2959,18 +2977,18 @@
       "comparable_name": "boeuf",
       "unit_price": 49.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_high",
-        "cross_retailer_outlier_5.5x",
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.05,
       "qty_max": 1.0,
       "qty_avg": 0.4057,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 54.99,
-      "reg_price_avg": 15.39
+      "reg_price_avg": 15.39,
+      "_anomaly_flags": [
+        "implausible_unit_price_high",
+        "cross_retailer_outlier_5.5x",
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Shawarma poulet",
@@ -2985,18 +3003,18 @@
       "comparable_name": "poulet",
       "unit_price": 49.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_high",
-        "cross_retailer_outlier_6.1x",
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.022,
       "qty_max": 2.0,
       "qty_avg": 0.5905,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 54.99,
-      "reg_price_avg": 13.32
+      "reg_price_avg": 13.32,
+      "_anomaly_flags": [
+        "implausible_unit_price_high",
+        "cross_retailer_outlier_6.1x",
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Salade haricots blancs",
@@ -3011,16 +3029,16 @@
       "comparable_name": "salade",
       "unit_price": 5.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L_$/kg"
-      ],
       "qty_min": 0.1,
       "qty_max": 1.0,
       "qty_avg": 0.348,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 22.02,
-      "reg_price_avg": 7.47
+      "reg_price_avg": 7.47,
+      "_anomaly_flags": [
+        "unit_vs_$/L_$/kg"
+      ]
     },
     {
       "name": "Salade haricots verts",
@@ -3035,16 +3053,16 @@
       "comparable_name": "salade",
       "unit_price": 5.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L_$/kg"
-      ],
       "qty_min": 0.1,
       "qty_max": 1.0,
       "qty_avg": 0.348,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 22.02,
-      "reg_price_avg": 7.47
+      "reg_price_avg": 7.47,
+      "_anomaly_flags": [
+        "unit_vs_$/L_$/kg"
+      ]
     },
     {
       "name": "Moutardara",
@@ -3075,16 +3093,16 @@
       "comparable_name": "poulet",
       "unit_price": 14.49,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.022,
       "qty_max": 2.0,
       "qty_avg": 0.5905,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 54.99,
-      "reg_price_avg": 13.32
+      "reg_price_avg": 13.32,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Plateau de bouchées servies avec trempettes Adonis Halal",
@@ -3098,16 +3116,16 @@
       "comparable_name": "trempette",
       "unit_price": 13.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L_$/kg"
-      ],
       "qty_min": 0.028,
       "qty_max": 0.68,
       "qty_avg": 0.3254,
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 21.49,
-      "reg_price_avg": 6.36
+      "reg_price_avg": 6.36,
+      "_anomaly_flags": [
+        "unit_vs_$/L_$/kg"
+      ]
     },
     {
       "name": "Trempette de mouhamara Adonis",
@@ -3121,16 +3139,16 @@
       "comparable_name": "trempette",
       "unit_price": 4.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L_$/kg"
-      ],
       "qty_min": 0.028,
       "qty_max": 0.68,
       "qty_avg": 0.3254,
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 21.49,
-      "reg_price_avg": 6.36
+      "reg_price_avg": 6.36,
+      "_anomaly_flags": [
+        "unit_vs_$/L_$/kg"
+      ]
     },
     {
       "name": "Petit four assortis",
@@ -3187,16 +3205,16 @@
       "comparable_name": "chocolat",
       "unit_price": 16.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.025,
       "qty_max": 3.2,
       "qty_avg": 0.2695,
       "qty_unit": "kg",
       "reg_price_min": 1.79,
       "reg_price_max": 49.99,
-      "reg_price_avg": 10.01
+      "reg_price_avg": 10.01,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Gâteau dulce de leche Irrésistible",
@@ -3212,16 +3230,16 @@
       "comparable_name": "gateau",
       "unit_price": 8.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.0515,
       "qty_max": 1.1,
       "qty_avg": 0.455,
       "qty_unit": "kg",
       "reg_price_min": 2.79,
       "reg_price_max": 35.99,
-      "reg_price_avg": 12.52
+      "reg_price_avg": 12.52,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Gâteau triple chocolat Irrésistible",
@@ -3237,16 +3255,16 @@
       "comparable_name": "gateau",
       "unit_price": 8.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.0515,
       "qty_max": 1.1,
       "qty_avg": 0.455,
       "qty_unit": "kg",
       "reg_price_min": 2.79,
       "reg_price_max": 35.99,
-      "reg_price_avg": 12.52
+      "reg_price_avg": 12.52,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pain tranché Villaggio",
@@ -3262,16 +3280,21 @@
       "comparable_name": "pain",
       "unit_price": 0.19,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
       "quantity": "16 unité",
-      "_quantity_corrected": "unité → 16 unité",
       "qty_min": 0.1,
       "qty_max": 1.65,
       "qty_avg": 0.5254,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 16.99,
-      "reg_price_avg": 5.4
+      "reg_price_avg": 5.4,
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ],
+      "_price_suspect": true,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 16 unité"
     },
     {
       "name": "Pain hot-dog Pom",
@@ -3281,22 +3304,27 @@
       "price": 3.0,
       "regular_price": 6.0,
       "badge_text": "Économisez 3$ À L’ACHAT DE 2",
-      "normalized_name": "Pain hot-dog Pom tranché",
+      "normalized_name": "Pain hot-dog Pom tranché hamburger",
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Pain tranché Villaggio ou pains hot-dog ou hamburger Pom",
       "comparable_name": "pain",
       "unit_price": 0.19,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
       "quantity": "16 unité",
-      "_quantity_corrected": "unité → 16 unité",
       "qty_min": 0.1,
       "qty_max": 1.65,
       "qty_avg": 0.5254,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 16.99,
-      "reg_price_avg": 5.4
+      "reg_price_avg": 5.4,
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ],
+      "_price_suspect": true,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 16 unité"
     },
     {
       "name": "Pain hamburger Pom",
@@ -3312,16 +3340,21 @@
       "comparable_name": "pain",
       "unit_price": 0.19,
       "unit_type": "$/unit",
-      "_original_quantity": "unité",
       "quantity": "16 unité",
-      "_quantity_corrected": "unité → 16 unité",
       "qty_min": 0.1,
       "qty_max": 1.65,
       "qty_avg": 0.5254,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 16.99,
-      "reg_price_avg": 5.4
+      "reg_price_avg": 5.4,
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ],
+      "_price_suspect": true,
+      "_original_quantity": "unité",
+      "_quantity_corrected": "unité → 16 unité"
     },
     {
       "name": "Miche campagnarde tranchée",
@@ -3336,16 +3369,16 @@
       "comparable_name": "pain",
       "unit_price": 3.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(ratio=3.2x)"
-      ],
       "qty_min": 0.1,
       "qty_max": 1.65,
       "qty_avg": 0.5254,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 16.99,
-      "reg_price_avg": 5.4
+      "reg_price_avg": 5.4,
+      "_anomaly_flags": [
+        "likely_multipack(ratio=3.2x)"
+      ]
     },
     {
       "name": "Huile végétale Cedar",
@@ -3616,7 +3649,7 @@
       "quantity": "190-295 g",
       "price": 2.99,
       "regular_price": 5.49,
-      "normalized_name": "Croustille Tostitos Miss Vickie'",
+      "normalized_name": "Croustille Tostitos Miss Vickie' Miss Vickie'",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Miss Vickie's ou Tostitos",
       "comparable_name": "croustille",
@@ -3643,16 +3676,17 @@
       "comparable_name": "eau",
       "unit_price": 0.42,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.11,
       "qty_max": 14.0,
       "qty_avg": 5.1441,
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Backlava assortis Daoud Brothers",
@@ -4156,16 +4190,18 @@
       "comparable_name": "pois",
       "unit_price": 2.77,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.2,
       "qty_max": 1.8,
       "qty_avg": 0.5482,
       "qty_unit": "kg",
       "reg_price_min": 1.89,
       "reg_price_max": 8.99,
-      "reg_price_avg": 4.79
+      "reg_price_avg": 4.79,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_2.77_vs_median_15.00_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Nouilles instantanées Lucky Koi",
@@ -4570,7 +4606,7 @@
       "qty_unit": "kg",
       "reg_price_min": 10.99,
       "reg_price_max": 11.99,
-      "reg_price_avg": 11.11
+      "reg_price_avg": 11.12
     },
     {
       "name": "Pomme rouge Délicieuse",
@@ -4796,7 +4832,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 21.49,
-      "reg_price_avg": 6.36
+      "reg_price_avg": 6.36,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.47_vs_median_13.96_$/kg"
+      ]
     },
     {
       "name": "Trempette aux champignons Cedar",
@@ -4820,7 +4860,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 21.49,
-      "reg_price_avg": 6.36
+      "reg_price_avg": 6.36,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.47_vs_median_13.96_$/kg"
+      ]
     },
     {
       "name": "Navets marinés Mechaalany",
@@ -4877,16 +4921,16 @@
       "comparable_name": "poulet",
       "unit_price": 12.5,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.022,
       "qty_max": 2.0,
       "qty_avg": 0.5905,
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 54.99,
-      "reg_price_avg": 13.32
+      "reg_price_avg": 13.32,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Hummus classique Adonis",
@@ -4987,16 +5031,16 @@
       "comparable_name": "hummus",
       "unit_price": 5.99,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.2,
       "qty_max": 0.454,
       "qty_avg": 0.3404,
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 7.99,
-      "reg_price_avg": 5.91
+      "reg_price_avg": 5.91,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Pain pita Adonis",

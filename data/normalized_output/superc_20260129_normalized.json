@@ -359,7 +359,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.29,
       "reg_price_max": 29.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.97_vs_median_9.40_$/kg"
+      ]
     },
     {
       "name": "Couronne de brocoli",
@@ -392,7 +396,7 @@
       "price": 2.77,
       "regular_price": 3.75,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
+      "normalized_name": "Croustille Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
       "comparable_name": "croustille",
       "unit_price": 11.79,
       "unit_type": "$/kg",
@@ -532,8 +536,10 @@
       "reg_price_max": 52.99,
       "reg_price_avg": 20.65,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_2.00_vs_median_12.99_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Vin blanc",
@@ -557,8 +563,10 @@
       "reg_price_max": 52.99,
       "reg_price_avg": 20.65,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_2.00_vs_median_12.99_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Corona Extra",
@@ -907,7 +915,8 @@
       "reg_price_avg": 21.42,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pâtes à lasagne Primo",
@@ -2974,7 +2983,8 @@
       "_anomaly_flags": [
         "implausible_unit_price_low",
         "cross_retailer_outlier_0.0x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Ragoût Cordon Bleu",
@@ -3171,7 +3181,7 @@
       "quantity": "185-200g",
       "price": 3.79,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille sel marin et vinaigre de malt Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
+      "normalized_name": "Croustille sel marin et vinaigre de malt Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
       "comparable_name": "croustille",
       "unit_price": 18.95,
       "unit_type": "$/kg",
@@ -3372,7 +3382,8 @@
       "_anomaly_flags": [
         "implausible_unit_price_low",
         "cross_retailer_outlier_0.0x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Litière agglomérante Litter Genie",
@@ -3688,7 +3699,8 @@
       "reg_price_avg": 21.42,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Friandises chocolatées Mars M&M",
@@ -4999,7 +5011,11 @@
       "qty_unit": "kg",
       "reg_price_min": 2.3,
       "reg_price_max": 48.99,
-      "reg_price_avg": 13.37
+      "reg_price_avg": 13.37,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_5.98_vs_median_24.23_$/kg"
+      ]
     },
     {
       "name": "Sébaste Ferma",
@@ -5171,8 +5187,10 @@
       "reg_price_max": 8.99,
       "reg_price_avg": 5.68,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_2.16_vs_median_28.10_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Bok choy",

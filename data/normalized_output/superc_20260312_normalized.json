@@ -438,8 +438,10 @@
       "reg_price_max": 14.99,
       "reg_price_avg": 6.4,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_0.25_vs_median_1.35_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pommes Granny Smith",
@@ -1469,7 +1471,8 @@
       "reg_price_avg": 9.29,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Melon d'eau sans pépins",
@@ -2919,7 +2922,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Moutarde jaune Selection",
@@ -3201,7 +3204,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.79,
       "reg_price_max": 47.49,
-      "reg_price_avg": 7.58
+      "reg_price_avg": 7.58,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.47_vs_median_14.55_$/kg"
+      ]
     },
     {
       "name": "Céréales Post",
@@ -3714,7 +3721,8 @@
       "reg_price_avg": 9.09,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Sauce Selection",
@@ -3759,7 +3767,8 @@
       "reg_price_avg": 9.09,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Nettoyant pour vitres moussant Selection",
@@ -3783,7 +3792,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.79,
       "reg_price_max": 47.49,
-      "reg_price_avg": 7.58
+      "reg_price_avg": 7.58,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.77_vs_median_14.55_$/kg"
+      ]
     },
     {
       "name": "Savon de beauté Personnelle",
@@ -4039,7 +4052,8 @@
       "reg_price_avg": 5.4,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pain hamburger Toscana Villaggio",
@@ -4479,7 +4493,8 @@
       "reg_price_avg": 4.91,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Croûtes à tarte Tenderflake",

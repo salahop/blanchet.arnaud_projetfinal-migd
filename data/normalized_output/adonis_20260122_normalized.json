@@ -646,7 +646,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.33_vs_median_1.35_$/L"
+      ]
     },
     {
       "name": "Huile d'olive extra vierge Cleopatra",
@@ -689,7 +693,11 @@
       "qty_unit": "kg",
       "reg_price_min": 2.49,
       "reg_price_max": 7.99,
-      "reg_price_avg": 4.32
+      "reg_price_avg": 4.32,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.65_vs_median_19.13_$/kg"
+      ]
     },
     {
       "name": "Okra surgelé Cedar",
@@ -1065,8 +1073,10 @@
       "reg_price_max": 10.0,
       "reg_price_avg": 5.33,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.49_vs_median_6.61_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Concombres",
@@ -2814,7 +2824,11 @@
       "qty_unit": "kg",
       "reg_price_min": 3.09,
       "reg_price_max": 31.99,
-      "reg_price_avg": 6.09
+      "reg_price_avg": 6.09,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_7.69_vs_median_32.90_$/kg"
+      ]
     },
     {
       "name": "Fromage Oka",
@@ -2901,7 +2915,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 37.99,
-      "reg_price_avg": 9.06
+      "reg_price_avg": 9.06,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_5.49_vs_median_24.95_$/kg"
+      ]
     },
     {
       "name": "Salami de Gênes régulier Mastro",
@@ -3936,7 +3954,7 @@
       "price": 4.0,
       "regular_price": 5.29,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
+      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
       "comparable_name": "croustille",
       "unit_price": 20.0,
       "unit_type": "$/kg",
@@ -4381,8 +4399,10 @@
       "reg_price_max": 14.79,
       "reg_price_avg": 7.9,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.0x"
-      ]
+        "cross_retailer_outlier_0.0x",
+        "unit_price_outlier_0.28_vs_median_3.70_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Ghee végétal Aseel",
@@ -4639,7 +4659,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 7.49,
-      "reg_price_avg": 3.53
+      "reg_price_avg": 3.53,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.35_vs_median_1.79_$/kg"
+      ]
     },
     {
       "name": "Tomates séchées Cedar",

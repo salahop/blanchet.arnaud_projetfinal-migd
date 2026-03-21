@@ -943,6 +943,7 @@
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
       ],
+      "_price_suspect": true,
       "_original_quantity": "unité",
       "_quantity_corrected": "unité → 12 unité"
     },
@@ -4525,8 +4526,10 @@
       "reg_price_max": 29.99,
       "reg_price_avg": 9.29,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_2.21_vs_median_10.93_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Gâteaux Deep n' Delicious McCain",
@@ -4751,6 +4754,7 @@
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
       ],
+      "_price_suspect": true,
       "_original_quantity": "unité",
       "_quantity_corrected": "unité → 12 unité"
     },
@@ -5059,8 +5063,10 @@
       "reg_price_max": 52.99,
       "reg_price_avg": 20.65,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.20_vs_median_12.99_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Liberté Grec Croquant",

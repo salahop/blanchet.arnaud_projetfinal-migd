@@ -869,8 +869,10 @@
       "reg_price_max": 10.99,
       "reg_price_avg": 4.16,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.71_vs_median_10.56_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Saucisses fumées Selection",
@@ -1174,7 +1176,8 @@
       "reg_price_avg": 12.52,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pain aux raisins Sun-Maid",
@@ -4801,7 +4804,7 @@
       "unit_type": "$/kg",
       "qty_min": 0.038,
       "qty_max": 0.594,
-      "qty_avg": 0.3602,
+      "qty_avg": 0.3603,
       "qty_unit": "kg",
       "reg_price_min": 5.99,
       "reg_price_max": 7.99,
@@ -5435,7 +5438,11 @@
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 54.99,
-      "reg_price_avg": 13.32
+      "reg_price_avg": 13.32,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_3.98_vs_median_16.98_$/kg"
+      ]
     },
     {
       "name": "Jambon blanc Première Moisson",
@@ -5498,7 +5505,8 @@
       "reg_price_avg": 15.8,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Gaufre jambon et fromage Oka avec sauce pommes et érable",
@@ -5832,8 +5840,10 @@
       "reg_price_avg": 9.29,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.72_vs_median_10.93_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Dîner Kraft Dinner Original",
@@ -5855,7 +5865,8 @@
       "_anomaly_flags": [
         "implausible_unit_price_low",
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pepsi",
@@ -5877,8 +5888,10 @@
       "reg_price_max": 15.99,
       "reg_price_avg": 7.01,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_0.19_vs_median_1.40_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Riz Ben's Original",
@@ -5926,8 +5939,10 @@
       "reg_price_avg": 6.06,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.44_vs_median_8.66_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Nectar Del Monte",
@@ -5949,8 +5964,10 @@
       "reg_price_max": 6.35,
       "reg_price_avg": 4.21,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.26_vs_median_1.72_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Bouchées de chocolat Kinder Ferrero",
@@ -6556,8 +6573,10 @@
       "reg_price_max": 29.99,
       "reg_price_avg": 6.4,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_2.21_vs_median_9.40_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Eau de source gazéifiée Eska",
@@ -7203,7 +7222,7 @@
       "price": 4.0,
       "regular_price": 5.29,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
+      "normalized_name": "Croustille Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
       "comparable_name": "croustille",
       "unit_price": 17.02,
       "unit_type": "$/kg",

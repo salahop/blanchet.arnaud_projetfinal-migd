@@ -511,8 +511,10 @@
       "reg_price_max": 29.99,
       "reg_price_avg": 6.4,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_1.98_vs_median_9.40_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pâte de tomate Unico",
@@ -536,8 +538,10 @@
       "reg_price_max": 29.99,
       "reg_price_avg": 6.4,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_1.98_vs_median_9.40_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Fromage cheddar en bloc Black Diamond",
@@ -2909,7 +2913,7 @@
       "qty_unit": "kg",
       "reg_price_min": 10.99,
       "reg_price_max": 11.99,
-      "reg_price_avg": 11.11
+      "reg_price_avg": 11.12
     },
     {
       "name": "Filets de pangasius décongelés",
@@ -4354,7 +4358,7 @@
       "quantity": "500 g",
       "price": 3.99,
       "regular_price": 4.49,
-      "normalized_name": "Pain blanc afghan multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain",
+      "normalized_name": "Pain blanc afghan multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain",
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Pain blanc ou blé entier afghan",
       "comparable_name": "pain",
@@ -4376,7 +4380,7 @@
       "quantity": "500 g",
       "price": 3.99,
       "regular_price": 4.49,
-      "normalized_name": "Pain de blé entier afghan multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain",
+      "normalized_name": "Pain de blé entier afghan multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain",
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Pain blanc ou blé entier afghan",
       "comparable_name": "pain",
@@ -4459,7 +4463,11 @@
       "qty_unit": "unit",
       "reg_price_min": 2.99,
       "reg_price_max": 11.29,
-      "reg_price_avg": 5.37
+      "reg_price_avg": 5.37,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.22_vs_median_9.06_$/kg"
+      ]
     },
     {
       "name": "Pâte phyllo kataïfi Lilas",
@@ -4528,8 +4536,10 @@
       "reg_price_max": 8.99,
       "reg_price_avg": 4.79,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_2.77_vs_median_15.00_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Légumineuses Cedar",
@@ -4688,7 +4698,7 @@
       "quantity": "504g",
       "price": 4.99,
       "regular_price": 6.49,
-      "normalized_name": "Bouillon en cube au poulet Maggi de poulet de légume de légume de légume de légume de légume de légume de légume",
+      "normalized_name": "Bouillon en cube au poulet Maggi de poulet de légume de légume de légume de légume de légume de légume de légume de légume",
       "category": "Condiments et sauces",
       "_split_from": "Bouillon en cubes au poulet ou aux légumes Maggi",
       "comparable_name": "bouillon",
@@ -4710,7 +4720,7 @@
       "quantity": "504g",
       "price": 4.99,
       "regular_price": 6.49,
-      "normalized_name": "Bouillon en cube aux légumes Maggi de poulet de légume de légume de légume de légume de légume de légume de légume",
+      "normalized_name": "Bouillon en cube aux légumes Maggi de poulet de légume de légume de légume de légume de légume de légume de légume de légume",
       "category": "Condiments et sauces",
       "_split_from": "Bouillon en cubes au poulet ou aux légumes Maggi",
       "comparable_name": "bouillon",
@@ -5003,7 +5013,11 @@
       "qty_unit": "kg",
       "reg_price_min": 2.49,
       "reg_price_max": 7.99,
-      "reg_price_avg": 4.32
+      "reg_price_avg": 4.32,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_3.32_vs_median_19.13_$/kg"
+      ]
     },
     {
       "name": "Pizza stromboli P.G.",
@@ -5152,8 +5166,10 @@
       "reg_price_max": 14.79,
       "reg_price_avg": 7.9,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.0x"
-      ]
+        "cross_retailer_outlier_0.0x",
+        "unit_price_outlier_0.28_vs_median_3.70_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Brasseur de Montréal",
@@ -5291,7 +5307,7 @@
       "quantity": "180-235g",
       "price": 2.5,
       "regular_price": 5.29,
-      "normalized_name": "Croustille Doritos Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
+      "normalized_name": "Croustille Doritos Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Ruffles ou Doritos",
       "comparable_name": "croustille",
@@ -5398,7 +5414,7 @@
       "price": 2.99,
       "regular_price": 3.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
+      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
       "comparable_name": "croustille",
       "unit_price": 19.17,
       "unit_type": "$/kg",

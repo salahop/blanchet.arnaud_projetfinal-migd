@@ -22,7 +22,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 29.99,
-      "reg_price_avg": 6.12
+      "reg_price_avg": 6.12,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.62_vs_median_2.49_$/L"
+      ]
     },
     {
       "name": "Nectar Del Monte",
@@ -64,7 +68,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Boisson Fruité",
@@ -693,7 +697,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Boisson non-laitière Silk",
@@ -1599,7 +1603,7 @@
       "page": 2,
       "quantity": "194-203 g ou 155 g",
       "price": 3.0,
-      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
+      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles format fête Pringles ou Mingles",
       "comparable_name": "croustille",
@@ -1620,7 +1624,7 @@
       "page": 2,
       "quantity": "194-203 g ou 155 g",
       "price": 3.0,
-      "normalized_name": "Croustille Mingles Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
+      "normalized_name": "Croustille Mingles Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles format fête Pringles ou Mingles",
       "comparable_name": "croustille",
@@ -2311,7 +2315,11 @@
       "qty_unit": "kg",
       "reg_price_min": 2.09,
       "reg_price_max": 54.99,
-      "reg_price_avg": 13.32
+      "reg_price_avg": 13.32,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_3.98_vs_median_16.98_$/kg"
+      ]
     },
     {
       "name": "Pâtes Smart Catelli",
@@ -2943,7 +2951,8 @@
       "reg_price_avg": 4.37,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Frite de pomme de terre Mamzells",
@@ -2989,7 +2998,8 @@
       "_anomaly_flags": [
         "implausible_unit_price_low",
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Roulés suisses Quinna",
@@ -4822,7 +4832,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.32_vs_median_1.35_$/L"
+      ]
     },
     {
       "name": "Eau de source Eska",
@@ -4843,7 +4857,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.32_vs_median_1.35_$/L"
+      ]
     },
     {
       "name": "Détergent à lessive liquide Tide",
@@ -5029,7 +5047,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.25,
       "reg_price_max": 36.99,
-      "reg_price_avg": 7.58
+      "reg_price_avg": 7.58,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_6.61_vs_median_27.45_$/kg"
+      ]
     },
     {
       "name": "Friandise Jolly Rancher",
@@ -5050,7 +5072,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.25,
       "reg_price_max": 36.99,
-      "reg_price_avg": 7.58
+      "reg_price_avg": 7.58,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_6.61_vs_median_27.45_$/kg"
+      ]
     },
     {
       "name": "Mélange à soupe Lipton",
@@ -5783,7 +5809,8 @@
       "qty_unit": "kg",
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Thé glacé Brisk",
@@ -5804,7 +5831,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Celsius",
@@ -6367,7 +6394,11 @@
       "qty_unit": "kg",
       "reg_price_min": 2.49,
       "reg_price_max": 23.99,
-      "reg_price_avg": 8.76
+      "reg_price_avg": 8.76,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_3.00_vs_median_13.31_$/kg"
+      ]
     },
     {
       "name": "Sauce pour pâtes PC",
@@ -6389,8 +6420,10 @@
       "reg_price_max": 39.29,
       "reg_price_avg": 6.06,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.77_vs_median_8.66_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Barre de fromage sans nom",
@@ -6412,8 +6445,10 @@
       "reg_price_max": 19.99,
       "reg_price_avg": 5.86,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.25_vs_median_16.67_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Liquide lave-glace sans nom",
@@ -6456,7 +6491,8 @@
       "reg_price_avg": 14.95,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Amandes enrobées de chocolat au lait PC",
@@ -6524,8 +6560,10 @@
       "reg_price_avg": 6.51,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.0x"
-      ]
+        "cross_retailer_outlier_0.0x",
+        "unit_price_outlier_0.06_vs_median_1.60_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Beurre d’arachide sans nom",
@@ -6598,8 +6636,10 @@
       "reg_price_max": 13.79,
       "reg_price_avg": 6.9,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.56_vs_median_6.73_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Beurre de campagne baratté PC",
@@ -6619,7 +6659,11 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 11.49,
-      "reg_price_avg": 8.0
+      "reg_price_avg": 8.0,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_3.30_vs_median_15.40_$/kg"
+      ]
     },
     {
       "name": "Huile d'olive extra-vierge PC",
@@ -6661,8 +6705,10 @@
       "reg_price_max": 7.79,
       "reg_price_avg": 5.18,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_1.00_vs_median_5.98_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Farine sans nom",
@@ -6730,8 +6776,10 @@
       "reg_price_max": 12.49,
       "reg_price_avg": 5.28,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_2.03_vs_median_12.50_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Jus PC",

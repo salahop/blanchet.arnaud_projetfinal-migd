@@ -274,8 +274,10 @@
       "reg_price_max": 13.99,
       "reg_price_avg": 5.54,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_0.22_vs_median_1.76_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Sauce BBQ St-Hubert",
@@ -1923,7 +1925,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Frites Les Fermes Cavendish",
@@ -2148,7 +2150,8 @@
       "reg_price_avg": 7.58,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Jus 100 % PC",
@@ -2363,7 +2366,7 @@
       "origin": "Canada",
       "quantity": "170-200g ou 148/156g",
       "price": 2.5,
-      "normalized_name": "Croustille Yum Yum Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
+      "normalized_name": "Croustille Yum Yum Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Yum Yum ou Pringles",
       "comparable_name": "croustille",
@@ -2385,7 +2388,7 @@
       "origin": "Canada",
       "quantity": "170-200g ou 148/156g",
       "price": 2.5,
-      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
+      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Yum Yum ou Pringles",
       "comparable_name": "croustille",
@@ -2749,7 +2752,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.99,
       "reg_price_max": 9.29,
-      "reg_price_avg": 6.16
+      "reg_price_avg": 6.16,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_5.00_vs_median_26.92_$/L"
+      ]
     },
     {
       "name": "Dentifrice GUM",
@@ -2770,7 +2777,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.99,
       "reg_price_max": 9.29,
-      "reg_price_avg": 6.16
+      "reg_price_avg": 6.16,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_5.00_vs_median_26.92_$/L"
+      ]
     },
     {
       "name": "Rince-bouche Scope",

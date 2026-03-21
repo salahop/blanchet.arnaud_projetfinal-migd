@@ -570,7 +570,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.29,
       "reg_price_max": 29.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.86_vs_median_9.40_$/kg"
+      ]
     },
     {
       "name": "Sauce pour pâtes Primo",
@@ -592,7 +596,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 39.29,
-      "reg_price_avg": 6.06
+      "reg_price_avg": 6.06,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.86_vs_median_16.64_$/kg"
+      ]
     },
     {
       "name": "Fève gourgane Cedar",
@@ -2069,7 +2077,7 @@
       "qty_unit": "kg",
       "reg_price_min": 10.99,
       "reg_price_max": 11.99,
-      "reg_price_avg": 11.11
+      "reg_price_avg": 11.12
     },
     {
       "name": "Sardines fraîches",
@@ -3802,7 +3810,7 @@
       "quantity": "180-235 g",
       "price": 4.75,
       "regular_price": 5.29,
-      "normalized_name": "Croustille Doritos Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
+      "normalized_name": "Croustille Doritos Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Ruffles ou Doritos",
       "comparable_name": "croustille",

@@ -2861,7 +2861,8 @@
       "reg_price_avg": 9.06,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Fromage La Vache qui rit",
@@ -2886,7 +2887,8 @@
       "reg_price_avg": 9.06,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Cheddar irlandais Kerrygold",
@@ -3396,7 +3398,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.29,
       "reg_price_max": 29.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.22_vs_median_9.40_$/kg"
+      ]
     },
     {
       "name": "Sauce pour pâtes",
@@ -3419,8 +3425,10 @@
       "reg_price_max": 39.29,
       "reg_price_avg": 6.06,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_2.22_vs_median_16.64_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Huile d'olive Filippo Berio",
@@ -4806,8 +4814,10 @@
       "reg_price_max": 36.99,
       "reg_price_avg": 7.58,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.78_vs_median_27.45_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Friandise Maynards",
@@ -4830,8 +4840,10 @@
       "reg_price_max": 36.99,
       "reg_price_avg": 7.58,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.78_vs_median_27.45_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Friandises Cadbury Caramel Buttons Eggs ou Cadbury Mini Eggs",

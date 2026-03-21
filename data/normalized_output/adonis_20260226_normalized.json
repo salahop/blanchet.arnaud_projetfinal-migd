@@ -642,7 +642,8 @@
       "reg_price_avg": 13.42,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Thon Cedar",
@@ -667,7 +668,8 @@
       "reg_price_avg": 7.5,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Sardine Cedar",
@@ -905,7 +907,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 4.91
+      "reg_price_avg": 4.91,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_3.99_vs_median_16.12_$/kg"
+      ]
     },
     {
       "name": "Sirop d’érable Érabéille",
@@ -1995,7 +2001,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.29,
       "reg_price_max": 19.99,
-      "reg_price_avg": 5.8
+      "reg_price_avg": 5.8,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_3.28_vs_median_14.90_$/kg"
+      ]
     },
     {
       "name": "Café libanais",
@@ -2016,7 +2026,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.79,
       "reg_price_max": 41.49,
-      "reg_price_avg": 15.94
+      "reg_price_avg": 15.94,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_7.69_vs_median_35.26_$/kg"
+      ]
     },
     {
       "name": "Noix orientales mélangées extra",
@@ -2058,7 +2072,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.69,
       "reg_price_max": 1.69,
-      "reg_price_avg": 1.69
+      "reg_price_avg": 1.69,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_3.28_vs_median_14.90_$/kg"
+      ]
     },
     {
       "name": "Carcasse d’agneau entier surgelée",
@@ -2744,7 +2762,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Limonade Irrésistible",
@@ -4123,7 +4141,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.28_vs_median_1.35_$/L"
+      ]
     },
     {
       "name": "Eau de fleur de rose Cedar",
@@ -4753,7 +4775,7 @@
       "quantity": "180-205 g",
       "price": 2.5,
       "regular_price": 5.49,
-      "normalized_name": "Croustille Sun Chips Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
+      "normalized_name": "Croustille Sun Chips Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Sun Chips ou Ruffles",
       "comparable_name": "croustille",

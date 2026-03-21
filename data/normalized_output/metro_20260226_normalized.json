@@ -1635,7 +1635,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Cocktail sans alcool Atypique",
@@ -3853,7 +3853,8 @@
       "reg_price_avg": 9.06,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Assortiment de yogourts probiotiques Activia",
@@ -3875,8 +3876,10 @@
       "reg_price_max": 14.99,
       "reg_price_avg": 6.58,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_1.33_vs_median_6.98_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Ensemble à tacos Old El Paso",
@@ -3998,7 +4001,8 @@
       "reg_price_avg": 9.06,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Sauce BBQ Bull’s Eye",
@@ -4122,8 +4126,10 @@
       "reg_price_max": 37.99,
       "reg_price_avg": 9.06,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_3.00_vs_median_24.95_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Fromage en bloc P'tit Québec",
@@ -4146,8 +4152,10 @@
       "reg_price_max": 37.99,
       "reg_price_avg": 9.06,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_3.00_vs_median_24.95_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Petits gâteaux Vachon",
@@ -4167,7 +4175,11 @@
       "qty_unit": "kg",
       "reg_price_min": 2.79,
       "reg_price_max": 35.99,
-      "reg_price_avg": 12.52
+      "reg_price_avg": 12.52,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.98_vs_median_15.69_$/kg"
+      ]
     },
     {
       "name": "Filets de sole",
@@ -6503,7 +6515,8 @@
       "reg_price_avg": 7.5,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Riz instantané Minute Rice",
@@ -7559,7 +7572,7 @@
       "quantity": "200-235 g",
       "price": 3.99,
       "regular_price": 5.29,
-      "normalized_name": "Croustille multigrains Sun Chips Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
+      "normalized_name": "Croustille multigrains Sun Chips Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Lay's ou Sun Chips",
       "comparable_name": "croustille",
@@ -7761,7 +7774,7 @@
       "price": 2.99,
       "regular_price": 5.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
+      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
       "comparable_name": "croustille",
       "unit_price": 14.73,
       "unit_type": "$/kg",
@@ -8184,8 +8197,10 @@
       "reg_price_max": 29.99,
       "reg_price_avg": 6.4,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.78_vs_median_9.40_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pâtes Primo Farfalle",
@@ -8209,8 +8224,10 @@
       "reg_price_max": 29.99,
       "reg_price_avg": 6.4,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.00_vs_median_9.40_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pâtes Primo assorties",

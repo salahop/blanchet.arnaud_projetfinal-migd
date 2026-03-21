@@ -211,6 +211,10 @@
       "reg_price_avg": 9.29,
       "_flags": [
         "lb_kg_corrected_3.02x"
+      ],
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.18_vs_median_10.93_$/kg"
       ]
     },
     {
@@ -457,7 +461,7 @@
       "regular_price": 4.98,
       "badge_text": "rabais de 40%",
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
+      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
       "comparable_name": "croustille",
       "unit_price": 14.95,
       "unit_type": "$/kg",
@@ -1589,7 +1593,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.33_vs_median_1.35_$/L"
+      ]
     },
     {
       "name": "Préparation de fromage fondu Selection",
@@ -3537,7 +3545,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.29,
       "reg_price_max": 29.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.21_vs_median_9.40_$/kg"
+      ]
     },
     {
       "name": "Yogourt balkan Astro",
@@ -3580,8 +3592,10 @@
       "reg_price_max": 39.29,
       "reg_price_avg": 6.06,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_1.47_vs_median_8.66_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pesto aux tomates séchées Irrésistible",
@@ -5020,8 +5034,10 @@
       "reg_price_max": 46.27,
       "reg_price_avg": 15.52,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_5.05_vs_median_50.00_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Gaufre jambon et fromage Oka avec sauce pommes et érable",
@@ -5645,7 +5661,7 @@
       "quantity": "180-200 g",
       "price": 4.25,
       "regular_price": 5.49,
-      "normalized_name": "Croustille Doritos Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
+      "normalized_name": "Croustille Doritos Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Ruffles ou Doritos",
       "comparable_name": "croustille",
@@ -6137,7 +6153,7 @@
       "price": 2.99,
       "regular_price": 3.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
+      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
       "comparable_name": "croustille",
       "unit_price": 19.17,
       "unit_type": "$/kg",
@@ -6311,7 +6327,7 @@
       "qty_unit": "kg",
       "reg_price_min": 5.29,
       "reg_price_max": 7.99,
-      "reg_price_avg": 6.31
+      "reg_price_avg": 6.32
     },
     {
       "name": "Croûtes à tarte Tenderflake",

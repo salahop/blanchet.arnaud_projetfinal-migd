@@ -1850,18 +1850,25 @@ def flag_cross_retailer_anomalies(all_products):
                 flags = p.setdefault('_anomaly_flags', [])
                 flags.append(f'cross_retailer_outlier_{ratio:.1f}x')
                 n_flagged += 1
+                # Mark as suspect if unit price is drastically below peers
+                # (same product, same week, same unit type — very reliable signal)
+                if ratio < 0.2:
+                    p['_price_suspect'] = True
     return n_flagged
 
 
 def flag_price_outliers(all_products):
     """Flag products whose sale price is an extreme outlier vs history.
 
-    Three-tier comparison:
+    Four-tier comparison:
     1. normalized_name history (3+ obs): price < 10% of median → suspect
     2. comparable_name history (10+ obs): price < 5% of median → suspect
     3. comparable_name P5 floor (5+ obs): price < 25% of 5th percentile → suspect
        (catches products with no nn history but absurdly below the cheapest-ever
        variant in their family, e.g. $3 wine when cheapest wine is $10)
+    4. unit_price outlier (5+ obs with same unit_type): unit_price < 25% of median
+       → suspect. Unlike raw prices, unit prices ($/L, $/kg) are comparable across
+       pack sizes, so a $10 48-pack at $0.59/L is caught when median beer is $4.50/L.
 
     All tiers are conservative because even same-name products come in
     different formats (1 avocado vs bag of 6, single can vs 12-pack).
@@ -1899,6 +1906,23 @@ def flag_price_outliers(all_products):
             p5 = sorted_p[max(0, n // 20)]  # 5th percentile
             cn_stats[cn] = (median, p5)
 
+    # Build unit price distributions for Tier 4
+    # Group by (comparable_name, unit_type) for fair comparison
+    unit_prices_by_cn_ut = defaultdict(list)
+    for p in all_products:
+        cn = p.get('comparable_name', '')
+        ut = p.get('unit_type')
+        up = p.get('unit_price')
+        if cn and ut and isinstance(up, (int, float)) and up > 0:
+            unit_prices_by_cn_ut[(cn, ut)].append(up)
+
+    # Compute median unit prices for Tier 4
+    cn_ut_median = {}
+    for key, ups in unit_prices_by_cn_ut.items():
+        if len(ups) >= 5:
+            sorted_up = sorted(ups)
+            cn_ut_median[key] = sorted_up[len(sorted_up) // 2]
+
     n_flagged = 0
     for p in all_products:
         cn = p.get('comparable_name', '')
@@ -1934,6 +1958,21 @@ def flag_price_outliers(all_products):
             if p5 > 0 and price < p5 * 0.25:
                 suspect = True
                 reason = f'below_p5_{price:.2f}_vs_p5_{p5:.2f}'
+
+        # Tier 4: unit_price outlier ($/L and $/kg only)
+        # Unlike raw prices, volume/weight unit prices are comparable across
+        # pack sizes (a 6-pack and 24-pack have similar $/L).
+        # Excludes $/unit which has bimodal distributions (per-can vs per-pack).
+        if not suspect:
+            ut = p.get('unit_type')
+            up = p.get('unit_price')
+            if ut in ('$/L', '$/kg') and isinstance(up, (int, float)) and up > 0:
+                key = (cn, ut)
+                if key in cn_ut_median:
+                    median_up = cn_ut_median[key]
+                    if up < median_up * 0.25:
+                        suspect = True
+                        reason = f'unit_price_outlier_{up:.2f}_vs_median_{median_up:.2f}_{ut}'
 
         if suspect:
             p['_price_suspect'] = True

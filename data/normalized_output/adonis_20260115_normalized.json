@@ -387,7 +387,11 @@
       "qty_unit": "kg",
       "reg_price_min": 3.09,
       "reg_price_max": 31.99,
-      "reg_price_avg": 6.09
+      "reg_price_avg": 6.09,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_6.59_vs_median_32.90_$/kg"
+      ]
     },
     {
       "name": "Fromage akawie Phoenicia",
@@ -411,8 +415,10 @@
       "reg_price_max": 37.99,
       "reg_price_avg": 9.06,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_4.39_vs_median_24.95_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Fromage akawie Cedar",
@@ -436,8 +442,10 @@
       "reg_price_max": 37.99,
       "reg_price_avg": 9.06,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_4.39_vs_median_24.95_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Yogourt Astro Original",
@@ -850,7 +858,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.29,
       "reg_price_max": 29.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.98_vs_median_9.40_$/kg"
+      ]
     },
     {
       "name": "Sardine Phoenicia",
@@ -872,7 +884,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.79,
       "reg_price_max": 7.99,
-      "reg_price_avg": 4.15
+      "reg_price_avg": 4.15,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.47_vs_median_10.42_$/kg"
+      ]
     },
     {
       "name": "Trempette au pois chiche Cedar",
@@ -896,8 +912,10 @@
       "reg_price_max": 21.49,
       "reg_price_avg": 6.36,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_2.47_vs_median_13.96_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Fève gourgane Adonis",
@@ -2132,7 +2150,8 @@
       "reg_price_avg": 12.5,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Filets de tilapia",
@@ -2493,7 +2512,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Limonade Irrésistible",
@@ -2861,8 +2880,10 @@
       "reg_price_max": 8.49,
       "reg_price_avg": 6.12,
       "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ]
+        "implausible_unit_price_low",
+        "unit_price_outlier_2.24_vs_median_9.98_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Bologne de poulet Halal Alzahrae",
@@ -2886,8 +2907,10 @@
       "reg_price_max": 8.49,
       "reg_price_avg": 6.12,
       "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ]
+        "implausible_unit_price_low",
+        "unit_price_outlier_2.24_vs_median_9.98_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Viandes froides Marc Angelo",
@@ -3869,7 +3892,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.28_vs_median_1.35_$/L"
+      ]
     },
     {
       "name": "Boissons gazeuses Pepsi",
@@ -3900,7 +3927,7 @@
       "quantity": "260g / 177-235g",
       "price": 4.0,
       "regular_price": 4.99,
-      "normalized_name": "Croustille Takis Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
+      "normalized_name": "Croustille Takis Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Takis ou Lay's",
       "comparable_name": "croustille",
@@ -3922,7 +3949,7 @@
       "quantity": "260g / 177-235g",
       "price": 4.0,
       "regular_price": 4.99,
-      "normalized_name": "Croustille nature Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
+      "normalized_name": "Croustille nature Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Takis ou Lay's",
       "comparable_name": "croustille",

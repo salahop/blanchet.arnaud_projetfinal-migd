@@ -149,8 +149,10 @@
       "reg_price_max": 8.99,
       "reg_price_avg": 5.48,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_0.55_vs_median_4.30_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Beurre salé Selection",
@@ -220,8 +222,10 @@
         "lb_kg_corrected_4.00x"
       ],
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.55_vs_median_4.39_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pomme McIntosh",
@@ -249,8 +253,10 @@
         "lb_kg_corrected_4.00x"
       ],
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.55_vs_median_4.39_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Mini concombres",
@@ -2294,7 +2300,7 @@
       "unit_type": "$/kg",
       "qty_min": 0.038,
       "qty_max": 0.594,
-      "qty_avg": 0.3602,
+      "qty_avg": 0.3603,
       "qty_unit": "kg",
       "reg_price_min": 5.99,
       "reg_price_max": 7.99,
@@ -3220,7 +3226,7 @@
       "quantity": "235g",
       "price": 3.75,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
+      "normalized_name": "Croustille Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
       "comparable_name": "croustille",
       "unit_price": 15.96,
       "unit_type": "$/kg",
@@ -3788,7 +3794,7 @@
       "price": 4.0,
       "regular_price": 5.29,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
+      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
       "comparable_name": "croustille",
       "unit_price": 20.0,
       "unit_type": "$/kg",

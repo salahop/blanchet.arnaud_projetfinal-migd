@@ -891,7 +891,7 @@
       "page": 2,
       "quantity": "340 à 975g",
       "price": 2.97,
-      "normalized_name": "Céréale Rice Krispies Kellogg's Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat",
+      "normalized_name": "Céréale Rice Krispies Kellogg's Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Rice Krispies ou Mini-Wheats Kellogg's",
       "comparable_name": "cereale",
@@ -946,8 +946,10 @@
       "reg_price_max": 33.99,
       "reg_price_avg": 10.77,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_3.28_vs_median_15.69_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pizza surgelée Resto Pizz",
@@ -1382,7 +1384,8 @@
       "reg_price_avg": 9.29,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Kiwi vert",
@@ -3511,7 +3514,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Café Van Houtte",

@@ -535,7 +535,11 @@
       "qty_unit": "kg",
       "reg_price_min": 3.09,
       "reg_price_max": 31.99,
-      "reg_price_avg": 6.09
+      "reg_price_avg": 6.09,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_6.59_vs_median_32.90_$/kg"
+      ]
     },
     {
       "name": "Bol santé Adonis",
@@ -646,8 +650,10 @@
       "reg_price_max": 8.99,
       "reg_price_avg": 4.79,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.85_vs_median_15.00_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pâtes Valdigrano",
@@ -870,8 +876,10 @@
       "reg_price_max": 19.99,
       "reg_price_avg": 5.8,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_2.20_vs_median_14.90_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Riz basmati Kubba",
@@ -2217,7 +2225,7 @@
       "regular_price": 15.99,
       "category": "Surgelés",
       "normalized_name": "Côtelette d’agneau marinée",
-      "comparable_name": "cotelettes d'agneau marinee",
+      "comparable_name": "cotelette d'agneau marinee",
       "unit_price": 26.43,
       "unit_type": "$/kg",
       "qty_min": 0.4536,
@@ -2483,7 +2491,7 @@
       "qty_unit": "kg",
       "reg_price_min": 10.99,
       "reg_price_max": 11.99,
-      "reg_price_avg": 11.11
+      "reg_price_avg": 11.12
     },
     {
       "name": "Pompano entier décongelé",
@@ -3927,7 +3935,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 21.49,
-      "reg_price_avg": 6.36
+      "reg_price_avg": 6.36,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_3.12_vs_median_13.96_$/kg"
+      ]
     },
     {
       "name": "Trempette de maïs Cedar",
@@ -3949,7 +3961,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 21.49,
-      "reg_price_avg": 6.36
+      "reg_price_avg": 6.36,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_3.12_vs_median_13.96_$/kg"
+      ]
     },
     {
       "name": "Trempette de champignon Cedar",
@@ -3971,7 +3987,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 21.49,
-      "reg_price_avg": 6.36
+      "reg_price_avg": 6.36,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_3.12_vs_median_13.96_$/kg"
+      ]
     },
     {
       "name": "Pâte de tomate Unico",

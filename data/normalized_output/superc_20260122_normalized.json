@@ -308,7 +308,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 29.99,
-      "reg_price_avg": 6.12
+      "reg_price_avg": 6.12,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.51_vs_median_2.49_$/L"
+      ]
     },
     {
       "name": "Biscuit Ritz Christie",
@@ -523,7 +527,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.31_vs_median_1.35_$/L"
+      ]
     },
     {
       "name": "Légume surgelé Arctic Gardens",
@@ -894,8 +902,10 @@
       "reg_price_avg": 2.26,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.0x"
-      ]
+        "cross_retailer_outlier_0.0x",
+        "unit_price_outlier_0.40_vs_median_8.85_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Capsules de café Tassimo Nabob café crema",
@@ -919,7 +929,8 @@
       "reg_price_avg": 21.42,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Café moulu Maxwell House",
@@ -1372,7 +1383,11 @@
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 16.99,
-      "reg_price_avg": 5.4
+      "reg_price_avg": 5.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.84_vs_median_7.48_$/kg"
+      ]
     },
     {
       "name": "Pommes de terre Selection",
@@ -2301,8 +2316,10 @@
       "reg_price_max": 54.99,
       "reg_price_avg": 15.39,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_2.14_vs_median_25.33_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Lanières de poulet",
@@ -2331,8 +2348,10 @@
       "reg_price_max": 54.99,
       "reg_price_avg": 13.32,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_2.14_vs_median_16.98_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Filet de morue du Pacifique",
@@ -3278,7 +3297,11 @@
       "qty_unit": "L",
       "reg_price_min": 0.18,
       "reg_price_max": 52.99,
-      "reg_price_avg": 20.65
+      "reg_price_avg": 20.65,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.97_vs_median_12.99_$/L"
+      ]
     },
     {
       "name": "Vin blanc",
@@ -3299,7 +3322,11 @@
       "qty_unit": "L",
       "reg_price_min": 0.18,
       "reg_price_max": 52.99,
-      "reg_price_avg": 20.65
+      "reg_price_avg": 20.65,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.97_vs_median_12.99_$/L"
+      ]
     },
     {
       "name": "Vin rosé",
@@ -3320,7 +3347,11 @@
       "qty_unit": "L",
       "reg_price_min": 0.18,
       "reg_price_max": 52.99,
-      "reg_price_avg": 20.65
+      "reg_price_avg": 20.65,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.97_vs_median_12.99_$/L"
+      ]
     },
     {
       "name": "Riz Bistro Express Ben’s Original",
@@ -3373,7 +3404,7 @@
       "price": 2.47,
       "regular_price": 4.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
+      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
       "comparable_name": "croustille",
       "unit_price": 15.83,
       "unit_type": "$/kg",
@@ -4371,8 +4402,10 @@
       "reg_price_max": 29.99,
       "reg_price_avg": 9.29,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_2.18_vs_median_10.93_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Eddoe",
@@ -4819,7 +4852,8 @@
       "reg_price_avg": 21.42,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Collation aux pommes Mott's Fruitsations",
@@ -4903,7 +4937,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Café glacé Starbucks",
@@ -5083,7 +5117,7 @@
       "price": 4.99,
       "regular_price": 6.49,
       "category": "Collations et confiseries",
-      "normalized_name": "Friandise chocolatée Reese minis Hershey's Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese'",
+      "normalized_name": "Friandise chocolatée Reese minis Hershey's Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese'",
       "comparable_name": "friandise",
       "unit_price": 29.35,
       "unit_type": "$/kg",
@@ -5179,8 +5213,10 @@
       "reg_price_max": 49.99,
       "reg_price_avg": 10.01,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_7.03_vs_median_37.84_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Barres Go Pure Leclerc",

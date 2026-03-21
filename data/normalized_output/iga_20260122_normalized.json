@@ -65,8 +65,10 @@
       "reg_price_max": 32.99,
       "reg_price_avg": 11.33,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_2.99_vs_median_17.61_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Bifteck d’aloyau ou de côte d’aloyau",
@@ -200,8 +202,10 @@
         "lb_kg_corrected_3.55x"
       ],
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.43_vs_median_1.76_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Fromage en tranches Kraft Singles (cheddar)",
@@ -289,7 +293,8 @@
       "reg_price_avg": 4.62,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pâtes alimentaires Barilla (Spaghettini)",
@@ -677,7 +682,7 @@
       "quantity": "200g",
       "price": 4.5,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
+      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
       "comparable_name": "croustille",
       "unit_price": 22.5,
       "unit_type": "$/kg",
@@ -1523,7 +1528,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.33_vs_median_1.35_$/L"
+      ]
     },
     {
       "name": "Marinades Compliments",
@@ -4130,8 +4139,10 @@
       "reg_price_max": 14.99,
       "reg_price_avg": 6.4,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_0.23_vs_median_1.35_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Tortilla Pom",
@@ -4507,8 +4518,10 @@
       "reg_price_max": 39.29,
       "reg_price_avg": 6.06,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_1.42_vs_median_16.64_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Mélange à sauce St-Hubert",
@@ -4532,8 +4545,10 @@
       "reg_price_max": 2.79,
       "reg_price_avg": 2.57,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.0x"
-      ]
+        "cross_retailer_outlier_0.0x",
+        "unit_price_outlier_1.42_vs_median_34.58_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Budweiser",
@@ -8380,7 +8395,8 @@
       "reg_price_avg": 21.42,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Tartinade Double Fruit",
@@ -8774,7 +8790,8 @@
       "reg_price_avg": 21.42,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Boisson à base de plantes Earth's Own Barista",

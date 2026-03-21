@@ -396,7 +396,8 @@
       "reg_price_avg": 6.77,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Bouchée de bagel surgelée Heinz Bagel Bites",
@@ -484,7 +485,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.25_vs_median_1.35_$/L"
+      ]
     },
     {
       "name": "Plat d'accompagnement Knorr Sidekicks",
@@ -1971,7 +1976,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Crème sure Sealtest",
@@ -3176,7 +3181,7 @@
       "price": 4.49,
       "regular_price": 4.79,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
+      "normalized_name": "Croustille Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
       "comparable_name": "croustille",
       "unit_price": 19.11,
       "unit_type": "$/kg",
@@ -5568,7 +5573,7 @@
       "price": 2.97,
       "regular_price": 4.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
+      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
       "comparable_name": "croustille",
       "unit_price": 14.85,
       "unit_type": "$/kg",
@@ -5776,7 +5781,8 @@
       "reg_price_avg": 15.37,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Essuie-tout Sponge Towels",
@@ -5802,7 +5808,8 @@
       "reg_price_avg": 14.95,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Mandarines Sumo",
@@ -7196,7 +7203,7 @@
       "regular_price": 11.99,
       "category": "Surgelés",
       "normalized_name": "Filet de poisson pané surgelé Blue Water",
-      "comparable_name": "filet de poisson pane surgele blue water",
+      "comparable_name": "filet de poisson pane surgele bluewater",
       "unit_price": 19.98,
       "unit_type": "$/kg",
       "qty_min": 0.5,
@@ -8182,7 +8189,7 @@
       "quantity": "600 g",
       "price": 5.99,
       "regular_price": 6.29,
-      "normalized_name": "Miche biologique blanche de Charlevoix À Chacun Son Pain tranché multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain",
+      "normalized_name": "Miche biologique blanche de Charlevoix À Chacun Son Pain tranché multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain",
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Miche tranchée biologique À Chacun Son Pain (La Multigrain ou La Blanche de Charlevoix)",
       "comparable_name": "pain",
@@ -8980,7 +8987,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Yogourt biologique Olympic",

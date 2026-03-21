@@ -198,7 +198,8 @@
       "reg_price_avg": 9.1,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Melon Canari",
@@ -314,8 +315,10 @@
         "lb_kg_corrected_3.83x"
       ],
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.57_vs_median_4.39_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Petite pomme de terre à chair jaune",
@@ -343,8 +346,10 @@
         "lb_kg_corrected_3.83x"
       ],
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.57_vs_median_4.39_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Margarine molle Becel",
@@ -692,7 +697,7 @@
       "quantity": "205-300 g",
       "price": 2.97,
       "regular_price": 4.49,
-      "normalized_name": "Croustille tortilla Tostitos Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
+      "normalized_name": "Croustille tortilla Tostitos Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles tortilla Tostitos ou croustilles Ruffles",
       "comparable_name": "croustille",
@@ -2578,8 +2583,10 @@
       "reg_price_max": 52.99,
       "reg_price_avg": 20.65,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.25_vs_median_12.99_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Vin blanc Christophe Dalbray",
@@ -2606,8 +2613,10 @@
       "reg_price_max": 52.99,
       "reg_price_avg": 20.65,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.25_vs_median_12.99_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Confiture Bonne Maman",
@@ -2654,8 +2663,10 @@
       "reg_price_max": 52.99,
       "reg_price_avg": 20.65,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.25_vs_median_12.99_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Vin blanc Vinea",
@@ -2682,8 +2693,10 @@
       "reg_price_max": 52.99,
       "reg_price_avg": 20.65,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.25_vs_median_12.99_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Gruau Quaker",
@@ -3129,8 +3142,10 @@
       "reg_price_avg": 5.86,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.92_vs_median_16.67_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Barres tendres Quaker Dipps",
@@ -3153,8 +3168,10 @@
       "reg_price_avg": 5.86,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.0x"
-      ]
+        "cross_retailer_outlier_0.0x",
+        "unit_price_outlier_0.84_vs_median_16.67_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Dessert glacé Nestlé Parlour",
@@ -3470,7 +3487,8 @@
       "reg_price_avg": 12.52,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.0x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Micro croissants La Petite Bretonne",
@@ -4306,8 +4324,10 @@
       "reg_price_avg": 6.18,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.89_vs_median_9.80_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Litière Selection",
@@ -4408,8 +4428,10 @@
       "reg_price_max": 16.99,
       "reg_price_avg": 5.4,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.03_vs_median_7.48_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Escalopettes de poulet Selection",
@@ -4538,7 +4560,11 @@
       "qty_unit": "kg",
       "reg_price_min": 2.49,
       "reg_price_max": 7.99,
-      "reg_price_avg": 4.32
+      "reg_price_avg": 4.32,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_3.28_vs_median_19.13_$/kg"
+      ]
     },
     {
       "name": "Grenade",
@@ -4608,8 +4634,10 @@
       "reg_price_avg": 13.32,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.0x"
-      ]
+        "cross_retailer_outlier_0.0x",
+        "unit_price_outlier_0.34_vs_median_16.98_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Cuisses de poulet Zabihah Halal",
@@ -6258,7 +6286,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Bière Sapporo",
@@ -6364,7 +6392,7 @@
       "qty_unit": "kg",
       "reg_price_min": 5.29,
       "reg_price_max": 7.99,
-      "reg_price_avg": 6.31
+      "reg_price_avg": 6.32
     },
     {
       "name": "Sous-marin garni de viandes froides",

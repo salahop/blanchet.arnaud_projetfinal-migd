@@ -3809,7 +3809,8 @@
       "reg_price_avg": 6.99,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Œufs blancs cocon’md Burnbrae",
@@ -4334,7 +4335,11 @@
       "qty_unit": "kg",
       "reg_price_min": 5.49,
       "reg_price_max": 22.99,
-      "reg_price_avg": 14.96
+      "reg_price_avg": 14.96,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_3.50_vs_median_15.98_$/kg"
+      ]
     },
     {
       "name": "Boissons PepsiCo",
@@ -4384,7 +4389,7 @@
       "page": 8,
       "quantity": "180-235 g",
       "price": 7.0,
-      "normalized_name": "Croustille de tortilla Doritos Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
+      "normalized_name": "Croustille de tortilla Doritos Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Ruffles ou croustilles de tortilla Doritos",
       "comparable_name": "croustille",
@@ -4560,8 +4565,10 @@
       "reg_price_max": 24.99,
       "reg_price_avg": 10.41,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_4.86_vs_median_34.95_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Produits de charcuterie Deli Best Schneiders",
@@ -4584,8 +4591,10 @@
       "reg_price_avg": 10.41,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.0x"
-      ]
+        "cross_retailer_outlier_0.0x",
+        "unit_price_outlier_0.47_vs_median_34.95_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Produit de fromage à la crème Philadelphia",
@@ -4999,7 +5008,11 @@
       "qty_unit": "L",
       "reg_price_min": 3.79,
       "reg_price_max": 8.49,
-      "reg_price_avg": 6.14
+      "reg_price_avg": 6.14,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.62_vs_median_7.00_$/L"
+      ]
     },
     {
       "name": "Gatorade",
@@ -5065,7 +5078,11 @@
       "qty_unit": "L",
       "reg_price_min": 3.79,
       "reg_price_max": 8.49,
-      "reg_price_avg": 6.14
+      "reg_price_avg": 6.14,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.62_vs_median_7.00_$/L"
+      ]
     },
     {
       "name": "Lipton",
@@ -5360,7 +5377,7 @@
       "quantity": "177g - 235g",
       "price": 4.0,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
+      "normalized_name": "Croustille Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
       "comparable_name": "croustille",
       "unit_price": 22.6,
       "unit_type": "$/kg",

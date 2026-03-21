@@ -268,7 +268,8 @@
       "reg_price_avg": 6.4,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Fromage P'tit Québec",
@@ -768,7 +769,8 @@
       "reg_price_avg": 5.62,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pitahaya (fruit du dragon)",
@@ -2203,7 +2205,8 @@
       "reg_price_avg": 21.42,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.0x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Vinaigrette Selection",
@@ -2420,7 +2423,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 7.49,
-      "reg_price_avg": 3.53
+      "reg_price_avg": 3.53,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.23_vs_median_1.79_$/kg"
+      ]
     },
     {
       "name": "Chou frisé coupé Harvest Fresh",

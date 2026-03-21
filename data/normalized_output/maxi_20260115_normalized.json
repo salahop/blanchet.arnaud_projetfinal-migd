@@ -108,7 +108,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.29,
       "reg_price_max": 29.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.77_vs_median_9.40_$/kg"
+      ]
     },
     {
       "name": "Côtelettes de porc (combinaison de coupes)",
@@ -152,8 +156,10 @@
       "reg_price_max": 13.99,
       "reg_price_avg": 5.54,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_0.41_vs_median_1.76_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Boeuf haché mi-maigre",
@@ -1472,7 +1478,7 @@
       "page": 2,
       "quantity": "180-200g ou 190-200g ou 210-275g",
       "price": 3.88,
-      "normalized_name": "Croustille Ruffles Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
+      "normalized_name": "Croustille Ruffles Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Ruffles ou Miss Vickie's ou tortillas Doritos",
       "comparable_name": "croustille",
@@ -1493,7 +1499,7 @@
       "page": 2,
       "quantity": "180-200g ou 190-200g ou 210-275g",
       "price": 3.88,
-      "normalized_name": "Croustille Miss Vickie's Doritos Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
+      "normalized_name": "Croustille Miss Vickie's Doritos Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Ruffles ou Miss Vickie's ou tortillas Doritos",
       "comparable_name": "croustille",
@@ -3595,7 +3601,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Carré Rice Krispies Kellogg's",
@@ -4235,7 +4241,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Farine Robin Hood",
@@ -4790,7 +4796,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Légumes surgelés Arctic Gardens",
@@ -4853,7 +4859,8 @@
       "reg_price_avg": 5.86,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Boisson aux amandes Earth's Own",
@@ -4936,7 +4943,8 @@
       "reg_price_avg": 23.72,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Mouchoir PC",
@@ -5756,7 +5764,11 @@
       "qty_unit": "L",
       "reg_price_min": 0.49,
       "reg_price_max": 17.49,
-      "reg_price_avg": 5.43
+      "reg_price_avg": 5.43,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.94_vs_median_12.50_$/kg"
+      ]
     },
     {
       "name": "Regular ripple cut chips sans nom",
@@ -6736,7 +6748,11 @@
       "qty_unit": "kg",
       "reg_price_min": 2.49,
       "reg_price_max": 23.99,
-      "reg_price_avg": 8.76
+      "reg_price_avg": 8.76,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_3.00_vs_median_13.31_$/kg"
+      ]
     },
     {
       "name": "Sauce pour pâtes PC",
@@ -6758,8 +6774,10 @@
       "reg_price_max": 39.29,
       "reg_price_avg": 6.06,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.77_vs_median_8.66_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Barre de fromage sans nom",
@@ -6781,8 +6799,10 @@
       "reg_price_max": 19.99,
       "reg_price_avg": 5.86,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.25_vs_median_16.67_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Liquide lave-glace sans nom",
@@ -6825,7 +6845,8 @@
       "reg_price_avg": 14.95,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Amandes enrobées de chocolat au lait PC",
@@ -6892,8 +6913,10 @@
       "reg_price_max": 11.99,
       "reg_price_avg": 4.96,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.25_vs_median_15.31_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Vinaigre blanc pur sans nom Format Club",
@@ -6916,8 +6939,10 @@
       "reg_price_avg": 6.51,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.06_vs_median_1.60_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Beurre d’arachide sans nom",
@@ -6990,8 +7015,10 @@
       "reg_price_max": 13.79,
       "reg_price_avg": 6.9,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.56_vs_median_6.73_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Beurre de campagne baratté PC",
@@ -7011,7 +7038,11 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 11.49,
-      "reg_price_avg": 8.0
+      "reg_price_avg": 8.0,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_3.30_vs_median_15.40_$/kg"
+      ]
     },
     {
       "name": "Huile d'olive extra-vierge PC",
@@ -7053,8 +7084,10 @@
       "reg_price_max": 7.79,
       "reg_price_avg": 5.18,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.00_vs_median_5.98_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Farine sans nom",
@@ -7120,7 +7153,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.49,
       "reg_price_max": 12.49,
-      "reg_price_avg": 5.28
+      "reg_price_avg": 5.28,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.03_vs_median_12.50_$/kg"
+      ]
     },
     {
       "name": "Jus de pomme PC",
@@ -7206,7 +7243,8 @@
       "reg_price_avg": 7.16,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Petits pains naan ronds traditionnels PC",

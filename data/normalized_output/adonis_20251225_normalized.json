@@ -607,7 +607,7 @@
       "regular_price": 15.99,
       "category": "Viandes et volailles",
       "normalized_name": "Côtelettes d’agneau marinée",
-      "comparable_name": "cotelettes d'agneau marinee",
+      "comparable_name": "cotelette d'agneau marinee",
       "unit_price": 24.23,
       "unit_type": "$/kg",
       "qty_min": 0.4536,
@@ -3531,7 +3531,8 @@
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x",
         "unit_vs_$/kg"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Sandwich shawarma de boeuf",
@@ -3557,7 +3558,8 @@
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x",
         "unit_vs_$/kg"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Gâteaux en morceaux",
@@ -4148,7 +4150,7 @@
       "quantity": "177-235 g",
       "price": 4.0,
       "regular_price": 5.29,
-      "normalized_name": "Croustille Lay's Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
+      "normalized_name": "Croustille Lay's Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Lay's ou Miss Vickie's",
       "comparable_name": "croustille",
@@ -4170,7 +4172,7 @@
       "quantity": "177-235 g",
       "price": 4.0,
       "regular_price": 5.29,
-      "normalized_name": "Croustille Miss Vickie's Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
+      "normalized_name": "Croustille Miss Vickie's Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Lay's ou Miss Vickie's",
       "comparable_name": "croustille",
@@ -4202,7 +4204,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.25_vs_median_1.35_$/L"
+      ]
     },
     {
       "name": "Pepsi",

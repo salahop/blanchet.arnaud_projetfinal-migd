@@ -616,7 +616,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.29_vs_median_1.35_$/L"
+      ]
     },
     {
       "name": "Eau de source Eska",
@@ -637,7 +641,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.29_vs_median_1.35_$/L"
+      ]
     },
     {
       "name": "Croustilles Lay’s",
@@ -699,7 +707,11 @@
       "qty_unit": "L",
       "reg_price_min": 3.49,
       "reg_price_max": 82.29,
-      "reg_price_avg": 33.53
+      "reg_price_avg": 33.53,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.90_vs_median_4.46_$/L"
+      ]
     },
     {
       "name": "Michelob Ultra",
@@ -720,7 +732,11 @@
       "qty_unit": "L",
       "reg_price_min": 3.49,
       "reg_price_max": 82.29,
-      "reg_price_avg": 33.53
+      "reg_price_avg": 33.53,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.90_vs_median_4.46_$/L"
+      ]
     },
     {
       "name": "Bud Light",
@@ -741,7 +757,11 @@
       "qty_unit": "L",
       "reg_price_min": 23.69,
       "reg_price_max": 73.98,
-      "reg_price_avg": 39.67
+      "reg_price_avg": 39.67,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.90_vs_median_4.17_$/L"
+      ]
     },
     {
       "name": "Pepsi",
@@ -835,7 +855,8 @@
       "reg_price_avg": 3.09,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Grenade",
@@ -1469,7 +1490,7 @@
       "normalized_name": "Marmelade Dora",
       "category": "Condiments et sauces",
       "_split_from": "Confiture, marmelade, gelée ou tartinade Dora",
-      "comparable_name": "marmelade cora",
+      "comparable_name": "marmelade dora",
       "unit_price": 8.0,
       "unit_type": "$/L",
       "qty_min": 0.5,
@@ -3085,7 +3106,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "sans nom mobile",

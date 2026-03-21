@@ -905,8 +905,10 @@
       "reg_price_max": 12.49,
       "reg_price_avg": 5.28,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_2.47_vs_median_12.50_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Trempette de pois chiche Cedar",
@@ -930,8 +932,10 @@
       "reg_price_max": 21.49,
       "reg_price_avg": 6.36,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_2.47_vs_median_13.96_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Sardines Phoenicia",
@@ -2411,7 +2415,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.13,
       "reg_price_max": 19.99,
-      "reg_price_avg": 5.27
+      "reg_price_avg": 5.27,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.00_vs_median_4.39_$/kg"
+      ]
     },
     {
       "name": "Poire Bosc",
@@ -2437,7 +2445,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.13,
       "reg_price_max": 19.99,
-      "reg_price_avg": 5.27
+      "reg_price_avg": 5.27,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.00_vs_median_4.39_$/kg"
+      ]
     },
     {
       "name": "Poire rouge",
@@ -2463,7 +2475,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.13,
       "reg_price_max": 19.99,
-      "reg_price_avg": 5.27
+      "reg_price_avg": 5.27,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.00_vs_median_4.39_$/kg"
+      ]
     },
     {
       "name": "Pomme Granny Smith",
@@ -2489,7 +2505,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.36,
       "reg_price_max": 19.99,
-      "reg_price_avg": 4.63
+      "reg_price_avg": 4.63,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.00_vs_median_4.39_$/kg"
+      ]
     },
     {
       "name": "Pomme Rouge Délicieuse",
@@ -2515,7 +2535,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.36,
       "reg_price_max": 19.99,
-      "reg_price_avg": 4.63
+      "reg_price_avg": 4.63,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.00_vs_median_4.39_$/kg"
+      ]
     },
     {
       "name": "Pomme Cripps Pink",
@@ -2541,7 +2565,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.36,
       "reg_price_max": 19.99,
-      "reg_price_avg": 4.63
+      "reg_price_avg": 4.63,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.00_vs_median_4.39_$/kg"
+      ]
     },
     {
       "name": "Pomme Red Delicious",
@@ -5361,7 +5389,7 @@
       "page": 8,
       "quantity": "142-200g",
       "regular_price": 5.49,
-      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
+      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Miss Vickie's ou Pop Corners",
       "comparable_name": "croustille",

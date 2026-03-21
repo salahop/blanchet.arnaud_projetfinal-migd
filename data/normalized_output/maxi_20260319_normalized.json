@@ -38,16 +38,16 @@
       "comparable_name": "oeuf",
       "unit_price": 0.25,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ],
       "qty_min": 1.0,
       "qty_max": 30.0,
       "qty_avg": 13.1875,
       "qty_unit": "unit",
       "reg_price_min": 1.79,
       "reg_price_max": 32.99,
-      "reg_price_avg": 7.92
+      "reg_price_avg": 7.92,
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Rôti de bas de palette désossé",
@@ -609,16 +609,16 @@
       "comparable_name": "vinaigre",
       "unit_price": 0.44,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ],
       "qty_min": 0.2,
       "qty_max": 4.0,
       "qty_avg": 2.1569,
       "qty_unit": "L",
       "reg_price_min": 2.39,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.51
+      "reg_price_avg": 6.51,
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Charcuteries tranchées Olymel",
@@ -1793,16 +1793,17 @@
       "comparable_name": "thon",
       "unit_price": 5.88,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.05,
       "qty_max": 0.552,
       "qty_avg": 0.2081,
       "qty_unit": "kg",
       "reg_price_min": 1.29,
       "reg_price_max": 41.65,
-      "reg_price_avg": 7.5
+      "reg_price_avg": 7.5,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Eau de source naturelle PC",
@@ -1816,16 +1817,18 @@
       "comparable_name": "eau",
       "unit_price": 0.25,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.11,
       "qty_max": 14.0,
       "qty_avg": 5.1441,
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.25_vs_median_1.35_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Trousse-repas Lunchmate Schneiders",
@@ -2157,7 +2160,11 @@
       "qty_unit": "L",
       "reg_price_min": 3.49,
       "reg_price_max": 82.29,
-      "reg_price_avg": 33.53
+      "reg_price_avg": 33.53,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.91_vs_median_4.46_$/L"
+      ]
     },
     {
       "name": "Sleeman Light",
@@ -2180,7 +2187,11 @@
       "qty_unit": "L",
       "reg_price_min": 3.49,
       "reg_price_max": 82.29,
-      "reg_price_avg": 33.53
+      "reg_price_avg": 33.53,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.91_vs_median_4.46_$/L"
+      ]
     },
     {
       "name": "Bière Archibald",
@@ -2483,16 +2494,16 @@
       "comparable_name": "ananas",
       "unit_price": 4.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ],
       "qty_min": 1.0,
       "qty_max": 1.0,
       "qty_avg": 1.0,
       "qty_unit": "unit",
       "reg_price_min": 2.79,
       "reg_price_max": 6.99,
-      "reg_price_avg": 5.62
+      "reg_price_avg": 5.62,
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Radis en botte",
@@ -2881,7 +2892,11 @@
       "qty_unit": "unit",
       "reg_price_min": 1.99,
       "reg_price_max": 8.99,
-      "reg_price_avg": 5.68
+      "reg_price_avg": 5.68,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_5.51_vs_median_28.10_$/kg"
+      ]
     },
     {
       "name": "Laitue frisée rouge",
@@ -2903,7 +2918,11 @@
       "qty_unit": "unit",
       "reg_price_min": 1.99,
       "reg_price_max": 8.99,
-      "reg_price_avg": 5.68
+      "reg_price_avg": 5.68,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_5.51_vs_median_28.10_$/kg"
+      ]
     },
     {
       "name": "Tomates sur vigne",
@@ -3700,17 +3719,18 @@
       "comparable_name": "pain",
       "unit_price": 0.22,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low",
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.1,
       "qty_max": 1.65,
       "qty_avg": 0.5254,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 16.99,
-      "reg_price_avg": 5.4
+      "reg_price_avg": 5.4,
+      "_anomaly_flags": [
+        "implausible_unit_price_low",
+        "cross_retailer_outlier_0.1x"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pâte à tarte sans nom format club",
@@ -3730,7 +3750,7 @@
       "qty_unit": "kg",
       "reg_price_min": 5.29,
       "reg_price_max": 7.99,
-      "reg_price_avg": 6.31
+      "reg_price_avg": 6.32
     },
     {
       "name": "Saucisson de pepperoni",
@@ -4053,16 +4073,16 @@
       "comparable_name": "cretons",
       "unit_price": 5.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.1,
       "qty_max": 0.55,
       "qty_avg": 0.2446,
       "qty_unit": "kg",
       "reg_price_min": 2.29,
       "reg_price_max": 7.49,
-      "reg_price_avg": 6.17
+      "reg_price_avg": 6.17,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Charcuterie tranchée Caserta Roma",
@@ -4665,16 +4685,17 @@
       "comparable_name": "friandise",
       "unit_price": 8.0,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.028,
       "qty_max": 2.25,
       "qty_avg": 0.2221,
       "qty_unit": "kg",
       "reg_price_min": 1.25,
       "reg_price_max": 36.99,
-      "reg_price_avg": 7.58
+      "reg_price_avg": 7.58,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Arachide grillée à sec",
@@ -5703,16 +5724,16 @@
       "comparable_name": "oeuf",
       "unit_price": 0.42,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ],
       "qty_min": 1.0,
       "qty_max": 30.0,
       "qty_avg": 13.1875,
       "qty_unit": "unit",
       "reg_price_min": 1.79,
       "reg_price_max": 32.99,
-      "reg_price_avg": 7.92
+      "reg_price_avg": 7.92,
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Jus zéro sucre Minute Maid",
@@ -5754,7 +5775,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Friandise Twizzlers",
@@ -5769,16 +5790,18 @@
       "comparable_name": "friandise",
       "unit_price": 6.61,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.028,
       "qty_max": 2.25,
       "qty_avg": 0.2221,
       "qty_unit": "kg",
       "reg_price_min": 1.25,
       "reg_price_max": 36.99,
-      "reg_price_avg": 7.58
+      "reg_price_avg": 7.58,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_6.61_vs_median_27.45_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Friandise Jolly Rancher",
@@ -5793,16 +5816,18 @@
       "comparable_name": "friandise",
       "unit_price": 6.61,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ],
       "qty_min": 0.028,
       "qty_max": 2.25,
       "qty_avg": 0.2221,
       "qty_unit": "kg",
       "reg_price_min": 1.25,
       "reg_price_max": 36.99,
-      "reg_price_avg": 7.58
+      "reg_price_avg": 7.58,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_6.61_vs_median_27.45_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Riz Ben's Original prêt en 2 minutes",
@@ -5856,16 +5881,16 @@
       "comparable_name": "riz",
       "unit_price": 29.41,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_5.5x"
-      ],
       "qty_min": 0.062,
       "qty_max": 8.0,
       "qty_avg": 2.3877,
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 23.99,
-      "reg_price_avg": 10.23
+      "reg_price_avg": 10.23,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_5.5x"
+      ]
     },
     {
       "name": "Barre énergisante Clif",
@@ -6037,16 +6062,17 @@
       "comparable_name": "lingette",
       "unit_price": 3.75,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 1.0,
       "qty_max": 56.0,
       "qty_avg": 3.3913,
       "qty_unit": "unit",
       "reg_price_min": 6.29,
       "reg_price_max": 41.99,
-      "reg_price_avg": 23.72
+      "reg_price_avg": 23.72,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Soins capillaires Whole Blends Garnier",
@@ -6079,16 +6105,18 @@
       "comparable_name": "bouillon",
       "unit_price": 0.01,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.0x"
-      ],
       "qty_min": 0.23,
       "qty_max": 225.0,
       "qty_avg": 9.7969,
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 4.91
+      "reg_price_avg": 4.91,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.0x",
+        "unit_price_outlier_0.01_vs_median_2.72_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pâtes Chef Boyardee",
@@ -6961,22 +6989,22 @@
       "page": 9,
       "quantity": "unité",
       "price": 2.0,
-      "normalized_name": "Croustille nature Lay'",
+      "normalized_name": "Croustille nature Lay' Lay'",
       "category": "Collations et confiseries",
       "_split_from": "Chips Lay's ou eau de coco Rubicon",
       "comparable_name": "croustille",
       "unit_price": 2.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "likely_multipack(ratio=4.8x)"
-      ],
       "qty_min": 0.01,
       "qty_max": 0.75,
       "qty_avg": 0.2237,
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 11.99,
-      "reg_price_avg": 4.96
+      "reg_price_avg": 4.96,
+      "_anomaly_flags": [
+        "likely_multipack(ratio=4.8x)"
+      ]
     },
     {
       "name": "Haricot sec Clic",
@@ -7047,16 +7075,16 @@
       "comparable_name": "datte",
       "unit_price": 6.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.102,
       "qty_max": 2.0,
       "qty_avg": 0.9123,
       "qty_unit": "kg",
       "reg_price_min": 1.4,
       "reg_price_max": 39.99,
-      "reg_price_avg": 12.75
+      "reg_price_avg": 12.75,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Couscous Zinda",
@@ -7740,16 +7768,16 @@
       "comparable_name": "melange a sauce",
       "unit_price": 113.64,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.025,
       "qty_max": 0.907,
       "qty_avg": 0.0901,
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 2.79,
-      "reg_price_avg": 2.57
+      "reg_price_avg": 2.57,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Bouillon liquide Bovril poulet",
@@ -7763,16 +7791,16 @@
       "comparable_name": "bouillon",
       "unit_price": 10.0,
       "unit_type": "$/L",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_5.2x"
-      ],
       "qty_min": 0.23,
       "qty_max": 225.0,
       "qty_avg": 9.7969,
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 4.91
+      "reg_price_avg": 4.91,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_5.2x"
+      ]
     },
     {
       "name": "Fondue chinoise Bovril",
@@ -7803,16 +7831,16 @@
       "comparable_name": "huile",
       "unit_price": 5.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ],
       "qty_min": 0.03,
       "qty_max": 3.0,
       "qty_avg": 1.9183,
       "qty_unit": "L",
       "reg_price_min": 5.99,
       "reg_price_max": 53.99,
-      "reg_price_avg": 14.83
+      "reg_price_avg": 14.83,
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Recharges Air Wick (huiles essentielles) – recharges pour diffuseur branchable",
@@ -7847,16 +7875,16 @@
       "comparable_name": "bouillon",
       "unit_price": 72.46,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.23,
       "qty_max": 225.0,
       "qty_avg": 9.7969,
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 4.91
+      "reg_price_avg": 4.91,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Cube de bouillon Knorr",
@@ -7871,16 +7899,16 @@
       "comparable_name": "bouillon",
       "unit_price": 72.46,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.23,
       "qty_max": 225.0,
       "qty_avg": 9.7969,
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 4.91
+      "reg_price_avg": 4.91,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Mélange à sauce déshydraté Knorr",
@@ -7895,16 +7923,16 @@
       "comparable_name": "melange a sauce",
       "unit_price": 72.46,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.025,
       "qty_max": 0.907,
       "qty_avg": 0.0901,
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 2.79,
-      "reg_price_avg": 2.57
+      "reg_price_avg": 2.57,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Mélange à bouillon Knorr",
@@ -7919,16 +7947,16 @@
       "comparable_name": "bouillon",
       "unit_price": 72.46,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.23,
       "qty_max": 225.0,
       "qty_avg": 9.7969,
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 4.91
+      "reg_price_avg": 4.91,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Pâte Veloutine",
@@ -7943,17 +7971,17 @@
       "comparable_name": "pate",
       "unit_price": 72.46,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high",
-        "cross_retailer_outlier_5.8x"
-      ],
       "qty_min": 0.024,
       "qty_max": 3.5,
       "qty_avg": 0.4846,
       "qty_unit": "kg",
       "reg_price_min": 1.29,
       "reg_price_max": 29.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_anomaly_flags": [
+        "implausible_unit_price_high",
+        "cross_retailer_outlier_5.8x"
+      ]
     },
     {
       "name": "Mélange à sauce Veloutine",
@@ -7968,16 +7996,16 @@
       "comparable_name": "melange a sauce",
       "unit_price": 72.46,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.025,
       "qty_max": 0.907,
       "qty_avg": 0.0901,
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 2.79,
-      "reg_price_avg": 2.57
+      "reg_price_avg": 2.57,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Bouillon liquide OXO",
@@ -7992,16 +8020,16 @@
       "comparable_name": "bouillon",
       "unit_price": 72.46,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.23,
       "qty_max": 225.0,
       "qty_avg": 9.7969,
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 4.91
+      "reg_price_avg": 4.91,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Cube de bouillon OXO",
@@ -8016,16 +8044,16 @@
       "comparable_name": "bouillon",
       "unit_price": 72.46,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.23,
       "qty_max": 225.0,
       "qty_avg": 9.7969,
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 4.91
+      "reg_price_avg": 4.91,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Mélange à sauce déshydraté OXO",
@@ -8040,16 +8068,16 @@
       "comparable_name": "melange a sauce",
       "unit_price": 72.46,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.025,
       "qty_max": 0.907,
       "qty_avg": 0.0901,
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 2.79,
-      "reg_price_avg": 2.57
+      "reg_price_avg": 2.57,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Mélange à bouillon OXO",
@@ -8064,16 +8092,16 @@
       "comparable_name": "bouillon",
       "unit_price": 72.46,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.23,
       "qty_max": 225.0,
       "qty_avg": 9.7969,
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 4.91
+      "reg_price_avg": 4.91,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Bouillon liquide Ina Muga",
@@ -8088,16 +8116,16 @@
       "comparable_name": "bouillon",
       "unit_price": 72.46,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.23,
       "qty_max": 225.0,
       "qty_avg": 9.7969,
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 4.91
+      "reg_price_avg": 4.91,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Cube de bouillon Ina Muga",
@@ -8112,16 +8140,16 @@
       "comparable_name": "bouillon",
       "unit_price": 72.46,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.23,
       "qty_max": 225.0,
       "qty_avg": 9.7969,
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 4.91
+      "reg_price_avg": 4.91,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Mélange à sauce déshydraté Ina Muga",
@@ -8136,16 +8164,16 @@
       "comparable_name": "melange a sauce",
       "unit_price": 72.46,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.025,
       "qty_max": 0.907,
       "qty_avg": 0.0901,
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 2.79,
-      "reg_price_avg": 2.57
+      "reg_price_avg": 2.57,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Mélange à bouillon Ina Muga",
@@ -8160,16 +8188,16 @@
       "comparable_name": "bouillon",
       "unit_price": 72.46,
       "unit_type": "$/kg",
-      "_anomaly_flags": [
-        "implausible_unit_price_high"
-      ],
       "qty_min": 0.23,
       "qty_max": 225.0,
       "qty_avg": 9.7969,
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 4.91
+      "reg_price_avg": 4.91,
+      "_anomaly_flags": [
+        "implausible_unit_price_high"
+      ]
     },
     {
       "name": "Assainisseur d’air Air Wick",
@@ -8243,16 +8271,16 @@
       "comparable_name": "nettoyant",
       "unit_price": 5.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L_$/kg"
-      ],
       "qty_min": 0.163,
       "qty_max": 6.4,
       "qty_avg": 1.252,
       "qty_unit": "L",
       "reg_price_min": 1.79,
       "reg_price_max": 47.49,
-      "reg_price_avg": 7.58
+      "reg_price_avg": 7.58,
+      "_anomaly_flags": [
+        "unit_vs_$/L_$/kg"
+      ]
     },
     {
       "name": "Déboucheur Drano",
@@ -8303,16 +8331,16 @@
       "comparable_name": "nettoyant",
       "unit_price": 5.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L_$/kg"
-      ],
       "qty_min": 0.163,
       "qty_max": 6.4,
       "qty_avg": 1.252,
       "qty_unit": "L",
       "reg_price_min": 1.79,
       "reg_price_max": 47.49,
-      "reg_price_avg": 7.58
+      "reg_price_avg": 7.58,
+      "_anomaly_flags": [
+        "unit_vs_$/L_$/kg"
+      ]
     },
     {
       "name": "Rince-bouche Listerine",
@@ -8326,16 +8354,16 @@
       "comparable_name": "rince-bouche",
       "unit_price": 5.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/L"
-      ],
       "qty_min": 0.5,
       "qty_max": 1.0,
       "qty_avg": 0.875,
       "qty_unit": "L",
       "reg_price_min": 5.99,
       "reg_price_max": 11.49,
-      "reg_price_avg": 8.29
+      "reg_price_avg": 8.29,
+      "_anomaly_flags": [
+        "unit_vs_$/L"
+      ]
     },
     {
       "name": "Céréales Kellogg’s (certaines variétés)",
@@ -8376,7 +8404,11 @@
       "qty_unit": "kg",
       "reg_price_min": 2.49,
       "reg_price_max": 3.49,
-      "reg_price_avg": 3.15
+      "reg_price_avg": 3.15,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.64_vs_median_11.99_$/kg"
+      ]
     },
     {
       "name": "Mélange à soupe Lipton",
@@ -8397,7 +8429,11 @@
       "qty_unit": "kg",
       "reg_price_min": 2.49,
       "reg_price_max": 3.49,
-      "reg_price_avg": 3.15
+      "reg_price_avg": 3.15,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.64_vs_median_11.99_$/kg"
+      ]
     },
     {
       "name": "Fromage brie double crème PC",
@@ -8462,16 +8498,17 @@
       "comparable_name": "croissant",
       "unit_price": 0.67,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ],
       "qty_min": 0.15,
       "qty_max": 1.2,
       "qty_avg": 0.4193,
       "qty_unit": "kg",
       "reg_price_min": 4.29,
       "reg_price_max": 11.99,
-      "reg_price_avg": 7.34
+      "reg_price_avg": 7.34,
+      "_anomaly_flags": [
+        "cross_retailer_outlier_0.2x"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Bacon PC",
@@ -8527,16 +8564,16 @@
       "comparable_name": "muffin",
       "unit_price": 0.42,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "implausible_unit_price_low"
-      ],
       "qty_min": 1.0,
       "qty_max": 12.0,
       "qty_avg": 5.2927,
       "qty_unit": "unit",
       "reg_price_min": 2.99,
       "reg_price_max": 11.99,
-      "reg_price_avg": 5.86
+      "reg_price_avg": 5.86,
+      "_anomaly_flags": [
+        "implausible_unit_price_low"
+      ]
     },
     {
       "name": "Liquide à vaisselle PC",
@@ -8787,16 +8824,16 @@
       "comparable_name": "fromage",
       "unit_price": 4.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.085,
       "qty_max": 1.18,
       "qty_avg": 0.3034,
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 37.99,
-      "reg_price_avg": 9.06
+      "reg_price_avg": 9.06,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Tartinade de fromage Cheez Whiz Kraft",
@@ -8832,16 +8869,16 @@
       "comparable_name": "fromage a la creme",
       "unit_price": 4.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.102,
       "qty_max": 0.54,
       "qty_avg": 0.2391,
       "qty_unit": "kg",
       "reg_price_min": 2.99,
       "reg_price_max": 8.49,
-      "reg_price_avg": 5.77
+      "reg_price_avg": 5.77,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Ensemble à fajita Old El Paso",
@@ -8957,16 +8994,16 @@
       "comparable_name": "nourriture",
       "unit_price": 8.0,
       "unit_type": "$/unit",
-      "_anomaly_flags": [
-        "unit_vs_$/kg"
-      ],
       "qty_min": 0.04,
       "qty_max": 18.1,
       "qty_avg": 2.5877,
       "qty_unit": "kg",
       "reg_price_min": 0.99,
       "reg_price_max": 29.99,
-      "reg_price_avg": 10.73
+      "reg_price_avg": 10.73,
+      "_anomaly_flags": [
+        "unit_vs_$/kg"
+      ]
     },
     {
       "name": "Carburant Esso",

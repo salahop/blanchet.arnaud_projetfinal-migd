@@ -373,8 +373,10 @@
       "reg_price_max": 52.99,
       "reg_price_avg": 20.65,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_2.31_vs_median_12.99_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Farine tout usage Five Roses ou Robin Hood",
@@ -2941,7 +2943,8 @@
       "_anomaly_flags": [
         "implausible_unit_price_low",
         "cross_retailer_outlier_0.0x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pain à hot-dog Pom Signature",
@@ -3315,8 +3318,10 @@
       "reg_price_max": 29.99,
       "reg_price_avg": 9.29,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.46_vs_median_3.71_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Jus réfrigéré Irrésistible",
@@ -4671,7 +4676,8 @@
       "reg_price_avg": 2.59,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Lobok",
@@ -5171,7 +5177,7 @@
       "price": 2.47,
       "regular_price": 2.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
+      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
       "comparable_name": "croustille",
       "unit_price": 15.83,
       "unit_type": "$/kg",

@@ -787,7 +787,7 @@
       "page": 2,
       "quantity": "191/200 g ou 95 g",
       "price": 2.0,
-      "normalized_name": "Croustille Minis Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
+      "normalized_name": "Croustille Minis Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
       "category": "Collations et confiseries",
       "_split_from": "Craquelins Cheez-It ou croustilles Minis Pringles",
       "comparable_name": "croustille",
@@ -1015,8 +1015,10 @@
       "reg_price_max": 10.99,
       "reg_price_avg": 4.91,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.0x"
-      ]
+        "cross_retailer_outlier_0.0x",
+        "unit_price_outlier_0.01_vs_median_2.72_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Margarine Becel",
@@ -1213,7 +1215,7 @@
       "quantity": "200 g",
       "price": 3.5,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
+      "normalized_name": "Croustille Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
       "comparable_name": "croustille",
       "unit_price": 17.5,
       "unit_type": "$/kg",
@@ -3714,7 +3716,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.29,
       "reg_price_max": 29.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.22_vs_median_9.40_$/kg"
+      ]
     },
     {
       "name": "Tartinade Paris Pâté",
@@ -4900,7 +4906,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.25,
       "reg_price_max": 36.99,
-      "reg_price_avg": 7.58
+      "reg_price_avg": 7.58,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_6.61_vs_median_27.45_$/kg"
+      ]
     },
     {
       "name": "Friandise Jolly Rancher",
@@ -4921,7 +4931,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.25,
       "reg_price_max": 36.99,
-      "reg_price_avg": 7.58
+      "reg_price_avg": 7.58,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_6.61_vs_median_27.45_$/kg"
+      ]
     },
     {
       "name": "Fruits surgelés PC Biologique",
@@ -5062,7 +5076,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Nourriture sèche pour chats IAMS",
@@ -5812,7 +5826,7 @@
       "page": 9,
       "quantity": "405/525 g",
       "price": 4.0,
-      "normalized_name": "Céréale All-Bran Kellogg's Special K Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat",
+      "normalized_name": "Céréale All-Bran Kellogg's Special K Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Kellogg's (All-Bran, Raisin Bran, Vector, Special K, Mini-Wheats, Crispix ou Muslix)",
       "comparable_name": "cereale",
@@ -5833,7 +5847,7 @@
       "page": 9,
       "quantity": "405/525 g",
       "price": 4.0,
-      "normalized_name": "Céréale Raisin Bran Kellogg's Special K Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat",
+      "normalized_name": "Céréale Raisin Bran Kellogg's Special K Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Kellogg's (All-Bran, Raisin Bran, Vector, Special K, Mini-Wheats, Crispix ou Muslix)",
       "comparable_name": "cereale",
@@ -5854,7 +5868,7 @@
       "page": 9,
       "quantity": "405/525 g",
       "price": 4.0,
-      "normalized_name": "Céréale Vector Kellogg's Special K Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat",
+      "normalized_name": "Céréale Vector Kellogg's Special K Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Kellogg's (All-Bran, Raisin Bran, Vector, Special K, Mini-Wheats, Crispix ou Muslix)",
       "comparable_name": "cereale",
@@ -5875,7 +5889,7 @@
       "page": 9,
       "quantity": "405/525 g",
       "price": 4.0,
-      "normalized_name": "Céréale Special K Kellogg's Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat",
+      "normalized_name": "Céréale Special K Kellogg's Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Kellogg's (All-Bran, Raisin Bran, Vector, Special K, Mini-Wheats, Crispix ou Muslix)",
       "comparable_name": "cereale",
@@ -5917,7 +5931,7 @@
       "page": 9,
       "quantity": "405/525 g",
       "price": 4.0,
-      "normalized_name": "Céréale Crispix Kellogg's Special K Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat",
+      "normalized_name": "Céréale Crispix Kellogg's Special K Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Kellogg's (All-Bran, Raisin Bran, Vector, Special K, Mini-Wheats, Crispix ou Muslix)",
       "comparable_name": "cereale",
@@ -5938,7 +5952,7 @@
       "page": 9,
       "quantity": "405/525 g",
       "price": 4.0,
-      "normalized_name": "Céréale Muslix Kellogg's Special K Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat",
+      "normalized_name": "Céréale Muslix Kellogg's Special K Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat Mini-Wheat",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Kellogg's (All-Bran, Raisin Bran, Vector, Special K, Mini-Wheats, Crispix ou Muslix)",
       "comparable_name": "cereale",
@@ -5960,7 +5974,7 @@
       "origin": "Canada",
       "quantity": "205-295 g ou 190/200 g",
       "price": 4.0,
-      "normalized_name": "Croustille de tortilla Tostitos Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
+      "normalized_name": "Croustille de tortilla Tostitos Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles de tortilla Tostitos ou croustilles Miss Vickie's",
       "comparable_name": "croustille",
@@ -6116,7 +6130,11 @@
       "qty_unit": "L",
       "reg_price_min": 3.19,
       "reg_price_max": 24.99,
-      "reg_price_avg": 8.09
+      "reg_price_avg": 8.09,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.76_vs_median_7.77_$/L"
+      ]
     },
     {
       "name": "Smartwater",
@@ -6627,8 +6645,10 @@
       "reg_price_max": 31.94,
       "reg_price_avg": 5.4,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.00_vs_median_10.42_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Épices sans nom",
@@ -6670,8 +6690,10 @@
       "reg_price_max": 41.49,
       "reg_price_avg": 15.94,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_5.00_vs_median_35.26_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Lanière de poulet surgelée",
@@ -6695,8 +6717,10 @@
       "reg_price_avg": 13.32,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.0x"
-      ]
+        "cross_retailer_outlier_0.0x",
+        "unit_price_outlier_0.55_vs_median_16.98_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pépite de poulet surgelée",
@@ -6720,8 +6744,10 @@
       "reg_price_avg": 13.32,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.0x"
-      ]
+        "cross_retailer_outlier_0.0x",
+        "unit_price_outlier_0.55_vs_median_16.98_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Burger de poulet surgelé",
@@ -6745,8 +6771,10 @@
       "reg_price_avg": 13.32,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.0x"
-      ]
+        "cross_retailer_outlier_0.0x",
+        "unit_price_outlier_0.55_vs_median_16.98_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Beurre sans nom",
@@ -6768,8 +6796,10 @@
       "reg_price_max": 11.49,
       "reg_price_avg": 8.0,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.0x"
-      ]
+        "cross_retailer_outlier_0.0x",
+        "unit_price_outlier_1.10_vs_median_15.40_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Lingettes pour bébés PC",
@@ -6792,7 +6822,8 @@
       "reg_price_avg": 23.72,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.0x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Mouchoirs 2 plis sans nom",
@@ -6855,8 +6886,10 @@
       "reg_price_avg": 6.77,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.67_vs_median_8.00_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Eau pétillante Calamondi",
@@ -6879,8 +6912,10 @@
       "reg_price_max": 14.99,
       "reg_price_avg": 6.4,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.18_vs_median_1.35_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Eau pétillante fraise PC Menu Bleu",
@@ -6903,8 +6938,10 @@
       "reg_price_max": 14.99,
       "reg_price_avg": 6.4,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.18_vs_median_1.35_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Soda club PC",
@@ -6960,8 +6997,10 @@
       "reg_price_max": 22.02,
       "reg_price_avg": 7.47,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.26_vs_median_17.18_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Saucisses fumées poulet sans nom Format Club",
@@ -6984,8 +7023,10 @@
       "reg_price_avg": 8.76,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.0x"
-      ]
+        "cross_retailer_outlier_0.0x",
+        "unit_price_outlier_0.67_vs_median_13.31_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Bière lager désalcoolisée rousse PC",
@@ -7008,8 +7049,10 @@
       "reg_price_max": 82.29,
       "reg_price_avg": 33.53,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.35_vs_median_4.46_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Bière lager désalcoolisée blonde PC",
@@ -7032,8 +7075,10 @@
       "reg_price_max": 82.29,
       "reg_price_avg": 33.53,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.35_vs_median_4.46_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Thé glacé sans nom",
@@ -7053,10 +7098,12 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71,
+      "reg_price_avg": 6.72,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.29_vs_median_1.83_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Gâteau au fromage PC",
@@ -7076,7 +7123,11 @@
       "qty_unit": "kg",
       "reg_price_min": 2.79,
       "reg_price_max": 35.99,
-      "reg_price_avg": 12.52
+      "reg_price_avg": 12.52,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_3.33_vs_median_15.69_$/kg"
+      ]
     },
     {
       "name": "Gnocchi PC",
@@ -7115,7 +7166,11 @@
       "qty_unit": "kg",
       "reg_price_min": 7.99,
       "reg_price_max": 7.99,
-      "reg_price_avg": 7.99
+      "reg_price_avg": 7.99,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.50_vs_median_11.96_$/kg"
+      ]
     },
     {
       "name": "Ailes de poulet sans nom",
@@ -7137,8 +7192,10 @@
       "reg_price_max": 22.99,
       "reg_price_avg": 14.96,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_2.20_vs_median_15.98_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Barres de chocolat PC",
@@ -7160,8 +7217,10 @@
       "reg_price_max": 19.99,
       "reg_price_avg": 5.86,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_3.33_vs_median_16.67_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Litière agglomérante pour chats sans nom",
@@ -7201,8 +7260,10 @@
       "reg_price_avg": 12.43,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.88_vs_median_8.74_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Café instantané Nescafé riche",

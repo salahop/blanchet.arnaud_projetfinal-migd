@@ -821,8 +821,10 @@
       "reg_price_max": 36.99,
       "reg_price_avg": 7.58,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.0x"
-      ]
+        "cross_retailer_outlier_0.0x",
+        "unit_price_outlier_0.24_vs_median_5.81_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Dessert glacé Breyers",
@@ -3843,7 +3845,7 @@
       "regular_price": 15.99,
       "category": "Poissons et fruits de mer",
       "normalized_name": "Filet de poisson pané surgelé BlueWater",
-      "comparable_name": "filet de poisson pane surgele blue water",
+      "comparable_name": "filet de poisson pane surgele bluewater",
       "unit_price": 26.65,
       "unit_type": "$/kg",
       "qty_min": 0.5,
@@ -4614,7 +4616,8 @@
       "reg_price_avg": 5.4,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Petit panini",
@@ -4872,7 +4875,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 37.99,
-      "reg_price_avg": 9.06
+      "reg_price_avg": 9.06,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_5.56_vs_median_24.95_$/kg"
+      ]
     },
     {
       "name": "Yogourt tube Liberté",
@@ -4915,8 +4922,10 @@
       "reg_price_max": 26.99,
       "reg_price_avg": 6.18,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_2.49_vs_median_14.97_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Yogourt Maison Riviera petit pot",
@@ -4961,8 +4970,10 @@
       "reg_price_max": 37.99,
       "reg_price_avg": 9.06,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_3.11_vs_median_24.95_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Yogourt Minigo",
@@ -5652,7 +5663,8 @@
       "reg_price_avg": 21.42,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Capsule de café K-Cup Van Houtte",
@@ -5677,7 +5689,8 @@
       "reg_price_avg": 21.42,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Chaudrée St-Hubert",
@@ -6005,7 +6018,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Pâte sans gluten Barilla",
@@ -6070,7 +6083,7 @@
       "qty_unit": "kg",
       "reg_price_min": 5.29,
       "reg_price_max": 7.99,
-      "reg_price_avg": 6.31
+      "reg_price_avg": 6.32
     },
     {
       "name": "Crème sure Sealtest",
@@ -6248,7 +6261,11 @@
       "qty_unit": "kg",
       "reg_price_min": 6.49,
       "reg_price_max": 6.79,
-      "reg_price_avg": 6.66
+      "reg_price_avg": 6.66,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_3.15_vs_median_22.38_$/kg"
+      ]
     },
     {
       "name": "Compote de fruits GoGo squeeZ",
@@ -7480,7 +7497,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Nettoyant pour le corps Live Clean",

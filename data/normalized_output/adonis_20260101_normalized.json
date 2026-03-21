@@ -113,7 +113,7 @@
       "qty_unit": "kg",
       "reg_price_min": 10.99,
       "reg_price_max": 11.99,
-      "reg_price_avg": 11.11
+      "reg_price_avg": 11.12
     },
     {
       "name": "Cubes de boeuf à ragoût",
@@ -598,8 +598,10 @@
       "reg_price_max": 14.99,
       "reg_price_avg": 6.4,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_0.33_vs_median_1.35_$/L"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Céréale sucrée General Mills",
@@ -3433,7 +3435,8 @@
       "reg_price_avg": 15.39,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Soupes Adonis",

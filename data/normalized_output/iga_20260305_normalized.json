@@ -938,8 +938,10 @@
       "reg_price_max": 8.49,
       "reg_price_avg": 5.77,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_3.69_vs_median_17.58_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Tomates Aylmer",
@@ -1000,7 +1002,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 37.99,
-      "reg_price_avg": 9.06
+      "reg_price_avg": 9.06,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_5.53_vs_median_24.95_$/kg"
+      ]
     },
     {
       "name": "Yogourt Yoplait",
@@ -2789,7 +2795,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Pitahaya (fruits du dragon)",

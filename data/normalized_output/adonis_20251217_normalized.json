@@ -752,7 +752,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 37.99,
-      "reg_price_avg": 9.06
+      "reg_price_avg": 9.06,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_5.49_vs_median_24.95_$/kg"
+      ]
     },
     {
       "name": "Fromage halloom Cedar",
@@ -1182,7 +1186,7 @@
       "quantity": "unité",
       "price": 3.33,
       "regular_price": 5.99,
-      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
+      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Miss Vickie's ou arachides grillées Planters",
       "comparable_name": "croustille",
@@ -2550,7 +2554,7 @@
       "qty_unit": "kg",
       "reg_price_min": 10.99,
       "reg_price_max": 11.99,
-      "reg_price_avg": 11.11
+      "reg_price_avg": 11.12
     },
     {
       "name": "Vivaneau entier",
@@ -4786,7 +4790,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.99,
       "reg_price_max": 21.49,
-      "reg_price_avg": 6.36
+      "reg_price_avg": 6.36,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.97_vs_median_13.96_$/kg"
+      ]
     },
     {
       "name": "Maïs en grain Cedar",
@@ -4810,8 +4818,10 @@
       "reg_price_max": 12.49,
       "reg_price_avg": 5.28,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_2.97_vs_median_12.50_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Fèves gourganes Cedar",

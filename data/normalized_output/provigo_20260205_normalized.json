@@ -147,8 +147,10 @@
       "reg_price_max": 46.27,
       "reg_price_avg": 15.52,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.0x"
-      ]
+        "cross_retailer_outlier_0.0x",
+        "unit_price_outlier_2.20_vs_median_50.00_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Sac d’avocats Délices du Marché",
@@ -172,7 +174,8 @@
       "reg_price_avg": 5.22,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Poivrons de serre Délices du Marché",
@@ -1369,7 +1372,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.33_vs_median_1.35_$/L"
+      ]
     },
     {
       "name": "Nourriture pour chats Whiskas",
@@ -1756,7 +1763,8 @@
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x",
         "likely_multipack(ratio=4.6x)"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Frites Cavendish",
@@ -2456,7 +2464,8 @@
       "reg_price_avg": 14.96,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Rouleaux californiens bento",
@@ -4305,7 +4314,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.79,
       "reg_price_max": 49.99,
-      "reg_price_avg": 10.01
+      "reg_price_avg": 10.01,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_6.36_vs_median_37.84_$/kg"
+      ]
     },
     {
       "name": "Colorant à café International Delight",
@@ -5486,7 +5499,7 @@
       "page": 11,
       "quantity": "180-235g",
       "price": 7.0,
-      "normalized_name": "Croustille de tortilla Doritos Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
+      "normalized_name": "Croustille de tortilla Doritos Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Ruffles ou croustilles de tortilla Doritos",
       "comparable_name": "croustille",
@@ -5521,7 +5534,8 @@
       "reg_price_avg": 12.52,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.0x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Seau de 30 morceaux d’ailes et pommes de terre en quartiers",
@@ -5817,7 +5831,7 @@
       "page": 11,
       "quantity": "180-200 g",
       "price": 4.5,
-      "normalized_name": "Craquelin Ritz Wheat Thin Wheat Thin Wheat Thin Wheat Thin Wheat Thin Wheat Thin Wheat Thin Wheat Thin Wheat Thin Wheat Thin Wheat Thin Wheat Thin Wheat Thin",
+      "normalized_name": "Craquelin Ritz Wheat Thin Wheat Thin Wheat Thin Wheat Thin Wheat Thin Wheat Thin Wheat Thin Wheat Thin Wheat Thin Wheat Thin Wheat Thin Wheat Thin Wheat Thin Wheat Thin",
       "category": "Collations et confiseries",
       "_split_from": "Craquelins Ritz ou Wheat Thins",
       "comparable_name": "craquelin",

@@ -860,8 +860,10 @@
       "reg_price_max": 19.99,
       "reg_price_avg": 5.8,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_2.20_vs_median_14.90_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Café instantané Nescafé",
@@ -1488,7 +1490,7 @@
       "price": 3.33,
       "regular_price": 5.29,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
+      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
       "comparable_name": "croustille",
       "unit_price": 16.65,
       "unit_type": "$/kg",
@@ -5331,7 +5333,7 @@
       "quantity": "130-235g",
       "price": 3.0,
       "regular_price": 4.99,
-      "normalized_name": "Croustille Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
+      "normalized_name": "Croustille Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Lay's ou pretzels Twigz",
       "comparable_name": "croustille",

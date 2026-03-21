@@ -709,8 +709,10 @@
       "reg_price_max": 41.49,
       "reg_price_avg": 15.94,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_2.65_vs_median_35.26_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Capsule de café Nespresso Starbucks",
@@ -733,8 +735,10 @@
       "reg_price_max": 45.99,
       "reg_price_avg": 21.42,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_2.65_vs_median_35.26_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Chocolat chaud Carnation",
@@ -757,8 +761,10 @@
       "reg_price_max": 49.99,
       "reg_price_avg": 10.01,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_2.65_vs_median_37.84_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Céréale Cheerios",
@@ -1395,7 +1401,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 39.29,
-      "reg_price_avg": 6.06
+      "reg_price_avg": 6.06,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_3.00_vs_median_16.64_$/kg"
+      ]
     },
     {
       "name": "Tomate Aylmer",
@@ -2618,7 +2628,8 @@
       "reg_price_avg": 13.32,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Frite en quartiers",
@@ -3393,7 +3404,8 @@
       "reg_price_avg": 12.52,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Frites Cavendish Crispy Skin-On",
@@ -3740,7 +3752,7 @@
       "quantity": "156g",
       "price": 3.0,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Super Stacks Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
+      "normalized_name": "Croustille Super Stacks Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
       "comparable_name": "croustille",
       "unit_price": 19.23,
       "unit_type": "$/kg",
@@ -7077,7 +7089,7 @@
       "page": 12,
       "quantity": "180-235g",
       "price": 7.0,
-      "normalized_name": "Croustille de tortilla Doritos Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
+      "normalized_name": "Croustille de tortilla Doritos Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Ruffles ou croustilles de tortilla Doritos",
       "comparable_name": "croustille",

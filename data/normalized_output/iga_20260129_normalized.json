@@ -656,7 +656,8 @@
       "reg_price_avg": 7.58,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Crème glacée Breyers",
@@ -1727,7 +1728,8 @@
       "reg_price_avg": 33.53,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Bière sans alcool Brasseur de Montréal",
@@ -2998,7 +3000,7 @@
       "quantity": "200g",
       "price": 3.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
+      "normalized_name": "Croustille Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
       "comparable_name": "croustille",
       "unit_price": 19.95,
       "unit_type": "$/kg",
@@ -3101,7 +3103,7 @@
       "quantity": "235g",
       "price": 4.0,
       "regular_price": 4.99,
-      "normalized_name": "Croustille tortilla Doritos Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
+      "normalized_name": "Croustille tortilla Doritos Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie' Miss Vickie'",
       "category": "Collations et confiseries",
       "_split_from": "Chips tortilla Doritos (ou croustilles Miss Vickie's)",
       "comparable_name": "croustille",
@@ -3477,7 +3479,7 @@
       "quantity": "200g",
       "price": 2.47,
       "regular_price": 4.69,
-      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
+      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
       "category": "Collations et confiseries",
       "_split_from": "Craquelins Christie Ritz ou croustilles Pringles",
       "comparable_name": "croustille",
@@ -6431,7 +6433,7 @@
       "unit_type": "$/kg",
       "qty_min": 0.1,
       "qty_max": 1.0,
-      "qty_avg": 0.6668,
+      "qty_avg": 0.6667,
       "qty_unit": "kg",
       "reg_price_min": 10.99,
       "reg_price_max": 11.99,
@@ -6515,7 +6517,7 @@
       "unit_type": "$/kg",
       "qty_min": 0.1,
       "qty_max": 1.0,
-      "qty_avg": 0.6668,
+      "qty_avg": 0.6667,
       "qty_unit": "kg",
       "reg_price_min": 10.99,
       "reg_price_max": 11.99,
@@ -7197,8 +7199,10 @@
       "reg_price_avg": 8.35,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.0x"
-      ]
+        "cross_retailer_outlier_0.0x",
+        "unit_price_outlier_0.49_vs_median_19.98_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Jambon fumé Mère Michel",
@@ -7223,8 +7227,10 @@
       "reg_price_avg": 8.35,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.0x"
-      ]
+        "cross_retailer_outlier_0.0x",
+        "unit_price_outlier_0.49_vs_median_19.98_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Charcuteries tranchées Olymel",
@@ -8504,7 +8510,7 @@
       "price": 3.49,
       "regular_price": 5.99,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Mingles Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
+      "normalized_name": "Croustille Mingles Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
       "comparable_name": "croustille",
       "unit_price": 22.52,
       "unit_type": "$/kg",
@@ -9532,7 +9538,8 @@
       "reg_price_avg": 14.83,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Huile végétale Mazola",

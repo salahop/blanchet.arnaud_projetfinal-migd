@@ -296,6 +296,10 @@
       "reg_price_avg": 5.54,
       "_flags": [
         "lb_kg_corrected_3.55x"
+      ],
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.43_vs_median_1.76_$/kg"
       ]
     },
     {
@@ -493,7 +497,11 @@
       "qty_unit": "L",
       "reg_price_min": 0.18,
       "reg_price_max": 52.99,
-      "reg_price_avg": 20.65
+      "reg_price_avg": 20.65,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.50_vs_median_12.99_$/L"
+      ]
     },
     {
       "name": "Vin Smoky Bay",
@@ -515,7 +523,11 @@
       "qty_unit": "L",
       "reg_price_min": 0.18,
       "reg_price_max": 52.99,
-      "reg_price_avg": 20.65
+      "reg_price_avg": 20.65,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.50_vs_median_12.99_$/L"
+      ]
     },
     {
       "name": "Yogourt crémeux Iögo",
@@ -1209,7 +1221,7 @@
       "quantity": "270 à 310g / 213 à 391g / 102 à 156g",
       "price": 2.47,
       "regular_price": 4.69,
-      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
+      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
       "category": "Collations et confiseries",
       "_split_from": "Biscuits Dare Normandie, Suprême, Ultimes, Météo, Maxi-Fruits, Petits Plaisirs ou craquelins Kellogg’s Town House, Cheez-It ou croustilles Pringles",
       "comparable_name": "croustille",
@@ -6065,7 +6077,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.33_vs_median_1.35_$/L"
+      ]
     },
     {
       "name": "Boisson Clamato Mott's",
@@ -8357,7 +8373,8 @@
       "reg_price_avg": 5.86,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Confiture des bonnes soeurs",

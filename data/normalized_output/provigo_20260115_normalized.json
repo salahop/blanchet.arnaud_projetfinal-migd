@@ -382,7 +382,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.29,
       "reg_price_max": 29.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_2.22_vs_median_9.40_$/kg"
+      ]
     },
     {
       "name": "Pizza Ristorante Dr. Oetker",
@@ -509,7 +513,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Pizza focaccia PC",
@@ -572,7 +576,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Budweiser",
@@ -1446,7 +1450,7 @@
       "page": 2,
       "quantity": "148-156g",
       "price": 2.5,
-      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
+      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Pringles ou craquelins cuits Cheez-It",
       "comparable_name": "croustille",
@@ -2675,7 +2679,8 @@
       "reg_price_avg": 13.32,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Sushi format familial California Bento",
@@ -3071,7 +3076,7 @@
       "quantity": "unité",
       "price": 4.0,
       "category": "Boulangerie et pâtisserie",
-      "normalized_name": "Pain multigrain avec protéines multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain",
+      "normalized_name": "Pain multigrain avec protéines multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain",
       "comparable_name": "pain",
       "unit_price": 4.0,
       "unit_type": "$/unit",
@@ -3250,7 +3255,8 @@
       "_anomaly_flags": [
         "implausible_unit_price_low",
         "cross_retailer_outlier_0.0x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Tortilla Gadoua",
@@ -3275,7 +3281,8 @@
       "_anomaly_flags": [
         "implausible_unit_price_low",
         "cross_retailer_outlier_0.0x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Bouquet cadeau de qualité supérieure",
@@ -3861,7 +3868,11 @@
       "qty_unit": "kg",
       "reg_price_min": 3.99,
       "reg_price_max": 23.99,
-      "reg_price_avg": 12.43
+      "reg_price_avg": 12.43,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.76_vs_median_8.74_$/kg"
+      ]
     },
     {
       "name": "Lait glacé Sans nom",
@@ -4430,7 +4441,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.59,
       "reg_price_max": 37.99,
-      "reg_price_avg": 9.06
+      "reg_price_avg": 9.06,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_5.08_vs_median_24.95_$/kg"
+      ]
     },
     {
       "name": "Salade de thon Rio Mare",
@@ -5387,7 +5402,7 @@
       "quantity": "180-200 g",
       "price": 4.0,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
+      "normalized_name": "Croustille Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
       "comparable_name": "croustille",
       "unit_price": 20.0,
       "unit_type": "$/kg",

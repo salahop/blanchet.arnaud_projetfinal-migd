@@ -91,8 +91,10 @@
         "lb_kg_corrected_2.55x"
       ],
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_4.39_vs_median_24.23_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Raisins rouges sans pépins",
@@ -486,8 +488,10 @@
       "reg_price_max": 39.99,
       "reg_price_avg": 12.75,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_1.50_vs_median_10.89_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Datte Sukkari Golden Valley",
@@ -514,8 +518,10 @@
       "reg_price_max": 39.99,
       "reg_price_avg": 12.75,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_1.50_vs_median_10.89_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Datte Khudri Golden Valley",
@@ -542,8 +548,10 @@
       "reg_price_max": 39.99,
       "reg_price_avg": 12.75,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_1.50_vs_median_10.89_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Bacon Lafleur",
@@ -3700,6 +3708,10 @@
       "reg_price_avg": 2.92,
       "_flags": [
         "lb_kg_corrected_5.30x"
+      ],
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_3.95_vs_median_17.90_$/kg"
       ]
     },
     {
@@ -5032,7 +5044,7 @@
       "quantity": "600g",
       "price": 5.99,
       "regular_price": 6.29,
-      "normalized_name": "Miche biologique La Blanche tranchée À chacun son pain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain",
+      "normalized_name": "Miche biologique La Blanche tranchée À chacun son pain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain",
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Miche biologique tranchée À chacun son pain (La Blanche ou La Multigrain de Charlevoix)",
       "comparable_name": "pain",
@@ -5054,7 +5066,7 @@
       "quantity": "600g",
       "price": 5.99,
       "regular_price": 6.29,
-      "normalized_name": "Miche biologique La Multigrain de Charlevoix tranchée À chacun son pain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain",
+      "normalized_name": "Miche biologique La Multigrain de Charlevoix tranchée À chacun son pain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain multigrain",
       "category": "Boulangerie et pâtisserie",
       "_split_from": "Miche biologique tranchée À chacun son pain (La Blanche ou La Multigrain de Charlevoix)",
       "comparable_name": "pain",
@@ -5472,7 +5484,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Céréales General Mills format familial",
@@ -7243,7 +7255,8 @@
       "reg_price_avg": 8.56,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Tisane en sachet Celestial Organics",
@@ -7268,7 +7281,8 @@
       "reg_price_avg": 6.99,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Yogurt à base de plantes Yoggu!",
@@ -7737,7 +7751,7 @@
       "price": 4.0,
       "regular_price": 4.69,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
+      "normalized_name": "Croustille Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
       "comparable_name": "croustille",
       "unit_price": 22.6,
       "unit_type": "$/kg",
@@ -7822,7 +7836,7 @@
       "quantity": "unité",
       "price": 4.0,
       "regular_price": 5.29,
-      "normalized_name": "Croustille ketchup Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
+      "normalized_name": "Croustille ketchup Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay' Lay'",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Lay's ou ketchup",
       "comparable_name": "croustille",
@@ -9471,7 +9485,7 @@
       "page": 13,
       "quantity": "210g",
       "category": "Collations et confiseries",
-      "normalized_name": "Friandise Reese’s Minis Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese'",
+      "normalized_name": "Friandise Reese’s Minis Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese'",
       "comparable_name": "friandise",
       "qty_min": 0.028,
       "qty_max": 2.25,
@@ -9527,7 +9541,7 @@
       "quantity": "160 à 230 g",
       "price": 6.49,
       "regular_price": 7.49,
-      "normalized_name": "Friandise Reese’s Minis Hershey’s Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese'",
+      "normalized_name": "Friandise Reese’s Minis Hershey’s Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese'",
       "category": "Collations et confiseries",
       "_split_from": "Friandises Hershey’s Reese’s minis ou Hershey’s Treats",
       "comparable_name": "friandise",
@@ -9549,7 +9563,7 @@
       "quantity": "160 à 230 g",
       "price": 6.49,
       "regular_price": 7.49,
-      "normalized_name": "Friandise Hershey’s Treats Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese'",
+      "normalized_name": "Friandise Hershey’s Treats Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese' Reese'",
       "category": "Collations et confiseries",
       "_split_from": "Friandises Hershey’s Reese’s minis ou Hershey’s Treats",
       "comparable_name": "friandise",
@@ -9999,7 +10013,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.29,
       "reg_price_max": 14.99,
-      "reg_price_avg": 6.4
+      "reg_price_avg": 6.4,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.33_vs_median_1.35_$/L"
+      ]
     },
     {
       "name": "Dattes Deglet Nour dénoyautées",
@@ -10212,8 +10230,10 @@
       "reg_price_max": 8.99,
       "reg_price_avg": 4.79,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_3.32_vs_median_15.00_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Sauce Harissa en tube Le Phare du Cap Bon",

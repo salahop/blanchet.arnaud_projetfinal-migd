@@ -396,8 +396,10 @@
       "reg_price_max": 8.99,
       "reg_price_avg": 4.62,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.73_vs_median_6.59_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Fromage Compliments",
@@ -441,7 +443,8 @@
       "reg_price_avg": 14.95,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Croustille Ruffles",
@@ -471,7 +474,7 @@
       "page": 1,
       "quantity": "270 g",
       "price": 2.97,
-      "normalized_name": "Croustille tortilla Tostitos Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
+      "normalized_name": "Croustille tortilla Tostitos Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
       "category": "Collations et confiseries",
       "_split_from": "Croustilles Ruffles ou chips tortilla Tostitos",
       "comparable_name": "croustille",
@@ -3120,7 +3123,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Café Tassimo Tim Hortons",
@@ -3144,7 +3147,8 @@
       "reg_price_avg": 15.94,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Chocolat chaud Tassimo Tim Hortons",
@@ -3168,7 +3172,8 @@
       "reg_price_avg": 10.01,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Jus Oasis",
@@ -3212,7 +3217,8 @@
       "reg_price_avg": 15.94,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Chocolat chaud Tim Hortons",
@@ -3236,7 +3242,8 @@
       "reg_price_avg": 10.01,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Yogourt crémeux Iögo",

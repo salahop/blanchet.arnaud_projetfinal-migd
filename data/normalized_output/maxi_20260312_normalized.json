@@ -464,8 +464,10 @@
       "reg_price_max": 19.99,
       "reg_price_avg": 4.63,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.49_vs_median_4.39_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pomme Spartan Délices du Marché",
@@ -490,8 +492,10 @@
       "reg_price_max": 19.99,
       "reg_price_avg": 4.63,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_0.49_vs_median_4.39_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Crevettes crues GO",
@@ -1339,7 +1343,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71
+      "reg_price_avg": 6.72
     },
     {
       "name": "Céréale format familial Kellogg's",
@@ -1384,7 +1388,8 @@
       "reg_price_avg": 5.86,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Barre de fromage Mozzarellissima Saputo",
@@ -1450,7 +1455,8 @@
       "_anomaly_flags": [
         "implausible_unit_price_low",
         "cross_retailer_outlier_0.0x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Croustilles sans nom",
@@ -2709,7 +2715,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 8.99,
-      "reg_price_avg": 4.37
+      "reg_price_avg": 4.37,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.76_vs_median_11.75_$/kg"
+      ]
     },
     {
       "name": "Frite surgelée Mamzells",
@@ -2734,7 +2744,8 @@
       "reg_price_avg": 6.88,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Haricots français",
@@ -3595,7 +3606,8 @@
       "reg_price_avg": 7.34,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Boulangerie ACE",
@@ -3777,7 +3789,8 @@
       "reg_price_avg": 5.37,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Charcuteries tranchées Gaspésien",
@@ -4080,7 +4093,7 @@
       "qty_unit": "L",
       "reg_price_min": 1.69,
       "reg_price_max": 10.99,
-      "reg_price_avg": 6.71,
+      "reg_price_avg": 6.72,
       "_anomaly_flags": [
         "unit_vs_$/L"
       ]
@@ -4157,7 +4170,11 @@
       "qty_unit": "kg",
       "reg_price_min": 1.13,
       "reg_price_max": 29.99,
-      "reg_price_avg": 9.29
+      "reg_price_avg": 9.29,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_0.19_vs_median_3.71_$/L"
+      ]
     },
     {
       "name": "Punch aux agrumes Sunny D",
@@ -5692,8 +5709,10 @@
       "reg_price_max": 39.29,
       "reg_price_avg": 6.06,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_1.99_vs_median_16.64_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Repas minute MTR",
@@ -5716,8 +5735,10 @@
       "reg_price_max": 33.99,
       "reg_price_avg": 10.77,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.2x"
-      ]
+        "cross_retailer_outlier_0.2x",
+        "unit_price_outlier_1.99_vs_median_15.69_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Biscuit original Parle-G",
@@ -5741,8 +5762,10 @@
       "reg_price_avg": 5.4,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.0x"
-      ]
+        "cross_retailer_outlier_0.0x",
+        "unit_price_outlier_0.04_vs_median_10.42_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Biscuit Good Day Britannia",
@@ -5766,8 +5789,10 @@
       "reg_price_avg": 5.4,
       "_anomaly_flags": [
         "implausible_unit_price_low",
-        "cross_retailer_outlier_0.0x"
-      ]
+        "cross_retailer_outlier_0.0x",
+        "unit_price_outlier_0.04_vs_median_10.42_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Riz basmati Falak",
@@ -6126,7 +6151,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.99,
       "reg_price_max": 9.29,
-      "reg_price_avg": 6.16
+      "reg_price_avg": 6.16,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_4.00_vs_median_26.92_$/L"
+      ]
     },
     {
       "name": "Rince-bouche GUM",
@@ -6186,7 +6215,11 @@
       "qty_unit": "L",
       "reg_price_min": 1.99,
       "reg_price_max": 9.29,
-      "reg_price_avg": 6.16
+      "reg_price_avg": 6.16,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_4.00_vs_median_26.92_$/L"
+      ]
     },
     {
       "name": "Nettoyant pour le corps Nivea",
@@ -6810,7 +6843,7 @@
       "quantity": "148/156g",
       "price": 2.5,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
+      "normalized_name": "Croustille Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle Pringle",
       "comparable_name": "croustille",
       "unit_price": 16.03,
       "unit_type": "$/kg",
@@ -6831,7 +6864,7 @@
       "quantity": "180-200 g",
       "price": 4.0,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
+      "normalized_name": "Croustille Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
       "comparable_name": "croustille",
       "unit_price": 20.0,
       "unit_type": "$/kg",

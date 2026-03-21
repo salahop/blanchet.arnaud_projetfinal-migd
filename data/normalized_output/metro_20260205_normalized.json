@@ -765,7 +765,11 @@
       "qty_unit": "unit",
       "reg_price_min": 1.49,
       "reg_price_max": 11.99,
-      "reg_price_avg": 5.22
+      "reg_price_avg": 5.22,
+      "_price_suspect": true,
+      "_anomaly_flags": [
+        "unit_price_outlier_1.00_vs_median_5.00_$/kg"
+      ]
     },
     {
       "name": "Jambon",
@@ -990,7 +994,7 @@
       "unit_type": "$/kg",
       "qty_min": 0.4,
       "qty_max": 0.477,
-      "qty_avg": 0.4452,
+      "qty_avg": 0.4453,
       "qty_unit": "kg",
       "reg_price_min": 6.49,
       "reg_price_max": 8.99,
@@ -1057,7 +1061,8 @@
       "reg_price_avg": 12.52,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.2x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Pain Sun-Maid Raisin marbré à la cannelle",
@@ -1337,7 +1342,8 @@
       "reg_price_avg": 9.29,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Sauce Cordon Bleu Esta",
@@ -3268,7 +3274,8 @@
       "reg_price_avg": 8.76,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Saucisses cocktail Hygrade",
@@ -4471,7 +4478,7 @@
       "unit_type": "$/kg",
       "qty_min": 0.038,
       "qty_max": 0.594,
-      "qty_avg": 0.3602,
+      "qty_avg": 0.3603,
       "qty_unit": "kg",
       "reg_price_min": 5.99,
       "reg_price_max": 7.99,
@@ -5623,8 +5630,10 @@
       "reg_price_max": 39.29,
       "reg_price_avg": 6.06,
       "_anomaly_flags": [
-        "cross_retailer_outlier_0.1x"
-      ]
+        "cross_retailer_outlier_0.1x",
+        "unit_price_outlier_3.30_vs_median_16.64_$/kg"
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Repas complets Hungry-Man",
@@ -6773,7 +6782,7 @@
       "price": 3.99,
       "regular_price": 5.29,
       "category": "Collations et confiseries",
-      "normalized_name": "Croustille Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
+      "normalized_name": "Croustille Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle Ruffle",
       "comparable_name": "croustille",
       "unit_price": 19.95,
       "unit_type": "$/kg",
@@ -7098,7 +7107,8 @@
       "_anomaly_flags": [
         "implausible_unit_price_low",
         "cross_retailer_outlier_0.0x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Nectarine",
@@ -7467,7 +7477,7 @@
       "quantity": "725-975 g",
       "price": 5.49,
       "regular_price": 7.29,
-      "normalized_name": "Céréale Honeycomb Post Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie",
+      "normalized_name": "Céréale Honeycomb Post Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie Shreddie",
       "category": "Pâtes, riz et céréales",
       "_split_from": "Céréales Post Shreddies ou Honeycomb",
       "comparable_name": "cereale",
@@ -8857,7 +8867,8 @@
       "reg_price_avg": 9.26,
       "_anomaly_flags": [
         "cross_retailer_outlier_0.0x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Lingettes humides Huggies",
@@ -8881,7 +8892,8 @@
       "_anomaly_flags": [
         "implausible_unit_price_low",
         "cross_retailer_outlier_0.1x"
-      ]
+      ],
+      "_price_suspect": true
     },
     {
       "name": "Détergent pour la vaisselle Biovert",

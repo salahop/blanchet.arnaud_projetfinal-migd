@@ -2869,3 +2869,169 @@ def monmart_stats():
     finally:
         if conn:
             conn.close()
+
+
+# ============================================================
+# FEEDBACK ENDPOINTS
+# ============================================================
+
+@api_bp.route('/api/feedback/survey', methods=['POST'])
+def feedback_survey():
+    """Record a survey response."""
+    data = request.get_json()
+    conn = get_db_connection()
+    if conn is None:
+        return jsonify({'error': 'Database connection failed'}), 500
+    try:
+        with conn.cursor() as cur:
+            cur.execute("""
+                INSERT INTO feedback_survey
+                (rating_aubaines, rating_comparateur, rating_panier, rating_tendances,
+                 rating_calendrier, rating_explorer, rating_monmart, overall_rating, comment)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                RETURNING id
+            """, (
+                data.get('rating_aubaines'), data.get('rating_comparateur'),
+                data.get('rating_panier'), data.get('rating_tendances'),
+                data.get('rating_calendrier'), data.get('rating_explorer'),
+                data.get('rating_monmart'), data.get('overall_rating'),
+                data.get('comment', ''),
+            ))
+            row = cur.fetchone()
+        conn.commit()
+        return jsonify({'status': 'recorded', 'id': row[0]})
+    except Exception as e:
+        logger.error(f"Error in /api/feedback/survey: {e}")
+        return jsonify({'error': str(e)}), 500
+    finally:
+        conn.close()
+
+
+@api_bp.route('/api/feedback/survey/results')
+def feedback_survey_results():
+    """Get all survey responses (admin)."""
+    conn = get_db_connection()
+    if conn is None:
+        return jsonify({'error': 'Database connection failed'}), 500
+    try:
+        with conn.cursor(cursor_factory=RealDictCursor) as cur:
+            cur.execute("SELECT * FROM feedback_survey ORDER BY submitted_at DESC")
+            responses = cur.fetchall()
+
+            cur.execute("""
+                SELECT
+                    ROUND(AVG(rating_aubaines)::numeric, 1) as aubaines,
+                    ROUND(AVG(rating_comparateur)::numeric, 1) as comparateur,
+                    ROUND(AVG(rating_panier)::numeric, 1) as panier,
+                    ROUND(AVG(rating_tendances)::numeric, 1) as tendances,
+                    ROUND(AVG(rating_calendrier)::numeric, 1) as calendrier,
+                    ROUND(AVG(rating_explorer)::numeric, 1) as explorer,
+                    ROUND(AVG(rating_monmart)::numeric, 1) as monmart,
+                    ROUND(AVG(overall_rating)::numeric, 1) as overall
+                FROM feedback_survey
+            """)
+            avgs = cur.fetchone()
+        conn.close()
+
+        # Serialize timestamps
+        for r in responses:
+            if r.get('submitted_at'):
+                r['submitted_at'] = r['submitted_at'].isoformat()
+
+        return jsonify({
+            'responses': responses,
+            'count': len(responses),
+            'averages': dict(avgs) if avgs else {},
+        })
+    except Exception as e:
+        logger.error(f"Error in /api/feedback/survey/results: {e}")
+        return jsonify({'error': str(e)}), 500
+    finally:
+        if conn:
+            conn.close()
+
+
+@api_bp.route('/api/feedback/deal-flag', methods=['POST'])
+def feedback_deal_flag():
+    """Report an inaccurate deal."""
+    data = request.get_json()
+    conn = get_db_connection()
+    if conn is None:
+        return jsonify({'error': 'Database connection failed'}), 500
+    try:
+        with conn.cursor() as cur:
+            cur.execute("""
+                INSERT INTO feedback_deal_flags
+                (product_name, retailer, reported_price, issue_type, description, deal_date)
+                VALUES (%s, %s, %s, %s, %s, %s)
+                RETURNING id
+            """, (
+                data.get('product_name', ''),
+                data.get('retailer', ''),
+                data.get('reported_price'),
+                data.get('issue_type', 'other'),
+                data.get('description', ''),
+                data.get('deal_date', ''),
+            ))
+            row = cur.fetchone()
+        conn.commit()
+        return jsonify({'status': 'reported', 'id': row[0]})
+    except Exception as e:
+        logger.error(f"Error in /api/feedback/deal-flag: {e}")
+        return jsonify({'error': str(e)}), 500
+    finally:
+        conn.close()
+
+
+@api_bp.route('/api/feedback/deal-flags')
+def feedback_deal_flags():
+    """Get all deal flag reports (admin)."""
+    conn = get_db_connection()
+    if conn is None:
+        return jsonify({'error': 'Database connection failed'}), 500
+    try:
+        resolved_filter = request.args.get('resolved')
+        with conn.cursor(cursor_factory=RealDictCursor) as cur:
+            if resolved_filter is not None:
+                cur.execute(
+                    "SELECT * FROM feedback_deal_flags WHERE resolved = %s ORDER BY flagged_at DESC",
+                    (resolved_filter.lower() == 'true',)
+                )
+            else:
+                cur.execute("SELECT * FROM feedback_deal_flags ORDER BY flagged_at DESC")
+            flags = cur.fetchall()
+        conn.close()
+
+        for f in flags:
+            if f.get('flagged_at'):
+                f['flagged_at'] = f['flagged_at'].isoformat()
+
+        return jsonify({'flags': flags, 'count': len(flags)})
+    except Exception as e:
+        logger.error(f"Error in /api/feedback/deal-flags: {e}")
+        return jsonify({'error': str(e)}), 500
+    finally:
+        if conn:
+            conn.close()
+
+
+@api_bp.route('/api/feedback/deal-flags/<int:flag_id>/resolve', methods=['PATCH'])
+def feedback_resolve_flag(flag_id):
+    """Mark a deal flag as resolved."""
+    data = request.get_json() or {}
+    conn = get_db_connection()
+    if conn is None:
+        return jsonify({'error': 'Database connection failed'}), 500
+    try:
+        with conn.cursor() as cur:
+            cur.execute(
+                "UPDATE feedback_deal_flags SET resolved = TRUE, resolution_note = %s WHERE id = %s",
+                (data.get('note', ''), flag_id)
+            )
+        conn.commit()
+        return jsonify({'status': 'resolved', 'id': flag_id})
+    except Exception as e:
+        logger.error(f"Error resolving flag {flag_id}: {e}")
+        return jsonify({'error': str(e)}), 500
+    finally:
+        conn.close()

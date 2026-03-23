@@ -1719,3 +1719,67 @@ L'ancienne fonction `_resolve_product_name()` faisait un fallback agressif sur l
 1. **Les identifiants génériques causent des erreurs silencieuses** : utiliser un `comparable_name` taxonomique ("pain") comme identifiant de panier semblait logique mais se résolvait en un produit aléatoire. Il faut toujours utiliser l'identifiant le plus spécifique possible (`normalized_name`)
 2. **La normalisation doit être réversible** : supprimer les tirets dans le frontend pour "simplifier" les noms brise la correspondance avec la BD. Les caractères significatifs doivent être préservés dans toute la chaîne
 3. **Les LLM ne suivent pas toujours les instructions** : malgré des instructions explicites dans le prompt système, GPT-4.1-mini continuait parfois à appeler `search_products` au lieu d'utiliser `_add_all_to_basket`. Il faut donc que le code backend soit robuste et produise le bon résultat même si le LLM ne suit pas le chemin optimal
+
+## Phase 22 : Système de feedback et cahier de charges (22 mars 2026)
+
+L'application NutriPrix étant maintenant fonctionnelle et déployée, il était temps de mettre en place un système permettant de recueillir les retours des utilisateurs. Deux fonctionnalités ont été ajoutées sur une branche `feedback` : une page d'accueil (splash page) avec un sondage intégré, et un mécanisme de signalement de deals inexacts.
+
+### Splash page et sondage
+
+Au premier accès, une modale d'accueil s'affiche (vérification via `localStorage`), présentant l'application et ses 7 fonctionnalités. L'utilisateur peut choisir de répondre à un court sondage (étoiles interactives en CSS/JS pur, sans librairie externe) ou de continuer vers le site.
+
+Le sondage couvre les 7 sections du site avec un système de notation de 1 à 5 étoiles :
+
+| Fonctionnalité | Champ |
+|---------------|-------|
+| Aubaines | `rating_aubaines` |
+| Comparateur | `rating_comparateur` |
+| Mon Panier | `rating_panier` |
+| Tendances | `rating_tendances` |
+| Quand acheter? | `rating_calendrier` |
+| Explorateur | `rating_explorer` |
+| Le coin de Mon Mart | `rating_monmart` |
+| Note globale | `overall_rating` |
+
+Un champ de commentaire libre complète le formulaire. Les réponses sont stockées dans PostgreSQL (`feedback_survey`) et consultables via `GET /api/feedback/survey/results` qui retourne les réponses individuelles et les moyennes par fonctionnalité.
+
+### Signalement de deals inexacts
+
+Chaque carte de deal affiche désormais un petit bouton drapeau rouge (discret, opacité 0.5 au repos, 1.0 au survol de la carte). Un clic ouvre une modale pré-remplie avec le nom du produit, le détaillant et le prix affiché. L'utilisateur choisit un type d'erreur :
+
+- Prix incorrect
+- Quantité incorrecte
+- Mauvais produit / nom incorrect
+- Autre
+
+Un champ de description optionnel permet de préciser le problème. Les signalements sont stockés dans `feedback_deal_flags` avec un système de résolution (`resolved`, `resolution_note`) pour le suivi administratif.
+
+### Protection des données de feedback
+
+Un point critique : les tables de feedback (`feedback_survey`, `feedback_deal_flags`) sont créées avec `CREATE TABLE IF NOT EXISTS` dans le SCHEMA_SQL mais ne sont **pas** incluses dans le DROP_SQL. Cela garantit que même un `--reset` de la base de données ou l'exécution du pipeline hebdomadaire ne supprimera jamais les retours utilisateurs — ces données sont irremplaçables.
+
+### Cahier de charges
+
+Un document de spécification complet (`docs/CAHIER_DE_CHARGES.md`, 600 lignes) a été rédigé, documentant l'ensemble des exigences du système tel qu'il est actuellement :
+
+- **50+ exigences fonctionnelles** : collecte (4 EF), extraction VLM (8 EF), normalisation (10 EF), base de données (5 EF), 10 pages web (27 EF), chatbot (5 EF), pipeline (6 EF), évaluation (3 EF)
+- **Exigences non fonctionnelles** : performance, fiabilité, précision (seuils minimaux par attribut), sécurité, déploiement, responsive
+- **Référence API complète** : tous les endpoints avec méthodes et descriptions
+- **Dépendances externes** : fournisseurs, modèles, coûts approximatifs
+- **Infrastructure et tests** : Docker, Railway, suites de tests
+
+### Endpoints API ajoutés
+
+| Endpoint | Méthode | Description |
+|----------|---------|-------------|
+| `/api/feedback/survey` | POST | Soumettre un sondage |
+| `/api/feedback/survey/results` | GET | Résultats et moyennes (admin) |
+| `/api/feedback/deal-flag` | POST | Signaler un deal inexact |
+| `/api/feedback/deal-flags` | GET | Lister les signalements |
+| `/api/feedback/deal-flags/<id>/resolve` | PATCH | Marquer résolu |
+
+### Leçons apprises
+
+1. **Les données utilisateur sont sacrées** : les tables de feedback doivent être protégées contre toute suppression accidentelle. Le pattern `IF NOT EXISTS` + exclusion du `DROP_SQL` est la bonne approche
+2. **Le localStorage suffit pour les splash pages** : pas besoin d'un endpoint API pour vérifier si la splash a été vue — `localStorage` est simple, fiable et ne nécessite aucune infrastructure
+3. **Les étoiles interactives en CSS/JS pur fonctionnent bien** : pas besoin d'une librairie de rating externe quand on peut créer un composant simple avec des boutons et une classe `.active`

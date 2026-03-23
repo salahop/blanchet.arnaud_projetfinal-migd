@@ -23,10 +23,12 @@ Un système complet pour collecter automatiquement les circulaires d'épiceries 
 - **Tableau de bord Flask** responsive avec 9 pages : aubaines, comparateur, panier, tendances, explorateur (drill-down 3 niveaux), calendrier des promotions, Mon Mart, normalisation, admin
 - **Panier d'épicerie intelligent** : choix du détaillant par produit, quantités ajustables, prix réguliers estimés pour les produits hors circulaire, calcul d'économies, indicateur de meilleur prix
 - **Chatbot IA** intégré (GPT-4.1-mini, function calling, 10 outils) pour naviguer et interagir en langage naturel
+- **Système de feedback** : splash page avec sondage intégré (7 fonctionnalités, étoiles 1-5), signalement de deals inexacts par les utilisateurs, consultation admin via API
 - **Benchmarking** automatisé avec comparaison floue contre des fichiers de vérité terrain manuellement vérifiés
 - **Pipeline hebdomadaire automatisé** avec Docker, quality gates, notifications email, et tracking de coûts API
-- **Stockage PostgreSQL** en schéma étoile (dim_product, dim_retailer, dim_date, fact_price)
+- **Stockage PostgreSQL** en schéma étoile (dim_product, dim_retailer, dim_date, fact_price) + tables feedback protégées
 - **Déploiement production** sur Railway avec domaine custom (www.nutriprix.ca)
+- **Cahier de charges** complet (50+ exigences fonctionnelles et non fonctionnelles)
 
 ## Architecture du pipeline d'extraction
 
@@ -271,7 +273,8 @@ projetfinal-migd/
 │   ├── test_pipeline_e2e.py
 │   └── test_viz_service.py
 ├── docs/                          # Documentation et rapports
-│   ├── JOURNAL.md                 # Journal chronologique complet (~1300 lignes)
+│   ├── JOURNAL.md                 # Journal chronologique complet (~1800 lignes)
+│   ├── CAHIER_DE_CHARGES.md       # Cahier de charges (50+ exigences, 600 lignes)
 │   ├── ACCURACY_REPORT_MISTRAL_5STEP.md
 │   └── NORMALIZATION_CRITIQUE.md
 ├── src/
@@ -326,7 +329,8 @@ projetfinal-migd/
 
 - [data/train_and_test_data/train/ACCURACY_REPORT.md](data/train_and_test_data/train/ACCURACY_REPORT.md) — Rapport de benchmark GPT-5.2 train set (6 pages, 141 produits)
 - [data/train_and_test_data/test/ACCURACY_REPORT.md](data/train_and_test_data/test/ACCURACY_REPORT.md) — Rapport de benchmark GPT-5.2 test set (6 pages, 130 produits)
-- [docs/JOURNAL.md](docs/JOURNAL.md) — Journal chronologique de tout le développement (~1300 lignes)
+- [docs/JOURNAL.md](docs/JOURNAL.md) — Journal chronologique de tout le développement (~1800 lignes)
+- [docs/CAHIER_DE_CHARGES.md](docs/CAHIER_DE_CHARGES.md) — Cahier de charges du système (50+ exigences, 600 lignes)
 - [docs/ACCURACY_REPORT_MISTRAL_5STEP.md](docs/ACCURACY_REPORT_MISTRAL_5STEP.md) — Comparaison Mistral Large 3 vs GPT-5.2
 - [docs/NORMALIZATION_CRITIQUE.md](docs/NORMALIZATION_CRITIQUE.md) — Critique académique de la normalisation (800+ lignes)
 - [DEPLOYMENT.md](DEPLOYMENT.md) — Guide de déploiement sur Railway

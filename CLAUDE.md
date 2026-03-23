@@ -74,6 +74,7 @@ projetfinal-migd/
 │   └── test_viz_service.py        # Viz service API tests
 ├── docs/                          # Reports & documentation
 │   ├── JOURNAL.md                 # Full development journal
+│   ├── CAHIER_DE_CHARGES.md       # System requirements specification (600 lines, 50+ exigences)
 │   ├── ACCURACY_REPORT_GPT52.md   # GPT-5.2 benchmark results (historical, report now in train/)
 │   ├── ACCURACY_REPORT_MISTRAL_5STEP.md # Mistral Large 3 5-step benchmark results
 │   └── NORMALIZATION_CRITIQUE.md  # Academic critique of normalization (800+ lines, 4 parts)
@@ -470,6 +471,14 @@ All 72 flyers (6 retailers x 12 weeks) extracted successfully. 18,228 normalized
 | **Total** | **72** | **~18,200** |
 
 ## Development History
+
+### 2026-03-22 - Feedback system (splash page + deal flagging), cahier de charges
+
+- **Splash page with survey** (`src/templates/base.html`): Modal overlay on first visit (localStorage check) with 3-step flow: welcome → 7-feature star rating survey → thank you. Rates Aubaines, Comparateur, Mon Panier, Tendances, Quand acheter?, Explorateur, Le coin de Mon Mart (1-5 stars each) + overall rating + free-text comment. Interactive star buttons in pure CSS/JS (no external lib). Stored in `feedback_survey` table (PostgreSQL). z-index 20000
+- **Deal flag reporting** (`src/templates/deals.html`): Flag button (fa-flag, red, opacity 0.5 → 1 on card hover) next to add-to-basket on every deal card. Opens modal pre-filled with product name, retailer, price. Dropdown for issue type: "Prix incorrect", "Quantite incorrecte", "Mauvais produit / nom incorrect", "Autre". Optional description field. Stored in `feedback_deal_flags` table (PostgreSQL)
+- **5 feedback API endpoints** (`src/api/routes.py`): `POST /api/feedback/survey` (submit), `GET /api/feedback/survey/results` (admin, with averages), `POST /api/feedback/deal-flag` (submit), `GET /api/feedback/deal-flags` (admin, filterable by `?resolved=`), `PATCH /api/feedback/deal-flags/<id>/resolve` (mark resolved with note)
+- **Protected feedback tables** (`src/load_db.py`): `feedback_survey` and `feedback_deal_flags` created with `CREATE TABLE IF NOT EXISTS` in SCHEMA_SQL but deliberately NOT included in DROP_SQL — user feedback data is irrecoverable and must survive `--reset`
+- **Cahier de charges** (`docs/CAHIER_DE_CHARGES.md`): 600-line requirements specification documenting all system exigences: 50+ functional requirements (collection, extraction, normalization, BD, 10 web pages, chatbot, pipeline, evaluation), non-functional requirements (performance, reliability, accuracy thresholds, security, deployment, responsive), full API reference, glossary
 
 ### 2026-03-20 - Chatbot deals→basket fix, hyphen normalization, Explorer/MonMart/Calendrier pages
 

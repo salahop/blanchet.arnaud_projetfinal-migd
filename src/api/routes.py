@@ -571,9 +571,13 @@ def get_deals():
                 SELECT MAX(d.date) as max_date
                 FROM dim_date d JOIN fact_price fp ON d.date_id = fp.date_id
             ),
-            fair_prices AS (
-                SELECT p.comparable_name,
-                       PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY fp.price) as median_price,
+            -- Normalize unit_type: $/kg and $/L treated as same group (density ~1)
+            -- Priority 1: median unit_price across retailers for same normalized_name + unit_group this week
+            -- Spread filter: max/min <= 4 to exclude groups with wildly inconsistent unit prices (bad parses)
+            nn_fair AS (
+                SELECT fp.normalized_name,
+                       CASE WHEN fp.unit_type IN ('$/kg', '$/L') THEN '$/mass_vol' ELSE fp.unit_type END as unit_group,
+                       PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY fp.unit_price) as median_unit_price,
                        COUNT(DISTINCT r.name) as retailer_count
                 FROM fact_price fp
                 JOIN dim_product p ON fp.product_id = p.product_id
@@ -581,10 +585,41 @@ def get_deals():
                 JOIN dim_date d ON fp.date_id = d.date_id
                 CROSS JOIN latest_date ld
                 WHERE d.date = ld.max_date
-                  AND fp.price IS NOT NULL AND fp.is_price_suspect = false
+                  AND fp.unit_price IS NOT NULL AND fp.is_price_suspect = false
                   AND p.category != 'Autre'
-                GROUP BY p.comparable_name
-                HAVING COUNT(DISTINCT r.name) >= 3
+                GROUP BY fp.normalized_name, CASE WHEN fp.unit_type IN ('$/kg', '$/L') THEN '$/mass_vol' ELSE fp.unit_type END
+                HAVING COUNT(DISTINCT r.name) >= 2
+                   AND MAX(fp.unit_price) / NULLIF(MIN(fp.unit_price), 0) <= 4
+            ),
+            -- Priority 2: historical average unit_price for same normalized_name + unit_group (all weeks)
+            -- CV filter: stddev/avg <= 0.5 to exclude products with unstable prices
+            nn_hist AS (
+                SELECT fp.normalized_name,
+                       CASE WHEN fp.unit_type IN ('$/kg', '$/L') THEN '$/mass_vol' ELSE fp.unit_type END as unit_group,
+                       ROUND(AVG(fp.unit_price)::numeric, 2) as avg_unit_price,
+                       COUNT(*) as obs_count
+                FROM fact_price fp
+                JOIN dim_product p ON fp.product_id = p.product_id
+                WHERE fp.unit_price IS NOT NULL AND fp.is_price_suspect = false
+                  AND p.category != 'Autre'
+                GROUP BY fp.normalized_name, CASE WHEN fp.unit_type IN ('$/kg', '$/L') THEN '$/mass_vol' ELSE fp.unit_type END
+                HAVING COUNT(*) >= 3
+                   AND STDDEV(fp.unit_price) / NULLIF(AVG(fp.unit_price), 0) <= 0.5
+            ),
+            fair_prices AS (
+                SELECT DISTINCT fp.normalized_name,
+                       CASE WHEN fp.unit_type IN ('$/kg', '$/L') THEN '$/mass_vol' ELSE fp.unit_type END as unit_group,
+                       COALESCE(nf.median_unit_price, nh.avg_unit_price) as fair_unit_price,
+                       COALESCE(nf.retailer_count, 0) as retailer_count,
+                       CASE WHEN nf.median_unit_price IS NOT NULL THEN 'cross_retailer'
+                            WHEN nh.avg_unit_price IS NOT NULL THEN 'historical'
+                            ELSE NULL END as fair_price_source
+                FROM fact_price fp
+                LEFT JOIN nn_fair nf ON fp.normalized_name = nf.normalized_name
+                    AND CASE WHEN fp.unit_type IN ('$/kg', '$/L') THEN '$/mass_vol' ELSE fp.unit_type END = nf.unit_group
+                LEFT JOIN nn_hist nh ON fp.normalized_name = nh.normalized_name
+                    AND CASE WHEN fp.unit_type IN ('$/kg', '$/L') THEN '$/mass_vol' ELSE fp.unit_type END = nh.unit_group
+                WHERE COALESCE(nf.median_unit_price, nh.avg_unit_price) IS NOT NULL
             ),
             record_lows AS (
                 SELECT p.comparable_name,
@@ -603,6 +638,8 @@ def get_deals():
                     fp.regular_price,
                     fp.quantity,
                     fp.origin,
+                    fp.unit_price,
+                    fp.unit_type,
                     r.name as retailer,
                     d.date,
                     ROUND((1 - fp.price / fp.regular_price) * 100) as discount_pct,
@@ -655,10 +692,11 @@ def get_deals():
         query += f"""
             )
             SELECT d.*,
-                   ROUND(fpr.median_price::numeric, 2) as fair_price,
+                   ROUND(fpr.fair_unit_price::numeric, 2) as fair_price,
                    fpr.retailer_count as fair_price_retailers,
-                   CASE WHEN fpr.median_price IS NOT NULL AND fpr.median_price > 0
-                        THEN ROUND((1 - d.price / fpr.median_price) * 100)
+                   fpr.fair_price_source,
+                   CASE WHEN fpr.fair_unit_price IS NOT NULL AND fpr.fair_unit_price > 0 AND d.unit_price IS NOT NULL
+                        THEN GREATEST(-80, LEAST(80, ROUND((1 - d.unit_price / fpr.fair_unit_price) * 100)))
                         ELSE NULL END as vs_market_pct,
                    ROUND(rl.min_price_ever::numeric, 2) as min_price_ever,
                    CASE WHEN rl.min_price_ever IS NOT NULL AND rl.min_price_ever > 0
@@ -667,7 +705,8 @@ def get_deals():
                    CASE WHEN rl.min_price_ever IS NOT NULL AND d.price <= rl.min_price_ever * 1.02
                         THEN true ELSE false END as is_record_low
             FROM deals d
-            LEFT JOIN fair_prices fpr ON d.comparable_name = fpr.comparable_name
+            LEFT JOIN fair_prices fpr ON d.name = fpr.normalized_name
+                AND CASE WHEN d.unit_type IN ('$/kg', '$/L') THEN '$/mass_vol' ELSE d.unit_type END = fpr.unit_group
             LEFT JOIN record_lows rl ON d.comparable_name = rl.comparable_name
             ORDER BY {order_clause}
         """
@@ -693,7 +732,7 @@ def get_deals():
 
             for d in deals:
                 d['date'] = str(d['date'])
-                for f in ('price', 'regular_price', 'discount_dollars', 'fair_price'):
+                for f in ('price', 'regular_price', 'discount_dollars', 'fair_price', 'unit_price'):
                     if d.get(f) is not None:
                         d[f] = float(d[f])
                 if d.get('discount_pct') is not None:

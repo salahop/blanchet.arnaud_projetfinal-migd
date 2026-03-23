@@ -77,12 +77,12 @@ def parse_quantity(qty_str):
         return None
     s = qty_str.strip().lower().replace(',', '.')
 
-    # "unité" or "unités" alone
-    if re.fullmatch(r'unit[ée]s?', s):
+    # "unité" or "unités" or "un." or "un" alone
+    if re.fullmatch(r'unit[ée]s?|un\.?', s):
         return (1, 'unité')
 
-    # "N unité(s)" or "Nunité(s)"
-    m = re.match(r'(\d+(?:\.\d+)?)\s*unit[ée]s?', s)
+    # "N unité(s)" or "Nunité(s)" or "Nun." or "N un"
+    m = re.match(r'(\d+(?:\.\d+)?)\s*(?:unit[ée]s?|un\.?)\b', s)
     if m:
         return (float(m.group(1)), 'unité')
 

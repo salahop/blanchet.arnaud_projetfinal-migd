@@ -918,7 +918,7 @@
         const esc = (deal.comparable_name || deal.name || '').replace(/'/g, "\\'").toLowerCase();
         grid.innerHTML += `
           <div class="deal-card">
-            ${isFauxRabais ? `<div class="faux-rabais-ribbon" title="Ce produit coute ${Math.abs(deal.vs_market_pct)}% plus cher que la mediane du marche${deal.fair_price ? ' (' + formatPrice(deal.fair_price) + ')' : ''}">Faux rabais</div>` : ''}
+            ${isFauxRabais ? `<div class="faux-rabais-ribbon" title="Ce produit coute ${Math.abs(deal.vs_market_pct)}% plus cher que la mediane du marche (comparaison par prix unitaire)">Faux rabais</div>` : ''}
             ${deal.is_record_low ? '<div class="record-low-badge"><i class="fas fa-trophy"></i> Plus bas prix</div>' : ''}
             <div class="card-header-visual" style="background: linear-gradient(135deg, ${visual.gradient[0]}, ${visual.gradient[1]});">
               <span class="product-visual-text">${visual.label}</span>
@@ -927,7 +927,7 @@
               <span class="discount-text">-${deal.discount_pct}%</span>
             </div>
             ${deal.vs_market_pct != null ? `
-              <div class="market-badge ${deal.vs_market_pct >= 15 ? 'great' : deal.vs_market_pct >= 0 ? 'good' : 'above'}" title="${deal.vs_market_pct >= 0 ? 'Ce produit coute ' + deal.vs_market_pct + '% moins cher' : 'Ce produit coute ' + Math.abs(deal.vs_market_pct) + '% plus cher'} que la mediane du marche${deal.fair_price ? ' (' + formatPrice(deal.fair_price) + ')' : ''}">
+              <div class="market-badge ${deal.vs_market_pct >= 15 ? 'great' : deal.vs_market_pct >= 0 ? 'good' : 'above'}" title="${deal.vs_market_pct >= 0 ? 'Ce produit coute ' + deal.vs_market_pct + '% moins cher' : 'Ce produit coute ' + Math.abs(deal.vs_market_pct) + '% plus cher'} que la mediane du marche (comparaison par prix unitaire)">
                 ${deal.vs_market_pct >= 0 ? '▼' : '▲'} ${Math.abs(deal.vs_market_pct)}% vs marche
               </div>
             ` : ''}

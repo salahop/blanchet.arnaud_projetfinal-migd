@@ -1783,3 +1783,61 @@ Un document de spécification complet (`docs/CAHIER_DE_CHARGES.md`, 600 lignes) 
 1. **Les données utilisateur sont sacrées** : les tables de feedback doivent être protégées contre toute suppression accidentelle. Le pattern `IF NOT EXISTS` + exclusion du `DROP_SQL` est la bonne approche
 2. **Le localStorage suffit pour les splash pages** : pas besoin d'un endpoint API pour vérifier si la splash a été vue — `localStorage` est simple, fiable et ne nécessite aucune infrastructure
 3. **Les étoiles interactives en CSS/JS pur fonctionnent bien** : pas besoin d'une librairie de rating externe quand on peut créer un composant simple avec des boutons et une classe `.active`
+
+## Phase 23 : Refonte du prix juste — comparaison par prix unitaire (22 mars 2026)
+
+### Problème identifié
+
+Le calcul du « prix juste » (fair price) utilisait auparavant le `comparable_name` (taxonomie) pour grouper les produits, ce qui comparait des produits très différents (ex: « fromage » regroupant du cheddar à 5$ et du brie à 15$). Dans un premier temps, le passage au `normalized_name` a amélioré la précision, mais un problème fondamental persistait : la comparaison se faisait sur le **prix affiché** (`price`) plutôt que sur le **prix unitaire** (`unit_price`).
+
+Résultat : des pourcentages « faux rabais » absurdes. Exemple concret :
+
+| Produit | Détaillant | Prix | Quantité | Prix unitaire |
+|---------|-----------|------|----------|---------------|
+| Mangue rouge | Maxi | 1,50$ | unité | 1,50$/un |
+| Mangue rouge | IGA | 1,99$ | unité | 1,99$/un |
+| Mangue rouge | Adonis | 2,50$ | unité | 2,50$/un |
+| Mangue rouge | Metro | 7,99$ | 2kg | 4,00$/kg |
+| Mangue rouge | Provigo | 9,88$ | caisse 9lb | 2,42$/kg |
+
+La médiane des prix bruts donnait ~2,50$, et Metro à 7,99$ apparaissait comme « -220% vs marché » — absurde, car c'est simplement un format de vente différent (au poids vs à l'unité).
+
+### Solution en 4 volets
+
+**1. Comparaison par prix unitaire** : les CTEs `nn_fair` et `nn_hist` utilisent maintenant `fp.unit_price` au lieu de `fp.price`. Le `vs_market_pct` compare aussi le `unit_price` du deal au `fair_unit_price`.
+
+**2. Groupement par type d'unité** : les prix sont groupés par `(normalized_name, unit_group)`. Le `unit_group` fusionne `$/kg` et `$/L` en `$/mass_vol` (densité ≈ 1), mais ne compare jamais `$/unit` à `$/kg`. Cela élimine les cas comme Asperge (2,50$/unité chez Provigo vs 15,35$/kg chez Adonis).
+
+**3. Filtres d'outliers** :
+- CTE `nn_fair` : `HAVING MAX(unit_price) / MIN(unit_price) <= 4` — exclut les groupes avec des prix unitaires incohérents (causés par des quantités mal parsées comme "12-15/355 ml")
+- CTE `nn_hist` : `HAVING STDDEV(unit_price) / AVG(unit_price) <= 0.5` — exclut les produits avec un historique de prix trop volatile
+
+**4. Plafonnement à ±80%** : `GREATEST(-80, LEAST(80, ...))` dans le SQL pour empêcher les pourcentages extrêmes résiduels.
+
+### Bug d'affichage des deals
+
+Après l'ajout de `fp.unit_price` et `fp.unit_type` dans la CTE `deals`, les cartes de deals ont cessé de s'afficher. Aucune erreur visible dans la console du navigateur ni dans les logs du serveur. L'API retournait des données correctes.
+
+Cause : pour les produits dont `parse_quantity()` ne pouvait pas parser la quantité (ex: "218 à 600 mL"), le `unit_price` SQL de type `NUMERIC` était sérialisé en **string** (`"4.9500"`) plutôt qu'en float dans le JSON. Le template literal JavaScript échouait silencieusement dans le `try/catch` de `loadDeals()`, cachant le spinner mais ne montrant jamais la grille.
+
+Fix : ajout de `'unit_price'` à la boucle de conversion float dans le post-traitement des deals.
+
+### Parser de quantités amélioré
+
+`parse_quantity()` dans `src/helpers.py` ne reconnaissait pas le format abrégé "5un." — uniquement "unité/unités". Ajouté `un\.?` comme alias dans les deux patterns regex (singulier et N-unités). "5un." parse maintenant correctement comme `(5.0, 'unité')`, permettant le calcul du prix unitaire pour des produits comme les avocats.
+
+### Résultats
+
+| Métrique | Avant | Après |
+|----------|-------|-------|
+| Pire faux rabais | -220% | -80% (plafonné) |
+| Couverture fair price | ~50% des deals | ~44% (plus strict) |
+| Distribution | N/A | 197 sous marché, 54 au marché, 193 au-dessus |
+| Formats "un." reconnus | 0 | tous (5un., 12 un., etc.) |
+
+### Leçons apprises
+
+1. **Comparer des prix bruts entre détaillants est trompeur** : sans normaliser par unité, les formats de vente différents (à l'unité vs au poids vs en caisse) produisent des comparaisons absurdes
+2. **Les types d'unité doivent être séparés** : $/unit et $/kg ne sont pas comparables — il faut grouper par type d'unité
+3. **Les erreurs de parsing de quantités se propagent** : une quantité ambiguë ("12-15/355 ml") produit un prix unitaire aberrant qui contamine la médiane du groupe entier — d'où la nécessité du filtre de spread
+4. **Les types SQL importent en JSON** : PostgreSQL `NUMERIC` sérialisé en string par psycopg2 peut casser le JavaScript côté client sans erreur visible

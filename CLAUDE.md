@@ -472,6 +472,14 @@ All 72 flyers (6 retailers x 12 weeks) extracted successfully. 18,228 normalized
 
 ## Development History
 
+### 2026-03-22 - Unit-price fair price comparison, quantity parser fix
+
+- **Fair price switched to unit_price comparison** (`src/api/routes.py`): Previously compared raw shelf prices across retailers for the same `normalized_name`, producing implausible faux rabais (e.g., Mangue rouge: 1 unit at 2.50$ vs 2kg box at 7.99$ = -220%). Now compares `unit_price` ($/kg, $/L, $/unit) instead of `price`. Groups by `(normalized_name, unit_group)` where `unit_group` merges $/kg and $/L as `$/mass_vol` (density ≈ 1). Products with incompatible unit types ($/unit vs $/kg) are never compared
+- **Outlier filters for fair price** (`src/api/routes.py`): Cross-retailer median CTE (`nn_fair`) adds `HAVING MAX(unit_price) / MIN(unit_price) <= 4` spread filter to exclude groups with bad unit_price parses (e.g., ambiguous "12-15/355 ml"). Historical average CTE (`nn_hist`) adds `HAVING STDDEV(unit_price) / AVG(unit_price) <= 0.5` CV filter to exclude products with unstable pricing
+- **vs_market_pct capped ±80%** (`src/api/routes.py`): `GREATEST(-80, LEAST(80, ...))` prevents extreme display percentages from remaining edge cases
+- **Decimal serialization fix** (`src/api/routes.py`): `unit_price` from SQL `NUMERIC` column was returned as Python `Decimal` (serialized as string in JSON) when `parse_quantity()` couldn't parse the quantity. Added `unit_price` to the float conversion loop. This was causing deals to not display at all (JS template literal failed silently on string unit_price)
+- **parse_quantity "un." support** (`src/helpers.py`): Added `un.` and `un` as aliases for `unité` in both single-unit and N-unit patterns. "5un." now correctly parses as `(5.0, 'unité')` enabling unit price calculation for products like avocats
+
 ### 2026-03-22 - Feedback system (splash page + deal flagging), cahier de charges
 
 - **Splash page with survey** (`src/templates/base.html`): Modal overlay on first visit (localStorage check) with 3-step flow: welcome → 7-feature star rating survey → thank you. Rates Aubaines, Comparateur, Mon Panier, Tendances, Quand acheter?, Explorateur, Le coin de Mon Mart (1-5 stars each) + overall rating + free-text comment. Interactive star buttons in pure CSS/JS (no external lib). Stored in `feedback_survey` table (PostgreSQL). z-index 20000

@@ -20,6 +20,7 @@ Un système complet pour collecter automatiquement les circulaires d'épiceries 
 - **Téléchargement automatique** des circulaires PDF depuis les sites web des 6 détaillants
 - **Extraction par VLM** (GPT-5.2) en 6 étapes : noms, origines, quantités, prix de vente, prix réguliers, validation croisée
 - **Normalisation cross-détaillants** (Mistral Large 3) : catégorisation, noms normalisés riches en marques, `comparable_name` taxonomique pour correspondance maximale, prix unitaires, statistiques de quantité/prix
+- **Détection de faux rabais** par comparaison de prix unitaires ($/kg, $/L, $/unité) entre détaillants, avec groupement par type d'unité et filtres d'outliers
 - **Tableau de bord Flask** responsive avec 9 pages : aubaines, comparateur, panier, tendances, explorateur (drill-down 3 niveaux), calendrier des promotions, Mon Mart, normalisation, admin
 - **Panier d'épicerie intelligent** : choix du détaillant par produit, quantités ajustables, prix réguliers estimés pour les produits hors circulaire, calcul d'économies, indicateur de meilleur prix
 - **Chatbot IA** intégré (GPT-4.1-mini, function calling, 10 outils) pour naviguer et interagir en langage naturel

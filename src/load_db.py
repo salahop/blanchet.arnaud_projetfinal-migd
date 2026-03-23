@@ -154,6 +154,36 @@ DO $$ BEGIN
     ALTER TABLE fact_price ADD COLUMN is_price_suspect BOOLEAN DEFAULT FALSE;
 EXCEPTION WHEN duplicate_column THEN NULL;
 END $$;
+
+-- Feedback: survey responses (NOT in DROP_SQL — user data is irrecoverable)
+CREATE TABLE IF NOT EXISTS feedback_survey (
+    id SERIAL PRIMARY KEY,
+    rating_aubaines SMALLINT CHECK (rating_aubaines BETWEEN 1 AND 5),
+    rating_comparateur SMALLINT CHECK (rating_comparateur BETWEEN 1 AND 5),
+    rating_panier SMALLINT CHECK (rating_panier BETWEEN 1 AND 5),
+    rating_tendances SMALLINT CHECK (rating_tendances BETWEEN 1 AND 5),
+    rating_calendrier SMALLINT CHECK (rating_calendrier BETWEEN 1 AND 5),
+    rating_explorer SMALLINT CHECK (rating_explorer BETWEEN 1 AND 5),
+    rating_monmart SMALLINT CHECK (rating_monmart BETWEEN 1 AND 5),
+    overall_rating SMALLINT CHECK (overall_rating BETWEEN 1 AND 5),
+    comment TEXT,
+    submitted_at TIMESTAMP DEFAULT NOW()
+);
+
+-- Feedback: deal flag reports (NOT in DROP_SQL — user data is irrecoverable)
+CREATE TABLE IF NOT EXISTS feedback_deal_flags (
+    id SERIAL PRIMARY KEY,
+    product_name TEXT NOT NULL,
+    retailer TEXT NOT NULL,
+    reported_price NUMERIC(10,2),
+    issue_type TEXT NOT NULL,
+    description TEXT,
+    deal_date TEXT,
+    flagged_at TIMESTAMP DEFAULT NOW(),
+    resolved BOOLEAN DEFAULT FALSE,
+    resolution_note TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_deal_flags_resolved ON feedback_deal_flags(resolved);
 """
 
 DROP_SQL = """

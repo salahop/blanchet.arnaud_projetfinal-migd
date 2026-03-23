@@ -438,6 +438,66 @@
     color: white;
   }
 
+  .deal-flag-btn {
+    border: none;
+    background: #FEF2F2;
+    color: #DC2626;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    transition: all 150ms;
+    flex-shrink: 0;
+    opacity: 0.5;
+  }
+  .deal-card:hover .deal-flag-btn { opacity: 1; }
+  .deal-flag-btn:hover {
+    background: #DC2626;
+    color: white;
+    opacity: 1;
+  }
+
+  /* Flag modal */
+  .flag-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.5); z-index: 20001;
+    display: none; align-items: center; justify-content: center;
+    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  }
+  .flag-overlay.show { display: flex; }
+  .flag-modal {
+    background: var(--surface); border-radius: var(--radius-xl, 24px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+    max-width: 420px; width: 92%; padding: 1.5rem; position: relative;
+    animation: splashIn 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .flag-modal h3 { font-size: 1.1rem; font-weight: 700; color: var(--dark); margin: 0 0 0.25rem; }
+  .flag-modal .flag-product-info {
+    background: var(--light, #F8FAFC); border-radius: var(--radius-sm, 8px);
+    padding: 0.6rem 0.75rem; margin: 0.75rem 0; font-size: 0.85rem;
+  }
+  .flag-modal .flag-product-info strong { color: var(--dark); }
+  .flag-modal .flag-product-info span { color: var(--secondary); }
+  .flag-modal label { font-size: 0.82rem; font-weight: 600; color: var(--dark); display: block; margin: 0.75rem 0 0.3rem; }
+  .flag-modal select, .flag-modal textarea {
+    width: 100%; border: 1px solid var(--border, #E2E8F0); border-radius: var(--radius-sm, 8px);
+    padding: 0.5rem 0.7rem; font-size: 0.85rem; font-family: inherit; color: var(--dark);
+    background: var(--surface);
+  }
+  .flag-modal select:focus, .flag-modal textarea:focus {
+    outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(13,148,136,0.1);
+  }
+  .flag-modal textarea { resize: vertical; }
+  .flag-actions { display: flex; gap: 0.5rem; margin-top: 1rem; }
+  .flag-actions button { flex: 1; }
+  @media (max-width: 576px) {
+    .flag-modal { width: 96%; padding: 1.25rem; }
+  }
+
   /* ===== UNIT PRICE ===== */
   .unit-price-tag {
     font-size: 0.65rem;
@@ -877,6 +937,9 @@
                 <button class="deal-add-basket" onclick="event.stopPropagation(); addToBasketGlobal('${esc}')" title="Ajouter au panier">
                   <i class="fas fa-cart-plus"></i>
                 </button>
+                <button class="deal-flag-btn" onclick="event.stopPropagation(); openFlagModal('${deal.name.replace(/'/g, "\\'")}', '${deal.retailer}', ${deal.price}, '${deal.date || ''}')" title="Signaler une erreur">
+                  <i class="fas fa-flag"></i>
+                </button>
               </div>
               <div class="product-meta">
                 ${deal.quantity || ''} ${getOriginBadge(deal.origin)}
@@ -939,5 +1002,90 @@
     html += '</ul></nav>';
     el.innerHTML = html;
   }
+</script>
+
+<!-- ===== FLAG DEAL MODAL ===== -->
+<div class="flag-overlay" id="flagOverlay">
+  <div class="flag-modal">
+    <button class="splash-close" onclick="closeFlagModal()" style="position:absolute;top:0.75rem;right:0.75rem;background:none;border:none;font-size:1.2rem;color:var(--secondary);cursor:pointer;">
+      <i class="fas fa-times"></i>
+    </button>
+    <h3><i class="fas fa-flag" style="color:#DC2626;margin-right:0.4rem;"></i>Signaler une erreur</h3>
+    <p style="color:var(--secondary);font-size:0.82rem;margin:0;">Aidez-nous a ameliorer la qualite des donnees</p>
+
+    <div class="flag-product-info">
+      <strong id="flagProductName"></strong><br>
+      <span><span id="flagRetailer"></span> &mdash; <span id="flagPrice"></span></span>
+    </div>
+
+    <label for="flagIssueType">Type d'erreur</label>
+    <select id="flagIssueType">
+      <option value="wrong_price">Prix incorrect</option>
+      <option value="wrong_quantity">Quantite incorrecte</option>
+      <option value="wrong_product">Mauvais produit / nom incorrect</option>
+      <option value="other">Autre</option>
+    </select>
+
+    <label for="flagDescription">Details (optionnel)</label>
+    <textarea id="flagDescription" rows="2" placeholder="Ex: Le vrai prix est 4,99$ et non 3,99$"></textarea>
+
+    <div class="flag-actions">
+      <button class="splash-btn splash-btn-secondary" onclick="closeFlagModal()">Annuler</button>
+      <button class="splash-btn" style="background:#DC2626;color:white;" onclick="submitFlag()" id="flagSubmitBtn">
+        <i class="fas fa-paper-plane me-1"></i>Signaler
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentFlagData = {};
+
+  function openFlagModal(name, retailer, price, date) {
+    currentFlagData = { name, retailer, price, date };
+    document.getElementById('flagProductName').textContent = name;
+    document.getElementById('flagRetailer').textContent = retailer;
+    document.getElementById('flagPrice').textContent = price ? formatPrice(price) : '—';
+    document.getElementById('flagIssueType').value = 'wrong_price';
+    document.getElementById('flagDescription').value = '';
+    document.getElementById('flagOverlay').classList.add('show');
+  }
+
+  function closeFlagModal() {
+    document.getElementById('flagOverlay').classList.remove('show');
+  }
+
+  async function submitFlag() {
+    const btn = document.getElementById('flagSubmitBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Envoi...';
+
+    try {
+      await fetch('/api/feedback/deal-flag', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          product_name: currentFlagData.name,
+          retailer: currentFlagData.retailer,
+          reported_price: currentFlagData.price,
+          issue_type: document.getElementById('flagIssueType').value,
+          description: document.getElementById('flagDescription').value.trim(),
+          deal_date: currentFlagData.date
+        })
+      });
+      closeFlagModal();
+      showToast('Merci pour votre signalement!');
+    } catch (e) {
+      console.error('Flag submit error:', e);
+    }
+
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-paper-plane me-1"></i>Signaler';
+  }
+
+  // Close on overlay click
+  document.getElementById('flagOverlay').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('flagOverlay')) closeFlagModal();
+  });
 </script>
 {% endblock %}

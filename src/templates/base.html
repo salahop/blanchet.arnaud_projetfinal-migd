@@ -1480,6 +1480,256 @@
       }
     </script>
 
+    <!-- ===== SPLASH / FEEDBACK MODAL ===== -->
+    <div class="splash-overlay" id="splashOverlay">
+      <div class="splash-modal">
+        <button class="splash-close" onclick="closeSplash()"><i class="fas fa-times"></i></button>
+
+        <!-- Step 1: Welcome -->
+        <div id="splashStep1">
+          <div style="text-align:center; margin-bottom:1.5rem;">
+            <div style="font-size:2.5rem; margin-bottom:0.5rem;">
+              <svg width="48" height="48" viewBox="0 0 100 100"><rect rx="22" width="100" height="100" fill="#0D9488"/><path d="M68 28c-8 2-16 8-22 16-6 8-10 18-10 28 0 0 6-4 14-10 8-6 16-14 20-24 2-4 2-8-2-10z" fill="white"/><path d="M36 72c2-10 6-20 12-28" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+            </div>
+            <h2 style="font-size:1.4rem; font-weight:700; color:var(--dark); margin:0;">Bienvenue sur NutriPrix!</h2>
+            <p style="color:var(--secondary); margin:0.75rem 0 0; font-size:0.92rem; line-height:1.5;">
+              NutriPrix est une nouvelle application qui compare les prix des circulaires de 6 epiceries du Quebec, mise a jour chaque semaine.
+            </p>
+          </div>
+          <div style="margin-bottom:1.5rem;">
+            <div class="splash-feature-list">
+              <div class="splash-feature"><i class="fas fa-fire" style="color:#0D9488;"></i> <span>Aubaines — les meilleures offres de la semaine</span></div>
+              <div class="splash-feature"><i class="fas fa-scale-balanced" style="color:#0D9488;"></i> <span>Comparateur — prix chez tous les detaillants</span></div>
+              <div class="splash-feature"><i class="fas fa-cart-shopping" style="color:#0D9488;"></i> <span>Mon Panier — optimisez votre liste d'epicerie</span></div>
+              <div class="splash-feature"><i class="fas fa-chart-line" style="color:#0D9488;"></i> <span>Tendances — analyses et classements</span></div>
+              <div class="splash-feature"><i class="fas fa-calendar-days" style="color:#0D9488;"></i> <span>Quand acheter? — calendrier des promotions</span></div>
+              <div class="splash-feature"><i class="fas fa-compass" style="color:#0D9488;"></i> <span>Explorateur — plongez dans les categories</span></div>
+              <div class="splash-feature"><i class="fas fa-user" style="color:#0D9488;"></i> <span>Le coin de Mon Mart — votre tableau de bord</span></div>
+            </div>
+          </div>
+          <p style="color:var(--secondary); font-size:0.85rem; text-align:center; margin-bottom:1rem; line-height:1.5;">
+            Nous aimerions votre avis pour ameliorer l'application!<br>
+            Vous pouvez aussi signaler un deal inexact avec le bouton <i class="fas fa-flag" style="color:#DC2626;"></i> sur chaque offre.
+          </p>
+          <div style="display:flex; flex-direction:column; gap:0.6rem;">
+            <button class="splash-btn splash-btn-primary" onclick="showSurveyStep()">
+              <i class="fas fa-star me-2"></i>Repondre au sondage (1 min)
+            </button>
+            <button class="splash-btn splash-btn-secondary" onclick="closeSplash()">
+              Continuer vers le site
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Survey form -->
+        <div id="splashStep2" style="display:none;">
+          <h3 style="font-size:1.15rem; font-weight:700; color:var(--dark); margin:0 0 0.25rem; text-align:center;">Evaluez nos fonctionnalites</h3>
+          <p style="color:var(--secondary); font-size:0.82rem; text-align:center; margin-bottom:1rem;">Cliquez sur les etoiles pour noter chaque section</p>
+
+          <div class="survey-ratings">
+            <div class="survey-row" data-field="rating_aubaines">
+              <span class="survey-label"><i class="fas fa-fire"></i> Aubaines</span>
+              <div class="star-group" data-field="rating_aubaines"></div>
+            </div>
+            <div class="survey-row" data-field="rating_comparateur">
+              <span class="survey-label"><i class="fas fa-scale-balanced"></i> Comparateur</span>
+              <div class="star-group" data-field="rating_comparateur"></div>
+            </div>
+            <div class="survey-row" data-field="rating_panier">
+              <span class="survey-label"><i class="fas fa-cart-shopping"></i> Mon Panier</span>
+              <div class="star-group" data-field="rating_panier"></div>
+            </div>
+            <div class="survey-row" data-field="rating_tendances">
+              <span class="survey-label"><i class="fas fa-chart-line"></i> Tendances</span>
+              <div class="star-group" data-field="rating_tendances"></div>
+            </div>
+            <div class="survey-row" data-field="rating_calendrier">
+              <span class="survey-label"><i class="fas fa-calendar-days"></i> Quand acheter?</span>
+              <div class="star-group" data-field="rating_calendrier"></div>
+            </div>
+            <div class="survey-row" data-field="rating_explorer">
+              <span class="survey-label"><i class="fas fa-compass"></i> Explorateur</span>
+              <div class="star-group" data-field="rating_explorer"></div>
+            </div>
+            <div class="survey-row" data-field="rating_monmart">
+              <span class="survey-label"><i class="fas fa-user"></i> Mon Mart</span>
+              <div class="star-group" data-field="rating_monmart"></div>
+            </div>
+            <div class="survey-divider"></div>
+            <div class="survey-row" data-field="overall_rating">
+              <span class="survey-label" style="font-weight:700;"><i class="fas fa-trophy"></i> Note globale</span>
+              <div class="star-group" data-field="overall_rating"></div>
+            </div>
+          </div>
+
+          <textarea id="surveyComment" class="survey-comment" placeholder="Commentaires, suggestions, problemes rencontres..." rows="3"></textarea>
+
+          <div style="display:flex; gap:0.6rem; margin-top:0.75rem;">
+            <button class="splash-btn splash-btn-secondary" onclick="showWelcomeStep()" style="flex:1;">
+              <i class="fas fa-arrow-left me-1"></i>Retour
+            </button>
+            <button class="splash-btn splash-btn-primary" onclick="submitSurvey()" id="surveySubmitBtn" style="flex:2;">
+              <i class="fas fa-paper-plane me-1"></i>Envoyer
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Thank you -->
+        <div id="splashStep3" style="display:none; text-align:center; padding:2rem 0;">
+          <div style="font-size:3rem; margin-bottom:1rem;">&#10004;&#65039;</div>
+          <h3 style="font-size:1.2rem; font-weight:700; color:var(--dark);">Merci pour votre avis!</h3>
+          <p style="color:var(--secondary); font-size:0.9rem; margin:0.75rem 0 1.5rem;">Vos commentaires nous aident a ameliorer NutriPrix.</p>
+          <button class="splash-btn splash-btn-primary" onclick="closeSplash()">Continuer vers le site</button>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .splash-overlay {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(15, 23, 42, 0.55);
+        z-index: 20000; display: none; align-items: center; justify-content: center;
+        backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      }
+      .splash-overlay.show { display: flex; }
+      .splash-modal {
+        background: var(--surface); border-radius: var(--radius-xl, 24px);
+        box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+        max-width: 480px; width: 92%; padding: 1.75rem; position: relative;
+        max-height: 90vh; overflow-y: auto;
+        animation: splashIn 400ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      @keyframes splashIn {
+        from { opacity: 0; transform: scale(0.92) translateY(20px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+      }
+      .splash-close {
+        position: absolute; top: 0.75rem; right: 0.75rem; background: none; border: none;
+        font-size: 1.2rem; color: var(--secondary); cursor: pointer; padding: 0.25rem; z-index: 1;
+      }
+      .splash-close:hover { color: var(--dark); }
+      .splash-feature-list { display: flex; flex-direction: column; gap: 0.4rem; }
+      .splash-feature {
+        display: flex; align-items: center; gap: 0.6rem;
+        font-size: 0.85rem; color: var(--secondary); padding: 0.3rem 0;
+      }
+      .splash-feature i { width: 18px; text-align: center; flex-shrink: 0; }
+      .splash-btn {
+        border: none; border-radius: var(--radius-md, 12px); padding: 0.7rem 1.25rem;
+        font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 150ms;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .splash-btn-primary {
+        background: var(--primary); color: white;
+      }
+      .splash-btn-primary:hover { background: var(--primary-hover); }
+      .splash-btn-secondary {
+        background: var(--light, #F1F5F9); color: var(--dark);
+      }
+      .splash-btn-secondary:hover { background: #E2E8F0; }
+      /* Survey */
+      .survey-ratings { display: flex; flex-direction: column; gap: 0.35rem; }
+      .survey-row {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 0.35rem 0.5rem; border-radius: var(--radius-sm, 8px);
+      }
+      .survey-row:hover { background: var(--light, #F8FAFC); }
+      .survey-label { font-size: 0.82rem; color: var(--dark); display: flex; align-items: center; gap: 0.5rem; }
+      .survey-label i { width: 16px; text-align: center; color: var(--secondary); font-size: 0.75rem; }
+      .survey-divider { height: 1px; background: var(--border, #E2E8F0); margin: 0.25rem 0; }
+      .star-group { display: flex; gap: 0.15rem; }
+      .star-group .star {
+        font-size: 1.15rem; cursor: pointer; color: #CBD5E1; transition: color 150ms;
+        background: none; border: none; padding: 0 0.1rem;
+      }
+      .star-group .star.active { color: #F59E0B; }
+      .star-group .star:hover { color: #FBBF24; }
+      .survey-comment {
+        width: 100%; border: 1px solid var(--border, #E2E8F0); border-radius: var(--radius-sm, 8px);
+        padding: 0.6rem 0.75rem; font-size: 0.85rem; font-family: inherit; resize: vertical;
+        margin-top: 0.75rem; color: var(--dark); background: var(--surface);
+      }
+      .survey-comment:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(13,148,136,0.1); }
+      @media (max-width: 576px) {
+        .splash-modal { width: 96%; padding: 1.25rem; max-height: 85vh; }
+        .splash-feature { font-size: 0.8rem; }
+        .survey-label { font-size: 0.78rem; }
+        .star-group .star { font-size: 1rem; }
+      }
+    </style>
+
+    <script>
+      // ===== SPLASH + SURVEY =====
+      (function() {
+        // Init star groups
+        document.querySelectorAll('.star-group').forEach(group => {
+          const field = group.dataset.field;
+          for (let i = 1; i <= 5; i++) {
+            const star = document.createElement('button');
+            star.type = 'button';
+            star.className = 'star';
+            star.dataset.value = i;
+            star.innerHTML = '<i class="fas fa-star"></i>';
+            star.addEventListener('click', () => {
+              group.querySelectorAll('.star').forEach((s, idx) => {
+                s.classList.toggle('active', idx < i);
+              });
+              group.dataset.rating = i;
+            });
+            group.appendChild(star);
+          }
+        });
+
+        // Show splash on first visit
+        if (!localStorage.getItem('nutriprix_splash_seen')) {
+          document.getElementById('splashOverlay').classList.add('show');
+        }
+      })();
+
+      function showSurveyStep() {
+        document.getElementById('splashStep1').style.display = 'none';
+        document.getElementById('splashStep2').style.display = 'block';
+        document.getElementById('splashStep3').style.display = 'none';
+      }
+
+      function showWelcomeStep() {
+        document.getElementById('splashStep1').style.display = 'block';
+        document.getElementById('splashStep2').style.display = 'none';
+        document.getElementById('splashStep3').style.display = 'none';
+      }
+
+      function closeSplash() {
+        localStorage.setItem('nutriprix_splash_seen', '1');
+        document.getElementById('splashOverlay').classList.remove('show');
+      }
+
+      async function submitSurvey() {
+        const btn = document.getElementById('surveySubmitBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Envoi...';
+
+        const payload = { comment: document.getElementById('surveyComment').value.trim() };
+        document.querySelectorAll('.star-group').forEach(g => {
+          if (g.dataset.rating) payload[g.dataset.field] = parseInt(g.dataset.rating);
+        });
+
+        try {
+          await fetch('/api/feedback/survey', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          document.getElementById('splashStep2').style.display = 'none';
+          document.getElementById('splashStep3').style.display = 'block';
+          localStorage.setItem('nutriprix_splash_seen', '1');
+        } catch (e) {
+          console.error('Survey submit error:', e);
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-paper-plane me-1"></i>Envoyer';
+        }
+      }
+    </script>
+
     <!-- ===== CHATBOT WIDGET ===== -->
     <button class="chat-fab" id="chatFab" onclick="toggleChat()" title="Assistant NutriPrix">
       <i class="fas fa-comment-dots"></i>

@@ -1047,16 +1047,56 @@ def _tool_navigate(args):
     return {"navigating_to": page, "url": url}, actions
 
 
+# ===== RATE LIMITING =====
+import threading, time as _time
+_rate_lock = threading.Lock()
+_rate_buckets = {}  # ip -> list of timestamps
+CHAT_RATE_LIMIT = 20   # max requests per minute per IP
+CHAT_RATE_WINDOW = 60   # seconds
+
+def _check_rate_limit():
+    """Returns True if request is allowed, False if rate limited."""
+    ip = request.remote_addr or '0.0.0.0'
+    now = _time.time()
+    with _rate_lock:
+        timestamps = _rate_buckets.get(ip, [])
+        # Prune old entries
+        timestamps = [t for t in timestamps if now - t < CHAT_RATE_WINDOW]
+        if len(timestamps) >= CHAT_RATE_LIMIT:
+            _rate_buckets[ip] = timestamps
+            return False
+        timestamps.append(now)
+        _rate_buckets[ip] = timestamps
+        return True
+
+
 # ===== MAIN ENDPOINT =====
 
 @chat_bp.route('/api/chat', methods=['POST'])
 def chat():
     """Process a chat message with OpenAI function calling."""
+    if not _check_rate_limit():
+        return jsonify({'error': 'Trop de requetes. Reessayez dans une minute.'}), 429
     if not OPENAI_API_KEY:
         return jsonify({'error': "L'assistant n'est pas configure (cle API manquante)"}), 500
 
     data = request.get_json()
-    messages = data.get('messages', [])
+    if not data or not isinstance(data.get('messages'), list):
+        return jsonify({'error': 'Aucun message'}), 400
+
+    # Sanitize messages: only allow user/assistant roles, limit count and length
+    MAX_MESSAGES = 20
+    MAX_CONTENT_LENGTH = 2000
+    allowed_roles = {'user', 'assistant'}
+    messages = []
+    for m in data['messages'][-MAX_MESSAGES:]:
+        if not isinstance(m, dict):
+            continue
+        role = m.get('role')
+        content = m.get('content', '')
+        if role not in allowed_roles or not isinstance(content, str):
+            continue
+        messages.append({'role': role, 'content': content[:MAX_CONTENT_LENGTH]})
 
     if not messages:
         return jsonify({'error': 'Aucun message'}), 400

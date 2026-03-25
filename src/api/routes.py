@@ -8,13 +8,34 @@ Moved from src/viz_service.py to separate API from frontend.
 from flask import Blueprint, jsonify, request
 from psycopg2.extras import RealDictCursor
 from datetime import datetime
+from functools import wraps
 import logging
+import os
 
 from src.helpers import get_db_connection, parse_quantity, UNIT_LABELS, PER_UNIT_CATEGORIES, enrich_with_unit_prices, check_unit_price_plausibility
 
 logger = logging.getLogger(__name__)
 
 api_bp = Blueprint('api', __name__)
+
+# --- Admin auth via token in env var or query param ---
+ADMIN_TOKEN = os.environ.get('ADMIN_TOKEN', '')
+
+def require_admin(f):
+    """Decorator: requires ?token=<ADMIN_TOKEN> or Authorization: Bearer <ADMIN_TOKEN>."""
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        if not ADMIN_TOKEN:
+            return jsonify({'error': 'Admin access not configured (ADMIN_TOKEN not set)'}), 503
+        token = request.args.get('token', '')
+        if not token:
+            auth = request.headers.get('Authorization', '')
+            if auth.startswith('Bearer '):
+                token = auth[7:]
+        if token != ADMIN_TOKEN:
+            return jsonify({'error': 'Unauthorized'}), 401
+        return f(*args, **kwargs)
+    return decorated
 
 
 @api_bp.route('/api/analysis/data')
@@ -448,6 +469,7 @@ def search_products():
 
 
 @api_bp.route('/api/admin/products')
+@require_admin
 def admin_products():
     """Admin: get all products with full detail"""
     conn = get_db_connection()
@@ -2913,10 +2935,29 @@ def monmart_stats():
 # ============================================================
 # FEEDBACK ENDPOINTS
 # ============================================================
+import threading, time as _time
+_feedback_lock = threading.Lock()
+_feedback_buckets = {}  # ip -> list of timestamps
+FEEDBACK_RATE_LIMIT = 10  # max per minute per IP
+FEEDBACK_RATE_WINDOW = 60
+
+def _check_feedback_rate():
+    ip = request.remote_addr or '0.0.0.0'
+    now = _time.time()
+    with _feedback_lock:
+        ts = [t for t in _feedback_buckets.get(ip, []) if now - t < FEEDBACK_RATE_WINDOW]
+        if len(ts) >= FEEDBACK_RATE_LIMIT:
+            _feedback_buckets[ip] = ts
+            return False
+        ts.append(now)
+        _feedback_buckets[ip] = ts
+        return True
 
 @api_bp.route('/api/feedback/survey', methods=['POST'])
 def feedback_survey():
     """Record a survey response."""
+    if not _check_feedback_rate():
+        return jsonify({'error': 'Trop de requetes. Reessayez dans une minute.'}), 429
     data = request.get_json()
     conn = get_db_connection()
     if conn is None:
@@ -2947,6 +2988,7 @@ def feedback_survey():
 
 
 @api_bp.route('/api/feedback/survey/results')
+@require_admin
 def feedback_survey_results():
     """Get all survey responses (admin)."""
     conn = get_db_connection()
@@ -2993,6 +3035,8 @@ def feedback_survey_results():
 @api_bp.route('/api/feedback/deal-flag', methods=['POST'])
 def feedback_deal_flag():
     """Report an inaccurate deal."""
+    if not _check_feedback_rate():
+        return jsonify({'error': 'Trop de requetes. Reessayez dans une minute.'}), 429
     data = request.get_json()
     conn = get_db_connection()
     if conn is None:
@@ -3023,6 +3067,7 @@ def feedback_deal_flag():
 
 
 @api_bp.route('/api/feedback/deal-flags')
+@require_admin
 def feedback_deal_flags():
     """Get all deal flag reports (admin)."""
     conn = get_db_connection()
@@ -3055,6 +3100,7 @@ def feedback_deal_flags():
 
 
 @api_bp.route('/api/feedback/deal-flags/<int:flag_id>/resolve', methods=['PATCH'])
+@require_admin
 def feedback_resolve_flag(flag_id):
     """Mark a deal flag as resolved."""
     data = request.get_json() or {}

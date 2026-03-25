@@ -12,11 +12,13 @@ This is the app factory. Routes are split into:
 
 from flask import Flask
 import logging
+import os
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
+app.secret_key = os.environ.get('FLASK_SECRET_KEY') or os.urandom(32)
 
 # Register blueprints
 from src.api.routes import api_bp
@@ -28,6 +30,13 @@ app.register_blueprint(api_bp)
 app.register_blueprint(normalization_bp)
 app.register_blueprint(chat_bp)
 app.register_blueprint(frontend_bp)
+
+@app.after_request
+def set_security_headers(response):
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-Frame-Options'] = 'SAMEORIGIN'
+    response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
+    return response
 
 if __name__ == '__main__':
     logger.info("Starting Data Visualization Service...")

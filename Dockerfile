@@ -14,4 +14,4 @@ ENV PYTHONPATH=/app
 
 EXPOSE ${PORT:-5000}
 
-CMD gunicorn src.viz_service:app --bind 0.0.0.0:${PORT:-5000} --workers 2 --timeout 120
+CMD gunicorn src.viz_service:app --bind 0.0.0.0:${PORT:-5000} --workers 1 --threads 4 --timeout 120

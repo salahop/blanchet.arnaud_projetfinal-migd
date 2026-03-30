@@ -237,9 +237,10 @@ def enrich_with_unit_prices(prices):
         price = p.get('price') or 0
         p['unit_price'] = round(price / count, 2)
         p['unit_count'] = count
-        p['unit_label'] = UNIT_LABELS.get(dominant, dominant)
+        is_mismatch = (unit_type != dominant)
+        p['unit_label'] = UNIT_LABELS.get(original_unit if is_mismatch else dominant, dominant)
         p['unit_type'] = original_unit
-        p['unit_mismatch'] = (unit_type != dominant)
+        p['unit_mismatch'] = is_mismatch
 
     return prices
 

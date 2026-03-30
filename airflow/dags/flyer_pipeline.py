@@ -30,7 +30,7 @@ with DAG(
     dag_id="flyer_pipeline",
     default_args=default_args,
     description="Pipeline hebdomadaire: téléchargement, extraction, normalisation et chargement BD",
-    schedule_interval="0 2 * * 4",  # Chaque jeudi à 2h du matin
+    schedule_interval="0 4 * * 4",  # Chaque jeudi à 4h du matin
     start_date=datetime(2026, 3, 1),
     catchup=True,  # Exécuter les runs manqués au réveil du PC
     max_active_runs=1,  # Un seul pipeline à la fois

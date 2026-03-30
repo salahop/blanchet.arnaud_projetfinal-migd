@@ -9,7 +9,7 @@ Détaillants supportés: Adonis, Maxi
 import logging
 import requests
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timedelta
 import re
 from bs4 import BeautifulSoup
 from PIL import Image
@@ -74,6 +74,40 @@ def _to_jpeg_bytes(raw_bytes):
     except Exception as e:
         logger.warning(f"Could not convert image: {e}")
         return None
+
+def _date_from_sttr(flyer_url, retailer_name):
+    """Extract flyer date from sttr timestamp in URL.
+
+    Circulaires.com encodes the flyer period as a Unix timestamp (sttr=...).
+    We round to the previous or same Thursday (flyers start on Thursday).
+
+    Edge case: on Thursday mornings the site may still serve last week's sttr.
+    If today is Thursday (or Friday before 6 AM, to handle timezone drift) and
+    the sttr resolves to LAST Thursday, we return THIS Thursday's date instead,
+    so that save_pdf won't skip the download because last week's file already exists.
+    """
+    match = re.search(r'sttr=(\d+)', flyer_url)
+    if not match:
+        return None
+    timestamp = int(match.group(1))
+    date_from_ts = datetime.fromtimestamp(timestamp)
+    days_since_thursday = (date_from_ts.weekday() - 3) % 7
+    start_date = date_from_ts - timedelta(days=days_since_thursday)
+
+    # Check if sttr is stale: today is Thursday (or early Friday) but sttr gives last week
+    now = datetime.now()
+    today_weekday = now.weekday()  # 3 = Thursday
+    is_flyer_day = today_weekday == 3 or (today_weekday == 4 and now.hour < 6)
+    if is_flyer_day:
+        this_thursday = now - timedelta(days=(now.weekday() - 3) % 7)
+        this_thursday = this_thursday.replace(hour=0, minute=0, second=0, microsecond=0)
+        if start_date < this_thursday:
+            logger.info(f"DEBUG [{retailer_name}]: sttr gives {start_date.strftime('%Y%m%d')} but today is Thursday — using {this_thursday.strftime('%Y%m%d')}")
+            start_date = this_thursday
+
+    logger.info(f"DEBUG [{retailer_name}]: Date from sttr timestamp: {start_date.strftime('%Y%m%d')} (jeudi)")
+    return start_date.strftime("%Y%m%d")
+
 
 def _get_fullsize_image_urls(session, soup, path_match):
     """Extract full-size image URLs by following onclick zoom popup handlers.
@@ -250,16 +284,9 @@ class MaxiDownloader:
         try:
             # Strategy 0: Extract date from sttr timestamp in flyer URL
             if self.flyer_url:
-                match = re.search(r'sttr=(\d+)', self.flyer_url)
-                if match:
-                    from datetime import timedelta
-                    timestamp = int(match.group(1))
-                    date_from_ts = datetime.fromtimestamp(timestamp)
-                    # Flyers start on Thursday - find previous or same Thursday
-                    days_since_thursday = (date_from_ts.weekday() - 3) % 7
-                    start_date = date_from_ts - timedelta(days=days_since_thursday)
-                    logger.info(f"DEBUG [Maxi]: Date from sttr timestamp: {start_date.strftime('%Y%m%d')} (jeudi)")
-                    return start_date.strftime("%Y%m%d")
+                result = _date_from_sttr(self.flyer_url, "Maxi")
+                if result:
+                    return result
             
             # Fallback: try to get date from page text
             resp = self.session.get(MAXI_URL, timeout=15)
@@ -397,16 +424,9 @@ class IgaDownloader:
         try:
             # Strategy 0: Extract date from sttr timestamp in flyer URL
             if self.flyer_url:
-                match = re.search(r'sttr=(\d+)', self.flyer_url)
-                if match:
-                    from datetime import timedelta
-                    timestamp = int(match.group(1))
-                    date_from_ts = datetime.fromtimestamp(timestamp)
-                    # Flyers start on Thursday - find previous or same Thursday
-                    days_since_thursday = (date_from_ts.weekday() - 3) % 7
-                    start_date = date_from_ts - timedelta(days=days_since_thursday)
-                    logger.info(f"DEBUG [IGA]: Date from sttr timestamp: {start_date.strftime('%Y%m%d')} (jeudi)")
-                    return start_date.strftime("%Y%m%d")
+                result = _date_from_sttr(self.flyer_url, "IGA")
+                if result:
+                    return result
 
             # Fallback: try to get date from page text
             resp = self.session.get(IGA_URL, timeout=15)
@@ -557,16 +577,9 @@ class MetroDownloader:
         try:
             # Strategy 0: Extract date from sttr timestamp in flyer URL
             if self.flyer_url:
-                match = re.search(r'sttr=(\d+)', self.flyer_url)
-                if match:
-                    from datetime import timedelta
-                    timestamp = int(match.group(1))
-                    date_from_ts = datetime.fromtimestamp(timestamp)
-                    # Flyers start on Thursday - find previous or same Thursday
-                    days_since_thursday = (date_from_ts.weekday() - 3) % 7
-                    start_date = date_from_ts - timedelta(days=days_since_thursday)
-                    logger.info(f"DEBUG [Metro]: Date from sttr timestamp: {start_date.strftime('%Y%m%d')} (jeudi)")
-                    return start_date.strftime("%Y%m%d")
+                result = _date_from_sttr(self.flyer_url, "Metro")
+                if result:
+                    return result
             
             # Fallback: try to get date from page text
             resp = self.session.get(METRO_URL, timeout=15)
@@ -702,16 +715,9 @@ class SupercDownloader:
         try:
             # Strategy 0: Extract date from sttr timestamp in flyer URL
             if self.flyer_url:
-                match = re.search(r'sttr=(\d+)', self.flyer_url)
-                if match:
-                    from datetime import timedelta
-                    timestamp = int(match.group(1))
-                    date_from_ts = datetime.fromtimestamp(timestamp)
-                    # Flyers start on Thursday - find previous or same Thursday
-                    days_since_thursday = (date_from_ts.weekday() - 3) % 7
-                    start_date = date_from_ts - timedelta(days=days_since_thursday)
-                    logger.info(f"DEBUG [Super C]: Date from sttr timestamp: {start_date.strftime('%Y%m%d')} (jeudi)")
-                    return start_date.strftime("%Y%m%d")
+                result = _date_from_sttr(self.flyer_url, "Super C")
+                if result:
+                    return result
             
             # Fallback: try to get date from page text
             resp = self.session.get(SUPERC_URL, timeout=15)
@@ -847,16 +853,9 @@ class ProvigoDownloader:
         try:
             # Strategy 0: Extract date from sttr timestamp in flyer URL
             if self.flyer_url:
-                match = re.search(r'sttr=(\d+)', self.flyer_url)
-                if match:
-                    from datetime import timedelta
-                    timestamp = int(match.group(1))
-                    date_from_ts = datetime.fromtimestamp(timestamp)
-                    # Flyers start on Thursday - find previous or same Thursday
-                    days_since_thursday = (date_from_ts.weekday() - 3) % 7
-                    start_date = date_from_ts - timedelta(days=days_since_thursday)
-                    logger.info(f"DEBUG [Provigo]: Date from sttr timestamp: {start_date.strftime('%Y%m%d')} (jeudi)")
-                    return start_date.strftime("%Y%m%d")
+                result = _date_from_sttr(self.flyer_url, "Provigo")
+                if result:
+                    return result
 
             # Fallback: try to get date from page text
             resp = self.session.get(PROVIGO_URL, timeout=15)

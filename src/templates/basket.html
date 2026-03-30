@@ -769,7 +769,7 @@
     try {
       const res = await fetch(`/api/compare/${encodeURIComponent(name)}`);
       const data = await res.json();
-      const prices = (data.current_prices || []).filter(p => p.price != null && !p.unit_mismatch);
+      const prices = (data.current_prices || []).filter(p => p.price != null);
       prices.sort((a, b) => (a.unit_price || a.price) - (b.unit_price || b.price));
 
       if (prices.length === 0) {
@@ -897,7 +897,7 @@
     try {
       const res = await fetch(`/api/compare/${encodeURIComponent(name)}`);
       const data = await res.json();
-      const prices = (data.current_prices || []).filter(p => p.price != null && !p.unit_mismatch);
+      const prices = (data.current_prices || []).filter(p => p.price != null);
       prices.sort((a, b) => (a.unit_price || a.price) - (b.unit_price || b.price));
 
       if (prices.length === 0) { container.innerHTML = ''; return; }

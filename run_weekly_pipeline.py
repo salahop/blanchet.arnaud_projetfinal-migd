@@ -150,11 +150,18 @@ def step_download(config, attempt):
     from src.download_flyers import (
         AdonisDownloader, MaxiDownloader, IgaDownloader,
         MetroDownloader, SupercDownloader, ProvigoDownloader,
+        _wait_for_network,
     )
     from src.pipeline.quality_gates import validate_download
 
     logger.info(f"=== STEP 1: DOWNLOAD (attempt {attempt}) ===")
     t0 = time.time()
+
+    # Wait for network (handles Mac wake-from-sleep in Airflow scenario)
+    import requests as _req
+    _s = _req.Session()
+    _s.headers.update({'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36'})
+    _wait_for_network(_s)
 
     downloaders = {
         "adonis": AdonisDownloader,

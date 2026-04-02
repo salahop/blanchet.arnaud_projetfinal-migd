@@ -7,6 +7,7 @@ Détaillants supportés: Adonis, Maxi
 """
 
 import logging
+import time
 import requests
 from pathlib import Path
 from datetime import datetime, timedelta
@@ -75,6 +76,29 @@ def _to_jpeg_bytes(raw_bytes):
         logger.warning(f"Could not convert image: {e}")
         return None
 
+def _wait_for_network(session, max_wait=180):
+    """Wait for network connectivity by pinging circulaires.com.
+    Retries every 15 seconds up to max_wait seconds.
+    Handles Mac wake-from-sleep where network isn't ready yet."""
+    test_url = "https://www.circulaires.com"
+    start = time.time()
+    attempt = 0
+    while time.time() - start < max_wait:
+        attempt += 1
+        try:
+            resp = session.get(test_url, timeout=10)
+            if resp.status_code == 200:
+                if attempt > 1:
+                    logger.info(f"Network ready after {int(time.time() - start)}s ({attempt} attempts)")
+                return True
+        except Exception as e:
+            elapsed = int(time.time() - start)
+            logger.warning(f"Network not ready ({elapsed}s elapsed, attempt {attempt}): {e}")
+            time.sleep(15)
+    logger.error(f"Network not available after {max_wait}s — downloads will likely fail")
+    return False
+
+
 def _date_from_sttr(flyer_url, retailer_name):
     """Extract flyer date from sttr timestamp in URL.
 
@@ -142,8 +166,8 @@ def _get_fullsize_image_urls(session, soup, path_match):
                     if src:
                         url = f"https://www.circulaires.com{src}" if src.startswith('/') else src
                         urls.append(url)
-            except Exception:
-                pass
+            except Exception as e:
+                logger.warning(f"  Failed to fetch fullsize image from {imageform_path}: {e}")
         if urls:
             return urls
 
@@ -234,17 +258,23 @@ class MaxiDownloader:
 
             logger.info(f"Found {num_pages} pages\n")
 
-            # Download all pages
+            # Download all pages (with retry on failure)
             created = self._download_pages(page_data)
+            if not created and page_data:
+                logger.warning(f"Maxi: 0 images downloaded, retrying in 30s...")
+                time.sleep(30)
+                created = self._download_pages(page_data)
             if created:
                 result['files_created'].append(created)
+            elif page_data:
+                logger.error(f"Maxi: Failed to download any page images after retry")
             result['success'] = True
 
         except Exception as e:
             logger.error(f"Error: {e}")
             result['error'] = str(e)
         return result
-    
+
     def _download_pages(self, page_data):
         """Download all pages using full-size images from zoom popups.
         Returns the created filename or None."""
@@ -272,7 +302,7 @@ class MaxiDownloader:
                             logger.warning(f"  ✗ Page {page_num}.{img_idx}: Could not process image")
 
             except Exception as e:
-                logger.debug(f"  Error downloading page {page_num}: {e}")
+                logger.warning(f"  Error downloading page {page_num}: {e}")
 
         if images:
             date_str = self._get_date()
@@ -377,15 +407,21 @@ class IgaDownloader:
             logger.info(f"Found {len(page_data)} pages\n")
 
             created = self._download_pages(page_data)
+            if not created and page_data:
+                logger.warning(f"IGA: 0 images downloaded, retrying in 30s...")
+                time.sleep(30)
+                created = self._download_pages(page_data)
             if created:
                 result['files_created'].append(created)
+            elif page_data:
+                logger.error(f"IGA: Failed to download any page images after retry")
             result['success'] = True
 
         except Exception as e:
             logger.error(f"Error: {e}")
             result['error'] = str(e)
         return result
-    
+
     def _download_pages(self, page_data):
         """Download all pages using full-size images from zoom popups"""
         images = []
@@ -412,7 +448,7 @@ class IgaDownloader:
                             logger.warning(f"  ✗ Page {page_num}.{img_idx}: Could not process image")
 
             except Exception as e:
-                logger.debug(f"  Error downloading page {page_num}: {e}")
+                logger.warning(f"  Error downloading page {page_num}: {e}")
 
         if images:
             date_str = self._get_date()
@@ -530,15 +566,21 @@ class MetroDownloader:
             logger.info(f"Found {len(page_data)} pages\n")
 
             created = self._download_pages(page_data)
+            if not created and page_data:
+                logger.warning(f"Metro: 0 images downloaded, retrying in 30s...")
+                time.sleep(30)
+                created = self._download_pages(page_data)
             if created:
                 result['files_created'].append(created)
+            elif page_data:
+                logger.error(f"Metro: Failed to download any page images after retry")
             result['success'] = True
 
         except Exception as e:
             logger.error(f"Error: {e}")
             result['error'] = str(e)
         return result
-    
+
     def _download_pages(self, page_data):
         """Download all pages using full-size images from zoom popups"""
         images = []
@@ -565,7 +607,7 @@ class MetroDownloader:
                             logger.warning(f"  ✗ Page {page_num}.{img_idx}: Could not process image")
 
             except Exception as e:
-                logger.debug(f"  Error downloading page {page_num}: {e}")
+                logger.warning(f"  Error downloading page {page_num}: {e}")
 
         if images:
             date_str = self._get_date()
@@ -668,15 +710,21 @@ class SupercDownloader:
             logger.info(f"Found {len(page_data)} pages\n")
 
             created = self._download_pages(page_data)
+            if not created and page_data:
+                logger.warning(f"Super C: 0 images downloaded, retrying in 30s...")
+                time.sleep(30)
+                created = self._download_pages(page_data)
             if created:
                 result['files_created'].append(created)
+            elif page_data:
+                logger.error(f"Super C: Failed to download any page images after retry")
             result['success'] = True
 
         except Exception as e:
             logger.error(f"Error: {e}")
             result['error'] = str(e)
         return result
-    
+
     def _download_pages(self, page_data):
         """Download all pages using full-size images from zoom popups"""
         images = []
@@ -703,7 +751,7 @@ class SupercDownloader:
                             logger.warning(f"  ✗ Page {page_num}.{img_idx}: Could not process image")
 
             except Exception as e:
-                logger.debug(f"  Error downloading page {page_num}: {e}")
+                logger.warning(f"  Error downloading page {page_num}: {e}")
 
         if images:
             date_str = self._get_date()
@@ -806,15 +854,21 @@ class ProvigoDownloader:
             logger.info(f"Found {len(page_data)} pages\n")
 
             created = self._download_pages(page_data)
+            if not created and page_data:
+                logger.warning(f"Provigo: 0 images downloaded, retrying in 30s...")
+                time.sleep(30)
+                created = self._download_pages(page_data)
             if created:
                 result['files_created'].append(created)
+            elif page_data:
+                logger.error(f"Provigo: Failed to download any page images after retry")
             result['success'] = True
 
         except Exception as e:
             logger.error(f"Error: {e}")
             result['error'] = str(e)
         return result
-    
+
     def _download_pages(self, page_data):
         """Download all pages using full-size images from zoom popups"""
         images = []
@@ -841,7 +895,7 @@ class ProvigoDownloader:
                             logger.warning(f"  ✗ Page {page_num}.{img_idx}: Could not process image")
 
             except Exception as e:
-                logger.debug(f"  Error downloading page {page_num}: {e}")
+                logger.warning(f"  Error downloading page {page_num}: {e}")
 
         if images:
             date_str = self._get_date()
@@ -1045,7 +1099,7 @@ class AdonisDownloader:
                 page_num += 1
 
             except Exception as e:
-                logger.debug(f"  Error downloading page {page_num}: {e}")
+                logger.warning(f"  Error downloading page {page_num}: {e}")
                 page_num += 1
         
         # Create single PDF with all pages
@@ -1060,7 +1114,14 @@ def main():
     logger.info("=" * 60)
     logger.info("Multi-Retailer Flyer Downloader - circulaires.com")
     logger.info("=" * 60 + "\n")
-    
+
+    # Wait for network (handles Mac wake-from-sleep scenario)
+    test_session = requests.Session()
+    test_session.headers.update({
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36'
+    })
+    _wait_for_network(test_session)
+
     # Download Adonis
     downloader = AdonisDownloader()
     downloader.download()

@@ -571,7 +571,7 @@ def run_pipeline(config, args):
             logger.error(f"Notification failed: {e}")
 
     # Exit code
-    exit_codes = {"success": 0, "warning": 1, "partial": 1, "failure": 2}
+    exit_codes = {"success": 0, "warning": 0, "partial": 1, "failure": 2}
     return exit_codes.get(overall, 2)
 
 

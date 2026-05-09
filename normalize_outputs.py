@@ -1281,11 +1281,13 @@ def call_mistral_text(prompt, max_tokens=5000, temperature=0.1):
     attempt = 0
     while True:
         attempt += 1
+        response = None
         try:
             response = requests.post(
                 "https://api.mistral.ai/v1/chat/completions",
                 headers=headers,
                 json=payload,
+                timeout=120,
             )
             if response.status_code == 429:
                 wait = min(2 ** (attempt - 1) * 5, 120)
@@ -1296,9 +1298,15 @@ def call_mistral_text(prompt, max_tokens=5000, temperature=0.1):
             content = response.json()["choices"][0]["message"]["content"]
             return _parse_json(content)
         except requests.exceptions.RequestException as e:
-            if hasattr(response, "status_code") and response.status_code == 429:
+            if response is not None and response.status_code == 429:
                 continue
-            print(f"  Mistral error: {e}")
+            # Network errors (timeout, DNS, connection reset): retry with backoff
+            if attempt < 5:
+                wait = min(2 ** (attempt - 1) * 5, 60)
+                print(f"  Network error: {e} — retrying in {wait}s (attempt {attempt})")
+                time.sleep(wait)
+                continue
+            print(f"  Mistral error after {attempt} attempts: {e}")
             return []
         except Exception as e:
             print(f"  Error: {e}")

@@ -753,7 +753,7 @@ Retourne {len(section_products)} entrées."""
             for (top, bottom), section_products in alt_sections.items():
                 section_img = image.crop((0, top, image.width, bottom))
                 section_img = _enhance_for_small_text(section_img)
-                img_base64 = _encode_image(section_img)
+                img_base64 = _encode_image(section_img, max_size_mb=4.5)
 
                 product_list = []
                 idx_map = {}
@@ -973,8 +973,8 @@ def _verify_regular_prices_ensemble(image: Image.Image, products: List[Dict], de
     for (top, bottom), section_products in sections.items():
         section_img = image.crop((0, top, image.width, bottom))
         section_img = _enhance_for_small_text(section_img)
-        # Use 3.5MB limit for Anthropic (5MB API limit, extra margin at 500 DPI)
-        img_base64 = _encode_image(section_img, max_size_mb=3.5)
+        # 4.5MB limit for Anthropic (5MB API limit, small margin for base64 overhead)
+        img_base64 = _encode_image(section_img, max_size_mb=4.5)
 
         # Build BLIND prompt - only product names and sale prices, NO extracted regular prices
         product_list = []
@@ -1523,50 +1523,48 @@ def _parse_verification_response(response) -> List[Dict]:
 
 def _encode_image(image: Image.Image, max_size_mb: float = 19.0) -> str:
     """
-    Encode image to base64, compressing if needed.
+    Encode image to base64, preserving full resolution when possible.
+
+    Strategy:
+      1. Try full-resolution JPEG q=92 — keeps 500 DPI when image already fits
+      2. Progressive quality reduction (q=85, 80, 75) at full resolution
+      3. Progressive scale + quality reduction
+      4. Guaranteed fit: shrink in a loop until under max_bytes
     """
     max_bytes = int(max_size_mb * 1024 * 1024)
 
-    pixels = image.width * image.height
-    if pixels > 10_000_000:
-        scale = 0.6
-    elif pixels > 5_000_000:
-        scale = 0.75
-    else:
-        scale = 1.0
-
-    # More aggressive scaling for tighter size limits (e.g., Anthropic 4.5MB)
-    if max_size_mb < 5.0:
-        scale = min(scale, 0.6)
-
-    attempts = [
-        (scale, 85),
-        (scale * 0.9, 80),
-        (scale * 0.8, 75),
-        (scale * 0.7, 70),
-        (scale * 0.6, 65),
-        (scale * 0.5, 60),
-    ]
-
-    for img_scale, quality in attempts:
+    # Pass 1: try full resolution at decreasing quality
+    for quality in (92, 85, 80, 75):
         buffered = BytesIO()
-
-        if img_scale < 1.0:
-            new_size = (int(image.width * img_scale), int(image.height * img_scale))
-            img = image.resize(new_size, Image.Resampling.LANCZOS)
-        else:
-            img = image
-
-        img.save(buffered, format="JPEG", quality=quality)
-        size = buffered.tell()
-
-        if size <= max_bytes:
+        image.save(buffered, format="JPEG", quality=quality)
+        if buffered.tell() <= max_bytes:
             return base64.b64encode(buffered.getvalue()).decode('utf-8')
 
-    # Last resort
+    # Pass 2: scale down progressively, retry quality
+    for img_scale in (0.85, 0.75, 0.65, 0.55, 0.45):
+        new_size = (max(1, int(image.width * img_scale)), max(1, int(image.height * img_scale)))
+        scaled = image.resize(new_size, Image.Resampling.LANCZOS)
+        for quality in (85, 75, 65):
+            buffered = BytesIO()
+            scaled.save(buffered, format="JPEG", quality=quality)
+            if buffered.tell() <= max_bytes:
+                return base64.b64encode(buffered.getvalue()).decode('utf-8')
+
+    # Pass 3: guaranteed-fit fallback — keep shrinking until it fits
+    img_scale = 0.40
+    while img_scale >= 0.10:
+        new_size = (max(1, int(image.width * img_scale)), max(1, int(image.height * img_scale)))
+        scaled = image.resize(new_size, Image.Resampling.LANCZOS)
+        buffered = BytesIO()
+        scaled.save(buffered, format="JPEG", quality=55)
+        if buffered.tell() <= max_bytes:
+            return base64.b64encode(buffered.getvalue()).decode('utf-8')
+        img_scale -= 0.05
+
+    # Absolute last resort (image will be tiny but request will succeed)
     buffered = BytesIO()
-    small_img = image.resize((int(image.width * 0.5), int(image.height * 0.5)), Image.Resampling.LANCZOS)
-    small_img.save(buffered, format="JPEG", quality=55)
+    tiny = image.resize((max(1, image.width // 12), max(1, image.height // 12)), Image.Resampling.LANCZOS)
+    tiny.save(buffered, format="JPEG", quality=50)
     return base64.b64encode(buffered.getvalue()).decode('utf-8')
 
 
